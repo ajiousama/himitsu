@@ -14,7 +14,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - name: Read official public programme listings
@@ -104,7 +104,7 @@ jobs:
           ET.parse(tmp)
           os.replace(tmp,target)
           PY
-      - name: Publish only the validated TVer source
+      - name: Publish validated TVer schedule directly into FreeWiFi EPG
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -115,9 +115,12 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             cp "$snapshot" tver/official_schedule.xml
-            git add tver/official_schedule.xml
+            # Apply only the five TVer terrestrial IDs to the newest guide.
+            # This does not depend on FreeWiFi's VOD, sports or Karenda jobs.
+            python tver/official_epg_overlay.py
+            git add tver/official_schedule.xml guides.xml
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m 'Refresh TVer official programme listings [skip ci] [skip render]'
+            git commit -m 'Refresh official TVer programme listings and FreeWiFi EPG [skip ci] [skip render]'
             if git push origin HEAD:main; then exit 0; fi
           done
           exit 1
