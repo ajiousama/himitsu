@@ -69,13 +69,48 @@ def payload():
     body = base + (extra + "\n\n" if extra else "")
     return body
 
+
+def preserve_non_rch(section: str) -> str:
+    """Keep user's Coffee/other entries between Rch and today's venues.
+
+    The Rch updater owns ONLY group-title="Rch"; resetting the whole section
+    used to erase manually moved CS Coffee and weather-news entries.
+    """
+    import re
+    lines = section.splitlines(keepends=True)
+    kept = []
+    seen = set()
+    i = 0
+    while i < len(lines):
+        if not lines[i].startswith('#EXTINF:'):
+            i += 1
+            continue
+        inf = lines[i]
+        group = re.search(r'group-title="([^"]+)"', inf)
+        j = i + 1
+        while j < len(lines) and (not lines[j].strip() or lines[j].startswith(('#EXTVLCOPT:', '#KODIPROP:', '#EXTHTTP:'))):
+            j += 1
+        if j == len(lines) or lines[j].lstrip().startswith('#'):
+            raise RuntimeError(f'Malformed Rch-section M3U row at line {i + 1}')
+        if not group or group.group(1) != 'Rch':
+            cid = re.search(r'tvg-id="([^"]+)"', inf)
+            key = cid.group(1) if cid else (inf, lines[j].strip())
+            if key in seen:
+                raise RuntimeError(f'Duplicate manual Rch-section channel: {key}')
+            seen.add(key)
+            kept.append(''.join(lines[i:j + 1]).rstrip('\n'))
+        i = j + 1
+    return ('\n\n'.join(kept) + '\n\n') if kept else ''
+
 def main():
     text = FREEWIFI.read_text(encoding="utf-8-sig", errors="replace")
     a = text.find(START)
     b = text.find(END, a + len(START))
     if a < 0 or b < 0:
         raise SystemExit("Rakuten Rch section boundary missing in freewifi")
-    updated = text[:a] + payload() + text[b:]
+    # Preserve manually positioned non-Rch rows while refreshing Rch sources.
+    retained = preserve_non_rch(text[a:b])
+    updated = text[:a] + payload() + retained + text[b:]
     # The Rch job is independent; retire legacy rows elsewhere before enforcing the guard.
     updated = strip_retired_haruka(updated)
     updated, reused = reuse_known_contrast_logos(updated)
