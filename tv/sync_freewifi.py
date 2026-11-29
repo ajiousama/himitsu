@@ -207,18 +207,99 @@ def remove_jra_owned_gch_duplicate(tv_payload: str, freewifi_text: str) -> str:
     return "\n".join(result).rstrip() + "\n"
 
 
+
+def source_key(extinf: str) -> tuple[str, str]:
+    """Identity of one canonical TV provider row, independent of mutable URL."""
+    cid = re.search(r'tvg-id="([^"]+)"', extinf)
+    group = re.search(r'group-title="([^"]+)"', extinf)
+    if not cid or not group:
+        raise RuntimeError('Canonical TV entry is missing tvg-id or group-title')
+    return group.group(1), cid.group(1)
+
+
+def entry_spans(text: str):
+    """Return (first line, URL line, key, metadata, URL) for safe M3U edits."""
+    lines = text.splitlines(keepends=True)
+    result = []
+    i = 0
+    while i < len(lines):
+        if not lines[i].startswith('#EXTINF:'):
+            i += 1
+            continue
+        j = i + 1
+        while j < len(lines) and (not lines[j].strip() or lines[j].startswith(('#EXTVLCOPT:', '#KODIPROP:', '#EXTHTTP:'))):
+            j += 1
+        if j == len(lines) or lines[j].lstrip().startswith('#'):
+            raise RuntimeError(f'Malformed TV M3U entry at line {i + 1}')
+        result.append((i, j, source_key(lines[i]), lines[i], lines[j]))
+        i = j + 1
+    return lines, result
+
+
+def overlay_canonical_tv(current: str, canonical: str) -> str:
+    """Preserve hand-edited rows/order and replace only canonical provider rows.
+
+    The old full-section overwrite erased Coffee and other manually arranged
+    channels. TV's 5002/Shinori/TVer rows are matched by (group, tvg-id);
+    the other rows and their positions are not owned by the TV source builder.
+    """
+    source_lines, source_rows = entry_spans(canonical)
+    canonical_by_key = {}
+    for i, j, key, _, _ in source_rows:
+        if key in canonical_by_key:
+            raise RuntimeError(f'Duplicate canonical TV source: {key}')
+        canonical_by_key[key] = (source_lines[i], source_lines[j])
+
+    lines, existing = entry_spans(current)
+    seen = set()
+    replacements = 0
+    for i, j, key, _, _ in existing:
+        if key not in canonical_by_key:
+            continue
+        # A duplicate canonical entry must never be silently published.
+        if key in seen:
+            raise RuntimeError(f'Duplicate TV source in FreeWiFi: {key}')
+        seen.add(key)
+        inf, uri = canonical_by_key[key]
+        lines[i], lines[j] = inf, uri
+        replacements += 1
+
+    merged = ''.join(lines)
+    # New canonical providers belong in the appropriate section. Append them
+    # just before the next heading; do not reorder any user-controlled row.
+    missing = [(key, canonical_by_key[key]) for key in canonical_by_key if key not in seen]
+    for key, (inf, uri) in missing:
+        group = key[0]
+        if group.startswith('地上波'):
+            boundary = '## BS'
+        elif group.startswith('BS'):
+            boundary = '# === GREEN_CHANNEL_PERSISTENT_START ==='
+        elif group.startswith('CS'):
+            boundary = MANUAL_START
+        elif group == '今日の開催場':
+            # GCH is normally suppressed by remove_jra_owned_gch_duplicate.
+            boundary = '# === GREEN_CHANNEL_PERSISTENT_END ==='
+        else:
+            raise RuntimeError(f'Unexpected canonical TV section: {key}')
+        index = merged.find(boundary)
+        if index < 0:
+            raise RuntimeError(f'TV insert boundary missing for {key}: {boundary}')
+        merged = merged[:index] + inf.rstrip('\n') + '\n' + uri.rstrip('\n') + '\n\n' + merged[index:]
+
+    print(f'TV canonical overlay: refreshed={replacements}, added={len(missing)}, user order preserved')
+    return merged
+
+
 def main():
     text = FREEWIFI.read_text(encoding="utf-8-sig", errors="replace")
-    protected = manual_block(text)
-    base = strip_generated_newblog_vod(strip_manual_block(text))
-
+    base = strip_generated_newblog_vod(text)
     a = base.find(START)
     b = base.find(END, a + len(START))
     if a < 0 or b < 0:
         raise SystemExit("TV section boundary missing in freewifi")
 
-    tv = remove_jra_owned_gch_duplicate(payload(), base).rstrip() + "\n\n" + protected + "\n\n"
-    updated = base[:a] + tv + base[b:]
+    source = remove_jra_owned_gch_duplicate(payload(), base)
+    updated = base[:a] + overlay_canonical_tv(base[a:b], source) + base[b:]
     updated, reused = reuse_known_contrast_logos(updated)
     updated = strip_retired_yoitv(strip_retired_naori(updated))
     validate_source_groups(updated)
@@ -232,7 +313,7 @@ def main():
         raise SystemExit("Retired NAORI entry detected in FreeWiFi; refusing publish")
     FREEWIFI.write_text(updated.rstrip() + "\n", encoding="utf-8")
     print(
-        f"TV synced from tv/playlist.m3u; manual TV block preserved; "
+        f"TV synced from tv/playlist.m3u; manual TV order/Coffee preserved; "
         f"reused contrast logos={reused}"
     )
 
