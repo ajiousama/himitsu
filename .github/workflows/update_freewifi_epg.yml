@@ -10,8 +10,6 @@ on:
     branches:
       - main
     paths:
-      - "vod5/**"
-      - "kick_gccx2_sync.py"
       - "epg/jra_epg_merge.py"
       - "epg/coffee_epg_history.py"
       - "test_coffee_epg_history.py"
@@ -52,143 +50,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install image dependencies
-        run: python -m pip install --disable-pip-version-check 'Pillow>=10.0'
-
-      - name: Validate pinned BOAT and AutoRace logo assets
-        run: python logos/tools/validate_fixed_sports_logos.py
-
       - name: Set up Node.js for Rakuten schedule rendering
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-
-      - name: Publish non-race VOD and CX2 state
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          for attempt in 1 2 3 4 5; do
-            echo "FreeWiFi state publish attempt $attempt/5"
-            git fetch origin main
-            git reset --hard origin/main
-
-            # ganble is a shared canonical source. Always normalize the latest
-            # main version instead of restoring a stale snapshot over newer updates.
-            python normalize_ganble_local.py
-
-            # GCCX2 used to have a separate FreeWiFi writer. Refresh it here on
-            # the latest main so its short-lived direct KICK HLS can never race
-            # this workflow or overwrite newer BOAT/public-sports state.
-            python kick_gccx2_sync.py
-
-            # Fixed channels (TV/BS/CS/radio/Rch/CATV/YouTube) are immutable.
-            # Only VOD and CX2 are rebuilt here; the sports workers own race blocks.
-            python vod5/sync_freewifi.py
-            python -m unittest -q test_vod_source_groups.py
-
-            python - <<'PY'
-          import json, re
-          from pathlib import Path
-          d = json.loads(Path('today_boat_status.json').read_text(encoding='utf-8'))
-          visible = int(d.get('visible_count') or 0)
-          text = Path('freewifi').read_text(encoding='utf-8-sig', errors='replace')
-          m = re.search(r'# === TODAY_BOAT_START ===(.*?)# === TODAY_BOAT_END ===', text, re.S)
-          body = m.group(1) if m else ''
-          entries = len(re.findall(r'^#EXTINF:.*tvg-id="boat\.', body, re.M))
-          print(f'Preserve BOAT check: status visible={visible} freewifi entries={entries}')
-          if entries != visible:
-              raise SystemExit(f'FreeWiFi publish blocked: BOAT mismatch entries={entries} visible={visible}')
-          PY
-
-            python - <<'PY'
-          import re
-          from pathlib import Path
-
-          text = Path('freewifi').read_text(encoding='utf-8-sig', errors='replace')
-          protected = {
-              'WOWOWプラス_jp',
-              'MTV_jp',
-              'FIGHTING-TV-サムライ_jp',
-              'community.FM845',
-              'community.BARIBARI',
-              'community.NIIHAMA',
-              'community.FMGAIYA',
-          }
-          checked = 0
-          for line in text.splitlines():
-              if not line.startswith('#EXTINF:'):
-                  continue
-              m = re.search(r'tvg-id="([^"]+)"', line)
-              cid = m.group(1) if m else ''
-              if cid.startswith('keirin.'):
-                  checked += 1
-                  # Today's keirin venue cards may use either the generated
-                  # contrast PNG or a repository-owned public-sports venue asset
-                  # (including the weserv PNG projection of a local SVG).
-                  if (
-                      '/logos/contrast/' not in line
-                      and '/logos/public_sports/venues/' not in line
-                  ):
-                      raise SystemExit(f'Stable logo guard: keirin logo left local assets: {line}')
-                  continue
-              if not (
-                  cid in protected
-                  or cid == 'kick.gccx2'
-                  or cid == 'kick.nogizaka'
-                  or cid.startswith('kick.nogizaka.replay.')
-              ):
-                  continue
-              checked += 1
-              if '/logos/contrast/' not in line:
-                  raise SystemExit(f'Stable logo guard: contrast logo regressed: {line}')
-          if checked == 0:
-              raise SystemExit('Stable logo guard: no protected logo entries found')
-
-          # These providers have repeatedly restored dark/non-white artwork.
-          # FreeWiFi must only publish their local 512x512 white-card copies.
-          forbidden_logo_hosts = (
-              'statics.tver.jp',
-              'pbs.twimg.com',
-              'i.imgur.com',
-              'image-origin.hikaritv.net',
-              'channel.rakuten.co.jp',
-              'www.simulradio.info/data/161.jpg',
-          )
-          logo_values = '\n'.join(re.findall(r'tvg-logo="([^"]*)"', text))
-          leaked = [host for host in forbidden_logo_hosts if host in logo_values]
-          if leaked:
-              raise SystemExit('Stable logo guard: external non-white logo returned: ' + ', '.join(leaked))
-
-          print(f'Stable logo guard: OK protected_entries={checked} white-card-hosts=OK')
-          PY
-
-            # GCH MAIN, 5002 and Shinori stay visible even on non-race days.
-            python check_gch_always.py
-            python scripts/check_tv_source_partition.py
-
-            # Reject publication that drops either Kana YouTube or IPTV slot.
-            python -m unittest -q youtube.test_manager
-
-            git add ganble/playlist.m3u freewifi gccx2_live_state.json
-
-            if git diff --cached --quiet; then
-              echo "VOD/CX2 state already current"
-              exit 0
-            fi
-            git commit -m "Update VOD and CX2 state without race writes [skip ci] [skip render]"
-            if git push origin HEAD:main; then
-              echo "FreeWiFi state published without overwriting BOAT"
-              exit 0
-            fi
-            echo "::warning::main moved during FreeWiFi publish; rebuilding on newest main"
-            sleep 1
-          done
-
-          echo "::error::FreeWiFi state publish failed after 5 attempts"
-          exit 1
 
       - name: Sync latest main before EPG build
         run: git pull --ff-only origin main
@@ -266,10 +131,8 @@ jobs:
       - name: Align XMLTV channel logos with FreeWiFi M3U
         run: python -m epg.align_freewifi_logos
 
-      - name: Verify 3-day GCH EPG and backup stream ID mapping
-        run: |
-          python check_gch_always.py
-          python -m epg.validate_gch_epg
+      - name: Validate GCH EPG coverage
+        run: python -m epg.validate_gch_epg
 
       - name: Validate XML and reject empty/sparse guides
         run: |
