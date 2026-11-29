@@ -7,6 +7,8 @@ on:
     paths:
       - "tv/sync_freewifi.py"
       - "test_tv_sync_freewifi_manual.py"
+      - "rakuten/sync_freewifi.py"
+      - "test_rakuten_sync_manual.py"
       - ".github/workflows/verify_tv_manual_layout.yml"
 
 permissions:
@@ -22,16 +24,18 @@ jobs:
         with:
           python-version: "3.12"
       - name: Verify manual arrangement before sync
-        run: python -m unittest -v test_tv_sync_freewifi_manual
+        run: python -m unittest -v test_tv_sync_freewifi_manual test_rakuten_sync_manual
       - name: Simulate canonical TV update on FreeWiFi
         run: |
           python tv/sync_freewifi.py
+          python rakuten/sync_freewifi.py
           python -m unittest -v test_tv_sync_freewifi_manual
           python scripts/check_tv_source_partition.py
       - name: Confirm two consecutive updates are idempotent
         run: |
           cp freewifi /tmp/freewifi_first_sync
           python tv/sync_freewifi.py
+          python rakuten/sync_freewifi.py
           cmp -s /tmp/freewifi_first_sync freewifi || {
             echo "::error::second TV sync changed playlist again"
             exit 1
