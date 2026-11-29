@@ -211,5 +211,71 @@ def main():
     return 0
 
 
+
+def expire_only(now=None):
+    """Prune confirmed finished non-BOAT venues without any network or other owner writes.
+
+    Do not advance generated_at: that timestamp belongs to fresh acquisition.
+    The separate end_check_at records this lightweight publication.
+    """
+    now = now or datetime.now(JST)
+    status = json.loads(STATUS_JSON.read_text(encoding='utf-8-sig'))
+    generated = datetime.fromisoformat(status['generated_at']).astimezone(JST)
+    if generated.date() != now.date():
+        print('Expiry-only: waiting for current-day acquisition')
+        return 0
+    state = epg_state(LOCAL_EPG.read_text(encoding='utf-8-sig'), now)
+    original = FREEWIFI.read_text(encoding='utf-8-sig')
+    entries, match = parse_managed_entries(original)
+    if match is None:
+        raise RuntimeError('Today public sports block missing')
+    channels = status.get('channels') or {}
+    expired = set()
+    for entry in entries:
+        cid = entry['id']
+        if not cid.startswith(('keirin.', 'chihou.', 'auto.')) or cid not in channels:
+            continue
+        s = state.get(cid)
+        if s and s.get('last_stop') and not s.get('next_race') and now >= s['last_stop'] + timedelta(minutes=END_GRACE_MINUTES):
+            expired.add(cid)
+    if not expired:
+        print('Expiry-only: no confirmed expired venues')
+        return 0
+    # Only remove the individual M3U entry and its URI; preserve Kana markers,
+    # BOAT, JRA, all other sources and ordering byte-for-byte.
+    lines = match.group(1).splitlines(keepends=True)
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        mid = re.search(r'tvg-id="([^"]+)"', line) if line.startswith('#EXTINF:') else None
+        if mid and mid.group(1) in expired:
+            j = i + 1
+            while j < len(lines) and (not lines[j].strip() or lines[j].startswith(('#EXTVLCOPT:', '#KODIPROP:', '#EXTHTTP:'))):
+                j += 1
+            if j >= len(lines) or lines[j].lstrip().startswith('#'):
+                raise RuntimeError('Expiry-only: malformed venue entry ' + mid.group(1))
+            i = j + 1
+            continue
+        out.append(line)
+        i += 1
+    body = ''.join(out)
+    updated = original[:match.start(1)] + body + original[match.end(1):]
+    for cid in expired:
+        if re.search(r'tvg-id="' + re.escape(cid) + r'"', body):
+            raise RuntimeError('Expiry-only: venue still present ' + cid)
+        channels.pop(cid, None)
+    status['channels'] = channels
+    status['end_check_at'] = now.isoformat()
+    status['end_check_source'] = 'public_sports_epg_local.xml (expiry-only)'
+    status['end_grace_minutes'] = END_GRACE_MINUTES
+    status['end_check_removed'] = sorted(expired)
+    FREEWIFI.write_text(updated, encoding='utf-8')
+    STATUS_JSON.write_text(json.dumps(status, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+    print('Expiry-only removed:', ', '.join(sorted(expired)))
+    return 0
+
+
 if __name__ == '__main__':
-    raise SystemExit(main())
+    import sys
+    raise SystemExit(expire_only() if '--expiry-only' in sys.argv else main())
