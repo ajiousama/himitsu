@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T20:45:35.519446+09:00",
+  "generated_at": "2026-11-29T20:48:55.957496+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261129.json",
   "schedule_checked_at": "2026-11-29T20:41:11.940694+09:00",
@@ -20,16 +20,17 @@
   "card_count": 16,
   "held_count": 16,
   "visible_count": 6,
-  "stream_ready_count": 2,
+  "stream_ready_count": 1,
   "waiting_count": 0,
-  "finished_guidance_count": 4,
+  "finished_guidance_count": 5,
   "end_grace_minutes": 45,
-  "active_count": 2,
+  "active_count": 1,
   "ended_kept": [
     "桐生",
     "蒲郡",
     "丸亀",
-    "若松"
+    "若松",
+    "大村"
   ],
   "seed_required": false,
   "seed_required_venues": [],
@@ -53,16 +54,16 @@
     },
     "night": {
       "held": 6,
-      "acquired": 2,
-      "active": 2,
-      "ended": 4,
+      "acquired": 1,
+      "active": 1,
+      "ended": 5,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 2,
-    "fetched": 2,
+    "requested": 1,
+    "fetched": 1,
     "failures": [],
     "deferred": []
   },
@@ -1533,8 +1534,8 @@
       "name": "大村",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -1542,13 +1543,13 @@
       "last_race": "20:45",
       "alert_from": "2026-11-29T14:47:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-11-29T21:33:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-11-29T21:33:00+09:00",
       "first_verified_at": "2026-11-29T14:45:27.889162+09:00",
@@ -1616,9 +1617,7 @@
           "name": "予選特選"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e8e2de3646df4a0f900772303a354a3e/aad2e9f9b2144328831038d9a0dc4130/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjEwNDgwMCwic3RhcnQiOjE3OTU5MzExMDAsImlvcyI6MTgsImNwIjoiMjE4MTI2NzAwXzIxODE2NzE5OSIsInBwdyI6IjN1NyJ9.1RiSdVl07apau1iXN5xtlOEbqmUr48wdtTECq-cln8c",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     }
   }
 }
