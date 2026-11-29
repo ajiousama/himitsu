@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T14:22:07.874876+09:00",
+  "generated_at": "2026-11-29T14:24:27.490231+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261129.json",
-  "schedule_checked_at": "2026-11-29T14:07:31.177523+09:00",
+  "schedule_checked_at": "2026-11-29T14:24:27.490231+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -20,13 +20,14 @@
   "card_count": 16,
   "held_count": 16,
   "visible_count": 16,
-  "stream_ready_count": 11,
+  "stream_ready_count": 10,
   "waiting_count": 4,
-  "finished_guidance_count": 1,
+  "finished_guidance_count": 2,
   "end_grace_minutes": 45,
-  "active_count": 9,
+  "active_count": 8,
   "ended_kept": [
-    "鳴門"
+    "鳴門",
+    "唐津"
   ],
   "seed_required": false,
   "seed_required_venues": [],
@@ -34,9 +35,9 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 2,
-      "active": 2,
-      "ended": 1,
+      "acquired": 1,
+      "active": 1,
+      "ended": 2,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -58,8 +59,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 14,
-    "fetched": 11,
+    "requested": 13,
+    "fetched": 10,
     "failures": [],
     "deferred": [
       {
@@ -1608,8 +1609,8 @@
       "name": "唐津",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1617,13 +1618,13 @@
       "last_race": "14:21",
       "alert_from": "2026-11-29T08:13:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-11-29T15:09:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-11-29T15:09:00+09:00",
       "first_verified_at": "2026-11-29T09:57:53.775450+09:00",
@@ -1691,9 +1692,7 @@
           "name": "準優勝戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/147b11493fbc455bb35329d2f25535f8/b2f0c2bf5c464ce99177edf2058aff23/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjA4NjgwMCwic3RhcnQiOjE3OTU5MDcyODAsImlvcyI6MTgsImNwIjoiMjE4MTAyODgwXzIxODE0NjA3OSIsInBwdyI6IjN1NyJ9.WFNwL7NG0zzBpQ4-PpZtRqb36m54Livi7NYMVw0_Cio",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.omura": {
       "jcd": "24",
