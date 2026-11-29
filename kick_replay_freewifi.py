@@ -245,6 +245,35 @@ def build_vod5() -> str:
         lines.extend([extinf, url])
     return "\n".join(lines) + "\n"
 
+
+def freewifi_nogizaka_vod_block(vod5: str) -> str:
+    """Project only unsplit Nogizaka recordings; complete VOD5 stays separate.
+
+    The LIVE channels belong to their existing KICK-managed / その他 slots.
+    Never copy GCCX chapters, navigation clips, or other VOD5 entries to
+    FreeWiFi even when its recording catalogue is regenerated.
+    """
+    lines = vod5.splitlines()
+    selected = []
+    seen = set()
+    for index, line in enumerate(lines):
+        if not line.startswith("#EXTINF:"):
+            continue
+        cid = tvg_id(line)
+        if not cid.startswith("kick.nogizaka.replay."):
+            continue
+        if 'group-title="KICK系VOD"' not in line:
+            raise RuntimeError(f"Unexpected Nogizaka VOD group: {cid}")
+        if cid in seen:
+            raise RuntimeError(f"Duplicate Nogizaka recording: {cid}")
+        if index + 1 >= len(lines) or not lines[index + 1].strip() or lines[index + 1].startswith("#"):
+            raise RuntimeError(f"Missing Nogizaka recording URL: {cid}")
+        seen.add(cid)
+        selected.extend([line, lines[index + 1]])
+    if not selected:
+        return ""
+    return VOD5_START + "\n" + "\n".join(selected) + "\n" + VOD5_END + "\n"
+
 def main() -> int:
     if not FREEWIFI.exists():
         raise RuntimeError("FreeWiFi input missing")
@@ -264,12 +293,12 @@ def main() -> int:
     VOD5.write_text(vod5, encoding="utf-8")
     VOD5_COMPAT.write_text(vod5, encoding="utf-8")
 
-    # Project the complete VOD5 catalog into FreeWiFi.  This is intentionally
-    # separate from KICK live and survives every hourly replay refresh.
-    vod5_lines = vod5.splitlines()
-    vod5_body = "\n".join(vod5_lines[1:] if vod5_lines and vod5_lines[0].startswith("#EXTM3U") else vod5_lines).strip()
-    if vod5_body:
-        cleaned += "\n" + VOD5_START + "\n" + vod5_body + "\n" + VOD5_END + "\n"
+    # Keep only unsplit Nogizaka recordings in FreeWiFi. GCCX chapters and
+    # every other recording remain available exclusively in VOD5; live KICK
+    # channels are owned by independent LIVE entries and are untouched.
+    nogizaka_block = freewifi_nogizaka_vod_block(vod5)
+    if nogizaka_block:
+        cleaned += "\n" + nogizaka_block
 
     long_entries = [
         (extinf, url)
@@ -285,9 +314,8 @@ def main() -> int:
                 url,
             ])
         block.append(LONG_END)
-        # Do not append this block to FreeWiFi again: the complete VOD5 catalog
-        # is already projected above. Keep freewifi_specials.m3u as a standalone
-        # specials-only view without duplicating entries in the main playlist.
+        # Never append GCCX specials to FreeWiFi: they belong to VOD5.
+        # Keep freewifi_specials.m3u as a standalone optional view.
 
     if cleaned != original_text:
         FREEWIFI.write_text(cleaned, encoding="utf-8")
