@@ -1,4 +1,4 @@
-"""Regression: KICK replays stay; retired blog sources do not return."""
+"""Regression: VOD5 retains archives, FreeWiFi keeps live and unsplit Nogizaka."""
 from pathlib import Path
 import re
 import unittest
@@ -15,10 +15,19 @@ def ids(path):
     return rows
 
 class VodGroupTests(unittest.TestCase):
-    def test_freewifi_kick_only(self):
-        rows=ids("freewifi")
-        self.assertFalse(any(cid.startswith("newblog.vod.") for cid,g in rows))
-        self.assertTrue(any(cid.startswith(("kick.gmcx.","kick.gccx2.replay.")) and g=="KICK系VOD" for cid,g in rows))
+    def test_freewifi_live_and_unsplit_nogizaka_only(self):
+        rows = ids("freewifi")
+        self.assertFalse(any(cid.startswith("newblog.vod.") for cid, g in rows))
+        self.assertTrue(any(cid == "kick.gccx2" for cid, g in rows))
+        self.assertTrue(any(cid == "kick.nogizaka" for cid, g in rows))
+        # Segmented GCCX navigation is available in VOD5, not FreeWiFi.
+        replays = [(cid, g) for cid, g in rows if g == "KICK系VOD"]
+        self.assertTrue(all(cid.startswith("kick.nogizaka.replay.") for cid, _ in replays))
+        vod5_ids = {cid for cid, _ in ids("vod5/playlist.m3u")}
+        self.assertEqual(
+            {cid for cid, _ in replays},
+            {cid for cid in vod5_ids if cid.startswith("kick.nogizaka.replay.")}
+        )
     def test_canonical_without_blog_replays(self):
         self.assertFalse(any(cid.startswith("newblog.vod.") for cid,g in ids("tv/playlist.m3u")))
     def test_yovi_retired_blog_absent(self):
