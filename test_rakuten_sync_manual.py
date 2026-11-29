@@ -44,11 +44,14 @@ class RchManualPreservationTests(unittest.TestCase):
         start = text.index('## Rch')
         end = text.index('## 今日の開催場', start + 1)
         retained = r.preserve_non_rch(text[start:end])
-        names = ['ヌーヴェルパラダイス（coffee）', 'Pigoo（coffee）',
-                 'V☆パラダイス（coffee）', 'ウェザーニュース（coffee）']
-        for name in names:
-            self.assertEqual(retained.count(',' + name + '\n'), 1, name)
+        # Future manual moves/deletions are legitimate and must not be
+        # rejected simply because this snapshot's names changed.
         self.assertNotIn('group-title="Rch"', retained)
+        original = text[start:end]
+        manual_count = sum(1 for line in original.splitlines()
+                           if line.startswith('#EXTINF:') and
+                           'group-title="Rch"' not in line)
+        self.assertEqual(retained.count('#EXTINF:'), manual_count)
 
 
 if __name__ == '__main__':
