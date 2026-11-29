@@ -40,7 +40,7 @@ jobs:
             git checkout -B main origin/main
 
             python -u kick_replay_freewifi.py
-            python -m unittest -q test_vod_source_groups.py
+            python -m unittest -q test_vod_source_groups.py test_freewifi_vod_projection.py
 
             python - <<'PY'
           from pathlib import Path
@@ -66,7 +66,7 @@ jobs:
             fi
             git commit -m "Publish verified GCCX VOD5 titles [skip ci] [skip render]"
             if git push origin HEAD:main; then
-              echo "Verified GCCX titles published in VOD5 and FreeWiFi"
+              echo "Verified GCCX titles published in VOD5 (FreeWiFi VOD stays Nogizaka-only)"
               exit 0
             fi
             echo "::warning::main moved, retrying against latest source"
