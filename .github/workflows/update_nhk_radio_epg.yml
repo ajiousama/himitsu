@@ -20,8 +20,9 @@ on:
 permissions:
   contents: write
 
+# Shares the guides.xml publication queue with FreeWiFi EPG-only builds.
 concurrency:
-  group: himitsu-freewifi-state-writer
+  group: himitsu-freewifi-epg-writer
   cancel-in-progress: false
 
 jobs:
