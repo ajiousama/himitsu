@@ -53,7 +53,9 @@ jobs:
               fi
             fi
 
+            python -m unittest -q test_rakuten_sync_manual
             python rakuten/sync_freewifi.py
+            python -m unittest -q test_rakuten_sync_manual
             # Do not publish any FreeWiFi refresh that removes a Kana slot.
             python -m unittest -q youtube.test_manager
 
