@@ -25,11 +25,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           filter: blob:none
-          sparse-checkout: |
-            tver
-            patapata
-            freewifi
-            guides.xml
+          # Full checkout: publication guard imports youtube.manager and its files.
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -74,7 +70,7 @@ jobs:
             python tver/epg.py --merge-only
 
             # Reject publication that drops either Kana YouTube or IPTV slot.
-            python -m unittest -q youtube.test_manager
+            python -m unittest -q youtube.test_manager.YouTubeV2StructureTests.test_kana_freewifi_keeps_separate_youtube_and_iptv_slots
 
             git add tver/playlist.m3u tver/live_status.json tver/tver_epg.xml freewifi guides.xml
             if git diff --cached --quiet; then
