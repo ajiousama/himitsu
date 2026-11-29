@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T13:53:13.741925+09:00",
+  "generated_at": "2026-11-29T13:54:18.646082+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261129.json",
   "schedule_checked_at": "2026-11-29T13:51:45.219674+09:00",
@@ -20,8 +20,8 @@
   "card_count": 16,
   "held_count": 16,
   "visible_count": 16,
-  "stream_ready_count": 10,
-  "waiting_count": 6,
+  "stream_ready_count": 11,
+  "waiting_count": 5,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
   "active_count": 10,
@@ -48,7 +48,7 @@
     },
     "night": {
       "held": 6,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -57,7 +57,7 @@
   },
   "cloud_acquisition": {
     "requested": 15,
-    "fetched": 10,
+    "fetched": 11,
     "failures": [],
     "deferred": [
       {
@@ -69,11 +69,6 @@
         "jcd": "07",
         "name": "蒲郡",
         "start": "2026-11-29T14:10:00+09:00"
-      },
-      {
-        "jcd": "15",
-        "name": "丸亀",
-        "start": "2026-11-29T13:55:00+09:00"
       },
       {
         "jcd": "20",
@@ -203,6 +198,22 @@
         "ok": true,
         "sequence": 9191514,
         "last_segment": "/9fd813ab7ae84a8a9f01ac5e9b4bf0b1/27548fc4306d4dff8670366378c33806/manifest_1_9195041.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.marugame": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/21159292123548799cd49b5dfa8c58a4/321cda96d79d4b1294deeae951264b58/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjEwMTIwMCwic3RhcnQiOjE3OTU5MjgxMDAsImlvcyI6MTgsImNwIjoiMjE4MTIzNzAwXzIxODE2Njg5OSIsInBwdyI6IjN1NyJ9.BLlxjrxK559pca_NSaj1ZFz3OAxtuAhsrg9JSmC9TAw",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-11-29T13:55:12.886444+09:00",
+      "checked_at": "2026-11-29T13:55:12.886444+09:00",
+      "first_verified_at": "2026-11-29T13:55:12.886444+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9195103,
+        "last_segment": "/21159292123548799cd49b5dfa8c58a4/321cda96d79d4b1294deeae951264b58/manifest_4_9195105.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1133,12 +1144,12 @@
       "guidance_switch_at": "2026-11-29T21:29:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-11-29T21:29:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-11-29T13:55:12.886444+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-11-29T12:51:00+09:00",
       "races": [
         {
@@ -1202,8 +1213,9 @@
           "name": "一般"
         }
       ],
-      "provider_stream_start": "2026-11-29T13:55:00+09:00",
-      "source": "公式BR配信開始待ち 13:55"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/21159292123548799cd49b5dfa8c58a4/321cda96d79d4b1294deeae951264b58/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjEwMTIwMCwic3RhcnQiOjE3OTU5MjgxMDAsImlvcyI6MTgsImNwIjoiMjE4MTIzNzAwXzIxODE2Njg5OSIsInBwdyI6IjN1NyJ9.BLlxjrxK559pca_NSaj1ZFz3OAxtuAhsrg9JSmC9TAw",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.miyajima": {
       "jcd": "17",
