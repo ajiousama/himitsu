@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T14:28:03.730398+09:00",
+  "generated_at": "2026-11-29T14:31:22.198927+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261129.json",
   "schedule_checked_at": "2026-11-29T14:24:27.490231+09:00",
@@ -20,13 +20,14 @@
   "card_count": 16,
   "held_count": 16,
   "visible_count": 16,
-  "stream_ready_count": 10,
+  "stream_ready_count": 9,
   "waiting_count": 4,
-  "finished_guidance_count": 2,
+  "finished_guidance_count": 3,
   "end_grace_minutes": 45,
-  "active_count": 8,
+  "active_count": 7,
   "ended_kept": [
     "鳴門",
+    "徳山",
     "唐津"
   ],
   "seed_required": false,
@@ -35,9 +36,9 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 1,
-      "active": 1,
-      "ended": 2,
+      "acquired": 0,
+      "active": 0,
+      "ended": 3,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -59,8 +60,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 13,
-    "fetched": 10,
+    "requested": 12,
+    "fetched": 9,
     "failures": [],
     "deferred": [
       {
@@ -486,14 +487,14 @@
       "last_race": "16:00",
       "alert_from": "2026-11-29T10:29:00+09:00",
       "next_race": {
-        "race": 9,
-        "start": "14:30"
+        "race": 10,
+        "start": "14:59"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-11-29T16:48:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1327,8 +1328,8 @@
       "name": "徳山",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1336,13 +1337,13 @@
       "last_race": "14:28",
       "alert_from": "2026-11-29T08:21:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-11-29T15:16:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-11-29T15:16:00+09:00",
       "first_verified_at": "2026-11-29T09:57:53.775428+09:00",
@@ -1410,9 +1411,7 @@
           "name": "優勝戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/1d4d4cf17be34132a6410a30f6cf65df/f295beac5efa474db931470b30e1da06/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjA4NjgwMCwic3RhcnQiOjE3OTU5MDc3NjAsImlvcyI6MTgsImNwIjoiMjE4MTAzMzYwXzIxODE0NjU1OSIsInBwdyI6IjN1NyJ9.jxOpE_jsufgFZnUiLmexpXSmZSQkKnAEeXPPQv0agFo",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.shimonoseki": {
       "jcd": "19",
