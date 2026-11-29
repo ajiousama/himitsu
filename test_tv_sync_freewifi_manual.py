@@ -66,14 +66,12 @@ class ManualTVPreservationTests(unittest.TestCase):
         start, end = live.index('## 地上波'), live.index('## ラジオ')
         canonical = remove_jra_owned_gch_duplicate(payload(), live)
         after = overlay_canonical_tv(live[start:end], canonical)
-        important = [
-            '☕Fuji TV ONE（coffee）', '☕Fuji TV TWO（coffee）',
-            '囲碁・将棋チャンネル（coffee）', 'ヌーヴェルパラダイス（coffee）',
-            'Pigoo（coffee）', 'V☆パラダイス（coffee）',
-        ]
-        for title in important:
-            self.assertEqual(after.count(',' + title + '\n'), 1, title)
-        self.assertEqual(after.count('tvg-id="coffee.igo_shogi"'), 1)
+        from tv.sync_freewifi import entry_spans
+        canonical_keys = {item[2] for item in entry_spans(canonical)[1]}
+        def manual_rows(body):
+            return [(inf, uri) for _, _, key, inf, uri in entry_spans(body)[1]
+                    if key not in canonical_keys]
+        self.assertEqual(manual_rows(live[start:end]), manual_rows(after))
         self.assertEqual(overlay_canonical_tv(after, canonical), after)
 
 
