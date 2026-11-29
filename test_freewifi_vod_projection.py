@@ -57,8 +57,16 @@ class FreeWifiVodProjectionTests(TestCase):
             live_block = (live_start + "\n"
                           '#EXTINF:-1 group-title="その他" tvg-id="kick.gccx2",GCCX LIVE\n'
                           "https://example.invalid/gccx-live\n"
+                          '#EXTINF:-1 group-title="その他" tvg-id="kick.nogizaka",Nogizaka LIVE\n'
+                          "https://example.invalid/nogizaka-live\n"
                           + live_end)
-            live.write_text(live_block, encoding="utf-8")
+            # Actual standalone LIVE file contains no managed wrapper and
+            # only one live station. It is not authoritative for this block.
+            live.write_text(
+                '#EXTM3U\n#EXTINF:-1 group-title="その他" tvg-id="kick.nogizaka",Nogizaka LIVE\n'
+                'https://example.invalid/nogizaka-live\n',
+                encoding="utf-8",
+            )
             specials.write_text("", encoding="utf-8")
             freewifi.write_text(
                 "#EXTM3U\n" + live_block + "\n"
@@ -73,6 +81,9 @@ class FreeWifiVodProjectionTests(TestCase):
                 sync_freewifi.main()
                 actual = freewifi.read_text(encoding="utf-8")
                 self.assertIn("GCCX LIVE", actual)
+                self.assertIn("Nogizaka LIVE", actual)
+                self.assertEqual(actual.count("GCCX LIVE"), 1)
+                self.assertEqual(actual.count("Nogizaka LIVE"), 1)
                 self.assertIn("Nogizaka recording", actual)
                 self.assertIn("# User maintained line", actual)
                 self.assertNotIn("GCCX part", actual)
