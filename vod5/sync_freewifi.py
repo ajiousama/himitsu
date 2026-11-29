@@ -20,13 +20,15 @@ def managed(path: Path, start: str, end: str) -> str:
     return (m.group(0).strip() + "\n") if m else ""
 
 def playlist_block(path: Path, start: str, end: str) -> str:
+    """Only unsplit Nogizaka replay VODs belong in the FreeWiFi view."""
     if not path.exists():
         return ""
-    lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
-    if lines and lines[0].startswith("#EXTM3U"):
-        lines = lines[1:]
-    body = "\n".join(lines).strip()
-    return (start + "\n" + body + "\n" + end + "\n") if body else ""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from kick_replay_freewifi import freewifi_nogizaka_vod_block
+    return freewifi_nogizaka_vod_block(
+        path.read_text(encoding="utf-8-sig", errors="replace")
+    )
 
 def replace(text: str, start: str, end: str, payload: str) -> str:
     pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
@@ -40,11 +42,11 @@ def main():
     text = FREEWIFI.read_text(encoding="utf-8-sig", errors="replace")
     text = replace(text, LIVE_START, LIVE_END, managed(LIVE, LIVE_START, LIVE_END))
     text = replace(text, VOD5_START, VOD5_END, playlist_block(PLAYLIST, VOD5_START, VOD5_END))
-    # The full VOD5 catalog already contains the GMCX long specials.
-    # Remove the legacy separate specials projection to prevent duplicate IDs/URLs.
+    # GCCX recordings and specials now belong to VOD5 alone.
+    # Remove legacy FreeWiFi specials to prevent accidental reappearance.
     text = replace(text, SP_START, SP_END, "")
     FREEWIFI.write_text(text.rstrip() + "\n", encoding="utf-8")
-    print("vod5 KICK live/full catalog projections synced without duplicate specials")
+    print("vod5 live projection and unsplit Nogizaka replay only; GCCX stays in VOD5")
 
 if __name__ == "__main__":
     main()
