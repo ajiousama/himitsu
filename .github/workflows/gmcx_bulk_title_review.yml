@@ -108,7 +108,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python gmcx_auto_title.py publish
-            git add gmcx_frame_identified_titles.json VOD5 vod5/playlist.m3u freewifi
+            git add gmcx_frame_identified_titles.json VOD5 vod5/playlist.m3u
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "GCCX: automatic visual title evidence [skip ci] [skip render]"
             if git push origin HEAD:main; then exit 0; fi
