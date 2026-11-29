@@ -1,0 +1,44 @@
+name: Verify FreeWiFi VOD separation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "kick_replay_freewifi.py"
+      - "vod5/sync_freewifi.py"
+      - "gmcx_auto_title.py"
+      - "test_freewifi_vod_projection.py"
+      - "test_vod_source_groups.py"
+      - ".github/workflows/verify_freewifi_vod_policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Compile VOD writers
+        run: python -m py_compile kick_replay_freewifi.py vod5/sync_freewifi.py gmcx_auto_title.py
+      - name: Check VOD5 and FreeWiFi separation
+        run: python -m unittest -v test_freewifi_vod_projection test_vod_source_groups
+      - name: Simulate alternate VOD5 synchronization
+        run: |
+          python vod5/sync_freewifi.py
+          python -m unittest -v test_freewifi_vod_projection test_vod_source_groups
+          cp freewifi /tmp/freewifi_vod_sync_once
+          python vod5/sync_freewifi.py
+          cmp -s /tmp/freewifi_vod_sync_once freewifi || {
+            echo "::error::VOD projection is not idempotent"
+            exit 1
+          }
+      - name: Check unrelated TV sources remain protected
+        run: python scripts/check_tv_source_partition.py
