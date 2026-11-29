@@ -26,9 +26,10 @@ on:
 permissions:
   contents: write
 
-# Serializes ordinary FreeWiFi maintenance; race workers merge on latest main.
+# EPG-only builds must not wait behind long-running KICK/VOD writers.
+# Serialize the shared guides.xml with the NHK radio EPG overlay.
 concurrency:
-  group: himitsu-freewifi-state-writer
+  group: himitsu-freewifi-epg-writer
   cancel-in-progress: false
 
 jobs:
