@@ -265,7 +265,7 @@ jobs:
             # Rebuild vod5 from the newest replay metadata.
             # The helper also removes any legacy KICK replay block from FreeWiFi.
             python -u kick_replay_freewifi.py
-            python -m unittest -q test_vod_source_groups.py
+            python -m unittest -q test_vod_source_groups.py test_freewifi_vod_projection.py
 
             python - <<'PY'
           from pathlib import Path
