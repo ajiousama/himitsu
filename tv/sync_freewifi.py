@@ -213,7 +213,7 @@ def source_key(extinf: str) -> tuple[str, str]:
     cid = re.search(r'tvg-id="([^"]+)"', extinf)
     group = re.search(r'group-title="([^"]+)"', extinf)
     if not cid or not group:
-        raise RuntimeError('Canonical TV entry is missing tvg-id or group-title')
+        return None  # User-created M3U rows may omit one of these fields.
     return group.group(1), cid.group(1)
 
 
@@ -246,6 +246,8 @@ def overlay_canonical_tv(current: str, canonical: str) -> str:
     source_lines, source_rows = entry_spans(canonical)
     canonical_by_key = {}
     for i, j, key, _, _ in source_rows:
+        if key is None:
+            raise RuntimeError('Canonical TV entry is missing tvg-id or group-title')
         if key in canonical_by_key:
             raise RuntimeError(f'Duplicate canonical TV source: {key}')
         canonical_by_key[key] = (source_lines[i], source_lines[j])
