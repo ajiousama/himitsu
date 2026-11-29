@@ -271,7 +271,7 @@ def expire_only(now=None):
     status['end_grace_minutes'] = END_GRACE_MINUTES
     status['end_check_removed'] = sorted(expired)
     FREEWIFI.write_text(updated, encoding='utf-8')
-    STATUS_JSON.write_text(json.dumps(status, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+    STATUS_JSON.write_text(json.dumps(status, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Expiry-only removed:', ', '.join(sorted(expired)))
     return 0
 
