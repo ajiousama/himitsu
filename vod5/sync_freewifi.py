@@ -40,13 +40,15 @@ def replace(text: str, start: str, end: str, payload: str) -> str:
 
 def main():
     text = FREEWIFI.read_text(encoding="utf-8-sig", errors="replace")
-    text = replace(text, LIVE_START, LIVE_END, managed(LIVE, LIVE_START, LIVE_END))
+    # LIVE is independently managed in FreeWiFi. vod5/freewifi_live.m3u
+    # is a partial view without managed markers and MUST NOT erase the
+    # existing GCCX2 / Nogizaka LIVE slots.
     text = replace(text, VOD5_START, VOD5_END, playlist_block(PLAYLIST, VOD5_START, VOD5_END))
     # GCCX recordings and specials now belong to VOD5 alone.
     # Remove legacy FreeWiFi specials to prevent accidental reappearance.
     text = replace(text, SP_START, SP_END, "")
     FREEWIFI.write_text(text.rstrip() + "\n", encoding="utf-8")
-    print("vod5 live projection and unsplit Nogizaka replay only; GCCX stays in VOD5")
+    print("vod5 replays: retain existing LIVE unchanged, project unsplit Nogizaka only")
 
 if __name__ == "__main__":
     main()
