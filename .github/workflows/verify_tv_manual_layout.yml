@@ -1,0 +1,38 @@
+name: Verify FreeWiFi manual TV layout
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tv/sync_freewifi.py"
+      - "test_tv_sync_freewifi_manual.py"
+      - ".github/workflows/verify_tv_manual_layout.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Verify manual arrangement before sync
+        run: python -m unittest -v test_tv_sync_freewifi_manual
+      - name: Simulate canonical TV update on FreeWiFi
+        run: |
+          python tv/sync_freewifi.py
+          python -m unittest -v test_tv_sync_freewifi_manual
+          python scripts/check_tv_source_partition.py
+      - name: Confirm two consecutive updates are idempotent
+        run: |
+          cp freewifi /tmp/freewifi_first_sync
+          python tv/sync_freewifi.py
+          cmp -s /tmp/freewifi_first_sync freewifi || {
+            echo "::error::second TV sync changed playlist again"
+            exit 1
+          }
