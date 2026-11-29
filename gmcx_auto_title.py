@@ -111,7 +111,8 @@ def entries(text):
     return lines,found
 def publish(out):
     from kick_replay_freewifi import build_vod5
-    paths=[Path("VOD5"),Path("vod5/playlist.m3u"),Path("freewifi")]
+    # FreeWiFi no longer owns GCCX VOD chapters; title promotion updates VOD5 only.
+    paths=[Path("VOD5"),Path("vod5/playlist.m3u")]
     original=[p.read_bytes().decode("utf-8") for p in paths]
     if original[0]!=original[1]: raise ValueError("mirror mismatch")
     parsed=[entries(x) for x in original]
