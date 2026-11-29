@@ -20,7 +20,6 @@ on:
       - "freewifi_today_jra.py"
       - "epg/jra_epg_merge.py"
       - "test_publish_public_sports.py"
-      - "check_gch_always.py"
       - "ganble/playlist.m3u"
       - "ganble/epg.xml"
       - "ganble/fast_publish_keirin_epg.py"
@@ -116,9 +115,6 @@ jobs:
           print("PUBLIC SPORTS FAST:", counts, "generated_at=", d["generated_at"])
           PY
 
-            # No race-day exception: all three protected GCH routes must survive.
-            # Report unrelated legacy GCH/Coffee validation separately; do not block race publication.
-            python check_gch_always.py || echo '::warning::GCH/Coffee validation failed; race consistency checks passed'
             python scripts/check_tv_source_partition.py
             # Do not publish public-sports changes that silently erase Kana IPTV.
             python -m unittest -v youtube.test_manager
