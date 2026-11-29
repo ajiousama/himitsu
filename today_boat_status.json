@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T20:29:04.561535+09:00",
+  "generated_at": "2026-11-29T20:31:17.953301+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261129.json",
   "schedule_checked_at": "2026-11-29T20:25:32.382761+09:00",
@@ -20,12 +20,14 @@
   "card_count": 16,
   "held_count": 16,
   "visible_count": 6,
-  "stream_ready_count": 6,
+  "stream_ready_count": 5,
   "waiting_count": 0,
-  "finished_guidance_count": 0,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
-  "active_count": 6,
-  "ended_kept": [],
+  "active_count": 5,
+  "ended_kept": [
+    "若松"
+  ],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
@@ -48,16 +50,16 @@
     },
     "night": {
       "held": 6,
-      "acquired": 6,
-      "active": 6,
-      "ended": 0,
+      "acquired": 5,
+      "active": 5,
+      "ended": 1,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 6,
-    "fetched": 6,
+    "requested": 5,
+    "fetched": 5,
     "failures": [],
     "deferred": []
   },
@@ -636,10 +638,7 @@
       "first_race": "15:19",
       "last_race": "20:31",
       "alert_from": "2026-11-29T14:49:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "20:31"
-      },
+      "next_race": null,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-11-29T21:19:00+09:00",
@@ -1363,8 +1362,8 @@
       "name": "若松",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -1372,13 +1371,13 @@
       "last_race": "20:28",
       "alert_from": "2026-11-29T14:58:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-11-29T21:16:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-11-29T21:16:00+09:00",
       "first_verified_at": "2026-11-29T14:45:27.889148+09:00",
@@ -1446,9 +1445,7 @@
           "name": "優勝戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4c9e4520ef6941079e19b408f9cfb6bc/bb88e4bcac7c447282679bb501732c8e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjEwNDgwMCwic3RhcnQiOjE3OTU5MzExMDAsImlvcyI6MTgsImNwIjoiMjE4MTI2NzAwXzIxODE2NzE5OSIsInBwdyI6IjN1NyJ9.1RiSdVl07apau1iXN5xtlOEbqmUr48wdtTECq-cln8c",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.karatsu": {
       "jcd": "23",
@@ -1561,7 +1558,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-11-29T21:33:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
