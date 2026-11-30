@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-11-30",
-  "generated_at": "2026-11-30T12:46:12.225927+09:00",
+  "generated_at": "2026-11-30T12:47:24.426884+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261130.json",
-  "schedule_checked_at": "2026-11-30T12:31:18.206108+09:00",
+  "schedule_checked_at": "2026-11-30T12:47:24.426884+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -56,10 +56,16 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 7,
+    "requested": 8,
     "fetched": 7,
     "failures": [],
-    "deferred": []
+    "deferred": [
+      {
+        "jcd": "24",
+        "name": "大村",
+        "start": "2026-11-30T14:45:00+09:00"
+      }
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 168,
@@ -386,14 +392,14 @@
       "last_race": "16:00",
       "alert_from": "2026-11-30T10:32:00+09:00",
       "next_race": {
-        "race": 6,
-        "start": "13:09"
+        "race": 5,
+        "start": "12:48"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-11-30T16:48:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -424,12 +430,12 @@
         },
         {
           "race": 5,
-          "start": "12:46",
+          "start": "12:48",
           "name": "一般"
         },
         {
           "race": 6,
-          "start": "13:09",
+          "start": "13:14",
           "name": "一般"
         },
         {
@@ -1312,7 +1318,8 @@
           "name": "優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-11-30T14:45:00+09:00",
+      "source": "公式BR配信開始待ち 14:45"
     }
   }
 }
