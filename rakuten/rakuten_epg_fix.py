@@ -6,6 +6,8 @@ from rakuten.rakuten_epg_backup import (
     GUIDES,
     RAKUTEN_CHANNELS,
     current_real_programmes,
+    fetch_karenda_root,
+    replace_with_external,
     fetch_official,
     previous_guides_root,
     replace_with_official,
@@ -33,6 +35,8 @@ def main() -> int:
     root = ET.parse(GUIDES).getroot()
     official, errors = fetch_official()
     previous = previous_guides_root()
+    karenda = None
+    karenda_checked = False
     applied: dict[str, tuple[str, int]] = {}
 
     # Rakuten channels are deliberately handled after the generic EPG merge.
@@ -42,7 +46,9 @@ def main() -> int:
     # and always replaces the generic EPG for that channel.
     for cid in RAKUTEN_CHANNELS:
         rows = official.get(cid) or []
-        if rows:
+        existing = current_real_programmes(root, cid)
+        # Do not replace a richer current schedule with a partial official result.
+        if rows and len(rows) >= len(existing):
             count = replace_with_official(root, cid, rows)
             applied[cid] = ("rakuten-official", count)
             continue
@@ -50,8 +56,22 @@ def main() -> int:
         # If the official page could not be parsed, keep a current real grid.
         # Only fall back to the previous known-good guide when the channel would
         # otherwise have no current real programme data at all.
-        if current_real_programmes(root, cid):
+        if existing:
             continue
+        if rows:
+            count = replace_with_official(root, cid, rows)
+            applied[cid] = ("rakuten-official", count)
+            continue
+        if not karenda_checked:
+            karenda, error = fetch_karenda_root()
+            karenda_checked = True
+            if error:
+                errors.append(error)
+        if karenda is not None:
+            count = replace_with_external(root, karenda, cid)
+            if count:
+                applied[cid] = ("karenda-jp", count)
+                continue
         if previous is not None:
             count = replace_with_previous(root, previous, cid)
             if count:
