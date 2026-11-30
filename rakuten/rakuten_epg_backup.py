@@ -410,6 +410,29 @@ def fetch_official_browser(days) -> tuple[dict[str, list[tuple[datetime, datetim
             merged[cid].extend(rows)
     return merged, errors
 
+def parse_dated_grid(data: Any) -> dict[str, list[tuple[datetime, datetime, str]]]:
+    """Parse the official WEB grid using its internal channel IDs, not display numbers."""
+    found = {cid: [] for cid in RAKUTEN_CHANNELS}
+    if not isinstance(data, dict) or data.get("status") != 200 or not isinstance(data.get("data"), list):
+        return found
+    for channel in data["data"]:
+        if not isinstance(channel, dict):
+            continue
+        source_id = str(channel.get("id", ""))
+        cid = "rch_" + source_id
+        if cid not in found:
+            continue
+        for row in channel.get("programs") or []:
+            if not isinstance(row, dict) or str(row.get("channelId")) != source_id:
+                continue
+            start, stop = parse_dt(row.get("start")), parse_dt(row.get("end"))
+            title = str(row.get("title") or "").strip()
+            if start is None or stop is None or stop <= start or not title:
+                continue
+            found[cid].append((start, stop, title))
+    return found
+
+
 def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], list[str]]:
     merged = {cid: [] for cid in RAKUTEN_CHANNELS}
     errors: list[str] = []
@@ -419,10 +442,10 @@ def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], l
     # The API exposes visible channel numbers (e.g. 241 for アイドル・グラビア),
     # not our legacy rch_41 ID, so channel_from_value() maps them explicitly.
     api_base = "https://backendapi.channel.rakuten.co.jp/platform/content/programs"
-    for i in range(4):
+    for i in range(-1, 4):
         date = (today + timedelta(days=i)).isoformat()
         api_ok = False
-        for platform in ("web", "pc"):
+        for platform in ("WEB", "web", "pc"):
             url = f"{api_base}?platform={platform}&date={date}"
             try:
                 req = urllib.request.Request(
@@ -436,8 +459,9 @@ def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], l
                 )
                 with urllib.request.urlopen(req, timeout=20) as response:
                     data = json.load(response)
-                parsed = {cid: [] for cid in RAKUTEN_CHANNELS}
-                walk_json(data, parsed)
+                parsed = parse_dated_grid(data)
+                if not any(parsed.values()) and not (isinstance(data, dict) and isinstance(data.get("data"), list)):
+                    walk_json(data, parsed)
                 count = sum(len(rows) for rows in parsed.values())
                 if count:
                     for cid, rows in parsed.items():
@@ -477,7 +501,10 @@ def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], l
 
     for cid, rows in merged.items():
         dedup: dict[tuple[str, str, str], tuple[datetime, datetime, str]] = {}
+        now = datetime.now(JST)
         for row in rows:
+            if row[1] <= now - timedelta(hours=2) or row[0] >= now + timedelta(days=4):
+                continue
             dedup[(row[0].isoformat(), row[1].isoformat(), row[2])] = row
         merged[cid] = sorted(dedup.values(), key=lambda row: row[0])
     return merged, errors
