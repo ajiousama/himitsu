@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-11-30",
-  "generated_at": "2026-11-30T21:25:16.108774+09:00",
+  "generated_at": "2026-11-30T21:29:33.943892+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261130.json",
   "schedule_checked_at": "2026-11-30T21:19:49.618670+09:00",
@@ -19,14 +19,13 @@
   "alert_lead_minutes": 30,
   "card_count": 12,
   "held_count": 12,
-  "visible_count": 3,
+  "visible_count": 2,
   "stream_ready_count": 1,
   "waiting_count": 0,
-  "finished_guidance_count": 2,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
   "active_count": 1,
   "ended_kept": [
-    "丸亀",
     "大村"
   ],
   "seed_required": false,
@@ -73,22 +72,6 @@
     "kind": "healthy"
   },
   "streams": {
-    "boat.marugame": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ccfa5632ff164557afaaafd3a31100a6/5e6c8715d0d149b1bd93c2a6a0118653/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjE4NzYwMCwic3RhcnQiOjE3OTYwMTQ1MDAsImlvcyI6MTgsImNwIjoiMjE4MjEwMTAwXzIxODI1MzI5OSIsInBwdyI6IjN1NyJ9.-kZEaupiR_YbYiKnN8-WPE5WUlVPRMXxG4JpZ-gGhdg",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-11-30T13:55:49.609298+09:00",
-      "checked_at": "2026-11-30T20:37:59.335325+09:00",
-      "first_verified_at": "2026-11-30T13:55:49.609298+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9209503,
-        "last_segment": "/ccfa5632ff164557afaaafd3a31100a6/5e6c8715d0d149b1bd93c2a6a0118653/manifest_4_9213532.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
     "boat.shimonoseki": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/730da99f9beb4b71a107d29436655bdf/bdb4caf2c0914b9da60f78dcde72ca53/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjIwMjAwMCwic3RhcnQiOjE3OTYwMjU5MDAsImlvcyI6MTgsImNwIjoiMjE4MjIxNTAwXzIxODI1MzU5OSIsInBwdyI6IjN1NyJ9.XgTcUYkJTR0q3Drtxb-__OLEN4I-Wh-sWZn7lBjamjY",
       "source": "automatic acquisition + audio/video decode",
@@ -847,7 +830,7 @@
       "jcd": "15",
       "name": "丸亀",
       "held": true,
-      "visible": true,
+      "visible": false,
       "ended": true,
       "active": false,
       "cancelled": false,
@@ -857,7 +840,7 @@
       "last_race": "20:41",
       "alert_from": "2026-11-30T14:55:00+09:00",
       "next_race": null,
-      "stream_window": "ended_guidance",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-11-30T21:29:00+09:00",
       "seed_required": false,
