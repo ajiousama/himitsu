@@ -455,6 +455,50 @@ def parse_dated_grid(data: Any) -> dict[str, list[tuple[datetime, datetime, str]
     return found
 
 
+def fetch_now_playing() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], list[str]]:
+    """Public homepage metadata fallback; never fabricate future programme slots."""
+    url = "https://backendapi.channel.rakuten.co.jp/platform/content/now-playing?platform=WEB"
+    empty = {cid: [] for cid in RAKUTEN_CHANNELS}
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (FreeWiFi EPG)",
+            "Accept": "application/json",
+            "Referer": "https://channel.rakuten.co.jp/",
+        })
+        with urllib.request.urlopen(req, timeout=20) as response:
+            payload = json.load(response)
+        if not isinstance(payload, dict) or payload.get("status") != 200:
+            return empty, ["Rakuten now-playing: invalid response status"]
+        # Adapt only explicitly associated programme objects. The public
+        # homepage can return a single current programme instead of a grid.
+        channels = payload.get("data")
+        if not isinstance(channels, list):
+            return empty, ["Rakuten now-playing: unrecognised channel list"]
+        adapted = []
+        for channel in channels:
+            if not isinstance(channel, dict):
+                continue
+            rows = list(channel.get("programs") or []) if isinstance(channel.get("programs"), list) else []
+            for key in ("program", "currentProgram", "nowPlaying", "nextProgram"):
+                obj = channel.get(key)
+                if isinstance(obj, dict):
+                    rows.append(obj)
+            if all(k in channel for k in ("channelId", "start", "end", "title")):
+                rows.append(channel)
+            # Only parse explicit channel IDs, with strict matching performed
+            # by parse_dated_grid; a programme ID is not a channel ID.
+            channel_id = channel.get("channelId") or channel.get("id")
+            adapted.append({**channel, "id": channel_id, "programs": rows})
+        found = parse_dated_grid({"status": 200, "data": adapted})
+        now = datetime.now(JST)
+        for cid, rows in found.items():
+            found[cid] = [r for r in rows if r[0] <= now < r[1]]
+        count = sum(map(len, found.values()))
+        return found, [f"Rakuten now-playing: {count} verified current slots"]
+    except Exception as exc:
+        return empty, [f"Rakuten now-playing: {type(exc).__name__}: {exc}"]
+
+
 def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], list[str]]:
     merged = {cid: [] for cid in RAKUTEN_CHANNELS}
     errors: list[str] = []
@@ -520,6 +564,19 @@ def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], l
         for cid, rows in browser_rows.items():
             if rows:
                 merged[cid].extend(rows)
+
+    # Independently request homepage now-playing metadata when the dated
+    # schedule has no current slot for a channel. Keep dated listings first.
+    now = datetime.now(JST)
+    missing_current = [cid for cid, rows in merged.items()
+                       if not any(a <= now < b for a, b, _ in rows)]
+    if missing_current:
+        live_rows, live_errors = fetch_now_playing()
+        errors.extend(live_errors)
+        for cid in missing_current:
+            for start, stop, title in live_rows.get(cid, []):
+                if not any(start < b and stop > a for a, b, _ in merged[cid]):
+                    merged[cid].append((start, stop, title))
 
     for cid, rows in merged.items():
         dedup: dict[tuple[str, str, str], tuple[datetime, datetime, str]] = {}
