@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T06:17:45.815909+09:00",
+  "generated_at": "2026-12-01T07:00:45.838576+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
-  "schedule_checked_at": "2026-12-01T06:05:45.935417+09:00",
+  "schedule_checked_at": "2026-12-01T07:00:45.838576+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -58,19 +58,19 @@
   "cloud_acquisition": {
     "requested": 2,
     "fetched": 0,
-    "failures": [
+    "failures": [],
+    "deferred": [
       {
         "jcd": "14",
         "name": "鳴門",
-        "error": "cloud and official acquisition unavailable: HTTPError"
+        "start": "2026-12-01T08:00:00+09:00"
       },
       {
         "jcd": "21",
         "name": "芦屋",
-        "error": "cloud and official acquisition unavailable: HTTPError"
+        "start": "2026-12-01T08:12:00+09:00"
       }
-    ],
-    "deferred": []
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 168,
@@ -917,7 +917,8 @@
           "name": "準優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-01T08:00:00+09:00",
+      "source": "公式BR配信開始待ち 08:00"
     },
     "boat.shimonoseki": {
       "jcd": "19",
@@ -1196,7 +1197,8 @@
           "name": "ドリームレース"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-01T08:12:00+09:00",
+      "source": "公式BR配信開始待ち 08:12"
     }
   }
 }
