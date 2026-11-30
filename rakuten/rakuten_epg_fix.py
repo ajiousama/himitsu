@@ -1,17 +1,19 @@
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
 
 from rakuten.rakuten_epg_backup import (
     GUIDES,
     RAKUTEN_CHANNELS,
     current_real_programmes,
+    parse_xmltv_time,
+    JST,
     fetch_karenda_root,
     replace_with_external,
     fetch_official,
     previous_guides_root,
     replace_with_official,
-    replace_with_previous,
     update_report,
 )
 
@@ -39,43 +41,55 @@ def main() -> int:
     karenda_checked = False
     applied: dict[str, tuple[str, int]] = {}
 
-    # Rakuten channels are deliberately handled after the generic EPG merge.
-    # A generic source may have a syntactically valid rch_* schedule that is
-    # stale or belongs to a similarly named channel, so validity alone is not
-    # enough. When Rakuten's official schedule is available, it is authoritative
-    # and always replaces the generic EPG for that channel.
+    # Merge real intervals in source priority order, not by programme count.
+    # A partial successful response must never erase later valid programmes.
+    now = datetime.now(JST)
     for cid in RAKUTEN_CHANNELS:
-        rows = official.get(cid) or []
         existing = current_real_programmes(root, cid)
-        # Do not replace a richer current schedule with a partial official result.
-        if rows and len(rows) >= len(existing):
-            count = replace_with_official(root, cid, rows)
-            applied[cid] = ("rakuten-official", count)
+        rows = official.get(cid) or []
+        selected = []
+        def add(start, stop, title, source):
+            if not start or not stop or stop <= start or not title:
+                return
+            if stop <= now - timedelta(hours=2) or start >= now + timedelta(days=3):
+                return
+            if any(start < b and stop > a for a, b, _, _ in selected):
+                return
+            selected.append((start, stop, title, source))
+        def add_xml(programmes, source):
+            for p in programmes:
+                add(parse_xmltv_time(p.get("start")), parse_xmltv_time(p.get("stop")),
+                    p.findtext("title"), source)
+        for start, stop, title in sorted(rows):
+            add(start, stop, title, "rakuten-official")
+        add_xml(existing, "existing-real")
+        # Retry Karenda if the current slot or next day is still missing.
+        covers_now = any(a <= now < b for a, b, _, _ in selected)
+        covers_next = any(b >= now + timedelta(hours=24) for _, b, _, _ in selected)
+        if not (covers_now and covers_next):
+            if not karenda_checked:
+                karenda, error = fetch_karenda_root()
+                karenda_checked = True
+                if error:
+                    errors.append(error)
+            if karenda is not None:
+                scratch = ET.Element("tv")
+                if replace_with_external(scratch, karenda, cid):
+                    add_xml(current_real_programmes(scratch, cid), "karenda-jp")
+            if previous is not None:
+                add_xml(current_real_programmes(previous, cid), "previous-good-cache")
+        if not selected:
+            errors.append(f"{cid}: no real programme data from available sources")
             continue
-
-        # If the official page could not be parsed, keep a current real grid.
-        # Only fall back to the previous known-good guide when the channel would
-        # otherwise have no current real programme data at all.
-        if existing:
+        # Avoid removing rich existing metadata unless a new source adds data.
+        if all(source == "existing-real" for _, _, _, source in selected):
             continue
-        if rows:
-            count = replace_with_official(root, cid, rows)
-            applied[cid] = ("rakuten-official", count)
-            continue
-        if not karenda_checked:
-            karenda, error = fetch_karenda_root()
-            karenda_checked = True
-            if error:
-                errors.append(error)
-        if karenda is not None:
-            count = replace_with_external(root, karenda, cid)
-            if count:
-                applied[cid] = ("karenda-jp", count)
-                continue
-        if previous is not None:
-            count = replace_with_previous(root, previous, cid)
-            if count:
-                applied[cid] = ("previous-good-cache", count)
+        selected.sort(key=lambda row: row[0])
+        count = replace_with_official(root, cid, [(a, b, t) for a, b, t, _ in selected])
+        sources = "+".join(sorted({source for _, _, _, source in selected}))
+        applied[cid] = (sources, count)
+        if not any(a <= now < b for a, b, _, _ in selected):
+            errors.append(f"{cid}: no real programme covers current time")
 
     ET.ElementTree(root).write(GUIDES, encoding="utf-8", xml_declaration=True)
     update_report(applied, errors)
