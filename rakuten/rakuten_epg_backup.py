@@ -413,6 +413,20 @@ def fetch_official_browser(days) -> tuple[dict[str, list[tuple[datetime, datetim
 def parse_dated_grid(data: Any) -> dict[str, list[tuple[datetime, datetime, str]]]:
     """Parse the official WEB grid using its internal channel IDs, not display numbers."""
     found = {cid: [] for cid in RAKUTEN_CHANNELS}
+    # A renamed provider ID is usable only if both the official channel name
+    # and the configured stream identity still match the same FreeWiFi entry.
+    stream_by_id = {}
+    playlist = Path("freewifi")
+    if playlist.is_file():
+        pending = None
+        for line in playlist.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+            line = line.strip()
+            if line.startswith("#EXTINF:"):
+                match = re.search(r'tvg-id="([^"]+)"', line)
+                pending = match.group(1) if match else None
+            elif line and not line.startswith("#") and pending:
+                stream_by_id[pending] = line
+                pending = None
     if not isinstance(data, dict) or data.get("status") != 200 or not isinstance(data.get("data"), list):
         return found
     for channel in data["data"]:
@@ -421,7 +435,15 @@ def parse_dated_grid(data: Any) -> dict[str, list[tuple[datetime, datetime, str]
         source_id = str(channel.get("id", ""))
         cid = "rch_" + source_id
         if cid not in found:
-            continue
+            matches = [
+                target for target, name in RAKUTEN_CHANNELS.items()
+                if channel.get("title") == name
+                and stream_by_id.get(target)
+                and channel.get("manifestUrl") == stream_by_id[target]
+            ]
+            if len(matches) != 1:
+                continue
+            cid = matches[0]
         for row in channel.get("programs") or []:
             if not isinstance(row, dict) or str(row.get("channelId")) != source_id:
                 continue
