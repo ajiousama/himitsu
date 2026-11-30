@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-11-30",
-  "generated_at": "2026-11-30T20:31:45.659651+09:00",
+  "generated_at": "2026-11-30T20:34:50.625422+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261130.json",
   "schedule_checked_at": "2026-11-30T20:26:14.799394+09:00",
@@ -20,12 +20,14 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 5,
-  "stream_ready_count": 5,
+  "stream_ready_count": 4,
   "waiting_count": 0,
-  "finished_guidance_count": 0,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
-  "active_count": 5,
-  "ended_kept": [],
+  "active_count": 4,
+  "ended_kept": [
+    "蒲郡"
+  ],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
@@ -48,16 +50,16 @@
     },
     "night": {
       "held": 5,
-      "acquired": 5,
-      "active": 5,
-      "ended": 0,
+      "acquired": 4,
+      "active": 4,
+      "ended": 1,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 5,
-    "fetched": 5,
+    "requested": 4,
+    "fetched": 4,
     "failures": [],
     "deferred": []
   },
@@ -612,8 +614,8 @@
       "name": "蒲郡",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -621,13 +623,13 @@
       "last_race": "20:31",
       "alert_from": "2026-11-30T14:49:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-11-30T21:19:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-11-30T21:19:00+09:00",
       "first_verified_at": "2026-11-30T14:11:07.198723+09:00",
@@ -695,9 +697,7 @@
           "name": "一般特選"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/1f5e5ccb61c848dfa1b2c26623e31175/860f297d52c742449f05737969f94af6/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjE5MTIwMCwic3RhcnQiOjE3OTYwMTU0MDAsImlvcyI6MTgsImNwIjoiMjE4MjExMDAwXzIxODI1MzU5OSIsInBwdyI6IjN1NyJ9.v95MgLUPhLrUHpDb5pBiKlvR04ILCj5qE4s9DkHGnU4",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.amagasaki": {
       "jcd": "13",
