@@ -15,6 +15,7 @@ on:
       - "test_coffee_epg_history.py"
       - "epg/epg_build.py"
       - "epg/epg_build_safe.py"
+      - "rakuten/**"
       - "cafeaulait.m3u"
       - "sports_race_time.py"
       - "normalize_race_epg_switch.py"
@@ -71,6 +72,7 @@ jobs:
       - name: Build merged EPG safely without external public-sports source
         run: |
           python -m unittest -q test_coffee_epg_history
+          python -m py_compile rakuten/rakuten_epg_backup.py rakuten/rakuten_epg_fix.py
           python -m epg.epg_build_safe
 
       - name: Merge selected Radiko EPG
