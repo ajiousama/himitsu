@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T20:45:46.156791+09:00",
+  "generated_at": "2026-12-01T20:48:04.492806+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
-  "schedule_checked_at": "2026-12-01T20:31:08.584771+09:00",
+  "schedule_checked_at": "2026-12-01T20:48:04.492806+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -20,14 +20,15 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 5,
-  "stream_ready_count": 2,
+  "stream_ready_count": 1,
   "waiting_count": 0,
-  "finished_guidance_count": 3,
+  "finished_guidance_count": 4,
   "end_grace_minutes": 45,
-  "active_count": 2,
+  "active_count": 1,
   "ended_kept": [
     "桐生",
     "蒲郡",
+    "住之江",
     "若松"
   ],
   "seed_required": false,
@@ -52,16 +53,16 @@
     },
     "night": {
       "held": 5,
-      "acquired": 2,
-      "active": 2,
-      "ended": 3,
+      "acquired": 1,
+      "active": 1,
+      "ended": 4,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 2,
-    "fetched": 2,
+    "requested": 1,
+    "fetched": 1,
     "failures": [],
     "deferred": []
   },
@@ -701,8 +702,8 @@
       "name": "住之江",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -710,13 +711,13 @@
       "last_race": "20:45",
       "alert_from": "2026-12-01T14:55:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T21:33:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-01T21:33:00+09:00",
       "first_verified_at": "2026-12-01T14:25:14.614325+09:00",
@@ -784,9 +785,7 @@
           "name": "ドリーム戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ea3bb57a6c4043aa9fbdd3c0549f1420/d09f53bce69f4eecb2ab7aa5f92e561e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI3NzYwMCwic3RhcnQiOjE3OTYxMDI3MDAsImlvcyI6MTgsImNwIjoiMjE4Mjk4MzAwXzIxODMzOTk5OSIsInBwdyI6IjQwayJ9.imOItOmAaznipgJae92r0_fCpStmDVq1GX3_LsNyI28",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.amagasaki": {
       "jcd": "13",
