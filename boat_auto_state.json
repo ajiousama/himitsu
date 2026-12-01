@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T16:03:42.809571+09:00",
+  "generated_at": "2026-12-01T16:05:47.284685+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
   "schedule_checked_at": "2026-12-01T15:55:56.139968+09:00",
@@ -20,15 +20,16 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 10,
-  "stream_ready_count": 6,
+  "stream_ready_count": 5,
   "waiting_count": 1,
-  "finished_guidance_count": 3,
+  "finished_guidance_count": 4,
   "end_grace_minutes": 45,
-  "active_count": 6,
+  "active_count": 5,
   "ended_kept": [
     "江戸川",
     "多摩川",
-    "浜名湖"
+    "浜名湖",
+    "びわこ"
   ],
   "seed_required": false,
   "seed_required_venues": [],
@@ -44,9 +45,9 @@
     },
     "day": {
       "held": 5,
-      "acquired": 2,
-      "active": 2,
-      "ended": 3,
+      "acquired": 1,
+      "active": 1,
+      "ended": 4,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -60,13 +61,13 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 7,
-    "fetched": 6,
+    "requested": 6,
+    "fetched": 5,
     "failures": [
       {
         "jcd": "19",
         "name": "下関",
-        "error": "cloud and official acquisition unavailable: HTTPError"
+        "error": "HTTPError: playback check failed"
       }
     ],
     "deferred": []
@@ -691,8 +692,8 @@
       "name": "びわこ",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -700,13 +701,13 @@
       "last_race": "16:02",
       "alert_from": "2026-12-01T10:12:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T16:50:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-01T16:50:00+09:00",
       "first_verified_at": "2026-12-01T10:05:19.458948+09:00",
@@ -774,9 +775,7 @@
           "name": "ビーナスDR"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/15955792dd474970832c66f5386581d8/d3de658cfb6843588e93216271b4f3bc/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI2MzIwMCwic3RhcnQiOjE3OTYwODcxMDAsImlvcyI6MTgsImNwIjoiMjE4MjgyNzAwXzIxODMyNTg5OSIsInBwdyI6IjQwayJ9.2KU7oXOB0NH7RD-u7X9SjKXbSS8VHdBhPoC2mnAoGlg",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.suminoe": {
       "jcd": "12",
