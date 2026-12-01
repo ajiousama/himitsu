@@ -158,13 +158,10 @@ def main():
  jra_race_day=any(x in JRA_RACE_IDS for x in race_active)
  # All regional HQ/LQ routes are visible on any verified JRA race date, regardless of weekday or venue.
  # Keep the actual meeting IDs separately for programme/venue metadata.
+ # The three user-selected MAIN routes are always visible.
+ # EAST/WEST/LOCAL HQ/LQ are visible only on verified JRA race dates.
  official_fallback=[]
- # Show GCH only on verified JRA race days or actual special GCH broadcasts.
- # On non-JRA days, verify the official overseas/local simulcast schedule as fallback.
- if not jra_race_day and not gch_special:
-  official_fallback=gch_official_fallback(now)
- gch_visible=bool(jra_race_day or gch_special or official_fallback)
- active=(["jra.gch"] if gch_visible else [])+[x for x in SOURCES if x in JRA_RACE_IDS and jra_race_day]
+ active=['jra.gch']+[x for x in SOURCES if x in JRA_RACE_IDS and jra_race_day]
  base=strip(FREEWIFI.read_text(encoding='utf-8-sig',errors='replace')); rows=[]; exposed=[]
  for source in active:
   for filename in SOURCES[source][1:3]:
@@ -192,6 +189,6 @@ def main():
  anchor='# === GENERAL_YOUTUBE_MANAGED_START ==='
  text=base.replace(anchor,managed+'\n\n'+anchor,1) if anchor in base else base.rstrip()+'\n\n'+managed+'\n'
  FREEWIFI.write_text(text.rstrip()+'\n',encoding='utf-8')
- STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'gch_reason':('JRA race day' if jra_race_day else 'GCH special broadcast' if gch_visible else 'No verified GCH broadcast today'),'channels':{x:{'active':x in active,'source':'ajiousama HQ/LQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'gch_reason':('MAIN three routes always visible; regional channels on race day' if jra_race_day else 'MAIN three routes always visible; regional channels hidden'),'channels':{x:{'active':x in active,'source':'ajiousama HQ/LQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('JRA ajiousama HQ/LQ active:',exposed)
 if __name__=='__main__': main()
