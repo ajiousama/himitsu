@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T22:46:11.783088+09:00",
+  "generated_at": "2026-12-01T22:48:33.336290+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
   "schedule_checked_at": "2026-12-01T22:46:11.783088+09:00",
@@ -20,12 +20,14 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 1,
-  "stream_ready_count": 1,
+  "stream_ready_count": 0,
   "waiting_count": 0,
-  "finished_guidance_count": 0,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
-  "active_count": 1,
-  "ended_kept": [],
+  "active_count": 0,
+  "ended_kept": [
+    "下関"
+  ],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
@@ -48,18 +50,20 @@
     },
     "night": {
       "held": 5,
-      "acquired": 1,
-      "active": 1,
-      "ended": 4,
+      "acquired": 0,
+      "active": 0,
+      "ended": 5,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 1,
-    "fetched": 1,
+    "requested": 0,
+    "fetched": 0,
     "failures": [],
-    "deferred": []
+    "deferred": [],
+    "deferred_count": 12,
+    "reason": "stream acquisition waits until each venue 1R prefetch window"
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 168,
@@ -903,8 +907,8 @@
       "name": "下関",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -912,13 +916,13 @@
       "last_race": "22:45",
       "alert_from": "2026-12-01T17:11:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T23:33:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-01T23:33:00+09:00",
       "first_verified_at": "2026-12-01T17:05:57.410627+09:00",
@@ -986,9 +990,7 @@
           "name": "シーボー特選"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/1e376a04846b44f98bcaea4dee5aa1f9/e6d2c086cecc43fbace66c3424a1c050/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI4ODQwMCwic3RhcnQiOjE3OTYxMTIzMDAsImlvcyI6MTgsImNwIjoiMjE4MzA3OTAwXzIxODMzOTk5OSIsInBwdyI6IjQwayJ9.0bN8GIOMmlu1GOabXSunyjf1TFEGN8t9y6g4QaTjBUA",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.wakamatsu": {
       "jcd": "20",
