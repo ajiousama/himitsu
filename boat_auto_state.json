@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T14:16:22.197797+09:00",
+  "generated_at": "2026-12-01T14:19:32.814807+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
-  "schedule_checked_at": "2026-12-01T14:03:33.611969+09:00",
+  "schedule_checked_at": "2026-12-01T14:19:32.814807+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -20,21 +20,23 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 12,
-  "stream_ready_count": 8,
+  "stream_ready_count": 7,
   "waiting_count": 4,
-  "finished_guidance_count": 0,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
-  "active_count": 7,
-  "ended_kept": [],
+  "active_count": 6,
+  "ended_kept": [
+    "鳴門"
+  ],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
   "phase_counts": {
     "morning": {
       "held": 2,
-      "acquired": 2,
-      "active": 2,
-      "ended": 0,
+      "acquired": 1,
+      "active": 1,
+      "ended": 1,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -56,8 +58,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 11,
-    "fetched": 8,
+    "requested": 10,
+    "fetched": 7,
     "failures": [],
     "deferred": [
       {
@@ -325,7 +327,7 @@
       "alert_from": "2026-12-01T10:30:00+09:00",
       "next_race": {
         "race": 9,
-        "start": "14:30"
+        "start": "14:34"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -382,7 +384,7 @@
         },
         {
           "race": 9,
-          "start": "14:30",
+          "start": "14:34",
           "name": "一般特選"
         },
         {
@@ -979,8 +981,8 @@
       "name": "鳴門",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -988,13 +990,13 @@
       "last_race": "14:16",
       "alert_from": "2026-12-01T08:05:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T15:04:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-01T15:04:00+09:00",
       "first_verified_at": "2026-12-01T08:00:19.382552+09:00",
@@ -1062,9 +1064,7 @@
           "name": "準優勝戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/246b442f121546698d104123e652168e/11dc8d1e0bf343fdb2a2f676727d61d0/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI1NjAwMCwic3RhcnQiOjE3OTYwNzk2MDAsImlvcyI6MTgsImNwIjoiMjE4Mjc1MjAwXzIxODMxODM5OSIsInBwdyI6IjQwayJ9.ZD8LwRgoCnYZOdIDNcxUNxPdcwMlvXeu5b9sBFReLbo",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.shimonoseki": {
       "jcd": "19",
