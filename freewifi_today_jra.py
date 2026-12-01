@@ -158,11 +158,13 @@ def main():
  jra_race_day=any(x in JRA_RACE_IDS for x in race_active)
  # All regional HQ/LQ routes are visible on any verified JRA race date, regardless of weekday or venue.
  # Keep the actual meeting IDs separately for programme/venue metadata.
- active=['jra.gch']+[x for x in SOURCES if x in JRA_RACE_IDS and jra_race_day]
- # MAIN HQ/LQ and 5002-direct backup are always visible, including days
- # without JRA, overseas racing or local graded races.
- # No remote GCH schedule probe may determine whether they are published.
  official_fallback=[]
+ # Show GCH only on verified JRA race days or actual special GCH broadcasts.
+ # On non-JRA days, verify the official overseas/local simulcast schedule as fallback.
+ if not jra_race_day and not gch_special:
+  official_fallback=gch_official_fallback(now)
+ gch_visible=bool(jra_race_day or gch_special or official_fallback)
+ active=(["jra.gch"] if gch_visible else [])+[x for x in SOURCES if x in JRA_RACE_IDS and jra_race_day]
  base=strip(FREEWIFI.read_text(encoding='utf-8-sig',errors='replace')); rows=[]; exposed=[]
  for source in active:
   for filename in SOURCES[source][1:3]:
@@ -170,14 +172,14 @@ def main():
     raise SystemExit(f'Local JRA source missing: {filename}')
  for source in active:
   if source=='jra.gch':
-   # Source-owned: regenerate this entry each time and keep it beside HQ/LQ/5002.
-   rows += [f'#EXTINF:-1 tvg-id="{GCH_SINORI_ID}" tvg-name="{GCH_SINORI_NAME}" tvg-logo="{GCH_SINORI_LOGO}" group-title="{GROUP}",{GCH_SINORI_NAME}',GCH_SINORI_URL,'']
+   # Only user-approved viewing routes: MAIN HQ, 5002 direct, Coffee catchup.
+   rows += [f'#EXTINF:-1 tvg-id="jra.gch.hq" tvg-name="グリーンチャンネル MAIN HQ" tvg-logo="{LOGO}/main_hq.webp" group-title="{GROUP}",グリーンチャンネル MAIN HQ',f'{RAW}/gchmain_master.m3u8','']
    for backup_label, backup_url in GCH_PROVIDER_BACKUPS:
     rows += [f'#EXTINF:-1 tvg-id="jra.gch.hq" tvg-name="{backup_label}" tvg-logo="{GCH_DIRECT_LOGO}" group-title="{GROUP}",{backup_label}',backup_url,'']
    rows += [f'#EXTINF:-1 tvg-id="{GCH_COFFEE_ID}" tvg-name="{GCH_COFFEE_NAME}" tvg-logo="{GCH_COFFEE_LOGO}" group-title="{GROUP}" {coffee_archive_attrs(coffee_entry("☕Green Channel（coffee）")[0])},{GCH_COFFEE_NAME}',gch_coffee_url(),'']
   name,hq,lq,hqlogo,lqlogo=SOURCES[source]
   outbase='jra.local' if source=='jra.hokkaido' else source
-  for q,stream,logo in (('hq',hq,hqlogo),('lq',lq,lqlogo)):
+  for q,stream,logo in (() if source=='jra.gch' else (('hq',hq,hqlogo),('lq',lq,lqlogo))):
    cid=f'{outbase}.{q}'; label=f'{name} {q.upper()}'
    logo_url=LOGO+'/'+logo
    rows += [f'#EXTINF:-1 tvg-id="{cid}" tvg-name="{label}" tvg-logo="{logo_url}" group-title="{GROUP}",{label}',f'{RAW}/{stream}','']
@@ -190,6 +192,6 @@ def main():
  anchor='# === GENERAL_YOUTUBE_MANAGED_START ==='
  text=base.replace(anchor,managed+'\n\n'+anchor,1) if anchor in base else base.rstrip()+'\n\n'+managed+'\n'
  FREEWIFI.write_text(text.rstrip()+'\n',encoding='utf-8')
- STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'gch_reason':('JRA race day / always visible' if jra_race_day else 'Always visible: MAIN HQ/LQ, 5002 direct'),'channels':{x:{'active':x in active,'source':'ajiousama HQ/LQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'gch_reason':('JRA race day' if jra_race_day else 'GCH special broadcast' if gch_visible else 'No verified GCH broadcast today'),'channels':{x:{'active':x in active,'source':'ajiousama HQ/LQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('JRA ajiousama HQ/LQ active:',exposed)
 if __name__=='__main__': main()
