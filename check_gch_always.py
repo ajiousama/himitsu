@@ -21,10 +21,6 @@ REQUIRED = {
         "jra.gch.hq",
         "https://raw.githubusercontent.com/ajiousama/himitsu/main/gchmain_master.m3u8",
     ),
-    "グリーンチャンネル MAIN LQ": (
-        "jra.gch.lq",
-        "https://raw.githubusercontent.com/ajiousama/himitsu/main/gchmain_LQ.m3u8",
-    ),
     "グリーンチャンネル (5002直)": (
         "jra.gch.hq",
         "http://67.215.237.218:5002/bs14.m3u8?gid=bs14&token=guoziyun&channel=zhongying&uin=159413&ts=0&sign=&playseek=0",
@@ -43,7 +39,7 @@ def main() -> None:
         raise SystemExit('GCH/JRA guard: retired external source returned')
     lines = text.splitlines()
     found = {}
-    names = set(REQUIRED) | set(REGIONAL) | {GCH_COFFEE_NAME, "グリーンチャンネル（sinori）"}
+    names = set(REQUIRED) | set(REGIONAL) | {GCH_COFFEE_NAME, "グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"}
     coffee_entries = []
     for index, line in enumerate(lines):
         if not line.startswith("#EXTINF:"):
@@ -92,13 +88,15 @@ def main() -> None:
             raise SystemExit(f"Coffee guard: missing archive metadata: {name}")
     required = dict(REQUIRED)
     required[GCH_COFFEE_NAME] = (GCH_COFFEE_ID, gch_coffee_url())
-    required["グリーンチャンネル（sinori）"] = ("グリーンチャンネル_jp", "https://ri.shinori.my.id/pxx.php?shk_cid=bs14")
     for name, (expected_id, expected_url) in required.items():
         expected = (expected_id, expected_url, GROUP)
         actual = found.get(name)
         if actual != expected:
             raise SystemExit(f"GCH always-on guard: {name} missing or changed: {actual!r}")
-    expected_order = ["グリーンチャンネル（sinori）","グリーンチャンネル (5002直)","グリーンチャンネル（coffee）","グリーンチャンネル MAIN HQ","グリーンチャンネル MAIN LQ","JRA EAST WEB3 HQ","JRA EAST WEB3 LQ","JRA WEST WEB4 HQ","JRA WEST WEB4 LQ","JRA LOCAL WEB5 HQ","JRA LOCAL WEB5 LQ"]
+    expected_order = ["グリーンチャンネル MAIN HQ","グリーンチャンネル (5002直)","グリーンチャンネル（coffee）","JRA EAST WEB3 HQ","JRA EAST WEB3 LQ","JRA WEST WEB4 HQ","JRA WEST WEB4 LQ","JRA LOCAL WEB5 HQ","JRA LOCAL WEB5 LQ"]
+    for retired in ("グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"):
+        if retired in found:
+            raise SystemExit(f"GCH guard: retired visible route: {retired}")
     if list(found) != [name for name in expected_order if name in found]:
         raise SystemExit("GCH/JRA guard: incorrect channel order")
     status_path = Path("today_jra_status.json")
@@ -120,12 +118,12 @@ def main() -> None:
                 raise SystemExit(f"JRA race-date guard: inactive source unexpectedly present: {name}")
             if not Path(filename).is_file():
                 raise SystemExit(f"JRA race-date guard: local source missing: {filename}")
-    for filename in ("gchmain_master.m3u8", "gchmain_LQ.m3u8"):
+    for filename in ("gchmain_master.m3u8",):
         if not Path(filename).is_file():
             raise SystemExit(f"GCH guard: local source missing: {filename}")
     if "haruka" in text.lower():
         raise SystemExit("GCH guard: retired HARUKA route returned")
-    print("GCH/JRA local-source guard OK: MAIN HQ/LQ, 5002 and race-date regional routes")
+    print("GCH/JRA guard OK: MAIN HQ, 5002, Coffee always; regional HQ/LQ only on race dates")
 
 
 if __name__ == "__main__":
