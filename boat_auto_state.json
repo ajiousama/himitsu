@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T21:26:10.937427+09:00",
+  "generated_at": "2026-12-01T21:29:31.318269+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
   "schedule_checked_at": "2026-12-01T21:26:10.937427+09:00",
@@ -19,14 +19,13 @@
   "alert_lead_minutes": 30,
   "card_count": 12,
   "held_count": 12,
-  "visible_count": 3,
+  "visible_count": 2,
   "stream_ready_count": 1,
   "waiting_count": 0,
-  "finished_guidance_count": 2,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
   "active_count": 1,
   "ended_kept": [
-    "桐生",
     "住之江"
   ],
   "seed_required": false,
@@ -73,22 +72,6 @@
     "kind": "healthy"
   },
   "streams": {
-    "boat.kiryu": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/2f70a7db3af54fa1ad6a202a21ce3b6d/8732e7b168134e1eba0aad2cf99c698a/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI3NzYwMCwic3RhcnQiOjE3OTYxMDM5MDAsImlvcyI6MTgsImNwIjoiMjE4Mjk5NTAwXzIxODMzOTk5OSIsInBwdyI6IjQwayJ9.jbrNRe2L7nwPVYQaS47CA1omOg5UtdYQ6snq_e6VPho",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-01T14:46:09.210463+09:00",
-      "checked_at": "2026-12-01T20:37:39.480748+09:00",
-      "first_verified_at": "2026-12-01T14:46:09.210463+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9219544,
-        "last_segment": "/2f70a7db3af54fa1ad6a202a21ce3b6d/8732e7b168134e1eba0aad2cf99c698a/manifest_1_9223069.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
     "boat.suminoe": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ea3bb57a6c4043aa9fbdd3c0549f1420/d09f53bce69f4eecb2ab7aa5f92e561e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI3NzYwMCwic3RhcnQiOjE3OTYxMDI3MDAsImlvcyI6MTgsImNwIjoiMjE4Mjk4MzAwXzIxODMzOTk5OSIsInBwdyI6IjQwayJ9.imOItOmAaznipgJae92r0_fCpStmDVq1GX3_LsNyI28",
       "source": "automatic acquisition + audio/video decode",
@@ -127,7 +110,7 @@
       "jcd": "01",
       "name": "桐生",
       "held": true,
-      "visible": true,
+      "visible": false,
       "ended": true,
       "active": false,
       "cancelled": false,
@@ -137,7 +120,7 @@
       "last_race": "20:41",
       "alert_from": "2026-12-01T14:52:00+09:00",
       "next_race": null,
-      "stream_window": "ended_guidance",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T21:29:00+09:00",
       "seed_required": false,
