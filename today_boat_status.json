@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T14:42:01.402987+09:00",
+  "generated_at": "2026-12-01T14:44:09.975459+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
   "schedule_checked_at": "2026-12-01T14:35:13.499838+09:00",
@@ -61,19 +61,19 @@
   "cloud_acquisition": {
     "requested": 9,
     "fetched": 7,
-    "failures": [],
-    "deferred": [
+    "failures": [
       {
         "jcd": "01",
         "name": "桐生",
-        "start": "2026-12-01T14:45:00+09:00"
+        "error": "HTTPError: playback check failed"
       },
       {
         "jcd": "20",
         "name": "若松",
-        "start": "2026-12-01T14:45:00+09:00"
+        "error": "HTTPError: playback check failed"
       }
-    ]
+    ],
+    "deferred": []
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 168,
@@ -321,8 +321,7 @@
           "name": "一般特賞"
         }
       ],
-      "provider_stream_start": "2026-12-01T14:45:00+09:00",
-      "source": "公式BR配信開始待ち 14:45"
+      "source": "automatic cloud SEED pending"
     },
     "boat.edogawa": {
       "jcd": "03",
@@ -725,7 +724,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-01T16:50:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1263,8 +1262,7 @@
           "name": "ドリーム戦"
         }
       ],
-      "provider_stream_start": "2026-12-01T14:45:00+09:00",
-      "source": "公式BR配信開始待ち 14:45"
+      "source": "automatic cloud SEED pending"
     },
     "boat.ashiya": {
       "jcd": "21",
