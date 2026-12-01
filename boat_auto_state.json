@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T20:36:45.076844+09:00",
+  "generated_at": "2026-12-01T20:39:01.168864+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
   "schedule_checked_at": "2026-12-01T20:31:08.584771+09:00",
@@ -20,12 +20,13 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 5,
-  "stream_ready_count": 4,
+  "stream_ready_count": 3,
   "waiting_count": 0,
-  "finished_guidance_count": 1,
+  "finished_guidance_count": 2,
   "end_grace_minutes": 45,
-  "active_count": 4,
+  "active_count": 3,
   "ended_kept": [
+    "蒲郡",
     "若松"
   ],
   "seed_required": false,
@@ -50,16 +51,16 @@
     },
     "night": {
       "held": 5,
-      "acquired": 4,
-      "active": 4,
-      "ended": 1,
+      "acquired": 3,
+      "active": 3,
+      "ended": 2,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
-    "fetched": 4,
+    "requested": 3,
+    "fetched": 3,
     "failures": [],
     "deferred": []
   },
@@ -524,8 +525,8 @@
       "name": "蒲郡",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -533,13 +534,13 @@
       "last_race": "20:36",
       "alert_from": "2026-12-01T14:50:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T21:24:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-01T21:24:00+09:00",
       "first_verified_at": "2026-12-01T14:10:17.314363+09:00",
@@ -607,9 +608,7 @@
           "name": "一般戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0b58745a7c5847a8a6a0251f139aa90d/75421b272aec4dbb8d34c42bd85224d7/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI3NzYwMCwic3RhcnQiOjE3OTYxMDE4MDAsImlvcyI6MTgsImNwIjoiMjE4Mjk3NDAwXzIxODMzOTk5OSIsInBwdyI6IjQwayJ9.FgEWVbHcAcsVMc-aKEpwF2TpptzSbxINsv9RWmjUK0c",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.biwako": {
       "jcd": "11",
