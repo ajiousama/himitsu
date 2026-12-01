@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T14:23:09.328802+09:00",
+  "generated_at": "2026-12-01T14:24:20.292184+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
   "schedule_checked_at": "2026-12-01T14:19:32.814807+09:00",
@@ -20,8 +20,8 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 12,
-  "stream_ready_count": 7,
-  "waiting_count": 4,
+  "stream_ready_count": 8,
+  "waiting_count": 3,
   "finished_guidance_count": 1,
   "end_grace_minutes": 45,
   "active_count": 6,
@@ -50,7 +50,7 @@
     },
     "night": {
       "held": 5,
-      "acquired": 1,
+      "acquired": 2,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -59,18 +59,13 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 7,
+    "fetched": 8,
     "failures": [],
     "deferred": [
       {
         "jcd": "01",
         "name": "桐生",
         "start": "2026-12-01T14:45:00+09:00"
-      },
-      {
-        "jcd": "12",
-        "name": "住之江",
-        "start": "2026-12-01T14:25:00+09:00"
       },
       {
         "jcd": "20",
@@ -163,6 +158,22 @@
         "ok": true,
         "sequence": 9209184,
         "last_segment": "/15955792dd474970832c66f5386581d8/d3de658cfb6843588e93216271b4f3bc/manifest_4_9211774.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.suminoe": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ea3bb57a6c4043aa9fbdd3c0549f1420/d09f53bce69f4eecb2ab7aa5f92e561e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI3NzYwMCwic3RhcnQiOjE3OTYxMDI3MDAsImlvcyI6MTgsImNwIjoiMjE4Mjk4MzAwXzIxODMzOTk5OSIsInBwdyI6IjQwayJ9.imOItOmAaznipgJae92r0_fCpStmDVq1GX3_LsNyI28",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-01T14:25:14.614325+09:00",
+      "checked_at": "2026-12-01T14:25:14.614325+09:00",
+      "first_verified_at": "2026-12-01T14:25:14.614325+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9200076,
+        "last_segment": "/ea3bb57a6c4043aa9fbdd3c0549f1420/d09f53bce69f4eecb2ab7aa5f92e561e/manifest_4_9200078.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -809,12 +820,12 @@
       "guidance_switch_at": "2026-12-01T21:33:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-01T21:33:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-01T14:25:14.614325+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-01T12:55:00+09:00",
       "races": [
         {
@@ -878,8 +889,9 @@
           "name": "ドリーム戦"
         }
       ],
-      "provider_stream_start": "2026-12-01T14:25:00+09:00",
-      "source": "公式BR配信開始待ち 14:25"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ea3bb57a6c4043aa9fbdd3c0549f1420/d09f53bce69f4eecb2ab7aa5f92e561e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI3NzYwMCwic3RhcnQiOjE3OTYxMDI3MDAsImlvcyI6MTgsImNwIjoiMjE4Mjk4MzAwXzIxODMzOTk5OSIsInBwdyI6IjQwayJ9.imOItOmAaznipgJae92r0_fCpStmDVq1GX3_LsNyI28",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.amagasaki": {
       "jcd": "13",
@@ -1266,10 +1278,7 @@
       "first_race": "08:47",
       "last_race": "14:24",
       "alert_from": "2026-12-01T08:17:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "14:24"
-      },
+      "next_race": null,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T15:12:00+09:00",
