@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T15:50:33.752104+09:00",
+  "generated_at": "2026-12-01T15:53:51.515787+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
   "schedule_checked_at": "2026-12-01T15:40:27.747318+09:00",
@@ -20,12 +20,14 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 10,
-  "stream_ready_count": 9,
+  "stream_ready_count": 8,
   "waiting_count": 1,
-  "finished_guidance_count": 0,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
-  "active_count": 9,
-  "ended_kept": [],
+  "active_count": 8,
+  "ended_kept": [
+    "多摩川"
+  ],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
@@ -40,9 +42,9 @@
     },
     "day": {
       "held": 5,
-      "acquired": 5,
-      "active": 5,
-      "ended": 0,
+      "acquired": 4,
+      "active": 4,
+      "ended": 1,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -56,8 +58,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 10,
-    "fetched": 9,
+    "requested": 9,
+    "fetched": 8,
     "failures": [
       {
         "jcd": "19",
@@ -417,8 +419,8 @@
       "name": "多摩川",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -426,13 +428,13 @@
       "last_race": "15:50",
       "alert_from": "2026-12-01T10:00:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T16:38:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-01T16:38:00+09:00",
       "first_verified_at": "2026-12-01T09:56:19.347461+09:00",
@@ -500,9 +502,7 @@
           "name": "記者選抜戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0e038fbcd6794ec7bfb1c2d2d81473ef/483de52da60745aba384427a8486ec9c/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI1OTYwMCwic3RhcnQiOjE3OTYwODY1NjAsImlvcyI6MTgsImNwIjoiMjE4MjgyMTYwXzIxODMyNTM1OSIsInBwdyI6IjQwayJ9.uZW0kiOSRHMcVElrhPcMWLxw8R4t8ibtAP8XWVCZUWY",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.hamanako": {
       "jcd": "06",
@@ -517,10 +517,7 @@
       "first_race": "10:28",
       "last_race": "15:52",
       "alert_from": "2026-12-01T09:58:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "15:52"
-      },
+      "next_race": null,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T16:40:00+09:00",
@@ -905,7 +902,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-01T16:56:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
