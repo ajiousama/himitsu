@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01T16:08:00.261912+09:00",
+  "generated_at": "2026-12-01T16:11:16.408129+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261201.json",
-  "schedule_checked_at": "2026-12-01T15:55:56.139968+09:00",
+  "schedule_checked_at": "2026-12-01T16:11:16.408129+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -20,16 +20,17 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 10,
-  "stream_ready_count": 5,
+  "stream_ready_count": 4,
   "waiting_count": 1,
-  "finished_guidance_count": 4,
+  "finished_guidance_count": 5,
   "end_grace_minutes": 45,
-  "active_count": 5,
+  "active_count": 4,
   "ended_kept": [
     "江戸川",
     "多摩川",
     "浜名湖",
-    "びわこ"
+    "びわこ",
+    "尼崎"
   ],
   "seed_required": false,
   "seed_required_venues": [],
@@ -45,9 +46,9 @@
     },
     "day": {
       "held": 5,
-      "acquired": 1,
-      "active": 1,
-      "ended": 4,
+      "acquired": 0,
+      "active": 0,
+      "ended": 5,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -61,8 +62,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 6,
-    "fetched": 5,
+    "requested": 5,
+    "fetched": 4,
     "failures": [
       {
         "jcd": "19",
@@ -877,8 +878,8 @@
       "name": "尼崎",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -886,13 +887,13 @@
       "last_race": "16:08",
       "alert_from": "2026-12-01T10:08:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T16:56:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-01T16:56:00+09:00",
       "first_verified_at": "2026-12-01T10:02:19.484929+09:00",
@@ -960,9 +961,7 @@
           "name": "準優勝戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/6893b8df74064610a29936f7ef01ae89/2d6796b7b1c2469692ee877b30f6ae5d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjI2MzIwMCwic3RhcnQiOjE3OTYwODY5MjAsImlvcyI6MTgsImNwIjoiMjE4MjgyNTIwXzIxODMyNTcxOSIsInBwdyI6IjQwayJ9.OtTdkvKJSB5I7MLq-dnlE5suECF3KcXKMBy4DfJkplA",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.naruto": {
       "jcd": "14",
@@ -1161,14 +1160,14 @@
       "last_race": "20:31",
       "alert_from": "2026-12-01T14:48:00+09:00",
       "next_race": {
-        "race": 3,
-        "start": "16:10"
+        "race": 4,
+        "start": "16:35"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-01T21:19:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
