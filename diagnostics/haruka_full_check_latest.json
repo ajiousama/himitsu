@@ -1,0 +1,4967 @@
+{
+  "checked_at_utc": "2026-12-02T07:12:57.573802+00:00",
+  "method": "HTTP manifest, 20-second HLS progression, latest MPEG-TS segment",
+  "catalog_entries": 93,
+  "hosts": {
+    "http://14.241.72.93:9394": [
+      "14.241.72.93"
+    ],
+    "http://haruka-ip.f5.si:9394": [
+      "14.241.72.93"
+    ],
+    "http://ha-ip.f5.si:9394": [
+      "118.27.104.166"
+    ]
+  },
+  "summary": {
+    "http://14.241.72.93:9394": {
+      "terrestrial": {
+        "total": 17,
+        "http_200": 12,
+        "http_404": 5,
+        "hls": 12,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "http_404": 5,
+          "hls": 12
+        }
+      },
+      "BS": {
+        "total": 24,
+        "http_200": 8,
+        "http_404": 16,
+        "hls": 8,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "http_404": 16,
+          "hls": 8
+        }
+      },
+      "CS": {
+        "total": 52,
+        "http_200": 0,
+        "http_404": 52,
+        "hls": 0,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "http_404": 52
+        }
+      }
+    },
+    "http://haruka-ip.f5.si:9394": {
+      "terrestrial": {
+        "total": 17,
+        "http_200": 12,
+        "http_404": 5,
+        "hls": 12,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "http_404": 5,
+          "hls": 12
+        }
+      },
+      "BS": {
+        "total": 24,
+        "http_200": 8,
+        "http_404": 16,
+        "hls": 8,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "http_404": 16,
+          "hls": 8
+        }
+      },
+      "CS": {
+        "total": 52,
+        "http_200": 0,
+        "http_404": 52,
+        "hls": 0,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "http_404": 52
+        }
+      }
+    },
+    "http://ha-ip.f5.si:9394": {
+      "terrestrial": {
+        "total": 17,
+        "http_200": 0,
+        "http_404": 0,
+        "hls": 0,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "TimeoutError": 17
+        }
+      },
+      "BS": {
+        "total": 24,
+        "http_200": 0,
+        "http_404": 0,
+        "hls": 0,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "TimeoutError": 24
+        }
+      },
+      "CS": {
+        "total": 52,
+        "http_200": 0,
+        "http_404": 0,
+        "hls": 0,
+        "advancing": 0,
+        "fresh_ts": 0,
+        "reasons": {
+          "TimeoutError": 52
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "stream_no": 1,
+      "channel_name": "GAORA-SPORTS",
+      "category": "CS",
+      "tvg_id": "GAORA-SPORTS_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/1.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 538
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 3,
+      "channel_name": "NHK E",
+      "category": "terrestrial",
+      "tvg_id": "NHK東京・教育_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/3.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 535
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 4,
+      "channel_name": "日本テレビ",
+      "category": "terrestrial",
+      "tvg_id": "日本テレビ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/4.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24149659,
+        "last_segment": "http://14.241.72.93:9394/stream/4/24149662.fplsegment.ts",
+        "elapsed_ms": 523
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24149659,
+        "last_segment": "http://14.241.72.93:9394/stream/4/24149662.fplsegment.ts",
+        "elapsed_ms": 532
+      }
+    },
+    {
+      "stream_no": 5,
+      "channel_name": "ＴＢＳ",
+      "category": "terrestrial",
+      "tvg_id": "TBS_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/5.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24164375,
+        "last_segment": "http://14.241.72.93:9394/stream/5/24164378.fplsegment.ts",
+        "elapsed_ms": 547
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24164375,
+        "last_segment": "http://14.241.72.93:9394/stream/5/24164378.fplsegment.ts",
+        "elapsed_ms": 534
+      }
+    },
+    {
+      "stream_no": 7,
+      "channel_name": "テレビ朝日",
+      "category": "terrestrial",
+      "tvg_id": "テレビ朝日_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/7.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24280270,
+        "last_segment": "http://14.241.72.93:9394/stream/7/24280273.fplsegment.ts",
+        "elapsed_ms": 536
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24280270,
+        "last_segment": "http://14.241.72.93:9394/stream/7/24280273.fplsegment.ts",
+        "elapsed_ms": 535
+      }
+    },
+    {
+      "stream_no": 8,
+      "channel_name": "テレビ東京 ",
+      "category": "terrestrial",
+      "tvg_id": "テレ東_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/8.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24280682,
+        "last_segment": "http://14.241.72.93:9394/stream/8/24280685.fplsegment.ts",
+        "elapsed_ms": 521
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24280682,
+        "last_segment": "http://14.241.72.93:9394/stream/8/24280685.fplsegment.ts",
+        "elapsed_ms": 523
+      }
+    },
+    {
+      "stream_no": 12,
+      "channel_name": "フジテレビ",
+      "category": "terrestrial",
+      "tvg_id": "フジテレビ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/12.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24170392,
+        "last_segment": "http://14.241.72.93:9394/stream/12/24170395.fplsegment.ts",
+        "elapsed_ms": 526
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24170392,
+        "last_segment": "http://14.241.72.93:9394/stream/12/24170395.fplsegment.ts",
+        "elapsed_ms": 540
+      }
+    },
+    {
+      "stream_no": 14,
+      "channel_name": "NHK G",
+      "category": "terrestrial",
+      "tvg_id": "NHK東京・総合_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/14.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 518
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 17,
+      "channel_name": "TOKYO MX1",
+      "category": "terrestrial",
+      "tvg_id": "TOKYO・MX_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/17.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 25548591,
+        "last_segment": "http://14.241.72.93:9394/stream/17/25548594.fplsegment.ts",
+        "elapsed_ms": 524
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 25548591,
+        "last_segment": "http://14.241.72.93:9394/stream/17/25548594.fplsegment.ts",
+        "elapsed_ms": 523
+      }
+    },
+    {
+      "stream_no": 18,
+      "channel_name": "毎日放送",
+      "category": "terrestrial",
+      "tvg_id": "毎日テレビ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/18.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23582323,
+        "last_segment": "http://14.241.72.93:9394/stream/18/23582326.fplsegment.ts",
+        "elapsed_ms": 528
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23582323,
+        "last_segment": "http://14.241.72.93:9394/stream/18/23582326.fplsegment.ts",
+        "elapsed_ms": 521
+      }
+    },
+    {
+      "stream_no": 20,
+      "channel_name": "関西テレビ",
+      "category": "terrestrial",
+      "tvg_id": "関西テレビ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/20.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23643854,
+        "last_segment": "http://14.241.72.93:9394/stream/20/23643857.fplsegment.ts",
+        "elapsed_ms": 523
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23643854,
+        "last_segment": "http://14.241.72.93:9394/stream/20/23643857.fplsegment.ts",
+        "elapsed_ms": 526
+      }
+    },
+    {
+      "stream_no": 21,
+      "channel_name": "読売テレビ",
+      "category": "terrestrial",
+      "tvg_id": "読売テレビ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/21.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23587625,
+        "last_segment": "http://14.241.72.93:9394/stream/21/23587628.fplsegment.ts",
+        "elapsed_ms": 516
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23587625,
+        "last_segment": "http://14.241.72.93:9394/stream/21/23587628.fplsegment.ts",
+        "elapsed_ms": 537
+      }
+    },
+    {
+      "stream_no": 22,
+      "channel_name": "テレビ大阪",
+      "category": "terrestrial",
+      "tvg_id": "テレビ大阪_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/22.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23648771,
+        "last_segment": "http://14.241.72.93:9394/stream/22/23648774.fplsegment.ts",
+        "elapsed_ms": 520
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23648771,
+        "last_segment": "http://14.241.72.93:9394/stream/22/23648774.fplsegment.ts",
+        "elapsed_ms": 527
+      }
+    },
+    {
+      "stream_no": 23,
+      "channel_name": "サンテレビ",
+      "category": "terrestrial",
+      "tvg_id": "サンテレビ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/23.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 542
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 25,
+      "channel_name": "NHK G Kyoto",
+      "category": "terrestrial",
+      "tvg_id": "NHK大阪・総合_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/25.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 547
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 28,
+      "channel_name": "朝日放送",
+      "category": "terrestrial",
+      "tvg_id": "ABCテレビ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/28.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23653880,
+        "last_segment": "http://14.241.72.93:9394/stream/28/23653883.fplsegment.ts",
+        "elapsed_ms": 528
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23653880,
+        "last_segment": "http://14.241.72.93:9394/stream/28/23653883.fplsegment.ts",
+        "elapsed_ms": 531
+      }
+    },
+    {
+      "stream_no": 32,
+      "channel_name": "NHK・BS",
+      "category": "BS",
+      "tvg_id": "NHK・BS_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/32.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 544
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 35,
+      "channel_name": "BS朝日",
+      "category": "BS",
+      "tvg_id": "BS朝日_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/35.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22202417,
+        "last_segment": "http://14.241.72.93:9394/stream/35/22202420.fplsegment.ts",
+        "elapsed_ms": 536
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22202417,
+        "last_segment": "http://14.241.72.93:9394/stream/35/22202420.fplsegment.ts",
+        "elapsed_ms": 536
+      }
+    },
+    {
+      "stream_no": 36,
+      "channel_name": "BS-TBS",
+      "category": "BS",
+      "tvg_id": "BS-TBS_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/36.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22212829,
+        "last_segment": "http://14.241.72.93:9394/stream/36/22212832.fplsegment.ts",
+        "elapsed_ms": 534
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22212829,
+        "last_segment": "http://14.241.72.93:9394/stream/36/22212832.fplsegment.ts",
+        "elapsed_ms": 532
+      }
+    },
+    {
+      "stream_no": 37,
+      "channel_name": "BSテレ東",
+      "category": "BS",
+      "tvg_id": "BSテレ東_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/37.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22182521,
+        "last_segment": "http://14.241.72.93:9394/stream/37/22182524.fplsegment.ts",
+        "elapsed_ms": 543
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22182521,
+        "last_segment": "http://14.241.72.93:9394/stream/37/22182524.fplsegment.ts",
+        "elapsed_ms": 520
+      }
+    },
+    {
+      "stream_no": 38,
+      "channel_name": "BSフジ",
+      "category": "BS",
+      "tvg_id": "BSフジ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/38.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22222949,
+        "last_segment": "http://14.241.72.93:9394/stream/38/22222952.fplsegment.ts",
+        "elapsed_ms": 539
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22222949,
+        "last_segment": "http://14.241.72.93:9394/stream/38/22222952.fplsegment.ts",
+        "elapsed_ms": 516
+      }
+    },
+    {
+      "stream_no": 39,
+      "channel_name": "WOWOWプライム",
+      "category": "BS",
+      "tvg_id": "WOWOWプライム_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/39.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22226243,
+        "last_segment": "http://14.241.72.93:9394/stream/39/22226246.fplsegment.ts",
+        "elapsed_ms": 543
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22226243,
+        "last_segment": "http://14.241.72.93:9394/stream/39/22226246.fplsegment.ts",
+        "elapsed_ms": 538
+      }
+    },
+    {
+      "stream_no": 40,
+      "channel_name": "WOWOWライブ",
+      "category": "BS",
+      "tvg_id": "WOWOWライブ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/40.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22225279,
+        "last_segment": "http://14.241.72.93:9394/stream/40/22225282.fplsegment.ts",
+        "elapsed_ms": 539
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22225279,
+        "last_segment": "http://14.241.72.93:9394/stream/40/22225282.fplsegment.ts",
+        "elapsed_ms": 538
+      }
+    },
+    {
+      "stream_no": 41,
+      "channel_name": "WOWOWシネマ",
+      "category": "BS",
+      "tvg_id": "WOWOWシネマ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/41.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22226199,
+        "last_segment": "http://14.241.72.93:9394/stream/41/22226202.fplsegment.ts",
+        "elapsed_ms": 531
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22226199,
+        "last_segment": "http://14.241.72.93:9394/stream/41/22226202.fplsegment.ts",
+        "elapsed_ms": 534
+      }
+    },
+    {
+      "stream_no": 44,
+      "channel_name": "BS日テレ",
+      "category": "BS",
+      "tvg_id": "BS日テレ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/44.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22215258,
+        "last_segment": "http://14.241.72.93:9394/stream/44/22215261.fplsegment.ts",
+        "elapsed_ms": 525
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22215258,
+        "last_segment": "http://14.241.72.93:9394/stream/44/22215261.fplsegment.ts",
+        "elapsed_ms": 535
+      }
+    },
+    {
+      "stream_no": 52,
+      "channel_name": "BS10プレミアム",
+      "category": "BS",
+      "tvg_id": "BS10プレミアム_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/52.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 527
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 53,
+      "channel_name": "BSよしもと",
+      "category": "BS",
+      "tvg_id": "BSよしもと_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/53.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 545
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 54,
+      "channel_name": "MONDOTV",
+      "category": "CS",
+      "tvg_id": "MONDOTV_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/54.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 534
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 55,
+      "channel_name": "WOWOWプラス",
+      "category": "BS",
+      "tvg_id": "WOWOWプラス_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/55.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 533
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 56,
+      "channel_name": "アニマックス",
+      "category": "BS",
+      "tvg_id": "アニマックス_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/56.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 529
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 57,
+      "channel_name": "日本映画専門チャンネル",
+      "category": "BS",
+      "tvg_id": "日本映画専門チャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/57.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 528
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 58,
+      "channel_name": "ディズニー・チャンネル",
+      "category": "CS",
+      "tvg_id": "ディズニー・チャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/58.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 540
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 60,
+      "channel_name": "グリーン チャンネル",
+      "category": "BS",
+      "tvg_id": "グリーンチャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/60.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 522
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 67,
+      "channel_name": "ゴルフネットワーク",
+      "category": "CS",
+      "tvg_id": "ゴルフネットワーク_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/67.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 521
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 68,
+      "channel_name": "J-SPORTS-1",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-1_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/68.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 527
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 69,
+      "channel_name": "J-SPORTS-2",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-2_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/69.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 530
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 70,
+      "channel_name": "J-SPORTS-3",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-3_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/70.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 525
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 71,
+      "channel_name": "J-SPORTS-4",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-4_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/71.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 526
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 72,
+      "channel_name": "スカイ・A",
+      "category": "CS",
+      "tvg_id": "スカイA_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/72.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 524
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 73,
+      "channel_name": "ムービープラス",
+      "category": "CS",
+      "tvg_id": "ムービープラス_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/73.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 525
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 74,
+      "channel_name": "MTV",
+      "category": "CS",
+      "tvg_id": "MTV_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/74.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 529
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 75,
+      "channel_name": "ナショナル ジオグラフィック",
+      "category": "CS",
+      "tvg_id": "ナショナル-ジオグラフィック_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/75.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 519
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 76,
+      "channel_name": "アニマルプラネット",
+      "category": "CS",
+      "tvg_id": "アニマルプラネット_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/76.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 528
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 82,
+      "channel_name": "カートゥーンネットワーク",
+      "category": "CS",
+      "tvg_id": "カートゥーン-ネットワーク_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/82.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 522
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 83,
+      "channel_name": "チャンネルＮＥＣＯ",
+      "category": "CS",
+      "tvg_id": "映画・チャンネルNECO_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/83.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 528
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 84,
+      "channel_name": "衛星劇場",
+      "category": "CS",
+      "tvg_id": "衛星劇場_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/84.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 525
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 85,
+      "channel_name": "東映チャンネル",
+      "category": "CS",
+      "tvg_id": "東映チャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/85.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 526
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 86,
+      "channel_name": "ホームドラマチャンネル",
+      "category": "CS",
+      "tvg_id": "ホームドラマチャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/86.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 526
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 87,
+      "channel_name": "ファミリー劇場",
+      "category": "CS",
+      "tvg_id": "ファミリー劇場_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/87.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 530
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 88,
+      "channel_name": "時代劇専門チャンネル",
+      "category": "CS",
+      "tvg_id": "時代劇専門チャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/88.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 523
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 89,
+      "channel_name": "ディズニージュニア",
+      "category": "CS",
+      "tvg_id": "ディズニージュニア_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/89.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 530
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 90,
+      "channel_name": "日テレジータス",
+      "category": "CS",
+      "tvg_id": "日テレジータス_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/90.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 532
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 95,
+      "channel_name": "Dlife(ディーライフ)",
+      "category": "CS",
+      "tvg_id": "Dlife(ディーライフ)_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/95.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 526
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 98,
+      "channel_name": "釣りビジョン",
+      "category": "BS",
+      "tvg_id": "釣りビジョン_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/98.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 537
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 99,
+      "channel_name": "ディスカバリーチャンネル",
+      "category": "CS",
+      "tvg_id": "ディスカバリーチャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/99.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 522
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 107,
+      "channel_name": "アニメシアターX（AT-X)",
+      "category": "CS",
+      "tvg_id": "アニメシアター(AT-X)_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/107.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 529
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 112,
+      "channel_name": "日テレNEWS24",
+      "category": "CS",
+      "tvg_id": "日テレNEWS24_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/112.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 522
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 114,
+      "channel_name": "BS12トゥエルビ",
+      "category": "BS",
+      "tvg_id": "BS12トゥエルビ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/114.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 525
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 116,
+      "channel_name": "ＫＢＳ京都",
+      "category": "terrestrial",
+      "tvg_id": "KBS京都_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/116.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23479754,
+        "last_segment": "http://14.241.72.93:9394/stream/116/23479757.fplsegment.ts",
+        "elapsed_ms": 527
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23479754,
+        "last_segment": "http://14.241.72.93:9394/stream/116/23479757.fplsegment.ts",
+        "elapsed_ms": 530
+      }
+    },
+    {
+      "stream_no": 124,
+      "channel_name": "チャンネル銀河",
+      "category": "CS",
+      "tvg_id": "チャンネル銀河_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/124.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 523
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 125,
+      "channel_name": "JCOM BS",
+      "category": "BS",
+      "tvg_id": "J-COM-BS_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/125.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 521
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 131,
+      "channel_name": "MUSIC ON! TV（エムオン!）",
+      "category": "CS",
+      "tvg_id": "MUSIC-ON!-TV(エムオン!)_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/131.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 526
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 132,
+      "channel_name": "女性チャンネル♪LaLa TV",
+      "category": "CS",
+      "tvg_id": "LaLa-TV_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/132.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 523
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 133,
+      "channel_name": "V-パラダイス",
+      "category": "CS",
+      "tvg_id": "V-パラダイス_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/133.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 533
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 135,
+      "channel_name": "歌謡ポップスチャンネル",
+      "category": "CS",
+      "tvg_id": "歌謡ポップスチャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/135.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 567
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 136,
+      "channel_name": "囲碁将棋チャンネル",
+      "category": "CS",
+      "tvg_id": "囲碁・将棋チャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/136.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 557
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 137,
+      "channel_name": "アクションチャンネル",
+      "category": "CS",
+      "tvg_id": "アクションチャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/137.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 561
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 138,
+      "channel_name": "旅チャンネル",
+      "category": "CS",
+      "tvg_id": "旅チャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/138.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 561
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 139,
+      "channel_name": "ファイティングＴＶサムライ",
+      "category": "CS",
+      "tvg_id": "FIGHTING-TV-サムライ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/139.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 558
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 141,
+      "channel_name": "ザ・シネマ",
+      "category": "CS",
+      "tvg_id": "ザ・シネマ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/141.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 555
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 142,
+      "channel_name": "タカラヅカ・スカイ・ステージ",
+      "category": "CS",
+      "tvg_id": "タカラヅカ・スカイ・ステージ_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/142.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 565
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 144,
+      "channel_name": "ＴＢＳチャンネル１",
+      "category": "CS",
+      "tvg_id": "TBSチャンネル1_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/144.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 561
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 145,
+      "channel_name": "ＴＢＳチャンネル２",
+      "category": "CS",
+      "tvg_id": "TBSチャンネル2_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/145.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 571
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 146,
+      "channel_name": "フジテレビＯＮＥ",
+      "category": "CS",
+      "tvg_id": "フジテレビONE_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/146.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 559
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 147,
+      "channel_name": "フジテレビＴＷＯ",
+      "category": "CS",
+      "tvg_id": "フジテレビTWO_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/147.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 565
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 148,
+      "channel_name": "フジテレビＮＥＸＴ",
+      "category": "CS",
+      "tvg_id": "フジテレビNEXT_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/148.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 558
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 149,
+      "channel_name": "ミュージック・エア",
+      "category": "CS",
+      "tvg_id": "ミュージック・エア_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/149.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 566
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 150,
+      "channel_name": "スポーツライブ＋",
+      "category": "CS",
+      "tvg_id": "スポーツライブ+_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/150.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 563
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 156,
+      "channel_name": "ミュージック・ジャパンTV",
+      "category": "CS",
+      "tvg_id": "ミュージック・ジャパンTV_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/156.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 560
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 157,
+      "channel_name": "BS11",
+      "category": "BS",
+      "tvg_id": "BS11-イレブン_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/157.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 570
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 158,
+      "channel_name": "鉄道チャンネル",
+      "category": "CS",
+      "tvg_id": "鉄道チャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/158.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 568
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 160,
+      "channel_name": "テレ朝チャンネル１",
+      "category": "CS",
+      "tvg_id": "テレ朝チャンネル1_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/160.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 562
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 161,
+      "channel_name": "テレ朝チャンネル２",
+      "category": "CS",
+      "tvg_id": "テレ朝チャンネル2_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/161.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 555
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 163,
+      "channel_name": "NHK BSP",
+      "category": "BS",
+      "tvg_id": "NHK・BSP_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/163.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 554
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 233,
+      "channel_name": "ＴＢＳニュースバード",
+      "category": "CS",
+      "tvg_id": "TBS-NEWS_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/233.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 561
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 234,
+      "channel_name": "アイドル専門チャンネルＰｉｇｏｏ",
+      "category": "CS",
+      "tvg_id": "Pigoo_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/234.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 562
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 236,
+      "channel_name": "スペースシャワーTV",
+      "category": "CS",
+      "tvg_id": "スペースシャワーTV_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/236.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 557
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 237,
+      "channel_name": "日テレプラス",
+      "category": "CS",
+      "tvg_id": "日テレプラス_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/237.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 563
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 308,
+      "channel_name": "メ～テレNEXT",
+      "category": "CS",
+      "tvg_id": "メ～テレNEXT_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/308.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 560
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 309,
+      "channel_name": "ヒストリーチャンネル",
+      "category": "CS",
+      "tvg_id": "ヒストリーチャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/309.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 565
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 315,
+      "channel_name": "CNNj",
+      "category": "CS",
+      "tvg_id": "CNNj_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/315.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 555
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 322,
+      "channel_name": "NHK E (kyoto)",
+      "category": "terrestrial",
+      "tvg_id": "NHK大阪・教育_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/322.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 554
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 323,
+      "channel_name": "Mystery Channel",
+      "category": "CS",
+      "tvg_id": "ミステリーチャンネル_jp",
+      "base": "http://14.241.72.93:9394",
+      "url": "http://14.241.72.93:9394/stream/323.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 560
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 1,
+      "channel_name": "GAORA-SPORTS",
+      "category": "CS",
+      "tvg_id": "GAORA-SPORTS_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/1.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 558
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 3,
+      "channel_name": "NHK E",
+      "category": "terrestrial",
+      "tvg_id": "NHK東京・教育_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/3.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 562
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 4,
+      "channel_name": "日本テレビ",
+      "category": "terrestrial",
+      "tvg_id": "日本テレビ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/4.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24149659,
+        "last_segment": "http://14.241.72.93:9394/stream/4/24149662.fplsegment.ts",
+        "elapsed_ms": 553
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24149659,
+        "last_segment": "http://14.241.72.93:9394/stream/4/24149662.fplsegment.ts",
+        "elapsed_ms": 537
+      }
+    },
+    {
+      "stream_no": 5,
+      "channel_name": "ＴＢＳ",
+      "category": "terrestrial",
+      "tvg_id": "TBS_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/5.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24164375,
+        "last_segment": "http://14.241.72.93:9394/stream/5/24164378.fplsegment.ts",
+        "elapsed_ms": 657
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24164375,
+        "last_segment": "http://14.241.72.93:9394/stream/5/24164378.fplsegment.ts",
+        "elapsed_ms": 540
+      }
+    },
+    {
+      "stream_no": 7,
+      "channel_name": "テレビ朝日",
+      "category": "terrestrial",
+      "tvg_id": "テレビ朝日_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/7.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24280270,
+        "last_segment": "http://14.241.72.93:9394/stream/7/24280273.fplsegment.ts",
+        "elapsed_ms": 660
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24280270,
+        "last_segment": "http://14.241.72.93:9394/stream/7/24280273.fplsegment.ts",
+        "elapsed_ms": 550
+      }
+    },
+    {
+      "stream_no": 8,
+      "channel_name": "テレビ東京 ",
+      "category": "terrestrial",
+      "tvg_id": "テレ東_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/8.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24280682,
+        "last_segment": "http://14.241.72.93:9394/stream/8/24280685.fplsegment.ts",
+        "elapsed_ms": 657
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24280682,
+        "last_segment": "http://14.241.72.93:9394/stream/8/24280685.fplsegment.ts",
+        "elapsed_ms": 549
+      }
+    },
+    {
+      "stream_no": 12,
+      "channel_name": "フジテレビ",
+      "category": "terrestrial",
+      "tvg_id": "フジテレビ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/12.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24170392,
+        "last_segment": "http://14.241.72.93:9394/stream/12/24170395.fplsegment.ts",
+        "elapsed_ms": 640
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 24170392,
+        "last_segment": "http://14.241.72.93:9394/stream/12/24170395.fplsegment.ts",
+        "elapsed_ms": 535
+      }
+    },
+    {
+      "stream_no": 14,
+      "channel_name": "NHK G",
+      "category": "terrestrial",
+      "tvg_id": "NHK東京・総合_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/14.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 651
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 17,
+      "channel_name": "TOKYO MX1",
+      "category": "terrestrial",
+      "tvg_id": "TOKYO・MX_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/17.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 25548591,
+        "last_segment": "http://14.241.72.93:9394/stream/17/25548594.fplsegment.ts",
+        "elapsed_ms": 635
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 25548591,
+        "last_segment": "http://14.241.72.93:9394/stream/17/25548594.fplsegment.ts",
+        "elapsed_ms": 529
+      }
+    },
+    {
+      "stream_no": 18,
+      "channel_name": "毎日放送",
+      "category": "terrestrial",
+      "tvg_id": "毎日テレビ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/18.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23582323,
+        "last_segment": "http://14.241.72.93:9394/stream/18/23582326.fplsegment.ts",
+        "elapsed_ms": 636
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23582323,
+        "last_segment": "http://14.241.72.93:9394/stream/18/23582326.fplsegment.ts",
+        "elapsed_ms": 525
+      }
+    },
+    {
+      "stream_no": 20,
+      "channel_name": "関西テレビ",
+      "category": "terrestrial",
+      "tvg_id": "関西テレビ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/20.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23643854,
+        "last_segment": "http://14.241.72.93:9394/stream/20/23643857.fplsegment.ts",
+        "elapsed_ms": 653
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23643854,
+        "last_segment": "http://14.241.72.93:9394/stream/20/23643857.fplsegment.ts",
+        "elapsed_ms": 528
+      }
+    },
+    {
+      "stream_no": 21,
+      "channel_name": "読売テレビ",
+      "category": "terrestrial",
+      "tvg_id": "読売テレビ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/21.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23587625,
+        "last_segment": "http://14.241.72.93:9394/stream/21/23587628.fplsegment.ts",
+        "elapsed_ms": 634
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23587625,
+        "last_segment": "http://14.241.72.93:9394/stream/21/23587628.fplsegment.ts",
+        "elapsed_ms": 524
+      }
+    },
+    {
+      "stream_no": 22,
+      "channel_name": "テレビ大阪",
+      "category": "terrestrial",
+      "tvg_id": "テレビ大阪_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/22.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23648771,
+        "last_segment": "http://14.241.72.93:9394/stream/22/23648774.fplsegment.ts",
+        "elapsed_ms": 642
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23648771,
+        "last_segment": "http://14.241.72.93:9394/stream/22/23648774.fplsegment.ts",
+        "elapsed_ms": 526
+      }
+    },
+    {
+      "stream_no": 23,
+      "channel_name": "サンテレビ",
+      "category": "terrestrial",
+      "tvg_id": "サンテレビ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/23.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 624
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 25,
+      "channel_name": "NHK G Kyoto",
+      "category": "terrestrial",
+      "tvg_id": "NHK大阪・総合_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/25.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 650
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 28,
+      "channel_name": "朝日放送",
+      "category": "terrestrial",
+      "tvg_id": "ABCテレビ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/28.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23653880,
+        "last_segment": "http://14.241.72.93:9394/stream/28/23653883.fplsegment.ts",
+        "elapsed_ms": 633
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23653880,
+        "last_segment": "http://14.241.72.93:9394/stream/28/23653883.fplsegment.ts",
+        "elapsed_ms": 539
+      }
+    },
+    {
+      "stream_no": 32,
+      "channel_name": "NHK・BS",
+      "category": "BS",
+      "tvg_id": "NHK・BS_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/32.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 637
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 35,
+      "channel_name": "BS朝日",
+      "category": "BS",
+      "tvg_id": "BS朝日_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/35.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22202417,
+        "last_segment": "http://14.241.72.93:9394/stream/35/22202420.fplsegment.ts",
+        "elapsed_ms": 626
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22202417,
+        "last_segment": "http://14.241.72.93:9394/stream/35/22202420.fplsegment.ts",
+        "elapsed_ms": 535
+      }
+    },
+    {
+      "stream_no": 36,
+      "channel_name": "BS-TBS",
+      "category": "BS",
+      "tvg_id": "BS-TBS_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/36.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22212829,
+        "last_segment": "http://14.241.72.93:9394/stream/36/22212832.fplsegment.ts",
+        "elapsed_ms": 641
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22212829,
+        "last_segment": "http://14.241.72.93:9394/stream/36/22212832.fplsegment.ts",
+        "elapsed_ms": 529
+      }
+    },
+    {
+      "stream_no": 37,
+      "channel_name": "BSテレ東",
+      "category": "BS",
+      "tvg_id": "BSテレ東_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/37.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22182521,
+        "last_segment": "http://14.241.72.93:9394/stream/37/22182524.fplsegment.ts",
+        "elapsed_ms": 640
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22182521,
+        "last_segment": "http://14.241.72.93:9394/stream/37/22182524.fplsegment.ts",
+        "elapsed_ms": 531
+      }
+    },
+    {
+      "stream_no": 38,
+      "channel_name": "BSフジ",
+      "category": "BS",
+      "tvg_id": "BSフジ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/38.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22222949,
+        "last_segment": "http://14.241.72.93:9394/stream/38/22222952.fplsegment.ts",
+        "elapsed_ms": 618
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22222949,
+        "last_segment": "http://14.241.72.93:9394/stream/38/22222952.fplsegment.ts",
+        "elapsed_ms": 536
+      }
+    },
+    {
+      "stream_no": 39,
+      "channel_name": "WOWOWプライム",
+      "category": "BS",
+      "tvg_id": "WOWOWプライム_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/39.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22226243,
+        "last_segment": "http://14.241.72.93:9394/stream/39/22226246.fplsegment.ts",
+        "elapsed_ms": 638
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22226243,
+        "last_segment": "http://14.241.72.93:9394/stream/39/22226246.fplsegment.ts",
+        "elapsed_ms": 537
+      }
+    },
+    {
+      "stream_no": 40,
+      "channel_name": "WOWOWライブ",
+      "category": "BS",
+      "tvg_id": "WOWOWライブ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/40.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22225279,
+        "last_segment": "http://14.241.72.93:9394/stream/40/22225282.fplsegment.ts",
+        "elapsed_ms": 620
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22225279,
+        "last_segment": "http://14.241.72.93:9394/stream/40/22225282.fplsegment.ts",
+        "elapsed_ms": 540
+      }
+    },
+    {
+      "stream_no": 41,
+      "channel_name": "WOWOWシネマ",
+      "category": "BS",
+      "tvg_id": "WOWOWシネマ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/41.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22226199,
+        "last_segment": "http://14.241.72.93:9394/stream/41/22226202.fplsegment.ts",
+        "elapsed_ms": 623
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22226199,
+        "last_segment": "http://14.241.72.93:9394/stream/41/22226202.fplsegment.ts",
+        "elapsed_ms": 528
+      }
+    },
+    {
+      "stream_no": 44,
+      "channel_name": "BS日テレ",
+      "category": "BS",
+      "tvg_id": "BS日テレ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/44.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22215258,
+        "last_segment": "http://14.241.72.93:9394/stream/44/22215261.fplsegment.ts",
+        "elapsed_ms": 626
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 22215258,
+        "last_segment": "http://14.241.72.93:9394/stream/44/22215261.fplsegment.ts",
+        "elapsed_ms": 531
+      }
+    },
+    {
+      "stream_no": 52,
+      "channel_name": "BS10プレミアム",
+      "category": "BS",
+      "tvg_id": "BS10プレミアム_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/52.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 632
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 53,
+      "channel_name": "BSよしもと",
+      "category": "BS",
+      "tvg_id": "BSよしもと_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/53.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 621
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 54,
+      "channel_name": "MONDOTV",
+      "category": "CS",
+      "tvg_id": "MONDOTV_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/54.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 632
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 55,
+      "channel_name": "WOWOWプラス",
+      "category": "BS",
+      "tvg_id": "WOWOWプラス_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/55.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 616
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 56,
+      "channel_name": "アニマックス",
+      "category": "BS",
+      "tvg_id": "アニマックス_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/56.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 620
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 57,
+      "channel_name": "日本映画専門チャンネル",
+      "category": "BS",
+      "tvg_id": "日本映画専門チャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/57.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 627
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 58,
+      "channel_name": "ディズニー・チャンネル",
+      "category": "CS",
+      "tvg_id": "ディズニー・チャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/58.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 628
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 60,
+      "channel_name": "グリーン チャンネル",
+      "category": "BS",
+      "tvg_id": "グリーンチャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/60.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 626
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 67,
+      "channel_name": "ゴルフネットワーク",
+      "category": "CS",
+      "tvg_id": "ゴルフネットワーク_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/67.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 623
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 68,
+      "channel_name": "J-SPORTS-1",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-1_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/68.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 615
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 69,
+      "channel_name": "J-SPORTS-2",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-2_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/69.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 655
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 70,
+      "channel_name": "J-SPORTS-3",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-3_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/70.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 637
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 71,
+      "channel_name": "J-SPORTS-4",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-4_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/71.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 649
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 72,
+      "channel_name": "スカイ・A",
+      "category": "CS",
+      "tvg_id": "スカイA_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/72.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 649
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 73,
+      "channel_name": "ムービープラス",
+      "category": "CS",
+      "tvg_id": "ムービープラス_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/73.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 638
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 74,
+      "channel_name": "MTV",
+      "category": "CS",
+      "tvg_id": "MTV_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/74.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 647
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 75,
+      "channel_name": "ナショナル ジオグラフィック",
+      "category": "CS",
+      "tvg_id": "ナショナル-ジオグラフィック_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/75.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 639
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 76,
+      "channel_name": "アニマルプラネット",
+      "category": "CS",
+      "tvg_id": "アニマルプラネット_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/76.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 642
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 82,
+      "channel_name": "カートゥーンネットワーク",
+      "category": "CS",
+      "tvg_id": "カートゥーン-ネットワーク_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/82.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 643
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 83,
+      "channel_name": "チャンネルＮＥＣＯ",
+      "category": "CS",
+      "tvg_id": "映画・チャンネルNECO_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/83.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 638
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 84,
+      "channel_name": "衛星劇場",
+      "category": "CS",
+      "tvg_id": "衛星劇場_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/84.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 647
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 85,
+      "channel_name": "東映チャンネル",
+      "category": "CS",
+      "tvg_id": "東映チャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/85.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 637
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 86,
+      "channel_name": "ホームドラマチャンネル",
+      "category": "CS",
+      "tvg_id": "ホームドラマチャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/86.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 635
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 87,
+      "channel_name": "ファミリー劇場",
+      "category": "CS",
+      "tvg_id": "ファミリー劇場_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/87.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 644
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 88,
+      "channel_name": "時代劇専門チャンネル",
+      "category": "CS",
+      "tvg_id": "時代劇専門チャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/88.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 631
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 89,
+      "channel_name": "ディズニージュニア",
+      "category": "CS",
+      "tvg_id": "ディズニージュニア_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/89.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 642
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 90,
+      "channel_name": "日テレジータス",
+      "category": "CS",
+      "tvg_id": "日テレジータス_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/90.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 634
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 95,
+      "channel_name": "Dlife(ディーライフ)",
+      "category": "CS",
+      "tvg_id": "Dlife(ディーライフ)_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/95.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 623
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 98,
+      "channel_name": "釣りビジョン",
+      "category": "BS",
+      "tvg_id": "釣りビジョン_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/98.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 627
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 99,
+      "channel_name": "ディスカバリーチャンネル",
+      "category": "CS",
+      "tvg_id": "ディスカバリーチャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/99.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 622
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 107,
+      "channel_name": "アニメシアターX（AT-X)",
+      "category": "CS",
+      "tvg_id": "アニメシアター(AT-X)_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/107.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 624
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 112,
+      "channel_name": "日テレNEWS24",
+      "category": "CS",
+      "tvg_id": "日テレNEWS24_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/112.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 635
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 114,
+      "channel_name": "BS12トゥエルビ",
+      "category": "BS",
+      "tvg_id": "BS12トゥエルビ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/114.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 623
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 116,
+      "channel_name": "ＫＢＳ京都",
+      "category": "terrestrial",
+      "tvg_id": "KBS京都_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/116.m3u8",
+      "first": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23479754,
+        "last_segment": "http://14.241.72.93:9394/stream/116/23479757.fplsegment.ts",
+        "elapsed_ms": 618
+      },
+      "advancing": false,
+      "second": {
+        "status": 200,
+        "reason": "hls",
+        "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "hls": true,
+        "endlist": false,
+        "sequence": 23479754,
+        "last_segment": "http://14.241.72.93:9394/stream/116/23479757.fplsegment.ts",
+        "elapsed_ms": 529
+      }
+    },
+    {
+      "stream_no": 124,
+      "channel_name": "チャンネル銀河",
+      "category": "CS",
+      "tvg_id": "チャンネル銀河_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/124.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 627
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 125,
+      "channel_name": "JCOM BS",
+      "category": "BS",
+      "tvg_id": "J-COM-BS_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/125.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 628
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 131,
+      "channel_name": "MUSIC ON! TV（エムオン!）",
+      "category": "CS",
+      "tvg_id": "MUSIC-ON!-TV(エムオン!)_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/131.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 618
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 132,
+      "channel_name": "女性チャンネル♪LaLa TV",
+      "category": "CS",
+      "tvg_id": "LaLa-TV_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/132.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 633
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 133,
+      "channel_name": "V-パラダイス",
+      "category": "CS",
+      "tvg_id": "V-パラダイス_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/133.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 627
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 135,
+      "channel_name": "歌謡ポップスチャンネル",
+      "category": "CS",
+      "tvg_id": "歌謡ポップスチャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/135.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 618
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 136,
+      "channel_name": "囲碁将棋チャンネル",
+      "category": "CS",
+      "tvg_id": "囲碁・将棋チャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/136.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 633
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 137,
+      "channel_name": "アクションチャンネル",
+      "category": "CS",
+      "tvg_id": "アクションチャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/137.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 629
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 138,
+      "channel_name": "旅チャンネル",
+      "category": "CS",
+      "tvg_id": "旅チャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/138.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 651
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 139,
+      "channel_name": "ファイティングＴＶサムライ",
+      "category": "CS",
+      "tvg_id": "FIGHTING-TV-サムライ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/139.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 645
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 141,
+      "channel_name": "ザ・シネマ",
+      "category": "CS",
+      "tvg_id": "ザ・シネマ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/141.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 656
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 142,
+      "channel_name": "タカラヅカ・スカイ・ステージ",
+      "category": "CS",
+      "tvg_id": "タカラヅカ・スカイ・ステージ_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/142.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 653
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 144,
+      "channel_name": "ＴＢＳチャンネル１",
+      "category": "CS",
+      "tvg_id": "TBSチャンネル1_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/144.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 654
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 145,
+      "channel_name": "ＴＢＳチャンネル２",
+      "category": "CS",
+      "tvg_id": "TBSチャンネル2_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/145.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 641
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 146,
+      "channel_name": "フジテレビＯＮＥ",
+      "category": "CS",
+      "tvg_id": "フジテレビONE_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/146.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 651
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 147,
+      "channel_name": "フジテレビＴＷＯ",
+      "category": "CS",
+      "tvg_id": "フジテレビTWO_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/147.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 650
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 148,
+      "channel_name": "フジテレビＮＥＸＴ",
+      "category": "CS",
+      "tvg_id": "フジテレビNEXT_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/148.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 648
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 149,
+      "channel_name": "ミュージック・エア",
+      "category": "CS",
+      "tvg_id": "ミュージック・エア_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/149.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 639
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 150,
+      "channel_name": "スポーツライブ＋",
+      "category": "CS",
+      "tvg_id": "スポーツライブ+_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/150.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 645
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 156,
+      "channel_name": "ミュージック・ジャパンTV",
+      "category": "CS",
+      "tvg_id": "ミュージック・ジャパンTV_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/156.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 646
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 157,
+      "channel_name": "BS11",
+      "category": "BS",
+      "tvg_id": "BS11-イレブン_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/157.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 637
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 158,
+      "channel_name": "鉄道チャンネル",
+      "category": "CS",
+      "tvg_id": "鉄道チャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/158.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 637
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 160,
+      "channel_name": "テレ朝チャンネル１",
+      "category": "CS",
+      "tvg_id": "テレ朝チャンネル1_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/160.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 650
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 161,
+      "channel_name": "テレ朝チャンネル２",
+      "category": "CS",
+      "tvg_id": "テレ朝チャンネル2_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/161.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 643
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 163,
+      "channel_name": "NHK BSP",
+      "category": "BS",
+      "tvg_id": "NHK・BSP_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/163.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 642
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 233,
+      "channel_name": "ＴＢＳニュースバード",
+      "category": "CS",
+      "tvg_id": "TBS-NEWS_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/233.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 644
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 234,
+      "channel_name": "アイドル専門チャンネルＰｉｇｏｏ",
+      "category": "CS",
+      "tvg_id": "Pigoo_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/234.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 640
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 236,
+      "channel_name": "スペースシャワーTV",
+      "category": "CS",
+      "tvg_id": "スペースシャワーTV_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/236.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 632
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 237,
+      "channel_name": "日テレプラス",
+      "category": "CS",
+      "tvg_id": "日テレプラス_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/237.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 645
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 308,
+      "channel_name": "メ～テレNEXT",
+      "category": "CS",
+      "tvg_id": "メ～テレNEXT_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/308.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 645
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 309,
+      "channel_name": "ヒストリーチャンネル",
+      "category": "CS",
+      "tvg_id": "ヒストリーチャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/309.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 628
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 315,
+      "channel_name": "CNNj",
+      "category": "CS",
+      "tvg_id": "CNNj_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/315.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 630
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 322,
+      "channel_name": "NHK E (kyoto)",
+      "category": "terrestrial",
+      "tvg_id": "NHK大阪・教育_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/322.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 639
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 323,
+      "channel_name": "Mystery Channel",
+      "category": "CS",
+      "tvg_id": "ミステリーチャンネル_jp",
+      "base": "http://haruka-ip.f5.si:9394",
+      "url": "http://haruka-ip.f5.si:9394/stream/323.m3u8",
+      "first": {
+        "status": 404,
+        "reason": "http_404",
+        "hls": false,
+        "elapsed_ms": 641
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 1,
+      "channel_name": "GAORA-SPORTS",
+      "category": "CS",
+      "tvg_id": "GAORA-SPORTS_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/1.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7123
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 3,
+      "channel_name": "NHK E",
+      "category": "terrestrial",
+      "tvg_id": "NHK東京・教育_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/3.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7125
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 4,
+      "channel_name": "日本テレビ",
+      "category": "terrestrial",
+      "tvg_id": "日本テレビ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/4.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7122
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 5,
+      "channel_name": "ＴＢＳ",
+      "category": "terrestrial",
+      "tvg_id": "TBS_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/5.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7122
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 7,
+      "channel_name": "テレビ朝日",
+      "category": "terrestrial",
+      "tvg_id": "テレビ朝日_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/7.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7121
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 8,
+      "channel_name": "テレビ東京 ",
+      "category": "terrestrial",
+      "tvg_id": "テレ東_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/8.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7124
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 12,
+      "channel_name": "フジテレビ",
+      "category": "terrestrial",
+      "tvg_id": "フジテレビ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/12.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7100
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 14,
+      "channel_name": "NHK G",
+      "category": "terrestrial",
+      "tvg_id": "NHK東京・総合_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/14.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7099
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 17,
+      "channel_name": "TOKYO MX1",
+      "category": "terrestrial",
+      "tvg_id": "TOKYO・MX_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/17.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7097
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 18,
+      "channel_name": "毎日放送",
+      "category": "terrestrial",
+      "tvg_id": "毎日テレビ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/18.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7095
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 20,
+      "channel_name": "関西テレビ",
+      "category": "terrestrial",
+      "tvg_id": "関西テレビ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/20.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7097
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 21,
+      "channel_name": "読売テレビ",
+      "category": "terrestrial",
+      "tvg_id": "読売テレビ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/21.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7097
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 22,
+      "channel_name": "テレビ大阪",
+      "category": "terrestrial",
+      "tvg_id": "テレビ大阪_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/22.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7096
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 23,
+      "channel_name": "サンテレビ",
+      "category": "terrestrial",
+      "tvg_id": "サンテレビ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/23.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7097
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 25,
+      "channel_name": "NHK G Kyoto",
+      "category": "terrestrial",
+      "tvg_id": "NHK大阪・総合_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/25.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7092
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 28,
+      "channel_name": "朝日放送",
+      "category": "terrestrial",
+      "tvg_id": "ABCテレビ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/28.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7091
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 32,
+      "channel_name": "NHK・BS",
+      "category": "BS",
+      "tvg_id": "NHK・BS_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/32.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7090
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 35,
+      "channel_name": "BS朝日",
+      "category": "BS",
+      "tvg_id": "BS朝日_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/35.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7090
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 36,
+      "channel_name": "BS-TBS",
+      "category": "BS",
+      "tvg_id": "BS-TBS_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/36.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7090
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 37,
+      "channel_name": "BSテレ東",
+      "category": "BS",
+      "tvg_id": "BSテレ東_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/37.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7081
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 38,
+      "channel_name": "BSフジ",
+      "category": "BS",
+      "tvg_id": "BSフジ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/38.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7089
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 39,
+      "channel_name": "WOWOWプライム",
+      "category": "BS",
+      "tvg_id": "WOWOWプライム_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/39.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7089
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 40,
+      "channel_name": "WOWOWライブ",
+      "category": "BS",
+      "tvg_id": "WOWOWライブ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/40.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7085
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 41,
+      "channel_name": "WOWOWシネマ",
+      "category": "BS",
+      "tvg_id": "WOWOWシネマ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/41.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7086
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 44,
+      "channel_name": "BS日テレ",
+      "category": "BS",
+      "tvg_id": "BS日テレ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/44.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7087
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 52,
+      "channel_name": "BS10プレミアム",
+      "category": "BS",
+      "tvg_id": "BS10プレミアム_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/52.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7084
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 53,
+      "channel_name": "BSよしもと",
+      "category": "BS",
+      "tvg_id": "BSよしもと_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/53.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7083
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 54,
+      "channel_name": "MONDOTV",
+      "category": "CS",
+      "tvg_id": "MONDOTV_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/54.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7084
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 55,
+      "channel_name": "WOWOWプラス",
+      "category": "BS",
+      "tvg_id": "WOWOWプラス_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/55.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7085
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 56,
+      "channel_name": "アニマックス",
+      "category": "BS",
+      "tvg_id": "アニマックス_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/56.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7085
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 57,
+      "channel_name": "日本映画専門チャンネル",
+      "category": "BS",
+      "tvg_id": "日本映画専門チャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/57.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7083
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 58,
+      "channel_name": "ディズニー・チャンネル",
+      "category": "CS",
+      "tvg_id": "ディズニー・チャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/58.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7084
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 60,
+      "channel_name": "グリーン チャンネル",
+      "category": "BS",
+      "tvg_id": "グリーンチャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/60.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7027
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 67,
+      "channel_name": "ゴルフネットワーク",
+      "category": "CS",
+      "tvg_id": "ゴルフネットワーク_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/67.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7028
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 68,
+      "channel_name": "J-SPORTS-1",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-1_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/68.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7027
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 69,
+      "channel_name": "J-SPORTS-2",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-2_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/69.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7027
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 70,
+      "channel_name": "J-SPORTS-3",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-3_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/70.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7024
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 71,
+      "channel_name": "J-SPORTS-4",
+      "category": "BS",
+      "tvg_id": "J-SPORTS-4_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/71.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7024
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 72,
+      "channel_name": "スカイ・A",
+      "category": "CS",
+      "tvg_id": "スカイA_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/72.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7139
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 73,
+      "channel_name": "ムービープラス",
+      "category": "CS",
+      "tvg_id": "ムービープラス_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/73.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7133
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 74,
+      "channel_name": "MTV",
+      "category": "CS",
+      "tvg_id": "MTV_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/74.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7133
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 75,
+      "channel_name": "ナショナル ジオグラフィック",
+      "category": "CS",
+      "tvg_id": "ナショナル-ジオグラフィック_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/75.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7132
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 76,
+      "channel_name": "アニマルプラネット",
+      "category": "CS",
+      "tvg_id": "アニマルプラネット_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/76.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7132
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 82,
+      "channel_name": "カートゥーンネットワーク",
+      "category": "CS",
+      "tvg_id": "カートゥーン-ネットワーク_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/82.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7131
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 83,
+      "channel_name": "チャンネルＮＥＣＯ",
+      "category": "CS",
+      "tvg_id": "映画・チャンネルNECO_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/83.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7131
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 84,
+      "channel_name": "衛星劇場",
+      "category": "CS",
+      "tvg_id": "衛星劇場_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/84.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7132
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 85,
+      "channel_name": "東映チャンネル",
+      "category": "CS",
+      "tvg_id": "東映チャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/85.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7132
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 86,
+      "channel_name": "ホームドラマチャンネル",
+      "category": "CS",
+      "tvg_id": "ホームドラマチャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/86.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7131
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 87,
+      "channel_name": "ファミリー劇場",
+      "category": "CS",
+      "tvg_id": "ファミリー劇場_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/87.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7131
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 88,
+      "channel_name": "時代劇専門チャンネル",
+      "category": "CS",
+      "tvg_id": "時代劇専門チャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/88.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7130
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 89,
+      "channel_name": "ディズニージュニア",
+      "category": "CS",
+      "tvg_id": "ディズニージュニア_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/89.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7131
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 90,
+      "channel_name": "日テレジータス",
+      "category": "CS",
+      "tvg_id": "日テレジータス_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/90.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7131
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 95,
+      "channel_name": "Dlife(ディーライフ)",
+      "category": "CS",
+      "tvg_id": "Dlife(ディーライフ)_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/95.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7131
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 98,
+      "channel_name": "釣りビジョン",
+      "category": "BS",
+      "tvg_id": "釣りビジョン_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/98.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7129
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 99,
+      "channel_name": "ディスカバリーチャンネル",
+      "category": "CS",
+      "tvg_id": "ディスカバリーチャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/99.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7131
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 107,
+      "channel_name": "アニメシアターX（AT-X)",
+      "category": "CS",
+      "tvg_id": "アニメシアター(AT-X)_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/107.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7129
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 112,
+      "channel_name": "日テレNEWS24",
+      "category": "CS",
+      "tvg_id": "日テレNEWS24_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/112.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7130
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 114,
+      "channel_name": "BS12トゥエルビ",
+      "category": "BS",
+      "tvg_id": "BS12トゥエルビ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/114.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7130
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 116,
+      "channel_name": "ＫＢＳ京都",
+      "category": "terrestrial",
+      "tvg_id": "KBS京都_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/116.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7130
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 124,
+      "channel_name": "チャンネル銀河",
+      "category": "CS",
+      "tvg_id": "チャンネル銀河_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/124.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7129
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 125,
+      "channel_name": "JCOM BS",
+      "category": "BS",
+      "tvg_id": "J-COM-BS_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/125.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7129
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 131,
+      "channel_name": "MUSIC ON! TV（エムオン!）",
+      "category": "CS",
+      "tvg_id": "MUSIC-ON!-TV(エムオン!)_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/131.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7130
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 132,
+      "channel_name": "女性チャンネル♪LaLa TV",
+      "category": "CS",
+      "tvg_id": "LaLa-TV_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/132.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7130
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 133,
+      "channel_name": "V-パラダイス",
+      "category": "CS",
+      "tvg_id": "V-パラダイス_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/133.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7130
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 135,
+      "channel_name": "歌謡ポップスチャンネル",
+      "category": "CS",
+      "tvg_id": "歌謡ポップスチャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/135.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7122
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 136,
+      "channel_name": "囲碁将棋チャンネル",
+      "category": "CS",
+      "tvg_id": "囲碁・将棋チャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/136.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7126
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 137,
+      "channel_name": "アクションチャンネル",
+      "category": "CS",
+      "tvg_id": "アクションチャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/137.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7121
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 138,
+      "channel_name": "旅チャンネル",
+      "category": "CS",
+      "tvg_id": "旅チャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/138.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7126
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 139,
+      "channel_name": "ファイティングＴＶサムライ",
+      "category": "CS",
+      "tvg_id": "FIGHTING-TV-サムライ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/139.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7126
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 141,
+      "channel_name": "ザ・シネマ",
+      "category": "CS",
+      "tvg_id": "ザ・シネマ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/141.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7125
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 142,
+      "channel_name": "タカラヅカ・スカイ・ステージ",
+      "category": "CS",
+      "tvg_id": "タカラヅカ・スカイ・ステージ_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/142.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7014
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 144,
+      "channel_name": "ＴＢＳチャンネル１",
+      "category": "CS",
+      "tvg_id": "TBSチャンネル1_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/144.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 145,
+      "channel_name": "ＴＢＳチャンネル２",
+      "category": "CS",
+      "tvg_id": "TBSチャンネル2_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/145.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 146,
+      "channel_name": "フジテレビＯＮＥ",
+      "category": "CS",
+      "tvg_id": "フジテレビONE_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/146.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 147,
+      "channel_name": "フジテレビＴＷＯ",
+      "category": "CS",
+      "tvg_id": "フジテレビTWO_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/147.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 148,
+      "channel_name": "フジテレビＮＥＸＴ",
+      "category": "CS",
+      "tvg_id": "フジテレビNEXT_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/148.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 149,
+      "channel_name": "ミュージック・エア",
+      "category": "CS",
+      "tvg_id": "ミュージック・エア_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/149.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 150,
+      "channel_name": "スポーツライブ＋",
+      "category": "CS",
+      "tvg_id": "スポーツライブ+_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/150.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 156,
+      "channel_name": "ミュージック・ジャパンTV",
+      "category": "CS",
+      "tvg_id": "ミュージック・ジャパンTV_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/156.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 157,
+      "channel_name": "BS11",
+      "category": "BS",
+      "tvg_id": "BS11-イレブン_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/157.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 158,
+      "channel_name": "鉄道チャンネル",
+      "category": "CS",
+      "tvg_id": "鉄道チャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/158.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 160,
+      "channel_name": "テレ朝チャンネル１",
+      "category": "CS",
+      "tvg_id": "テレ朝チャンネル1_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/160.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 161,
+      "channel_name": "テレ朝チャンネル２",
+      "category": "CS",
+      "tvg_id": "テレ朝チャンネル2_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/161.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 163,
+      "channel_name": "NHK BSP",
+      "category": "BS",
+      "tvg_id": "NHK・BSP_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/163.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7013
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 233,
+      "channel_name": "ＴＢＳニュースバード",
+      "category": "CS",
+      "tvg_id": "TBS-NEWS_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/233.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 234,
+      "channel_name": "アイドル専門チャンネルＰｉｇｏｏ",
+      "category": "CS",
+      "tvg_id": "Pigoo_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/234.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 236,
+      "channel_name": "スペースシャワーTV",
+      "category": "CS",
+      "tvg_id": "スペースシャワーTV_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/236.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 237,
+      "channel_name": "日テレプラス",
+      "category": "CS",
+      "tvg_id": "日テレプラス_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/237.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 308,
+      "channel_name": "メ～テレNEXT",
+      "category": "CS",
+      "tvg_id": "メ～テレNEXT_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/308.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 309,
+      "channel_name": "ヒストリーチャンネル",
+      "category": "CS",
+      "tvg_id": "ヒストリーチャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/309.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 315,
+      "channel_name": "CNNj",
+      "category": "CS",
+      "tvg_id": "CNNj_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/315.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 322,
+      "channel_name": "NHK E (kyoto)",
+      "category": "terrestrial",
+      "tvg_id": "NHK大阪・教育_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/322.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    },
+    {
+      "stream_no": 323,
+      "channel_name": "Mystery Channel",
+      "category": "CS",
+      "tvg_id": "ミステリーチャンネル_jp",
+      "base": "http://ha-ip.f5.si:9394",
+      "url": "http://ha-ip.f5.si:9394/stream/323.m3u8",
+      "first": {
+        "status": null,
+        "reason": "TimeoutError",
+        "hls": false,
+        "detail": "<urlopen error timed out>",
+        "elapsed_ms": 7012
+      },
+      "advancing": false
+    }
+  ]
+}
