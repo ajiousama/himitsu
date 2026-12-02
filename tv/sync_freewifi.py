@@ -169,21 +169,11 @@ JRA_END = "# === TODAY_JRA_END ==="
 
 
 def remove_jra_owned_gch_duplicate(tv_payload: str, freewifi_text: str) -> str:
-    """Keep the GCH Shinori backup in TODAY_JRA, not twice in FreeWiFi.
+    """Exclude GCH sinori from FreeWiFi, regardless of the JRA-managed block.
 
-    The canonical tv/playlist.m3u continues to own all 66 Shinori sources.
-    Only the *projection* into FreeWiFi excludes this one duplicate when the
-    JRA-managed GCH backup is already present.
+    Its canonical TV source stays untouched; the user-approved FreeWiFi MAIN
+    routes are HQ, 5002-direct and Coffee only.
     """
-    jra = re.search(re.escape(JRA_START) + r"(.*?)" + re.escape(JRA_END),
-                    freewifi_text, flags=re.S)
-    if not jra:
-        return tv_payload
-    jra_rows = jra.group(1)
-    if not (f'tvg-id="{GCH_SINORI_ID}"' in jra_rows
-            and GCH_SINORI_URL in jra_rows):
-        return tv_payload
-
     lines = tv_payload.splitlines()
     result = []
     i = 0
@@ -201,9 +191,7 @@ def remove_jra_owned_gch_duplicate(tv_payload: str, freewifi_text: str) -> str:
         result.append(line)
         i += 1
     if removed > 1:
-        raise RuntimeError("multiple canonical GCH Shinori rows; refusing duplicate repair")
-    if removed:
-        print("GCH Shinori TV duplicate suppressed; JRA-owned backup preserved")
+        raise RuntimeError("Multiple canonical GCH Shinori entries")
     return "\n".join(result).rstrip() + "\n"
 
 
