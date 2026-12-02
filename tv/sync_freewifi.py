@@ -240,6 +240,20 @@ def overlay_canonical_tv(current: str, canonical: str) -> str:
             raise RuntimeError(f'Duplicate canonical TV source: {key}')
         canonical_by_key[key] = (source_lines[i], source_lines[j])
 
+    # Migrate December 1, 2026 BS/CS channel reclassification without
+    # leaving a duplicate of the previous (group, tvg-id) entry behind.
+    current_lines = current.splitlines(keepends=True)
+    migrations = {
+        "日本映画専門チャンネル_jp": ("BS ", "CS "),
+        "時代劇専門チャンネル_jp": ("CS ", "BS "),
+    }
+    for n, line in enumerate(current_lines):
+        if not line.startswith("#EXTINF:"):
+            continue
+        for channel_id, (before, after) in migrations.items():
+            if f'tvg-id="{channel_id}"' in line:
+                current_lines[n] = line.replace(f'group-title="{before}', f'group-title="{after}', 1)
+    current = "".join(current_lines)
     lines, existing = entry_spans(current)
     seen = set()
     replacements = 0
