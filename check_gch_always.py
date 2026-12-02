@@ -77,7 +77,7 @@ def main() -> None:
         if f'group-title="{GROUP}"' not in line:
             raise SystemExit("GCH Coffee group changed")
         if not all(re.search(pattern, line) for pattern in (
-            r'\\bcatchup="[^"]+"', r'\\bcatchup-days="[0-9]+"', r'\\bcatchup-source="[^"]+"'
+            r'\bcatchup="[^"]+"', r'\bcatchup-days="[0-9]+"', r'\bcatchup-source="[^"]+"'
         )):
             raise SystemExit("GCH Coffee catchup metadata missing")
     required = dict(REQUIRED)
