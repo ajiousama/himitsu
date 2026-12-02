@@ -18,6 +18,7 @@ on:
       - "public_sports_epg_local_fast.py"
       - "freewifi_today_public_sports.py"
       - "freewifi_today_jra.py"
+      - "scripts/normalize_freewifi_after_refresh.py"
       - "epg/jra_epg_merge.py"
       - "test_publish_public_sports.py"
       - "ganble/playlist.m3u"
@@ -105,6 +106,7 @@ jobs:
             # Always republish JRA's GCH MAIN/5002 routes, even on
             # days without scheduled races; this job runs every ten minutes.
             python freewifi_today_jra.py
+            python scripts/normalize_freewifi_after_refresh.py
             # Refresh the regional JRA HQ/LQ EPG with the same venue mapping
             # in the 10-minute loop, not just in the hourly full rebuild.
             python -m epg.jra_epg_merge
