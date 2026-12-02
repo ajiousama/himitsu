@@ -1,0 +1,50 @@
+name: Check HARUKA full catalog
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/check_yovi_haruka_full.py"
+      - "diagnostics/haruka_catalog.json"
+      - ".github/workflows/check_yovi_haruka_full.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haruka-full-catalog-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check all known HARUKA stream numbers
+        run: python scripts/check_yovi_haruka_full.py
+
+      - name: Publish latest read-only result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add diagnostics/haruka_full_check_latest.json
+          if git diff --cached --quiet; then
+            echo "No diagnostic result change"
+            exit 0
+          fi
+          git commit -m "chore(diagnostics): update HARUKA full check [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
