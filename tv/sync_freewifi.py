@@ -306,6 +306,8 @@ def main():
     updated = base[:a] + overlay_canonical_tv(base[a:b], source) + base[b:]
     updated, reused = reuse_known_contrast_logos(updated)
     updated = strip_retired_yoitv(strip_retired_naori(updated))
+    from scripts.normalize_freewifi_after_refresh import normalize
+    updated = normalize(updated)
     validate_source_groups(updated)
     if "/tv/yoitv.php" in updated.casefold() or any(
             "yoitv" in line.casefold() for line in updated.splitlines()
