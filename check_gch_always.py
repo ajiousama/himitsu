@@ -64,9 +64,15 @@ def main() -> None:
         if not (start < text.find(line) < end):
             raise SystemExit(f"GCH always-on guard: source escaped TODAY_JRA block: {name}")
 
-    approved_coffee = [GCH_COFFEE_NAME]
-    if coffee_entries.count(GCH_COFFEE_NAME) != 1:
-        raise SystemExit("Coffee guard: Green Channel Coffee missing or duplicated")
+    approved_coffee = [
+        GCH_COFFEE_NAME,
+        "☕Fuji TV ONE（coffee）",
+        "☕Fuji TV TWO（coffee）",
+        "☕Nouvelle Paradise（coffee）",
+        "☕Pigoo NSFW（coffee）",
+    ]
+    if sorted(coffee_entries) != sorted(approved_coffee):
+        raise SystemExit("Coffee guard: expected exactly the five approved channels")
     for line in lines:
         if not line.startswith("#EXTINF:"):
             continue
