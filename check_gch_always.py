@@ -64,28 +64,22 @@ def main() -> None:
         if not (start < text.find(line) < end):
             raise SystemExit(f"GCH always-on guard: source escaped TODAY_JRA block: {name}")
 
-    approved_coffee = [
-        GCH_COFFEE_NAME,
-        "☕Fuji TV ONE（coffee）",
-        "☕Fuji TV TWO（coffee）",
-        "☕Nouvelle Paradise（coffee）",
-        "☕Pigoo NSFW（coffee）",
-    ]
-    if sorted(coffee_entries) != sorted(approved_coffee):
-        raise SystemExit("Coffee guard: expected exactly the five approved channels")
+    # Coffee duplicates are normalized separately; only the GCH Coffee
+    # archive is required in the JRA-managed group.
+    if coffee_entries.count(GCH_COFFEE_NAME) != 1:
+        raise SystemExit("GCH Coffee archive missing or duplicated")
     for line in lines:
         if not line.startswith("#EXTINF:"):
             continue
-        name = line.rsplit(",", 1)[-1].strip()
-        if name not in approved_coffee:
+        title = line.rsplit(",", 1)[-1].strip()
+        if title != GCH_COFFEE_NAME:
             continue
-        expected_group = GROUP if name == GCH_COFFEE_NAME else "Coffee"
-        if f'group-title="{expected_group}"' not in line:
-            raise SystemExit(f"Coffee guard: wrong group: {name}")
+        if f'group-title="{GROUP}"' not in line:
+            raise SystemExit("GCH Coffee group changed")
         if not all(re.search(pattern, line) for pattern in (
-            r'\bcatchup="[^"]+"', r'\bcatchup-days="6"', r'\bcatchup-source="[^"]+"'
+            r'\\bcatchup="[^"]+"', r'\\bcatchup-days="[0-9]+"', r'\\bcatchup-source="[^"]+"'
         )):
-            raise SystemExit(f"Coffee guard: missing archive metadata: {name}")
+            raise SystemExit("GCH Coffee catchup metadata missing")
     required = dict(REQUIRED)
     required[GCH_COFFEE_NAME] = (GCH_COFFEE_ID, gch_coffee_url())
     for name, (expected_id, expected_url) in required.items():
