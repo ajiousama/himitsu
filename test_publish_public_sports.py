@@ -2,7 +2,8 @@ import unittest
 from datetime import date, datetime
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
-from publish_public_sports import merge_fresh, prepare, project, validate_visible, groups, race_keys
+from publish_public_sports import merge_fresh, prepare, project, validate_visible, groups, race_keys, label_public_guide
+from normalize_race_epg_switch import normalize_root, validate_root
 from sports_race_time import JST
 
 DAY=date(2026,11,26)
@@ -72,6 +73,51 @@ class PublicationTest(unittest.TestCase):
         pending=groups(local,DAY)["auto.pending"][0]
         self.assertIn("発走時刻取得待ち",pending.findtext("title"))
         self.assertEqual(pending.get("start"),"20261126000000 +0900")
+
+
+class MeetingIconTest(unittest.TestCase):
+    def test_all_sports_idempotent_and_no_schedule_changes(self):
+        root = ET.Element("tv")
+        for cid, mode, icon in (
+            ("boat.test", "モーニング", "🌅"),
+            ("auto.test", "デイ", "☀️"),
+            ("chihou.test", "ナイター", "🌙"),
+            ("keirin.test", "ミッドナイト", "⭐️"),
+            ("chihou.twilight", "薄暮", "🌆"),
+            ("auto.overnight", "オーバーミッドナイト", "⭐️"),
+            ("jra.east.hq", "", "☀️"),
+            ("jra.gch.hq", "", ""),
+        ):
+            guide = ET.SubElement(root, "programme", channel=cid,
+                                  start="20261126000000 +0900", stop="20261126101000 +0900")
+            ET.SubElement(guide, "title").text = ("本日テスト開催　1R10:40発走" +
+                                                  ("　" + mode if mode else ""))
+            race = ET.SubElement(root, "programme", channel=cid,
+                                 start="20261126101000 +0900", stop="20261126104300 +0900")
+            ET.SubElement(race, "title").text = "【１Ｒ】 10:40発走"
+            finish = ET.SubElement(root, "programme", channel=cid,
+                                   start="20261126104300 +0900", stop="20261127000000 +0900")
+            ET.SubElement(finish, "title").text = "本日の開催は終了しました"
+            for p in (guide, race, finish):
+                p.set("test-icon", icon)
+        attrs = [p.attrib.copy() for p in root]
+        label_public_guide(root, DAY)
+        for p in root:
+            icon = p.get("test-icon")
+            name = p.findtext("title")
+            if icon:
+                self.assertTrue(name.startswith(icon + " "), name)
+                self.assertFalse(name.endswith(("デイ", "ナイター", "ミッドナイト",
+                                                "モーニング", "薄暮")), name)
+            else:
+                self.assertIn(name, ("本日テスト開催　1R10:40発走", "【１Ｒ】 10:40発走",
+                                     "本日の開催は終了しました"))
+        snapshot = ET.tostring(root)
+        label_public_guide(root, DAY)
+        self.assertEqual(ET.tostring(root), snapshot)
+        self.assertEqual([p.attrib for p in root], attrs)
+        self.assertEqual(normalize_root(root)[0], 0)
+        validate_root(root, "emoji titles")
 
 if __name__=="__main__":
     unittest.main()

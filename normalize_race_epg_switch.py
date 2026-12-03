@@ -15,6 +15,7 @@ must always follow the same race boundary rule.
 """
 
 import argparse
+import re
 from datetime import datetime, timedelta, time
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -91,8 +92,15 @@ def find_finish_notice(root: ET.Element, channel: str, final_dt: datetime) -> ET
     return min(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
+MODE_EMOJI_PREFIX = re.compile(r"^(?:(?:☀[️]?|🌙|⭐[️]?|🌅|🌆)\s+)+")
+
+
+def strip_mode_emoji(text: str) -> str:
+    return MODE_EMOJI_PREFIX.sub("", text)
+
+
 def is_prestart_guidance(programme: ET.Element) -> bool:
-    text = title(programme)
+    text = strip_mode_emoji(title(programme))
     return text.startswith("本日") and "開催" in text and "1R" in text and "発走" in text
 
 

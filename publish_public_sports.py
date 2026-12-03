@@ -10,7 +10,7 @@ import argparse
 import json
 import re
 import xml.etree.ElementTree as ET
-from normalize_race_epg_switch import normalize_root, validate_root, is_target, fmt, parse_xmltv
+from normalize_race_epg_switch import normalize_root, validate_root, is_target, fmt, parse_xmltv, strip_mode_emoji
 from sports_race_time import JST, race_time
 
 LOCAL = Path("public_sports_epg_local.xml")
@@ -184,6 +184,53 @@ def validate_visible(local, guides, playlist, day, prefixes=VENUES):
         raise RuntimeError("playlist/EPG mismatch: "+", ".join(errors))
     print("Canonical public sports consistency OK", day, "visible venues",len(ids))
 
+MODE_ICONS = {
+    "モーニング": "🌅", "デイ": "☀️", "薄暮": "🌆", "ナイター": "🌙",
+    "ミッドナイト": "⭐️", "オーバーミッドナイト": "⭐️",
+}
+MODE_SUFFIX = re.compile(
+    r"\s+(" + "|".join(map(re.escape, sorted(MODE_ICONS, key=len, reverse=True))) + r")\s*$"
+)
+
+
+def label_public_guide(root, earliest_day):
+    """Decorate confirmed meeting titles only; never alter race times or sources."""
+    meetings = defaultdict(list)
+    for row in root.findall("programme"):
+        channel = cid_of(row)
+        if is_target(channel) and (day := group_day(row)) is not None and day >= earliest_day:
+            meetings[channel, day].append(row)
+
+    for (channel, _day), rows in meetings.items():
+        # Use a published meeting's explicit mode, not the hour of a race.
+        # Central JRA meeting feeds are day sessions; GCH TV isn't a target.
+        icon = ""
+        for row in rows:
+            name = title(row)
+            plain = strip_mode_emoji(name)
+            if not (plain.startswith("本日") and "開催" in plain):
+                continue
+            if suffix := MODE_SUFFIX.search(plain):
+                icon = MODE_ICONS[suffix[1]]
+                break
+            if plain != name:
+                icon = name.split()[0]
+        if not icon:
+            icon = next((name.split()[0] for row in rows
+                         if (name := title(row)) != strip_mode_emoji(name)), "")
+        if not icon and channel.startswith("jra.") and race_keys(rows):
+            icon = MODE_ICONS["デイ"]
+        if not icon:
+            continue
+        for row in rows:
+            name = strip_mode_emoji(title(row))
+            if not (race_time(row) or (name.startswith("本日") and "開催" in name)):
+                continue
+            if name.startswith("本日"):
+                name = MODE_SUFFIX.sub("", name)
+            row.find("title").text = f"{icon} {name}"
+
+
 def publish(prefixes=VENUES):
     local = prepare(ET.parse(LOCAL).getroot(),datetime.now(JST).date())
     guides = ET.parse(GUIDES).getroot()
@@ -193,6 +240,7 @@ def publish(prefixes=VENUES):
     normalize_root(guides)
     validate_root(guides,"canonical guides")
     validate_visible(local,guides,Path("freewifi").read_text(encoding="utf-8-sig"),datetime.now(JST).date(),prefixes)
+    label_public_guide(guides,datetime.now(JST).date())
     write(local,LOCAL)
     write(guides,GUIDES)
 
