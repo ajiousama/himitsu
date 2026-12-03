@@ -184,18 +184,6 @@ def probe(url):
                     "probe_url": None,
                 }
 
-            if "youtube.com/watch" in low or "youtu.be/" in low:
-                r, data = get_limited(url, max_bytes=32768, accept="text/html,*/*")
-                ok = r.status_code == 200 and len(data) > 0
-                return {
-                    "ok": ok,
-                    "status": r.status_code,
-                    "reason": "youtube_page" if ok else f"http_{r.status_code}",
-                    "elapsed_ms": round((time.monotonic() - started) * 1000),
-                    "final_url": r.url,
-                    "probe_url": None,
-                }
-
             ok, status, reason, final_url, probe_url = probe_hls(url)
             return {
                 "ok": ok,

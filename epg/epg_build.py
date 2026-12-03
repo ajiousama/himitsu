@@ -202,7 +202,6 @@ def add_ecatv_channel(out_root, target_id, display_name, programmes):
 
 def add_fallback(out_root, target_id, target_name, target_group="", sports_status=None):
     ch = ET.SubElement(out_root, "channel", {"id": target_id}); ET.SubElement(ch, "display-name").text = target_name
-    is_youtube_live = target_id.startswith("youtube.")
     is_ecatv = target_id in ECATV_CHANNELS or target_id in ECATV_FALLBACK
     group_norm = unicodedata.normalize("NFKC", target_group or "").upper(); is_24h_name = ("CATV" in group_norm) or ("ABEMA" in group_norm)
     sport = (sports_status or {}).get(target_id, {})
@@ -219,8 +218,6 @@ def add_fallback(out_root, target_id, target_name, target_group="", sports_statu
         title = next_text or target_name
         desc = f"{target_name} / {sport.get('section','公営競技')}。実レースEPG取得失敗時の案内です。"
         category = str(sport.get("section") or "公営競技")
-    elif is_youtube_live:
-        title = f"📡 {target_name}｜YouTube LIVE"; desc = f"🎥 LIVE CAMERA ON AIR 🎥\n📺 YouTubeからライブ映像を中継しています。\n📍 {target_name}"; category = "ライブカメラ"
     elif target_id in ECATV_FALLBACK:
         title, desc, category = ECATV_FALLBACK[target_id]
     elif is_ecatv:

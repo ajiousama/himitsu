@@ -6,7 +6,7 @@ FREEWIFI = Path("freewifi")
 PLAYLIST = Path("patapata/playlist.m3u")
 START = "# === PATAPATA_TV_START ==="
 END = "# === PATAPATA_TV_END ==="
-ANCHOR = "## YouTube"
+ANCHOR = "# === KICK_MANAGED_START ==="
 
 
 def managed_block() -> str:
@@ -21,7 +21,7 @@ def main() -> None:
     text = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n*", "", text, flags=re.S)
     pos = text.find(ANCHOR)
     if pos < 0:
-        raise SystemExit("YouTube anchor missing for Patapata TV insertion")
+        raise SystemExit("Expected insertion anchor missing for Patapata TV insertion")
     block = managed_block()
     # If Patapata has no active EXTINF entry, keep it completely out of
     # FreeWiFi.  This prevents the retired Render URL from being reinserted.

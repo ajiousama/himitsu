@@ -184,7 +184,7 @@ def main():
         total += 1
 
     OUT.write_text('\n'.join(out).rstrip()+'\n', encoding='utf-8')
-    print('M3U一本化 完了:', total, 'ch / YouTubeなし')
+    print('M3U一本化 完了:', total, 'ch')
 
 
 if __name__ == '__main__':

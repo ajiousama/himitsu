@@ -29,7 +29,7 @@
 - 58分ごとに話数を推定する方法は誤り。固定時間を1話の境界として扱わない。
 - 番組内の一部画像だけを正式な放送回タイトルと断定しない。
 - 旧証拠のconfidence判定区分を無視して4件が未確定に戻っていた不具合は修正した。
-- 多数のYouTube等の自動更新コミットが併走するため、GitHub contents APIがHTTP 409を返した。古いコミットへ強制上書きせず、最新ファイルを再取得して差分を再適用すること。Git Data APIでHEADの期待SHAを守る方式が成功。
+- 多数の自動更新コミットが併走するため、GitHub contents APIがHTTP 409を返した。古いコミットへ強制上書きせず、最新ファイルを再取得して差分を再適用すること。Git Data APIでHEADの期待SHAを守る方式が成功。
 
 ## 発見した資料・URL
 - 現行VOD5: https://raw.githubusercontent.com/ajiousama/himitsu/main/VOD5

@@ -6,14 +6,10 @@ import xml.etree.ElementTree as ET
 from sports_race_time import race_time, END_GRACE_MINUTES
 
 FREEWIFI = Path('freewifi')
-KANA_M3U = Path('youtube/output/kana.m3u')
 STATUS_JSON = Path('today_public_sports_status.json')
 LOCAL_EPG = Path('public_sports_epg_local.xml')
 START = '# === TODAY_PUBLIC_SPORTS_START ==='
 END = '# === TODAY_PUBLIC_SPORTS_END ==='
-KANA_TVG_ID = 'youtube.kana_tube'
-KANA_START = '# === KANA_TUBE_MANAGED_START ==='
-KANA_END = '# === KANA_TUBE_MANAGED_END ==='
 JST = timezone(timedelta(hours=9))
 NON_EVENT_WORDS = (
     '本日非開催', '非開催', '開催していません', '開催予定はありません',
@@ -81,39 +77,13 @@ def parse_managed_entries(text):
                 block.append(lines[j])
             j += 1
         mid = re.search(r'tvg-id="([^"]+)"', line)
-        if mid and mid.group(1) not in (KANA_TVG_ID, 'youtube.kana_tube_iptv'):
+        if mid:
             name_m = re.search(r'tvg-name="([^"]+)"', line)
             name = name_m.group(1) if name_m else line.rsplit(',', 1)[-1].strip()
             entries.append({'id': mid.group(1), 'name': name, 'block': block})
         i = j
     return entries, m
 
-
-
-def restore_kana_owned_entry(text):
-    # Rebuild Kana's wrapper from its canonical file and remove any orphan
-    # START/END markers left by older public-sports finalization.
-    text = re.sub(re.escape(KANA_START) + r'.*?' + re.escape(KANA_END) + r'\n?', '', text, flags=re.S)
-    text = '\n'.join(
-        line for line in text.splitlines()
-        if line.strip() not in (KANA_START, KANA_END)
-    ).rstrip() + '\n'
-
-    # Use the same two-slot source as the 5-minute YouTube worker.
-    from youtube.manager import kana_managed_body
-    payload = kana_managed_body()
-    if not payload:
-        return text
-
-    block = KANA_START + '\n' + payload + '\n' + KANA_END + '\n'
-    start = text.find(START)
-    end = text.find(END, start + len(START)) if start >= 0 else -1
-    heading = text.find('## 今日の開催場', start, end) if start >= 0 and end >= 0 else -1
-    if heading >= 0:
-        insert_at = text.find('\n', heading)
-        insert_at = len(text) if insert_at < 0 else insert_at + 1
-        return text[:insert_at] + block + text[insert_at:]
-    return text
 
 
 def sort_key(item):
@@ -186,7 +156,6 @@ def main():
     payload = '\n'.join(body).rstrip()
     managed = START + '\n## 今日の開催場\n' + payload + ('\n' if payload else '') + END
     text = text[:match.start()] + managed + text[match.end():]
-    text = restore_kana_owned_entry(text)
     FREEWIFI.write_text(text.rstrip() + '\n', encoding='utf-8')
 
     result = dict(old_status)
@@ -241,7 +210,7 @@ def expire_only(now=None):
     if not expired:
         print('Expiry-only: no confirmed expired venues')
         return 0
-    # Only remove the individual M3U entry and its URI; preserve Kana markers,
+    # Only remove the individual M3U entry and its URI; preserve
     # BOAT, JRA, all other sources and ordering byte-for-byte.
     lines = match.group(1).splitlines(keepends=True)
     out = []

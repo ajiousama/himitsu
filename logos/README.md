@@ -19,5 +19,4 @@ Pinned sports-logo policy:
 
 Ownership:
 - shared/common logos live here
-- YouTube-specific generated logos stay under `youtube/logos/` because they are tied to the YouTube subsystem
 - FreeWiFi references these assets; it must not regenerate pinned sports logos

@@ -1,11 +1,9 @@
 # FreeWiFi update systems
 
-FreeWiFi is the aggregate output. Update ownership is split into five systems:
+FreeWiFi is the aggregate output. Update ownership is split into the systems below:
 
 1. **ganble/** — public sports / today's venues
    - canonical master: `ganble/playlist.m3u`
-2. **youtube/** — YouTube live cameras and Kana/Mandarin
-   - canonical config/output under `youtube/`
 3. **radio/** — NHK / Radiko / community radio
    - canonical catalog: `radio/playlist.m3u`
    - FreeWiFi projection: `radio/freewifi.m3u`

@@ -20,8 +20,8 @@ class ExpiryOnlyTests(unittest.TestCase):
                 'chihou.finished': '10:55',
                 'auto.running': '23:55',
                 'boat.finished': '10:55',
-                'youtube.kana_tube': '10:55',
-                'youtube.kana_tube_iptv': '10:55',
+                'special.external': '10:55',
+                'special.external_backup': '10:55',
                 'jra.gch.hq': '10:55',
             }
             def row(cid):

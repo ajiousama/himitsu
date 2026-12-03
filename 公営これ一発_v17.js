@@ -68,14 +68,14 @@ try{
     // 強制モード: 0件でも必ず置換。古いseedを残さない。
     try{boatSeedChanged=await uploadFileTo(HIM_API_REPO,HIM_BRANCH,"boat_stream_seed.m3u",boat.seedText,ht,`Force replace iPhone BOAT seed v17 ${boat.date}`);boatSeedOk=true;}catch(e){console.warn("BOAT seed強制置換失敗",e);}
     try{await dispatchHimitsuWorkflow(ht,HIM_BOAT_WORKFLOW);boatState=true;}catch(e){console.warn("BOAT状態更新起動失敗",e);}
-    try{await dispatchHimitsuWorkflow(ht,HIM_ALL_WORKFLOW);manual=true;}catch(e){console.warn("YouTube/公営EPG手動更新起動失敗",e);}
+    try{await dispatchHimitsuWorkflow(ht,HIM_ALL_WORKFLOW);manual=true;}catch(e){console.warn("公営EPG手動更新起動失敗",e);}
     try{await dispatchHimitsuWorkflow(ht,HIM_RADIO_WORKFLOW);radio=true;}catch(e){console.warn("ラジオ/ラジオEPG強制取得起動失敗",e);}
   }catch(e){console.warn("Free Wi-Fi Token取得失敗",e);}
 
   let msg=`🚨 BOATRACE 強制更新\n🚤 24場すべて当日APIへ再問い合わせ\n🟢 今回取得：${boat.fresh}場\n⚫ 今回取得できず：${boat.missing.length}場\n🧹 前回URL流用：0場\n📡 direct Streaks seed：${boat.directSeedCount}場\n💾 BOAT seed：${boatSeedOk?(boatSeedChanged?"強制置換済み":"内容同一（確認済み）"):"置換失敗"}\n🔄 BOAT状態更新：${boatState?"起動済み":"起動失敗"}\n\n`;
   if(boat.freshNames.length)msg+=`🟢 今回取得\n${boat.freshNames.join(" / ")}\n\n`;
   if(boat.missing.length)msg+=`⚫ 今回URLなし\n${boat.missing.join(" / ")}\n\n`;
-  msg+=`📋 公営M3U：${changed?"更新":"変更なし"}\n📅 公営側EPG：${epg?"起動済み":"起動失敗"}\n🔑 Free Wi-Fi Token：${freeToken?"読込OK":"未設定/失敗"}\n🎬 FreeWiFi/YouTube更新：${manual?"起動済み":"起動失敗"}\n📻 ラジオ更新：${radio?"起動済み":"起動失敗"}\n\n※通常時は自動更新に任せてください。映らない時だけこの「一発」を押すと、BOATの古いURLを捨てて強制的に取り直します。`;
+  msg+=`📋 公営M3U：${changed?"更新":"変更なし"}\n📅 公営側EPG：${epg?"起動済み":"起動失敗"}\n🔑 Free Wi-Fi Token：${freeToken?"読込OK":"未設定/失敗"}\n🎬 FreeWiFi更新：${manual?"起動済み":"起動失敗"}\n📻 ラジオ更新：${radio?"起動済み":"起動失敗"}\n\n※通常時は自動更新に任せてください。映らない時だけこの「一発」を押すと、BOATの古いURLを捨てて強制的に取り直します。`;
   await show("✅ 公営・FreeWiFi 一発 v17 強制更新完了",msg);
 }catch(e){console.error(e);await show("❌ 公営・FreeWiFi 一発 v17 エラー",String(e));}
 Script.complete();

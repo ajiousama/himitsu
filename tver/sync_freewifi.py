@@ -10,7 +10,7 @@ CONTRAST_DB = Path("logos/contrast_sources.json")
 RAW_BASE = "https://raw.githubusercontent.com/ajiousama/himitsu/main"
 PLAYLIST = Path("tver/playlist.m3u")
 START = "### TVerﾘｱﾙﾀｲﾑ"
-END_CANDIDATES = ("# === PATAPATA_TV_START ===", "## YouTube")
+END_CANDIDATES = ("# === PATAPATA_TV_START ===", "# === KICK_MANAGED_START ===")
 
 def reuse_known_contrast_logos(text: str) -> tuple[str, int]:
     if not CONTRAST_DB.exists():

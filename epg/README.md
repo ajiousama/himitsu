@@ -8,7 +8,6 @@ Subsystems feed the shared EPG:
 - ganble / public sports
 - radio
 - rakuten
-- youtube fallback/live-camera labels
 - vod5 / KICK
 - ehime_catv
 - tv / TVer

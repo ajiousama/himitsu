@@ -4,7 +4,6 @@ import re
 FREEWIFI = Path('freewifi')
 LEGACY_IDS = {'jra.official', 'jra.gch.free'}
 LEGACY_BLOCKS = (
-    ('# === JRA_OFFICIAL_YOUTUBE_START ===', '# === JRA_OFFICIAL_YOUTUBE_END ==='),
     ('# === JRA_GCH_FREE_A_START ===', '# === JRA_GCH_FREE_A_END ==='),
     ('# === JRA_GCH_FREE_B_START ===', '# === JRA_GCH_FREE_B_END ==='),
     ('# === JRA_GCH_FREE_START ===', '# === JRA_GCH_FREE_END ==='),

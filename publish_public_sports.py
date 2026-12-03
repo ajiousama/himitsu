@@ -1,6 +1,6 @@
 """Canonical final public-sports projection. Run on latest main before committing.
 Acquisition workers retain their own cadence; no worker publishes an independently
-formatted race grid. Never change TV/YouTube/VOD or BOAT playback availability.
+formatted race grid. Never change TV/VOD or BOAT playback availability.
 """
 from collections import defaultdict
 from copy import deepcopy

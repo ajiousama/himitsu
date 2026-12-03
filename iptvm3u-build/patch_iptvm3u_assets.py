@@ -117,8 +117,7 @@ function grabIptvM3uDefault( oPlaylist ) {
 \tvar aSources = [
 \t\t'https://raw.githubusercontent.com/ajiousama/himitsu/main/freewifi',
 \t\t'https://raw.githubusercontent.com/ajiousama/himitsu/main/ganble/public_sports.m3u',
-\t\t'https://raw.githubusercontent.com/ajiousama/himitsu/main/radio.m3u',
-\t\t'https://raw.githubusercontent.com/ajiousama/himitsu/main/general_youtube.m3u'
+\t\t'https://raw.githubusercontent.com/ajiousama/himitsu/main/radio.m3u'
 \t];
 \tvar aParts = [], iPos = 0;
 \tpostMessage('downloading');

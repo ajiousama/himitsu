@@ -48,10 +48,6 @@ function isPrivateIp(ip) {
 
 const ALLOWED_HOST_SUFFIXES = [
   'streaks.jp',
-  'googlevideo.com',
-  'youtube.com',
-  'youtu.be',
-  'ytimg.com',
   'charandom.blog',
   'jp-primehome.com',
   'boatrace.jp',
@@ -127,9 +123,6 @@ function upstreamHeaders(target, req) {
       h.set('Referer', 'https://tver.jp/');
       h.set('Origin', 'https://tver.jp');
     }
-  } else if (host.endsWith('googlevideo.com') || host.endsWith('youtube.com') || host === 'youtu.be') {
-    h.set('Referer', 'https://www.youtube.com/');
-    h.set('Origin', 'https://www.youtube.com');
   } else if (host.endsWith('charandom.blog')) {
     h.set('Referer', 'https://haru.charandom.blog/');
   }

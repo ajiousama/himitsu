@@ -19,7 +19,7 @@ RAW_BASE = "https://raw.githubusercontent.com/ajiousama/himitsu/main"
 UA = {"User-Agent": "Mozilla/5.0 (FreeWiFi logo contrast normalizer)"}
 
 # External logo providers that are known to include transparent/dark artwork or
-# very small raster logos.  Existing ajiousama, Rakuten and YouTube/public-sports
+# very small raster logos.  Existing ajiousama, Rakuten and public-sports
 # logos are intentionally left alone.
 TARGET_HOSTS = {
     "radiko.jp",

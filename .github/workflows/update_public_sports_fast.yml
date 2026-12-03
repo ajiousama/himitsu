@@ -14,7 +14,6 @@ on:
       - "normalize_race_epg_switch.py"
       - "publish_public_sports.py"
       - "test_normalize_race_epg_switch.py"
-      - "youtube/test_manager.py"
       - "public_sports_epg_local_fast.py"
       - "freewifi_today_public_sports.py"
       - "freewifi_today_jra.py"
@@ -138,8 +137,6 @@ jobs:
           PY
 
             python scripts/check_tv_source_partition.py
-            # Do not publish public-sports changes that silently erase Kana IPTV.
-            python -m unittest -v youtube.test_manager.YouTubeV2StructureTests.test_kana_freewifi_keeps_separate_youtube_and_iptv_slots
 
             git add public_sports_epg_local.xml verified_daily_status.json freewifi today_public_sports_status.json today_jra_status.json today_event_counts.json ganble/epg.xml guides.xml
             if git diff --cached --quiet; then

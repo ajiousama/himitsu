@@ -7,17 +7,12 @@ import urllib.request
 from sports_race_time import race_time
 
 FREEWIFI = Path('freewifi')
-KANA_M3U = Path('youtube/output/kana.m3u')
 STATUS_JSON = Path('today_public_sports_status.json')
 PUBLIC_M3U = Path('ganble/playlist.m3u')
 PUBLIC_EPG = Path('public_sports_epg_local.xml')
 START = '# === TODAY_PUBLIC_SPORTS_START ==='
 END = '# === TODAY_PUBLIC_SPORTS_END ==='
 GROUP = '今日の開催場'
-KANA_START = '# === KANA_TUBE_MANAGED_START ==='
-KANA_END = '# === KANA_TUBE_MANAGED_END ==='
-GENERAL_YOUTUBE_START = '# === GENERAL_YOUTUBE_MANAGED_START ==='
-KANA_TVG_ID = 'youtube.kana_tube'
 RAW_BASE = 'https://raw.githubusercontent.com/ajiousama/himitsu/main'
 LOGO_PROXY = 'https://images.weserv.nl/?url=raw.githubusercontent.com/ajiousama/himitsu/main'
 CONTRAST_DB_PATH = Path('logos/contrast_sources.json')
@@ -401,48 +396,7 @@ def strip_ids(text, ids):
 def replace_block(text, payload):
     pat = re.compile(re.escape(START)+r'.*?'+re.escape(END)+r'\n?', re.S)
     if pat.search(text): return pat.sub(lambda _m: payload+'\n', text, count=1)
-    anchor = '# === GENERAL_YOUTUBE_MANAGED_START ==='
-    return text.replace(anchor, payload+'\n\n'+anchor, 1) if anchor in text else text.rstrip()+'\n\n'+payload+'\n'
-
-
-def restore_kana_owned_entry(text):
-    """Reapply Kana's dedicated managed entry after a public-sports rebuild."""
-    # Shared owner: keep both Kana slots, never rebuild YouTube-only.
-    from youtube.manager import kana_managed_body
-    payload = kana_managed_body()
-
-    text = re.sub(
-        re.escape(KANA_START) + r'.*?' + re.escape(KANA_END) + r'\n?',
-        '', text, flags=re.S,
-    )
-    lines = text.splitlines(); out = []; i = 0
-    while i < len(lines):
-        line = lines[i]
-        if line.startswith('#EXTINF:') and (
-            f'tvg-id="{KANA_TVG_ID}"' in line or 'tvg-id="youtube.kana_tube_iptv"' in line
-        ):
-            i += 1
-            while i < len(lines) and not lines[i].startswith(('#EXTINF:', '## ', '# ===')):
-                i += 1
-            continue
-        out.append(line); i += 1
-    text = '\n'.join(out).rstrip() + '\n'
-
-    if not payload:
-        return text
-    block = KANA_START + '\n' + payload + '\n' + KANA_END + '\n'
-
-    # Kana is part of today's venues. Keep it at the top of the managed block.
-    start = text.find(START)
-    end = text.find(END, start + len(START)) if start >= 0 else -1
-    heading = (text.find('## 今日の開催場', start, end) if end >= 0 else text.find('## 今日の開催場', start)) if start >= 0 else -1
-    if heading >= 0:
-        insert_at = text.find('\n', heading)
-        insert_at = len(text) if insert_at < 0 else insert_at + 1
-        return text[:insert_at] + block + text[insert_at:]
-    if GENERAL_YOUTUBE_START in text:
-        return text.replace(GENERAL_YOUTUBE_START, block + '\n' + GENERAL_YOUTUBE_START, 1)
-    return text.rstrip() + '\n\n' + block
+    return text.rstrip()+'\n\n'+payload+'\n'
 
 
 def main():
@@ -496,7 +450,6 @@ def main():
     # backup routes).  Never erase those entries during the 10-minute sports refresh.
     base = strip_ids(base, owned_ids)
     updated = replace_block(base, managed).rstrip()+'\n'
-    updated = restore_kana_owned_entry(updated)
     FREEWIFI.write_text(updated.rstrip()+'\n', encoding='utf-8')
     STATUS_JSON.write_text(json.dumps({'generated_at':datetime.now(JST).isoformat(),'channels':{r['id']:status[r['id']] for r in rows}}, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print('Today public sports local:', len(rows))

@@ -22,7 +22,6 @@ SYNTHETIC_MARKERS = (
     "空白時間を補完する案内表示",
     "実レースEPG取得失敗時の案内",
     "現在KICK配信 受信中",
-    "YouTubeよりライブカメラ中継中",
 )
 SYNTHETIC_CATEGORIES = {"その他", "24H", "ライブカメラ", "KICK配信", "放送案内"}
 
@@ -73,8 +72,6 @@ def is_synthetic(programme: ET.Element) -> bool:
 
 def is_public_sport(cid: str, group: str) -> bool:
     # "今日の開催場" is a presentation group, not a sport classifier.
-    # Kana Tube can intentionally appear there, so strict race-EPG auditing
-    # must be based on the stable public-sports tvg-id prefixes only.
     return cid.startswith(PUBLIC_SPORT_PREFIXES)
 
 
