@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 from __future__ import annotations
+import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from normalize_race_epg_switch import normalize_boat_labels
 
 SPORTS_EPG = "https://raw.githubusercontent.com/ajiousama/himitsu/main/ganble/epg.xml"
 LOCAL_EPG = Path("guides.xml")
@@ -28,6 +32,9 @@ def key_programme(el):
 
 def main():
     roots = [ET.fromstring(load_xml_bytes(LOCAL_EPG)), ET.fromstring(load_xml_bytes(SPORTS_EPG))]
+    # The mirrors refresh independently: translate legacy BOAT titles before deduplication.
+    for root in roots:
+        normalize_boat_labels(root)
     out_root = ET.Element("tv", {"generator-info-name": "IPTVM3U merged EPG"})
 
     seen_channels = set()
