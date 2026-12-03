@@ -54,7 +54,9 @@ def overlay_state(epg_only=False):
     # the very same canonical publication gate as every other race worker.
     if not epg_only:
         from publish_public_sports import publish
-        publish()
+        # Other sports are published by their own worker. A stale non-BOAT
+        # playlist must not block a validated current-day BOAT publication.
+        publish(prefixes=("boat.",))
 
 
 def validate(state=None, cards=None):
