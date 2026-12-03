@@ -145,14 +145,14 @@ def prepare(root, day):
     validate_root(root,"canonical public sports")
     return root
 
-def project(local, guides):
+def project(local, guides, prefixes=VENUES):
     """Replace only race venue channels. Preserve all other guide entries."""
     # Keep previous days in guides; replace today/future using canonical source.
     today = datetime.now(JST).date()
-    authoritative = {cid_of(p) for p in local.findall("channel") if cid_of(p).startswith(VENUES)}
+    authoritative = {cid_of(p) for p in local.findall("channel") if cid_of(p).startswith(prefixes)}
     existing = {cid_of(p) for p in guides.findall("channel")}
     for p in list(guides.findall("programme")):
-        if cid_of(p).startswith(VENUES) and (d := group_day(p)) is not None and d >= today:
+        if cid_of(p).startswith(prefixes) and (d := group_day(p)) is not None and d >= today:
             guides.remove(p)
     for p in local.findall("channel"):
         cid = cid_of(p)
@@ -163,13 +163,13 @@ def project(local, guides):
         if cid_of(p) in authoritative and (d := group_day(p)) is not None and d >= today:
             guides.append(deepcopy(p))
 
-def validate_visible(local, guides, playlist, day):
+def validate_visible(local, guides, playlist, day, prefixes=VENUES):
     ids = []
     for line in playlist.splitlines():
         if not line.startswith("#EXTINF:") or 'group-title="今日の開催場"' not in line:
             continue
         m = re.search(r'tvg-id="([^"]+)"',line)
-        if m and m.group(1).startswith(VENUES):
+        if m and m.group(1).startswith(prefixes):
             ids.append(m.group(1))
     if len(ids) != len(set(ids)):
         raise RuntimeError("duplicate sports playlist IDs")
@@ -184,15 +184,15 @@ def validate_visible(local, guides, playlist, day):
         raise RuntimeError("playlist/EPG mismatch: "+", ".join(errors))
     print("Canonical public sports consistency OK", day, "visible venues",len(ids))
 
-def publish():
+def publish(prefixes=VENUES):
     local = prepare(ET.parse(LOCAL).getroot(),datetime.now(JST).date())
     guides = ET.parse(GUIDES).getroot()
-    project(local,guides)
+    project(local,guides,prefixes)
     # JRA regional HQ/LQ projection is made by jra_epg_merge before this gate;
     # its race boundaries are normalized here without touching normal GCH TV.
     normalize_root(guides)
     validate_root(guides,"canonical guides")
-    validate_visible(local,guides,Path("freewifi").read_text(encoding="utf-8-sig"),datetime.now(JST).date())
+    validate_visible(local,guides,Path("freewifi").read_text(encoding="utf-8-sig"),datetime.now(JST).date(),prefixes)
     write(local,LOCAL)
     write(guides,GUIDES)
 
