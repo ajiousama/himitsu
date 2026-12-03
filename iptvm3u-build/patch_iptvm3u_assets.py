@@ -148,6 +148,7 @@ function grabIptvM3uDefault( oPlaylist ) {
 \tnext();
 }
 '''
+    grab = grab.replace(r'\t', '\t').replace(chr(92) * 2, chr(92))
     s = one(s, '\n\nfunction grabPlaylist( oPlaylist, bProxyFallback, oOriginHttp ) {', grab + '\n\nfunction grabPlaylist( oPlaylist, bProxyFallback, oOriginHttp ) {', 'worker preset grab')
     old = '''\t\t\t\tif( aData.localPlaylist ) {\n\t\t\t\t\tprocessPlaylistData(aData.localPlaylist);\n\t\t\t\t} else {\n\t\t\t\t\tgrabPlaylist(oPlaylist, false);'''
     new = '''\t\t\t\tif( aData.localPlaylist ) {\n\t\t\t\t\tprocessPlaylistData(aData.localPlaylist);\n\t\t\t\t} else if( oPlaylist.url === 'iptvm3u://default' ) {\n\t\t\t\t\tgrabIptvM3uDefault(oPlaylist);\n\t\t\t\t} else {\n\t\t\t\t\tgrabPlaylist(oPlaylist, false);'''
