@@ -79,7 +79,7 @@ def merge_fresh(old, fresh, day):
             fresh.append(deepcopy(p))
         if cid not in fresh_channels and cid in old_channels:
             fresh.insert(0, deepcopy(old_channels[cid]))
-            fresh_channels[cid] = old_channels[cid]
+            fresh_channels.add(cid)
         print("Retained current-day card", cid, len(race_keys(rows)))
     return fresh
 
