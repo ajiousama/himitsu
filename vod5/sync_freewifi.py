@@ -39,7 +39,12 @@ def replace(text: str, start: str, end: str, payload: str) -> str:
     return text
 
 def main():
-    text = FREEWIFI.read_text(encoding="utf-8-sig", errors="replace")
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from kick_replay_freewifi import require_unchanged_kick_live
+
+    original = FREEWIFI.read_text(encoding="utf-8-sig", errors="replace")
+    text = original
     # LIVE is independently managed in FreeWiFi. vod5/freewifi_live.m3u
     # is a partial view without managed markers and MUST NOT erase the
     # existing GCCX2 / Nogizaka LIVE slots.
@@ -47,7 +52,9 @@ def main():
     # GCCX recordings and specials now belong to VOD5 alone.
     # Remove legacy FreeWiFi specials to prevent accidental reappearance.
     text = replace(text, SP_START, SP_END, "")
-    FREEWIFI.write_text(text.rstrip() + "\n", encoding="utf-8")
+    text = text.rstrip() + "\n"
+    require_unchanged_kick_live(original, text)
+    FREEWIFI.write_text(text, encoding="utf-8")
     print("vod5 replays: retain existing LIVE unchanged, project unsplit Nogizaka only")
 
 if __name__ == "__main__":

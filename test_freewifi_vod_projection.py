@@ -6,6 +6,8 @@ from unittest.mock import patch
 
 from kick_replay_freewifi import (
     freewifi_nogizaka_vod_block,
+    kick_live_block,
+    require_unchanged_kick_live,
     VOD5_START,
     VOD5_END,
 )
@@ -92,6 +94,18 @@ class FreeWifiVodProjectionTests(TestCase):
                 sync_freewifi.main()
                 self.assertEqual(freewifi.read_text(encoding="utf-8"), actual)
 
+    def test_live_guard_accepts_empty_or_single_channel_but_rejects_changes(self):
+        start = "# === KICK_MANAGED_START ==="
+        end = "# === KICK_MANAGED_END ==="
+        empty = f"{start}\n## KICK\n{end}\n"
+        row = '#EXTINF:-1 tvg-id="kick.gccx2",LIVE\nhttps://example.invalid/live\n'
+        live = empty.replace(end, row + end)
+        for block in (empty, live):
+            require_unchanged_kick_live("#EXTM3U\n" + block, block + "# unrelated\n")
+        for after in (empty, live.replace("/live", "/changed"), live.replace(end, ""), live + live):
+            with self.subTest(after=after), self.assertRaises(RuntimeError):
+                require_unchanged_kick_live(live, after)
+
     def test_current_freewifi_and_vod5_are_separated(self):
         free = Path("freewifi").read_text(encoding="utf-8-sig")
         vod = Path("vod5/playlist.m3u").read_text(encoding="utf-8-sig")
@@ -101,8 +115,12 @@ class FreeWifiVodProjectionTests(TestCase):
                 cid = line.split('tvg-id="', 1)[1].split('"', 1)[0]
                 ids.append(cid)
         self.assertTrue(all(x.startswith("kick.nogizaka.replay.") for x in ids))
-        self.assertEqual(free.count('tvg-id="kick.gccx2"'), 1)
-        self.assertEqual(free.count('tvg-id="kick.nogizaka"'), 1)
+        block = kick_live_block(free)
+        self.assertTrue(block, "FreeWiFi LIVE markers are required")
+        for cid in ("kick.gccx2", "kick.nogizaka"):
+            marker = f'tvg-id="{cid}"'
+            self.assertLessEqual(free.count(marker), 1)
+            self.assertEqual(free.count(marker), block.count(marker))
         self.assertEqual(free.count("group-title=\"KICK系VOD\""), len(ids))
         self.assertEqual(free.count("group-title=\"KICK系VOD\""), vod.count('tvg-id="kick.nogizaka.replay.'))
         self.assertEqual(

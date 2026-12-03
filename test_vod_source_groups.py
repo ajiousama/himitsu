@@ -18,8 +18,8 @@ class VodGroupTests(unittest.TestCase):
     def test_freewifi_live_and_unsplit_nogizaka_only(self):
         rows = ids("freewifi")
         self.assertFalse(any(cid.startswith("newblog.vod.") for cid, g in rows))
-        self.assertTrue(any(cid == "kick.gccx2" for cid, g in rows))
-        self.assertTrue(any(cid == "kick.nogizaka" for cid, g in rows))
+        for live_id in ("kick.gccx2", "kick.nogizaka"):
+            self.assertLessEqual(sum(cid == live_id for cid, _ in rows), 1)
         # Segmented GCCX navigation is available in VOD5, not FreeWiFi.
         replays = [(cid, g) for cid, g in rows if g == "KICK系VOD"]
         self.assertTrue(all(cid.startswith("kick.nogizaka.replay.") for cid, _ in replays))

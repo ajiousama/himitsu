@@ -274,6 +274,27 @@ def freewifi_nogizaka_vod_block(vod5: str) -> str:
         return ""
     return VOD5_START + "\n" + "\n".join(selected) + "\n" + VOD5_END + "\n"
 
+KICK_LIVE_START = "# === KICK_MANAGED_START ==="
+KICK_LIVE_END = "# === KICK_MANAGED_END ==="
+
+
+def kick_live_block(text: str) -> str:
+    """Return the independently managed LIVE block, even when no channel is live."""
+    lines = text.splitlines(keepends=True)
+    starts = [i for i, line in enumerate(lines) if line.rstrip("\r\n") == KICK_LIVE_START]
+    ends = [i for i, line in enumerate(lines) if line.rstrip("\r\n") == KICK_LIVE_END]
+    if not starts and not ends:
+        return ""
+    if len(starts) != 1 or len(ends) != 1 or starts[0] >= ends[0]:
+        raise RuntimeError("Invalid FreeWiFi KICK LIVE block")
+    return "".join(lines[starts[0]:ends[0] + 1]).rstrip("\r\n")
+
+
+def require_unchanged_kick_live(before: str, after: str) -> None:
+    if kick_live_block(before) != kick_live_block(after):
+        raise RuntimeError("Replay refresh tried to change the KICK LIVE block")
+
+
 def main() -> int:
     if not FREEWIFI.exists():
         raise RuntimeError("FreeWiFi input missing")
@@ -289,9 +310,6 @@ def main() -> int:
 
     vod5 = build_vod5()
     vod5, reused_logos = reuse_known_contrast_logos(vod5)
-    VOD5.parent.mkdir(parents=True, exist_ok=True)
-    VOD5.write_text(vod5, encoding="utf-8")
-    VOD5_COMPAT.write_text(vod5, encoding="utf-8")
 
     # Keep only unsplit Nogizaka recordings in FreeWiFi. GCCX chapters and
     # every other recording remain available exclusively in VOD5; live KICK
@@ -316,6 +334,11 @@ def main() -> int:
         block.append(LONG_END)
         # Never append GCCX specials to FreeWiFi: they belong to VOD5.
         # Keep freewifi_specials.m3u as a standalone optional view.
+
+    require_unchanged_kick_live(original_text, cleaned)
+    VOD5.parent.mkdir(parents=True, exist_ok=True)
+    VOD5.write_text(vod5, encoding="utf-8")
+    VOD5_COMPAT.write_text(vod5, encoding="utf-8")
 
     if cleaned != original_text:
         FREEWIFI.write_text(cleaned, encoding="utf-8")
