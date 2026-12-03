@@ -41,10 +41,19 @@ def today_source() -> tuple[str, dict[str, ET.Element], dict[str, list[ET.Elemen
     status = json.loads(STATUS.read_text(encoding="utf-8-sig"))
     if verified.get("date") != iso or not str(status.get("generated_at", "")).startswith(iso):
         raise ValueError("verified/status dates are stale; refusing any overlay")
-    active = sorted(cid for cid in (status.get("channels") or {}) if cid.startswith("keirin."))
+    from epg.keirin_epg_direct import KEIRIN_IDS
+    visible = {cid for cid in (status.get("channels") or {}) if cid.startswith("keirin.")}
     declared = (verified.get("public_sports") or {}).get("競輪") or []
-    if len(active) != len(declared):
-        raise ValueError(f"active keirin count mismatch: status={len(active)} verified={len(declared)}")
+    unknown = set(declared) - KEIRIN_IDS.keys()
+    if unknown:
+        raise ValueError(f"unmapped verified keirin venues: {sorted(unknown)}")
+    expected = {KEIRIN_IDS[name] for name in declared}
+    removed = {cid for cid in (status.get("end_check_removed") or []) if cid.startswith("keirin.")}
+    if visible - expected or expected - visible - removed:
+        raise ValueError(f"keirin venue mismatch: unexpected={sorted(visible-expected)} missing={sorted(expected-visible-removed)}")
+    # The guide contains the whole verified day, including venues legitimately
+    # removed from the live playlist after their final race.
+    active = sorted(expected)
     root = ET.parse(SOURCE).getroot()
     channels = {c.get("id"): c for c in root.findall("channel")}
     programmes = root.findall("programme")
