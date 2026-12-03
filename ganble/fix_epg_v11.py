@@ -40,10 +40,10 @@ def standardized_name(cid,current):
     return current
 
 def extract_race_parts(title):
-    t=str(title or '').strip();m=re.search(r'(?P<venue>[^\s【】]+)\s+(?P<race>\d{1,2})R\s+(?P<time>\d{1,2}:\d{2})発走\s*(?P<rest>.*)$',t)
+    t=str(title or '').strip();m=re.search(r'(?P<venue>[^\s【】]+)\s+(?P<race>\d{1,2})R\s+(?P<time>\d{1,2}:\d{2})(?:発走|締切)\s*(?P<rest>.*)$',t)
     if m:race_no=m.group('race');race_time=m.group('time');rest=m.group('rest').strip()
     else:
-        sy=''.join(re.escape(x) for x in CIRCLED_R);m=re.search(rf'(?P<race>[{sy}])ℛ\s+(?P<time>\d{{1,2}}:\d{{2}})発走\s*(?P<rest>.*)$',t)
+        sy=''.join(re.escape(x) for x in CIRCLED_R);m=re.search(rf'(?P<race>[{sy}])ℛ\s+(?P<time>\d{{1,2}}:\d{{2}})(?:発走|締切)\s*(?P<rest>.*)$',t)
         if not m:return None
         race_no=CIRCLED_R.get(m.group('race'));race_time=m.group('time');rest=m.group('rest').strip()
     rest=rest.replace(LIVE_PREFIX,'').strip();br=re.findall(r'【([^】]+)】',rest);plain=re.sub(r'\s*【[^】]+】\s*',' ',rest);plain=re.sub(r'\s+',' ',plain).strip();detail=br[-1].strip() if br else plain
@@ -62,7 +62,7 @@ def decorate_detail(d,cid):
     if re.search(r'優勝|決勝|ファイナル',d):return f'🏆【{d}】🏆'
     if '準決' in d:return f'🔥【{d}】🔥'
     return f'{icon}【{d} {icon}】' if icon else f'【{d}】'
-def build_live_title(n,t,d,cid):return '  '.join([race_no_deco(n),f'{t}発走',decorate_detail(d,cid),LIVE_PREFIX])
+def build_live_title(n,t,d,cid):return '  '.join([race_no_deco(n),t+('締切' if cid.startswith('boat.') else '発走'),decorate_detail(d,cid),LIVE_PREFIX])
 def resolve_post_time(p,t):
     s=parse_xmltv(p.get('start'))
     if not s:return None

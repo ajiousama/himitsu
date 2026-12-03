@@ -66,7 +66,11 @@ def build_epg_keys():
         title=p.findtext('title') or ''; desc=p.findtext('desc') or ''
         if '本日は開催していません' in title or 'データ取得準備中' in title:
             by.setdefault(cid,{'times':[],'desc':''}); continue
-        m=RACE_TIME_RE.search(title) or re.search(r'発走予定[:：]?\s*([0-2]?\d:[0-5]\d)',desc)
+        if cid.startswith('boat.'):
+            m = re.search(r'([0-2]?\d:[0-5]\d)\s*(?:締切|発走)', title) or re.search(
+                r'(?:締切|発走)予定[:：]?\s*([0-2]?\d:[0-5]\d)', desc)
+        else:
+            m=RACE_TIME_RE.search(title) or re.search(r'発走予定[:：]?\s*([0-2]?\d:[0-5]\d)',desc)
         if not m:continue
         hh,mm=map(int,m.group(1).split(':')); mins=hh*60+mm
         info=by.setdefault(cid,{'times':[],'desc':''}); info['times'].append(mins); info['desc']+=' '+desc+' '+title

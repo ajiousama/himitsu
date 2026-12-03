@@ -78,12 +78,13 @@ def parse_catv_channels() -> dict[str, str]:
 def repair_public_sports_first_race(root: ET.Element) -> int:
     fixed = 0
     first_race = re.compile(r"【(?:１|1)(?:Ｒ|R)】.*?([0-2]?\d:[0-5]\d)発走")
+    first_boat = re.compile(r"【(?:１|1)(?:Ｒ|R)】.*?([0-2]?\d:[0-5]\d)(?:締切|発走)")
     for p in root.findall("programme"):
         cid = p.get("channel") or ""
         if not cid.startswith(SPORT_PREFIXES):
             continue
         title = p.findtext("title") or ""
-        m = first_race.search(title)
+        m = (first_boat if cid.startswith("boat.") else first_race).search(title)
         if not m:
             continue
         start = parse_xmltv_time(p.get("start"))

@@ -25,7 +25,7 @@ def main():
         desc_el = prog.find("desc")
         desc = (desc_el.text or "") if desc_el is not None else ""
 
-        m = re.search(r"1R\s*([0-2]?\d:[0-5]\d)\s*発走予定", desc)
+        m = re.search(r"1R\s*([0-2]?\d:[0-5]\d)\s*(?:締切|発走)予定", desc)
         if not m:
             continue
 
@@ -36,7 +36,7 @@ def main():
         if not venue:
             venue = channel
 
-        new_title = f"🚤 {venue}　本日開催　第1️⃣R {hhmm}発走予定❗️"
+        new_title = f"🚤 {venue}　本日開催　第1️⃣R {hhmm}締切予定❗️"
         if new_title != title:
             title_el.text = new_title
             changed += 1

@@ -175,7 +175,7 @@ for tvg, code in active:
     if day_start < pre:
         add(root, tvg, day_start, pre,
             f'⏳ 待機 {code} {name} {emo}{typ}',
-            f'🚤 BOATRACE{name}\n1R {dts[0][1]} 発走予定')
+            f'🚤 BOATRACE{name}\n1R {dts[0][1]} 締切予定')
 
     for i, (n, hm, dt) in enumerate(dts):
         bs = max(pre, dt - datetime.timedelta(minutes=10))
@@ -183,8 +183,8 @@ for tvg, code in active:
         if be <= bs:
             be = dt + datetime.timedelta(minutes=15)
         add(root, tvg, bs, min(be, day_end),
-            f'🚤 {code} {name} {n}R {hm}発走 {emo}{typ}',
-            f'🚤 BOATRACE{name}\n{emo} 開催区分: {typ}\n⏰ 発走予定: {hm}')
+            f'🚤 {code} {name} {n}R {hm}締切 {emo}{typ}',
+            f'🚤 BOATRACE{name}\n{emo} 開催区分: {typ}\n⏰ 締切予定: {hm}')
 
     finish = dts[-1][2] + datetime.timedelta(minutes=30)
     if finish < day_end:

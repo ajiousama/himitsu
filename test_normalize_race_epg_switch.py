@@ -27,12 +27,16 @@ class RaceEPGTest(unittest.TestCase):
         normalize_root(root)
         validate_root(root, "fixture")
         for cid, day, a, b in races:
+            expected = "締切" if cid.startswith("boat.") else "発走"
+            self.assertTrue(title(a).endswith(expected))
+            self.assertTrue(title(b).endswith(expected))
             self.assertEqual(a.get("start"), day+"101000 +0900")
             self.assertEqual(a.get("stop"), day+"104300 +0900")
             self.assertEqual(b.get("start"), a.get("stop"))
             guides = [p for p in root.findall("programme") if p.get("channel")==cid
                       and p.get("start")==day+"000000 +0900" and "開催" in title(p)]
             self.assertEqual(len(guides), 1)
+            self.assertIn("10:40" + expected, title(guides[0]))
             self.assertEqual(guides[0].get("stop"), a.get("start"))
         self.assertEqual(tv.get("start"), "20261126103700 +0900")
         self.assertEqual(normalize_root(root)[0], 0)

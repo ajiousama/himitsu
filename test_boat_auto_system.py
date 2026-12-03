@@ -229,8 +229,8 @@ class BoatAutoSystemTests(unittest.TestCase):
             titles = [p.findtext("title") for p in programmes]
             self.assertEqual(count, 14)
             self.assertEqual(len(programmes), 14)
-            self.assertIn("本日平和島開催　1R10:05発走　デイ", titles)
-            self.assertIn("【１Ｒ】 10:05発走  🚤【BOATRACE平和島 🚤】", titles)
+            self.assertIn("本日平和島開催　1R10:05締切　デイ", titles)
+            self.assertIn("【１Ｒ】 10:05締切  🚤【BOATRACE平和島 🚤】", titles)
             self.assertEqual(titles[-1], "本日の開催は終了しました")
             self.assertEqual(programmes[0].get("start"), "20260908000000 +0900")
             self.assertEqual(programmes[0].get("stop"), "20260908093500 +0900")

@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 EPG = Path("epg.xml")
 JST = datetime.timezone(datetime.timedelta(hours=9))
-RACE_TIME_RE = re.compile(r"([0-2]?\d:[0-5]\d)\s*発走")
+RACE_TIME_RE = re.compile(r"([0-2]?\d:[0-5]\d)\s*(?:締切|発走)")
 
 
 def parse_dt(value):

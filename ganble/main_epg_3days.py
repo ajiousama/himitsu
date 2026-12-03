@@ -1391,7 +1391,7 @@ def build_boat_race_epg(
                     extra_title="開催予定（公式詳細未公表）",
                     extra_desc=[
                         "BOAT RACE公式の3日目詳細はまだ未公表です。",
-                        "開催・非開催および実際の発走時刻は未確定です。",
+                        "開催・非開催および実際の締切時刻は未確定です。",
                     ],
                 )
             elif schedule_status == "pending":
@@ -1429,7 +1429,7 @@ def build_boat_race_epg(
                 extra_title=event_title or "開催予定",
                 extra_desc=[
                     "BOAT RACE公式の開催一覧で開催を確認済み。",
-                    "1R～12Rの発走予定時刻は未公表または未取得です。",
+                    "1R～12Rの締切予定時刻は未公表または未取得です。",
                 ],
             )
             continue
@@ -1452,7 +1452,7 @@ def build_boat_race_epg(
                 extra_title=event_title or "開催予定",
                 extra_desc=[
                     "BOAT RACE公式で開催を確認済み。",
-                    "発走予定時刻を利用できないため仮時間で表示しています。",
+                    "締切予定時刻を利用できないため仮時間で表示しています。",
                 ],
             )
             continue
@@ -1473,7 +1473,7 @@ def build_boat_race_epg(
                     x for x in [
                         f"🚤 ボートレース {v_name}",
                         f"📢 {event_title}" if event_title else "",
-                        f"1R {race_dts[0][0].get('time','')} 発走予定",
+                        f"1R {race_dts[0][0].get('time','')} 締切予定",
                         f"📅 {today_display}",
                     ] if x
                 ),
@@ -1503,7 +1503,7 @@ def build_boat_race_epg(
                 "🚤",
                 v_name,
                 f"{race_no}R",
-                f"{race_time}発走",
+                f"{race_time}締切",
                 f"{emoji}{day_type}",
             ]
             if event_title:
@@ -1513,7 +1513,7 @@ def build_boat_race_epg(
             desc_lines = [
                 f"🚤 ボートレース {v_name}",
                 f"{emoji} 開催区分: {day_type}",
-                f"⏰ 発走予定: {race_time}",
+                f"⏰ 締切予定: {race_time}",
                 f"📅 {today_display}",
             ]
             if event_title:

@@ -107,6 +107,8 @@ def validate(state=None, cards=None):
                 continue
             if sum(bool(re.search(r'【[０-９0-9]+Ｒ】', title)) for title in titles) != len(races):
                 raise RuntimeError(f'{path}: missing/duplicate races: {cid}')
+            if any("発走" in title for title in titles):
+                raise RuntimeError(f'{path}: boat deadline mislabeled as race start: {cid}')
             if any(a.get('stop') > b.get('start') for a, b in zip(programmes, programmes[1:])):
                 raise RuntimeError(f'{path}: overlapping EPG: {cid}')
     print(f'BOAT output validated: venues={len(cards)} visible={len(ids)}')

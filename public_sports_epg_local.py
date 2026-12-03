@@ -220,8 +220,9 @@ def add_race_grid(root, cid, name, day, races, icon, mode_label, category, switc
             stop = dt + timedelta(minutes=5)
         rn = str(race.get('race', i + 1)).translate(FULLWIDTH)
         rname = (race.get('name') or '競走').strip()
-        title = f'【{rn}Ｒ】 {race["time"]}発走  {icon}【{rname} {icon}】'
-        desc = f'{category} {name}\n開催区分: {mode_label}\n発走予定: {race["time"]}\n{rname}'
+        timing = '締切' if cid.startswith('boat.') else '発走'
+        title = f'【{rn}Ｒ】 {race["time"]}{timing}  {icon}【{rname} {icon}】'
+        desc = f'{category} {name}\n開催区分: {mode_label}\n{timing}予定: {race["time"]}\n{rname}'
         add_programme(root, cid, start, min(stop, end_limit), title, desc)
     finish = dts[-1][1] + timedelta(minutes=switch_after)
     if finish < end_limit:
@@ -418,7 +419,7 @@ def build_boat(root, target_days, verified):
                 add_race_grid(root, cid, f'BOATRACE{venue}', day, races, '🚤', label, 'ボートレース', switch_after=3)
             else:
                 mode, label = 'day', 'デイ'
-                add_programme(root, cid, datetime.combine(day, time(10, 0), tzinfo=JST), datetime.combine(day, time(18, 0), tzinfo=JST), f'BOATRACE{venue} 開催予定／発走時刻確認待ち', 'BOAT RACE公式の開催一覧で開催確認済み。')
+                add_programme(root, cid, datetime.combine(day, time(10, 0), tzinfo=JST), datetime.combine(day, time(18, 0), tzinfo=JST), f'BOATRACE{venue} 開催予定／締切時刻確認待ち', 'BOAT RACE公式の開催一覧で開催確認済み。')
             if day == target_days[0]:
                 verified['public_sports']['ボートレース'].append(venue)
                 verified['public_sports_modes']['ボートレース'][venue] = mode

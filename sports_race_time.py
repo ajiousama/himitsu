@@ -10,17 +10,19 @@ NORMALIZE = str.maketrans('０１２３４５６７８９：Ｒ', '0123456789:R'
 
 def race_time(programme):
     raw_title = (programme.findtext('title') or '').strip()
-    # EPG guidance/waiting rows can mention "1R HH:MM発走" but are not the
+    # Boat grids use the official closing clock, not the actual race start.
+    suffix = r'(?:締切|発走)' if programme.get('channel', '').startswith('boat.') else '発走'
+    # EPG guidance/waiting rows can mention the first race clock but are not the
     # race programme itself. Keep them out of race-boundary normalization.
     if (
-        ('本日' in raw_title and '開催' in raw_title and re.search(r'1\s*[ＲR].*発走', raw_title))
+        ('本日' in raw_title and '開催' in raw_title and re.search(rf'1\s*[ＲR].*{suffix}', raw_title))
         or '開催待ち' in raw_title
         or raw_title.startswith('⏳ 待機')
     ):
         return None
     title = raw_title.translate(NORMALIZE)
     number = re.search(r'(\d{1,2})\s*R', title, re.I)
-    clock = re.search(r'(\d{1,2}):([0-5]\d)\s*発走', title)
+    clock = re.search(rf'(\d{{1,2}}):([0-5]\d)\s*{suffix}', title)
     if not number or not clock:
         return None
     hour, minute = map(int, clock.groups())

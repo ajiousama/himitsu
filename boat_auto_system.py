@@ -821,19 +821,19 @@ def overlay_epg_file(path: Path, cards: dict[str, list[dict]], day: date, cancel
                 cid,
                 start_of_day,
                 prestart_end,
-                f"本日{name}開催　1R{races[0]['start'].strftime('%H:%M')}発走　{MODE_LABEL[mode]}",
-                f"BOATRACE{name}\n本日開催\n開催区分: {MODE_LABEL[mode]}\n1R発走予定: {races[0]['start'].strftime('%H:%M')}",
+                f"本日{name}開催　1R{races[0]['start'].strftime('%H:%M')}締切　{MODE_LABEL[mode]}",
+                f"BOATRACE{name}\n本日開催\n開催区分: {MODE_LABEL[mode]}\n1R締切予定: {races[0]['start'].strftime('%H:%M')}",
             )
             count += 1
         for index, race in enumerate(races):
             start = prestart_end if index == 0 else races[index - 1]["start"] + timedelta(minutes=RACE_SWITCH_MINUTES)
             stop = race["start"] + timedelta(minutes=RACE_SWITCH_MINUTES)
             number = str(race["race"]).translate(FULLWIDTH)
-            title = f"【{number}Ｒ】 {race['start'].strftime('%H:%M')}発走  🚤【BOATRACE{name} 🚤】"
+            title = f"【{number}Ｒ】 {race['start'].strftime('%H:%M')}締切  🚤【BOATRACE{name} 🚤】"
             description = (
                 f"ボートレース BOATRACE{name}\n"
                 f"開催区分: {MODE_LABEL[mode]}\n"
-                f"発走予定: {race['start'].strftime('%H:%M')}\n"
+                f"締切予定: {race['start'].strftime('%H:%M')}\n"
                 f"{race['name']}"
             )
             add_programme(root, cid, start, stop, title, description)
@@ -866,7 +866,7 @@ def overlay_epg_file(path: Path, cards: dict[str, list[dict]], day: date, cancel
             if guidance_at < end_of_day and next_day:
                 if next_day == day + timedelta(days=1):
                     title = "翌日開催予定（仮時間）"
-                    desc = f"BOATRACE{name}は翌日{next_day.month}月{next_day.day}日開催予定です。実発走時刻は取得後に自動更新します。"
+                    desc = f"BOATRACE{name}は翌日{next_day.month}月{next_day.day}日開催予定です。実締切時刻は取得後に自動更新します。"
                 else:
                     title = f"次回開催：{next_day.month}月{next_day.day}日"
                     desc = f"BOATRACE{name}の次回開催予定日は{next_day.month}月{next_day.day}日です。"
@@ -960,7 +960,7 @@ def write_schedule_pending(now: datetime) -> int:
         "generated_at": now.isoformat(),
         "last_update_ok": True,
         "schedule_pending": True,
-        "retention_policy": "当日の開催確定場は配信取得前から表示。最終R発走3分後から終了案内45分、発走48分後に非表示。前日URLは使用しない。",
+        "retention_policy": "当日の開催確定場は配信取得前から表示。最終R締切3分後から終了案内45分、締切48分後に非表示。前日URLは使用しない。",
         "epg_finished_title": "本日の開催は終了しました",
         "card_count": 0,
         "held_count": 0,
@@ -1089,7 +1089,7 @@ def main() -> int:
         "cancelled_venues": [VENUES[jcd][0] for jcd in sorted(cancelled_jcd)],
         "stream_source": "cloud + official Playback API; audio/video decoded before acceptance",
         "stream_acquisition_policy": "1R150分前から監視。公式BR配信開始前は待機扱い、開始後は毎分取得。再生確認済みURLは保持し5分ごとに異常のみ確認。失敗場だけ自動復旧。",
-        "retention_policy": "当日の開催確定場は配信取得前から表示。最終R発走3分後から終了案内45分、発走48分後に非表示。前日URLは使用しない。",
+        "retention_policy": "当日の開催確定場は配信取得前から表示。最終R締切3分後から終了案内45分、締切48分後に非表示。前日URLは使用しない。",
         "epg_finished_title": "本日の開催は終了しました",
         "acquire_lead_minutes": ACQUIRE_LEAD_MINUTES,
         "alert_lead_minutes": ALERT_LEAD_MINUTES,

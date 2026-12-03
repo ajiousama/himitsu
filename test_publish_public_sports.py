@@ -88,13 +88,14 @@ class MeetingIconTest(unittest.TestCase):
             ("jra.east.hq", "", "☀️"),
             ("jra.gch.hq", "", ""),
         ):
+            timing = "締切" if cid.startswith("boat.") else "発走"
             guide = ET.SubElement(root, "programme", channel=cid,
                                   start="20261126000000 +0900", stop="20261126101000 +0900")
-            ET.SubElement(guide, "title").text = ("本日テスト開催　1R10:40発走" +
+            ET.SubElement(guide, "title").text = (f"本日テスト開催　1R10:40{timing}" +
                                                   ("　" + mode if mode else ""))
             race = ET.SubElement(root, "programme", channel=cid,
                                  start="20261126101000 +0900", stop="20261126104300 +0900")
-            ET.SubElement(race, "title").text = "【１Ｒ】 10:40発走"
+            ET.SubElement(race, "title").text = f"【１Ｒ】 10:40{timing}"
             finish = ET.SubElement(root, "programme", channel=cid,
                                    start="20261126104300 +0900", stop="20261127000000 +0900")
             ET.SubElement(finish, "title").text = "本日の開催は終了しました"

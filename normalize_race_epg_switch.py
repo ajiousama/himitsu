@@ -3,9 +3,9 @@ from __future__ import annotations
 """Normalize race-by-race XMLTV blocks to the common FreeWiFi race rule.
 
 Rule for every real race programme:
-- a verified 1R starts 30 minutes before its advertised start, not before midnight;
+- a verified 1R starts 30 minutes before its advertised time, not before midnight;
 - a date-specific "本日開催 / 1R / 開催区分" guide covers midnight to 1R;
-- race N remains selected until its advertised start time + 3 minutes;
+- race N remains selected until its advertised time time + 3 minutes;
 - race N+1 starts exactly at race N start time + 3 minutes;
 - after the final race, an existing finished notice starts at final start + 3 minutes.
 
@@ -101,7 +101,8 @@ def strip_mode_emoji(text: str) -> str:
 
 def is_prestart_guidance(programme: ET.Element) -> bool:
     text = strip_mode_emoji(title(programme))
-    return text.startswith("本日") and "開催" in text and "1R" in text and "発走" in text
+    clock_labels = ("締切", "発走") if programme.get("channel", "").startswith("boat.") else ("発走",)
+    return text.startswith("本日") and "開催" in text and "1R" in text and any(label in text for label in clock_labels)
 
 
 def prestart_guidance(root: ET.Element, channel: str, meeting_day) -> ET.Element | None:
@@ -134,11 +135,12 @@ def normalize_prestart_guidance(
         detail = first_programme.findtext("desc") or ""
         mode = next((m for m in ("オーバーミッドナイト", "ミッドナイト", "モーニング",
                                 "ナイター", "薄暮", "デイ") if m in detail), "")
+        timing = "締切" if channel.startswith("boat.") else "発走"
         guide = ET.SubElement(root, "programme", {"channel": channel})
         ET.SubElement(guide, "title", {"lang": "ja"}).text = (
-            f"本日{name}開催　1R{clock}発走" + (f"　{mode}" if mode else "")
+            f"本日{name}開催　1R{clock}{timing}" + (f"　{mode}" if mode else "")
         )
-        ET.SubElement(guide, "desc", {"lang": "ja"}).text = f"{name}は本日開催です。1R発走予定: {clock}"
+        ET.SubElement(guide, "desc", {"lang": "ja"}).text = f"{name}は本日開催です。1R{timing}予定: {clock}"
         changed += 1
 
     if guide is not None:
@@ -187,8 +189,22 @@ def trim_overlapping_leadin(root: ET.Element, channel: str, first_start: datetim
     return changed
 
 
-def normalize_root(root: ET.Element) -> tuple[int, int]:
+def normalize_boat_labels(root: ET.Element) -> int:
+    """Relabel legacy boat-only entries without changing dates or times."""
     changed = 0
+    for programme in root.findall("programme"):
+        if not programme.get("channel", "").startswith("boat."):
+            continue
+        for tag in ("title", "desc"):
+            for element in programme.findall(tag):
+                if element.text and "発走" in element.text:
+                    element.text = element.text.replace("実発走時刻", "締切予定時刻").replace("発走", "締切")
+                    changed += 1
+    return changed
+
+
+def normalize_root(root: ET.Element) -> tuple[int, int]:
+    changed = normalize_boat_labels(root)
     races_seen = 0
     for (channel, _meeting_day), rows in race_groups(root).items():
         if not rows:
