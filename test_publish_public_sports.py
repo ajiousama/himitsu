@@ -31,6 +31,24 @@ class PublicationTest(unittest.TestCase):
         self.assertEqual(len(race_keys(g["keirin.test"])),2)
         self.assertNotIn("keirin.yesterday",g)
         self.assertFalse(race_keys(g["keirin.cancel"]))
+    def test_boat_scope_preserves_other_sports_and_rejects_missing_boat(self):
+        local=ET.Element("tv"); guide=ET.Element("tv")
+        channel(local,"boat.test")
+        row(local,"boat.test","20261126","0800","1043","【１Ｒ】10:40発走")
+        other=row(guide,"keirin.stale","20261126","0900","1700","別競技")
+        class Clock(datetime):
+            @classmethod
+            def now(cls,tz=None):
+                return cls(2026,11,26,5,tzinfo=JST)
+        with patch("publish_public_sports.datetime",Clock):
+            project(local,guide,("boat.",))
+        self.assertIn(other,list(guide))
+        playlist='\n'.join(f'#EXTINF:-1 tvg-id="{cid}" group-title="今日の開催場",test' for cid in ("boat.test","keirin.stale"))
+        validate_visible(local,guide,playlist,DAY,("boat.",))
+        with self.assertRaisesRegex(RuntimeError,"keirin.stale"):
+            validate_visible(local,guide,playlist,DAY)
+        with self.assertRaisesRegex(RuntimeError,"boat.missing"):
+            validate_visible(local,guide,playlist.replace("boat.test","boat.missing"),DAY,("boat.",))
     def test_projection_waiting_and_tv_preservation(self):
         local=ET.Element("tv"); guide=ET.Element("tv")
         for cid in ("keirin.test","chihou.test","auto.pending"):
