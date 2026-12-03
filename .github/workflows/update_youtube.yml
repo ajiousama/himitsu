@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/update_youtube.yml'
       - 'youtube/manager.py'
+      - 'youtube/kana_public_metadata.py'
+      - 'youtube/test_kana_public_metadata.py'
       - 'youtube/test_manager.py'
   schedule:
     # Recovery trigger if the long-running worker stops; JST daytime.
@@ -61,7 +63,6 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
           yt-dlp --version
-          echo "Kana HLS resolver verification: normal and vertical live candidates"
 
       - name: Restore YouTube cookies
         if: steps.hours.outputs.active == 'true'
@@ -89,7 +90,7 @@ jobs:
 
       - name: Run structure tests
         if: steps.hours.outputs.active == 'true'
-        run: python -m unittest -v youtube.test_manager
+        run: python -m unittest -v youtube.test_manager youtube.test_kana_public_metadata
 
       - name: Run continuous YouTube refresh worker
         if: steps.hours.outputs.active == 'true'
@@ -115,7 +116,7 @@ jobs:
               echo "::error::general refresh failed"
               return 1
             fi
-            if ! python -m unittest -v youtube.test_manager; then
+            if ! python -m unittest -v youtube.test_manager youtube.test_kana_public_metadata; then
               echo "::error::YouTube structure test failed after general resolve"
               return 1
             fi
@@ -142,7 +143,7 @@ jobs:
                 sleep "$attempt"
                 continue
               fi
-              if ! python -m unittest -v youtube.test_manager; then
+              if ! python -m unittest -v youtube.test_manager youtube.test_kana_public_metadata; then
                 echo "::warning::YouTube structure test failed on publish overlay"
                 sleep "$attempt"
                 continue
@@ -185,8 +186,14 @@ jobs:
               git fetch origin main
               git reset --hard origin/main
 
-              if [ "$scope" = "special" ]; then
-                if ! timeout 4m python youtube/manager.py --scope special; then
+              if [ "$scope" = "kana" ]; then
+                if ! timeout 45s python youtube/manager.py --scope kana; then
+                  echo "::warning::Kana metadata refresh failed on attempt $attempt"
+                  sleep "$attempt"
+                  continue
+                fi
+              elif [ "$scope" = "special" ]; then
+                if ! timeout 4m python youtube/manager.py --scope mandarin; then
                   echo "::warning::special refresh failed on attempt $attempt"
                   sleep "$attempt"
                   continue
@@ -200,7 +207,7 @@ jobs:
                 fi
               fi
 
-              if ! python -m unittest -v youtube.test_manager; then
+              if ! python -m unittest -v youtube.test_manager youtube.test_kana_public_metadata; then
                 echo "::warning::YouTube structure test failed after scope=$scope"
                 sleep "$attempt"
                 continue
@@ -209,10 +216,10 @@ jobs:
               git config user.name 'github-actions[bot]'
               git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-              if [ "$scope" = "special" ]; then
-                git add youtube/output/kana.m3u youtube/output/kana_iptv.m3u youtube/output/mandarin.m3u \
-                        youtube/state/kana.json youtube/state/mandarin.json \
-                        freewifi public_sports_epg_local.xml
+              if [ "$scope" = "kana" ]; then
+                git add youtube/output/kana.m3u youtube/state/kana.json freewifi public_sports_epg_local.xml
+              elif [ "$scope" = "special" ]; then
+                git add youtube/output/mandarin.m3u youtube/state/mandarin.json public_sports_epg_local.xml
               else
                 git add youtube/config.json youtube/logos/general youtube/output/general.m3u freewifi
               fi
@@ -251,6 +258,7 @@ jobs:
 
             # Resolve the DAY/MID Kana channel FIRST. Previous ordering ran
             # slow general-camera scanning before this, leaving Kana stale.
+            publish_scope kana || true
             publish_scope special || true
 
             # Urgent/local cameras refresh after Kana so switching cannot be delayed.

@@ -682,6 +682,65 @@ def kana_reservations(upcoming, previous_reservations=None, now=None, active_id=
     return result[:4]
 
 
+def update_kana_public_metadata(config):
+    """Refresh only the YouTube watch slot; leave the IPTV path untouched."""
+    if __package__:
+        from .kana_public_metadata import detect, select, vertical
+    else:
+        from kana_public_metadata import detect, select, vertical
+    item = config["special"]["kana"]
+    old = read_json(KANA_STATE, {})
+    now = datetime.now(JST)
+    known = [old.get("video_id"),
+             *[r.get("video_id") for r in old.get("reservations", [])]]
+    rows = detect(item["channel_id"], known)
+    selected = select(rows, now.date(), JST, old.get("video_id"))
+    if not selected:
+        print("KANA public metadata unavailable; retaining last verified state")
+        return False
+    state = selected["live_status"]
+    vid = selected["id"]
+    watch = "https://www.youtube.com/watch?v=" + vid
+    start = selected["timestamp"]
+    end = selected["end_timestamp"]
+    if state == "is_live":
+        label = "LIVE"
+    elif state == "post_live":
+        label = "配信終了"
+    else:
+        label = "配信予定 " + datetime.fromtimestamp(start, JST).strftime("%m/%d %H:%M")
+    upcoming = [r for r in rows if r["live_status"] == "is_upcoming" and not vertical(r)]
+    write_json(KANA_STATE, {
+        "reservations": kana_reservations(upcoming, old.get("reservations"),
+                                          active_id=vid if state != "is_upcoming" else None),
+        "state": state, "channel": item.get("handle"), "channel_id": item["channel_id"],
+        "video_id": vid, "watch_url": watch, "title": selected["title"],
+        "start_timestamp": start, "end_timestamp": end,
+        "start_jst": datetime.fromtimestamp(start, JST).isoformat() if start else None,
+        "check_error": False, "hls_status": "NOT_CHECKED",
+        "checked_at": now.isoformat(timespec="seconds"),
+    })
+    write_playlist(KANA_OUT, [entry(item, watch, item["name"] + f"【{label}】")])
+    print(f"KANA public metadata: {state} {vid}")
+    return True
+
+
+def sync_kana_watch_slot(config):
+    """Replace the single existing watch entry, preserving every other byte."""
+    item = config["special"]["kana"]
+    src = parse_m3u(KANA_OUT).get(item["id"])
+    if not src:
+        return
+    text = FREEWIFI.read_bytes().decode("utf-8")
+    pattern = re.compile(r'^#EXTINF:[^\r\n]*tvg-id="' + re.escape(item["id"])
+                         + r'"[^\r\n]*(\r?\n)https?://[^\r\n]+', re.M)
+    new, changed = pattern.subn(lambda m: src["ext"] + m[1] + src["url"], text)
+    if changed != 1:
+        raise RuntimeError("expected one existing Kana YouTube slot")
+    if new != text:
+        FREEWIFI.write_bytes(new.encode("utf-8"))
+
+
 def update_kana(config):
     item = config["special"]["kana"]
     previous = read_json(KANA_STATE, {})
@@ -1066,7 +1125,7 @@ def update_kana_epg(config):
     title = (state.get("title") or "").strip()
     status = (state.get("state") or "").lower()
     stamp = state.get("start_timestamp")
-    if status not in ("is_live", "is_upcoming") or not title or not stamp:
+    if status not in ("is_live", "is_upcoming", "post_live") or not title or not stamp:
         return
     try:
         start = datetime.fromtimestamp(int(stamp), JST)
@@ -1090,14 +1149,18 @@ def update_kana_epg(config):
         if p.get("channel") == cid:
             root.remove(p)
     stop = start + timedelta(hours=8)
+    actual_end = state.get("end_timestamp") if status == "post_live" else None
+    if actual_end:
+        stop = datetime.fromtimestamp(int(actual_end), JST)
     fmt = lambda d: d.strftime("%Y%m%d%H%M%S %z")
     p = ET.SubElement(root, "programme", {
         "channel": cid, "start": fmt(start), "stop": fmt(stop)
     })
     ET.SubElement(p, "title", {"lang": "ja"}).text = title
     ET.SubElement(p, "desc", {"lang": "ja"}).text = (
-        "華奈tube公式 / " + ("ライブ配信中" if status == "is_live" else "配信予定")
-        + " / 終了時刻未発表（EPG表示枠は暫定）"
+        "華奈tube公式 / " + {"is_live": "ライブ配信中", "is_upcoming": "配信予定",
+                              "post_live": "配信終了"}[status]
+        + ("" if actual_end else " / 終了時刻未発表（EPG表示枠は暫定）")
     )
     ET.indent(tree, space="  ")
     tree.write(EPG_PATH, encoding="utf-8", xml_declaration=True)
@@ -1211,7 +1274,7 @@ def validate(config):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--scope", choices=("general", "special", "all"), default="all")
+    parser.add_argument("--scope", choices=("general", "special", "kana", "mandarin", "all"), default="all")
     parser.add_argument("--ids", default="", help="Comma-separated general channel ids to refresh first")
     parser.add_argument("--sync-only", action="store_true")
     parser.add_argument("--epg-only", action="store_true")
@@ -1227,11 +1290,22 @@ def main():
         validate(config)
         return
 
+    if args.scope == "kana":
+        if update_kana_public_metadata(config):
+            sync_kana_watch_slot(config)
+            update_kana_epg(config)
+            validate(config)
+        return
+    if args.scope == "mandarin":
+        update_mandarin(config)
+        update_mandarin_epg(config)
+        return
+
     if args.scope in ("general", "all"):
         only_ids = [x.strip() for x in args.ids.split(",") if x.strip()]
         update_general(config, only_ids=only_ids)
     if args.scope in ("special", "all"):
-        update_kana(config)
+        update_kana_public_metadata(config)
         update_kana_epg(config)
         update_mandarin(config)
         update_mandarin_epg(config)

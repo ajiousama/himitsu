@@ -102,7 +102,8 @@ class YouTubeV2StructureTests(unittest.TestCase):
         self.assertNotIn('gh_put("youtube/output/kana.m3u"', diagnostic)
         self.assertNotIn('gh_put("youtube/output/kana_iptv.m3u"', diagnostic)
         manager_workflow = Path(".github/workflows/update_youtube.yml").read_text(encoding="utf-8")
-        self.assertIn("python youtube/manager.py --scope special", manager_workflow)
+        self.assertIn("python youtube/manager.py --scope kana", manager_workflow)
+        self.assertNotRegex(manager_workflow, r"git add [^\n]*kana_iptv\.m3u")
 
     def test_kana_validation_accepts_stale_state_and_stable_relay(self):
         from tempfile import TemporaryDirectory
