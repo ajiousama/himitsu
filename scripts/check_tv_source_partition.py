@@ -4,7 +4,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED_SHINORI = 66
+REQUIRED_SHINORI = {"freewifi": 65, "tv": 66}
+RETIRED_FREEWIFI_SHINORI_IDS = {"グリーンチャンネル_jp"}
 REQUIRED_FREEWIFI_YOITV = 0
 REQUIRED_YOVI_YOITV = 75
 
@@ -73,8 +74,11 @@ def check():
         raise SystemExit("yovi: Shinori backup moved back")
     for label,rows in (("freewifi",free),("tv",tv)):
         ids = [cid for cid,_,url in rows if "ri.shinori.my.id/" in url]
-        if len(ids) != REQUIRED_SHINORI or len(ids) != len(set(ids)):
-            raise SystemExit(f"{label}: Shinori 66 unique sources required")
+        if len(ids) != REQUIRED_SHINORI[label] or len(ids) != len(set(ids)):
+            raise SystemExit(f"{label}: Shinori {REQUIRED_SHINORI[label]} unique sources required")
+        tv_ids = {cid for cid, _, url in tv if "ri.shinori.my.id/" in url}
+        if label == "freewifi" and set(ids) != tv_ids - RETIRED_FREEWIFI_SHINORI_IDS:
+            raise SystemExit("freewifi: Shinori IDs differ from the approved TV partition")
         yoitv_rows = [(cid, tag, url) for cid,tag,url in rows
                       if "/tv/yoitv.php" in url.casefold() or "yoitv" in tag.casefold()]
         if len(yoitv_rows) != REQUIRED_FREEWIFI_YOITV:
@@ -85,9 +89,13 @@ def check():
         urls = [url for _,_,url in rows if ":5002/" in url]
         if len(set(urls)) < minimum:
             raise SystemExit(f"{label}: protected 5002 URLs missing")
-    for name in ("グリーンチャンネル MAIN HQ","グリーンチャンネル MAIN LQ","グリーンチャンネル (5002直)"):
-        if not any(tag.rsplit(",",1)[-1]==name for _,tag,_ in free):
-            raise SystemExit(f"freewifi: required GCH source missing: {name}")
+    names = [tag.rsplit(",", 1)[-1].strip() for _, tag, _ in free]
+    for name in ("グリーンチャンネル MAIN HQ", "グリーンチャンネル (5002直)", "グリーンチャンネル（coffee）"):
+        if names.count(name) != 1:
+            raise SystemExit(f"freewifi: required GCH source missing or duplicated: {name}")
+    for name in ("グリーンチャンネル MAIN LQ", "グリーンチャンネル（sinori）"):
+        if name in names:
+            raise SystemExit(f"freewifi: retired GCH source returned: {name}")
     print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; 5002 and sinori preserved; yovi unchanged")
 
 
