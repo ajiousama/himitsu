@@ -10,12 +10,14 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 SOURCE = ROOT / "public_sports_epg_local.xml"
 STATUS = ROOT / "today_public_sports_status.json"
 VERIFIED = ROOT / "verified_daily_status.json"
