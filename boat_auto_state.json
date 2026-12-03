@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-03",
-  "generated_at": "2026-12-03T21:20:37.157458+09:00",
+  "generated_at": "2026-12-03T21:26:02.660112+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261203.json",
   "schedule_checked_at": "2026-12-03T21:19:15.435281+09:00",
@@ -19,14 +19,13 @@
   "alert_lead_minutes": 30,
   "card_count": 12,
   "held_count": 12,
-  "visible_count": 3,
+  "visible_count": 2,
   "stream_ready_count": 1,
   "waiting_count": 0,
-  "finished_guidance_count": 2,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
   "active_count": 1,
   "ended_kept": [
-    "住之江",
     "大村"
   ],
   "seed_required": false,
@@ -73,33 +72,17 @@
     "kind": "healthy"
   },
   "streams": {
-    "boat.suminoe": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e6b630e3368b4e22b83a0ae1af9560fe/a90a7ca24a6345c68c22dd1ce8213233/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjQ1MDQwMCwic3RhcnQiOjE3OTYyNzU1MDAsImlvcyI6MTgsImNwIjoiMjE4NDcxMTAwXzIxODUxMjc5OSIsInBwdyI6IjQwayJ9.zYU4959rJw6lNv70XfZFJ004m2MIDeXZ_i_0FsfS_Do",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-03T14:26:22.069688+09:00",
-      "checked_at": "2026-12-03T20:39:34.196914+09:00",
-      "first_verified_at": "2026-12-03T14:26:22.069688+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9228876,
-        "last_segment": "/e6b630e3368b4e22b83a0ae1af9560fe/a90a7ca24a6345c68c22dd1ce8213233/manifest_4_9232621.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
     "boat.shimonoseki": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/a30027ae2bbb44779c2d4506433b6d89/72da0b6c3a0446d3b4db43ab785b9a28/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjQ2MTIwMCwic3RhcnQiOjE3OTYyODUxMDAsImlvcyI6MTgsImNwIjoiMjE4NDgwNzAwXzIxODUxMjc5OSIsInBwdyI6IjQwayJ9.SOszRxY397xJR7cPHs9Ye_n_ZHa2ZUPv8037L3-cjsM",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-03T17:05:48.012016+09:00",
-      "checked_at": "2026-12-03T21:20:18.501116+09:00",
+      "checked_at": "2026-12-03T21:26:57.365083+09:00",
       "first_verified_at": "2026-12-03T17:05:48.012016+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9241521,
-        "last_segment": "/a30027ae2bbb44779c2d4506433b6d89/72da0b6c3a0446d3b4db43ab785b9a28/manifest_4_9244073.ts",
+        "last_segment": "/a30027ae2bbb44779c2d4506433b6d89/72da0b6c3a0446d3b4db43ab785b9a28/manifest_4_9244139.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -487,7 +470,7 @@
       "jcd": "12",
       "name": "住之江",
       "held": true,
-      "visible": true,
+      "visible": false,
       "ended": true,
       "active": false,
       "cancelled": false,
@@ -497,7 +480,7 @@
       "last_race": "20:38",
       "alert_from": "2026-12-03T14:58:00+09:00",
       "next_race": null,
-      "stream_window": "ended_guidance",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-03T21:26:00+09:00",
       "seed_required": false,
@@ -767,14 +750,14 @@
       "last_race": "22:45",
       "alert_from": "2026-12-03T17:11:00+09:00",
       "next_race": {
-        "race": 9,
-        "start": "21:25"
+        "race": 10,
+        "start": "21:51"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-03T23:33:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
