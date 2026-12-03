@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T07:46:53.281632+09:00",
+  "generated_at": "2026-12-04T07:49:20.581178+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261204.json",
   "schedule_checked_at": "2026-12-04T07:46:53.281632+09:00",
@@ -56,10 +56,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 3,
+    "requested": 4,
     "fetched": 0,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "08",
+        "name": "常滑",
+        "start": "2026-12-04T09:45:00+09:00"
+      },
       {
         "jcd": "17",
         "name": "宮島",
@@ -364,7 +369,8 @@
           "name": "予選ドリーム戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-04T09:45:00+09:00",
+      "source": "公式BR配信開始待ち 09:45"
     },
     "boat.biwako": {
       "jcd": "11",
