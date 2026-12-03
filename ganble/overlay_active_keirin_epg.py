@@ -8,6 +8,7 @@ This script deliberately leaves other sports and future dates untouched.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -19,35 +20,52 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEST = Path(__file__).resolve().parent / "epg.xml"
 SOURCES = (ROOT / "guides.xml", ROOT / "public_sports_epg_local.xml")
-STATUS = ROOT / "today_public_sports_status.json"
 VERIFIED = ROOT / "verified_daily_status.json"
+try:
+    from .main_epg_3days import KEIRIN_MAP
+except ImportError:  # Direct CLI invocation from the workflow.
+    from main_epg_3days import KEIRIN_MAP
+
 JST = timezone(timedelta(hours=9))
-RACE_RE = re.compile(r"^【[０-９0-9]{1,2}[ＲR]】")
-FIRST_RACE_RE = re.compile(r"^【[１1][ＲR]】")
+RACE_RE = re.compile(r"^(?:[🌅☀🌆🌙⭐]\ufe0f?\s*)?【([０-９0-9]{1,2})[ＲR]】")
 
 
-def read_status(today: str) -> list[str]:
-    verified = json.loads(VERIFIED.read_text(encoding="utf-8-sig"))
-    if verified.get("date", "").replace("-", "") != today:
+def read_status(today: str, path: Path) -> list[str]:
+    """Read full-day venue identities; do not use the expiring IPTV list."""
+    verified = json.loads(path.read_text(encoding="utf-8-sig"))
+    if (verified.get("date") or "").replace("-", "") != today:
         raise RuntimeError("Verified sports status is not for today")
-    expected = len((verified.get("public_sports") or {}).get("競輪") or [])
-    data = json.loads(STATUS.read_text(encoding="utf-8-sig"))
-    if not (data.get("generated_at") or "").startswith(
-        f"{today[:4]}-{today[4:6]}-{today[6:]}"
-    ):
-        raise RuntimeError("Today sports status is stale")
-    active = sorted(
-        cid for cid in (data.get("channels") or {})
-        if cid.startswith("keirin.")
-    )
-    if expected != len(active):
-        raise RuntimeError(f"KEIRIN status mismatch: verified={expected}, mapped={len(active)}")
-    return active
+    if "categories" in verified:
+        category = (verified.get("categories") or {}).get("keirin") or {}
+        if category.get("verified") is not True or category.get("unknown"):
+            raise RuntimeError("Today's KEIRIN venue schedule could not be fully verified")
+        active = category.get("active")
+        if not isinstance(active, list):
+            raise RuntimeError("Verified KEIRIN venue list is missing")
+        unknown = set(active) - set(KEIRIN_MAP.values())
+    else:
+        names = (verified.get("public_sports") or {}).get("競輪")
+        if not isinstance(names, list):
+            raise RuntimeError("Verified KEIRIN venue list is missing")
+        unknown = set(names) - set(KEIRIN_MAP)
+        active = [KEIRIN_MAP[name] for name in names if name in KEIRIN_MAP]
+    if unknown:
+        raise RuntimeError(f"Unknown verified KEIRIN venues: {sorted(unknown)}")
+    return sorted(set(active))
+
+
+def race_numbers(rows):
+    numbers = []
+    for row in rows:
+        match = RACE_RE.match((row.findtext("title") or "").strip())
+        if match:
+            numbers.append(int(match[1]))
+    return numbers
 
 
 def source_rows(source: Path, today: str, active: list[str]):
     if not source.is_file() or not source.stat().st_size:
-        return None
+        return {}
     root = ET.parse(source).getroot()
     channel_nodes = {c.get("id"): c for c in root.findall("channel")}
     programmes = root.findall("programme")
@@ -58,41 +76,46 @@ def source_rows(source: Path, today: str, active: list[str]):
             if p.get("channel") == cid
             and (p.get("start") or "").startswith(today)
         ]
-        races = [
-            p for p in rows if RACE_RE.match((p.findtext("title") or "").strip())
-        ]
+        nums = sorted(race_numbers(rows))
         if (
-            cid not in channel_nodes or
-            len(races) < 2 or
-            not any(FIRST_RACE_RE.match((p.findtext("title") or "").strip()) for p in races)
+            cid in channel_nodes
+            and len(nums) >= 2
+            and nums == list(range(1, nums[-1] + 1))
+            and not any("仮時間" in (row.findtext("title") or "") for row in rows)
         ):
-            return None
-        selected[cid] = rows
-    return channel_nodes, selected
+            selected[cid] = (channel_nodes[cid], rows)
+    return selected
 
 
-def main() -> None:
-    today = datetime.now(JST).strftime("%Y%m%d")
-    active = read_status(today)
+def overlay(today: str, active: list[str], destination: Path, sources) -> None:
     if not active:
         print(f"GANBLE KEIRIN: no active venues for {today}")
         return
 
-    selected = None
-    used_source = None
-    for source in SOURCES:
-        selected = source_rows(source, today, active)
-        if selected is not None:
-            used_source = source
+    selected = {}
+    used_sources = set()
+    # At the early morning runs the public guide may not yet contain today's
+    # races. Accept the freshly generated same-day card only if it passes the
+    # same race-by-race checks (never accept broad provisional rows).
+    for source in (*sources, destination):
+        missing = [cid for cid in active if cid not in selected]
+        if not missing:
             break
-    if selected is None:
-        raise RuntimeError(
-            "No complete verified race-by-race KEIRIN source available; "
-            "refusing to publish broad provisional EPG"
-        )
+        try:
+            rows = source_rows(source, today, missing)
+        except ET.ParseError as exc:
+            print(f"GANBLE KEIRIN: ignored invalid XML {source.name}: {exc}")
+            continue
+        if rows:
+            selected.update(rows)
+            used_sources.add(source.name)
+    missing = sorted(set(active) - selected.keys())
+    if missing:
+        raise RuntimeError(f"No verified race-by-race KEIRIN card for: {', '.join(missing)}")
 
-    src_channels, src_rows = selected
-    tree = ET.parse(DEST)
+    src_channels = {cid: data[0] for cid, data in selected.items()}
+    src_rows = {cid: data[1] for cid, data in selected.items()}
+    tree = ET.parse(destination)
     root = tree.getroot()
     active_set = set(active)
     for p in list(root.findall("programme")):
@@ -127,18 +150,26 @@ def main() -> None:
             raise RuntimeError(f"Provisional KEIRIN EPG still present: {cid}")
 
     ET.indent(tree, space="    ")
-    with tempfile.NamedTemporaryFile(mode="wb", dir=DEST.parent, suffix=".xml", delete=False) as f:
+    with tempfile.NamedTemporaryFile(mode="wb", dir=destination.parent, suffix=".xml", delete=False) as f:
         tmp_path = Path(f.name)
     try:
         tree.write(tmp_path, encoding="utf-8", xml_declaration=True)
-        os.replace(tmp_path, DEST)
+        os.replace(tmp_path, destination)
     finally:
         tmp_path.unlink(missing_ok=True)
     print(
         f"GANBLE KEIRIN LIVE RACES OK: date={today} "
         f"venues={len(active)} race_programmes={sum(len(v) for v in src_rows.values())} "
-        f"source={used_source.name}"
+        f"sources={','.join(sorted(used_sources))}"
     )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verified-status", type=Path, default=VERIFIED)
+    args = parser.parse_args()
+    today = datetime.now(JST).strftime("%Y%m%d")
+    overlay(today, read_status(today, args.verified_status), DEST, SOURCES)
 
 
 if __name__ == "__main__":
