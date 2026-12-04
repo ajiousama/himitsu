@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T15:09:57.160972+09:00",
+  "generated_at": "2026-12-04T15:11:04.907258+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261204.json",
   "schedule_checked_at": "2026-12-04T14:56:42.836818+09:00",
@@ -56,9 +56,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 10,
+    "requested": 11,
     "fetched": 10,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "19",
+        "name": "下関",
+        "error": "cloud and official acquisition unavailable: HTTPError"
+      }
+    ],
     "deferred": []
   },
   "epg_programmes_written": {
@@ -443,7 +449,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-04T16:47:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -816,14 +822,14 @@
       "last_race": "16:20",
       "alert_from": "2026-12-04T10:07:00+09:00",
       "next_race": {
-        "race": 10,
-        "start": "15:11"
+        "race": 11,
+        "start": "15:44"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-04T17:08:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
