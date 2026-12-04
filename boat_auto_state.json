@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T16:01:00.505890+09:00",
+  "generated_at": "2026-12-04T16:02:05.181761+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261204.json",
   "schedule_checked_at": "2026-12-04T15:47:22.101733+09:00",
@@ -20,14 +20,15 @@
   "card_count": 13,
   "held_count": 13,
   "visible_count": 11,
-  "stream_ready_count": 7,
+  "stream_ready_count": 6,
   "waiting_count": 1,
-  "finished_guidance_count": 3,
+  "finished_guidance_count": 4,
   "end_grace_minutes": 45,
-  "active_count": 7,
+  "active_count": 6,
   "ended_kept": [
     "戸田",
     "多摩川",
+    "常滑",
     "宮島"
   ],
   "seed_required": false,
@@ -44,9 +45,9 @@
     },
     "day": {
       "held": 7,
-      "acquired": 4,
-      "active": 4,
-      "ended": 3,
+      "acquired": 3,
+      "active": 3,
+      "ended": 4,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -60,8 +61,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
-    "fetched": 7,
+    "requested": 7,
+    "fetched": 6,
     "failures": [
       {
         "jcd": "19",
@@ -427,8 +428,8 @@
       "name": "常滑",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -436,13 +437,13 @@
       "last_race": "15:59",
       "alert_from": "2026-12-04T09:49:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-04T16:47:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-04T16:47:00+09:00",
       "first_verified_at": "2026-12-04T09:45:29.962704+09:00",
@@ -510,9 +511,7 @@
           "name": "予選ドリーム戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ad26ae7064ca49658a43d8e7512b35d4/3c2a3381700241358a538efca138855a/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjUxODgwMCwic3RhcnQiOjE3OTYzNDUxMDAsImlvcyI6MTgsImNwIjoiMjE4NTQwNzAwXzIxODU4Mzg5OSIsInBwdyI6IjQwayJ9.XwbyYu7U6f06qRGjkAu7IAh6dqS_JhkznvVB05q69-w",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.biwako": {
       "jcd": "11",
@@ -527,10 +526,7 @@
       "first_race": "10:28",
       "last_race": "16:02",
       "alert_from": "2026-12-04T09:58:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "16:02"
-      },
+      "next_race": null,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-04T16:50:00+09:00",
