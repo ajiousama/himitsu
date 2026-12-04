@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T06:59:59.654630+09:00",
+  "generated_at": "2026-12-05T07:00:59.610470+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
   "schedule_checked_at": "2026-12-05T06:59:59.654630+09:00",
@@ -58,18 +58,17 @@
   "cloud_acquisition": {
     "requested": 2,
     "fetched": 0,
-    "failures": [
-      {
-        "jcd": "23",
-        "name": "唐津",
-        "error": "cloud and official acquisition unavailable: HTTPError"
-      }
-    ],
+    "failures": [],
     "deferred": [
       {
         "jcd": "21",
         "name": "芦屋",
         "start": "2026-12-05T08:12:00+09:00"
+      },
+      {
+        "jcd": "23",
+        "name": "唐津",
+        "start": "2026-12-05T08:00:00+09:00"
       }
     ]
   },
@@ -1291,7 +1290,8 @@
           "name": "準優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-05T08:00:00+09:00",
+      "source": "公式BR配信開始待ち 08:00"
     },
     "boat.omura": {
       "jcd": "24",
