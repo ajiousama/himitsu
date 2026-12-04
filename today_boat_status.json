@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T07:59:59.672680+09:00",
+  "generated_at": "2026-12-05T08:05:02.956997+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
-  "schedule_checked_at": "2026-12-05T07:46:59.660847+09:00",
+  "schedule_checked_at": "2026-12-05T08:05:02.956997+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -24,7 +24,7 @@
   "waiting_count": 13,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
-  "active_count": 0,
+  "active_count": 1,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -33,7 +33,7 @@
     "morning": {
       "held": 2,
       "acquired": 1,
-      "active": 0,
+      "active": 1,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -95,13 +95,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/751c012990f3420abab4290cbed9e36a/1c04071600074b8e9dc0b196b45138a5/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwMTYwMCwic3RhcnQiOjE3OTY0MjUyMDAsImlvcyI6MTgsImNwIjoiMjE4NjIwODAwXzIxODY2Mzk5OSIsInBwdyI6IjQwayJ9.207c9oT1bHMWmDXjnTKvJ8p1wBxk0wa5aWRV-poXl_Y",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-05T08:00:54.394255+09:00",
-      "checked_at": "2026-12-05T08:00:54.394255+09:00",
+      "checked_at": "2026-12-05T08:06:05.818273+09:00",
       "first_verified_at": "2026-12-05T08:00:54.394255+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9258161,
-        "last_segment": "/751c012990f3420abab4290cbed9e36a/1c04071600074b8e9dc0b196b45138a5/manifest_4_9258170.ts",
+        "last_segment": "/751c012990f3420abab4290cbed9e36a/1c04071600074b8e9dc0b196b45138a5/manifest_4_9258221.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1235,7 +1235,7 @@
       "held": true,
       "visible": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1246,7 +1246,7 @@
         "race": 1,
         "start": "08:35"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-05T15:05:00+09:00",
       "seed_required": false,
