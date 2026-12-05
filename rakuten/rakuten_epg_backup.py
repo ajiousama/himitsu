@@ -300,11 +300,11 @@ def parse_official_html(html: str) -> dict[str, list[tuple[datetime, datetime, s
 
 
 def parse_rakuten_browser_text(text: str, day) -> dict[str, list[tuple[datetime, datetime, str]]]:
-    """Parse the visible restricted-channel schedule rendered by Rakuten's own web app."""
+    """Parse the visible channel schedule rendered by Rakuten's own web app."""
     found = {cid: [] for cid in RAKUTEN_CHANNELS}
     if not text:
         return found
-    markers = list(re.finditer(r"(?im)^\s*CH\s*(239|240|241|242|243)\b.*$", text))
+    markers = list(re.finditer(r"(?im)^\s*CH\s*(\d{1,3})\b.*$", text))
     for idx, marker in enumerate(markers):
         number = int(marker.group(1))
         cid = RAKUTEN_OFFICIAL_NUMBERS.get(number)
@@ -381,6 +381,10 @@ def fetch_official_browser(days) -> tuple[dict[str, list[tuple[datetime, datetim
         text = str((page or {}).get("text") or "")
         selected = bool((page or {}).get("selected"))
         parsed = parse_rakuten_browser_text(text, day)
+        general = parse_rakuten_browser_text(str((page or {}).get('generalText') or ''), day)
+        for cid, rows in general.items():
+            if not parsed[cid]:
+                parsed[cid].extend(rows)
         count = sum(len(rows) for rows in parsed.values())
         if not selected:
             errors.append(f"Rakuten browser {date_text}: age-restricted selector not found")
@@ -557,13 +561,16 @@ def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], l
     # Render the official page, select the restricted group, and read the same
     # visible programme grid instead of hard-coding a transient signed API URL.
     restricted_ids = {"rch_125", "rch_124", "rch_41", "rch_123", "rch_122"}
-    if any(not merged.get(cid) for cid in restricted_ids):
+    now = datetime.now(JST)
+    if any(not any(a <= now < b for a, b, _ in merged[cid]) for cid in RAKUTEN_CHANNELS):
         days = [today + timedelta(days=i) for i in range(4)]
         browser_rows, browser_errors = fetch_official_browser(days)
         errors.extend(browser_errors)
         for cid, rows in browser_rows.items():
             if rows:
-                merged[cid].extend(rows)
+                for start, stop, title in rows:
+                    if not any(start < b and stop > a for a, b, _ in merged[cid]):
+                        merged[cid].append((start, stop, title))
 
     # Independently request homepage now-playing metadata when the dated
     # schedule has no current slot for a channel. Keep dated listings first.
