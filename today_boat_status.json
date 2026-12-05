@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T20:36:51.053660+09:00",
+  "generated_at": "2026-12-05T20:39:07.751904+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
   "schedule_checked_at": "2026-12-05T20:31:03.169407+09:00",
@@ -20,12 +20,13 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 5,
-  "stream_ready_count": 4,
+  "stream_ready_count": 3,
   "waiting_count": 0,
-  "finished_guidance_count": 1,
+  "finished_guidance_count": 2,
   "end_grace_minutes": 45,
-  "active_count": 4,
+  "active_count": 3,
   "ended_kept": [
+    "住之江",
     "若松"
   ],
   "seed_required": false,
@@ -50,16 +51,16 @@
     },
     "night": {
       "held": 5,
-      "acquired": 4,
-      "active": 4,
-      "ended": 1,
+      "acquired": 3,
+      "active": 3,
+      "ended": 2,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
-    "fetched": 4,
+    "requested": 3,
+    "fetched": 3,
     "failures": [],
     "deferred": []
   },
@@ -519,8 +520,8 @@
       "name": "住之江",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -528,13 +529,13 @@
       "last_race": "20:36",
       "alert_from": "2026-12-05T14:57:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-05T21:24:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-05T21:24:00+09:00",
       "first_verified_at": "2026-12-05T14:25:41.094749+09:00",
@@ -602,9 +603,7 @@
           "name": "優勝戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/726b3329acfd48089400486c1005e65f/f1aee1d24e264ca488e1d5f7b8a9185b/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYyMzIwMCwic3RhcnQiOjE3OTY0NDgzMDAsImlvcyI6MTgsImNwIjoiMjE4NjQzOTAwXzIxODY4NTU5OSIsInBwdyI6IjQwayJ9.LOhA0CmNyHQter5sojoXKlWlU75k8n7sZfkE7tE5i8o",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.marugame": {
       "jcd": "15",
