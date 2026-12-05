@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T12:49:27.913226+09:00",
+  "generated_at": "2026-12-05T12:50:35.723766+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
   "schedule_checked_at": "2026-12-05T12:37:41.124138+09:00",
@@ -56,10 +56,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 10,
+    "requested": 11,
     "fetched": 9,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "20",
+        "name": "若松",
+        "start": "2026-12-05T14:45:00+09:00"
+      },
       {
         "jcd": "24",
         "name": "大村",
@@ -904,7 +909,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-05T17:08:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1162,7 +1167,8 @@
           "name": "海属王優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-05T14:45:00+09:00",
+      "source": "公式BR配信開始待ち 14:45"
     },
     "boat.ashiya": {
       "jcd": "21",
