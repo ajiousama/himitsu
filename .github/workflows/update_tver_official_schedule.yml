@@ -14,7 +14,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - name: Read official public programme listings
@@ -84,11 +84,18 @@ jobs:
                   else: r.continue_()
               page.route('**/*',route)
               for cid in names:
-                  resp=page.goto('https://tver.jp/live/'+cid,wait_until='domcontentloaded',timeout=35000)
-                  if not resp or resp.status!=200: raise RuntimeError(cid+' HTTP failure')
-                  page.wait_for_function("document.body.innerText.split('\\n').includes('今日') && document.body.innerText.includes('あなたにおすすめ')",timeout=30000)
-                  today=datetime.now(JST).date()
-                  rows=parse(page.locator('body').inner_text(),cid,today)
+                  for attempt in range(3):
+                      try:
+                          resp=page.goto('https://tver.jp/live/'+cid,wait_until='domcontentloaded',timeout=35000)
+                          if not resp or resp.status!=200: raise RuntimeError(cid+' HTTP failure')
+                          page.wait_for_function("document.body.innerText.split('\\n').some(x=>x.trim()==='今日') && document.body.innerText.includes('あなたにおすすめ')",timeout=45000)
+                          today=datetime.now(JST).date()
+                          rows=parse(page.locator('body').inner_text(),cid,today)
+                          break
+                      except Exception as exc:
+                          print(cid, 'attempt', attempt+1, type(exc).__name__, str(exc)[:300], flush=True)
+                          if attempt==2: raise
+                          page.wait_for_timeout(2000)
                   for start,stop,title,sub in rows:
                       fmt=lambda t:t.strftime('%Y%m%d%H%M%S %z')
                       node=ET.SubElement(root,'programme',start=fmt(start),stop=fmt(stop),channel=cid)
