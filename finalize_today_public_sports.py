@@ -87,11 +87,12 @@ def parse_managed_entries(text):
 
 
 def sort_key(item):
+    phase = {'morning':0,'day':1,'twilight':2,'night':3,'midnight':4,'overnight':5}.get(item.get('mode'), 6)
     nr = item.get('next_race')
     if nr and re.fullmatch(r'\d{2}:\d{2}', nr.get('start', '')):
         h, m = map(int, nr['start'].split(':'))
-        return (0, h * 60 + m, item['name'])
-    return (1, 0, item['name'])
+        return (phase, h * 60 + m, item['name'])
+    return (phase, 9999, item['name'])
 
 
 def main():
@@ -140,6 +141,12 @@ def main():
 
         meta = dict(old_channels.get(cid) or {})
         meta.setdefault('name', entry['name'])
+        entry['mode'] = meta.get('mode', 'day')
+        symbol = {'day':'☀️','twilight':'☀️','night':'🌙','midnight':'⭐️','overnight':'⭐️','morning':'🌅'}.get(entry['mode'], '')
+        line = entry['block'][0]
+        head, label = line.rsplit(',', 1)
+        label = re.sub(r'^(?:☀️|🌙|⭐️|🌅)\s*', '', label)
+        entry['block'][0] = head + ',' + (symbol + ' ' if symbol else '') + label
         meta['next_race'] = nr
         if nr:
             meta['next_race_text'] = f"次は {nr['race']}R {nr['start']}発走"
@@ -173,7 +180,7 @@ def main():
     for cid, name, stop in removed:
         print(f'  REMOVE {stop} {name} [{cid}]')
     print('Remaining venues:', len(kept))
-    print('Order: actual next race start ascending; unknown times after known times')
+    print('Order: phase then next race start; unknown times last in phase')
     for entry in kept:
         nr = entry.get('next_race')
         print(f"  {(nr['start'] if nr else '--:--')} {entry['name']}")
