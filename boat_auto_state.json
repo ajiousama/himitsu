@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T15:36:00.748296+09:00",
+  "generated_at": "2026-12-05T15:38:23.465643+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
   "schedule_checked_at": "2026-12-05T15:33:22.221996+09:00",
@@ -20,12 +20,14 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 12,
-  "stream_ready_count": 11,
+  "stream_ready_count": 10,
   "waiting_count": 1,
-  "finished_guidance_count": 0,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
-  "active_count": 11,
-  "ended_kept": [],
+  "active_count": 10,
+  "ended_kept": [
+    "宮島"
+  ],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
@@ -40,9 +42,9 @@
     },
     "day": {
       "held": 7,
-      "acquired": 7,
-      "active": 7,
-      "ended": 0,
+      "acquired": 6,
+      "active": 6,
+      "ended": 1,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -56,8 +58,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 12,
-    "fetched": 11,
+    "requested": 11,
+    "fetched": 10,
     "failures": [
       {
         "jcd": "19",
@@ -829,8 +831,8 @@
       "name": "宮島",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -838,13 +840,13 @@
       "last_race": "15:35",
       "alert_from": "2026-12-05T09:46:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-05T16:23:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-05T16:23:00+09:00",
       "first_verified_at": "2026-12-05T09:40:33.649839+09:00",
@@ -912,9 +914,7 @@
           "name": "モンタ特選"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/83a74b4ef69f4dee80234e768fdc7b8d/a01de090887c43f793d67af1c36f872e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwNTIwMCwic3RhcnQiOjE3OTY0MzEyMDAsImlvcyI6MTgsImNwIjoiMjE4NjI2ODAwXzIxODY2OTk5OSIsInBwdyI6IjQwayJ9.TX5GXtYFXJ2x2HqaHKfMkjBWRuYruz4Aff1Szgaw6Uc",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.tokuyama": {
       "jcd": "18",
@@ -1310,7 +1310,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-05T17:18:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
