@@ -108,6 +108,7 @@ try {
     const url=`https://channel.rakuten.co.jp/schedule/${date}`;
     await cmd("Page.navigate",{url});
     await sleep(6500);
+    const generalText = await evalValue("document.body ? document.body.innerText : ''");
     const selected = await evalValue(`(async () => {
       const norm = v => String(v || '').replace(/\\s+/g,' ').trim();
 
@@ -168,7 +169,7 @@ try {
       }
       api.push({...x,body:String(body).slice(0,12000)});
     }
-    pages[date]={selected:Boolean(selected || hasRestricted),method:selected || (hasRestricted?'already-visible':false),snippet241,text:bodyText,network:filteredNetwork.slice(-120),api};
+    pages[date]={selected:Boolean(selected || hasRestricted),method:selected || (hasRestricted?'already-visible':false),snippet241,text:bodyText,generalText:String(generalText||''),network:filteredNetwork.slice(-120),api};
   }
   console.log(JSON.stringify({pages}));
 } catch (e) {
