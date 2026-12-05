@@ -2,6 +2,7 @@
 """Verify retired blogs and YoiTV stay out of FreeWiFi while backups stay in yovi."""
 from pathlib import Path
 import re
+import json
 
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_SHINORI = {"freewifi": 65, "tv": 66}
@@ -85,15 +86,22 @@ def check():
             raise SystemExit(f"{label}: retired YoiTV sources reappeared: {len(yoitv_rows)}")
     if sum("/tv/yoitv.php" in url for _,_,url in yovi) < REQUIRED_YOVI_YOITV:
         raise SystemExit("yovi: YoiTV minimum 75 violated")
-    for label, rows,minimum in (("freewifi",free,49),("tv",tv,48),("yovi",yovi,18)):
+    for label, rows,minimum in (("freewifi",free,48),("tv",tv,48),("yovi",yovi,18)):
         urls = [url for _,_,url in rows if ":5002/" in url]
         if len(set(urls)) < minimum:
             raise SystemExit(f"{label}: protected 5002 URLs missing")
     names = [tag.rsplit(",", 1)[-1].strip() for _, tag, _ in free]
-    for name in ("グリーンチャンネル MAIN HQ", "グリーンチャンネル (5002直)", "グリーンチャンネル（coffee）"):
-        if names.count(name) != 1:
+    status = json.loads((ROOT / "today_jra_status.json").read_text(encoding="utf-8-sig"))
+    expected = 1 if "jra.gch" in status.get("active_ids", []) else 0
+    for name in ("GCH MAIN HQ", "GCH（coffee）"):
+        if names.count(name) != expected:
             raise SystemExit(f"freewifi: required GCH source missing or duplicated: {name}")
-    for name in ("グリーンチャンネル MAIN LQ", "グリーンチャンネル（sinori）"):
+    if expected:
+        for name, marker in (("GCH MAIN HQ", ":5002/"), ("GCH（coffee）", "coffee.")):
+            matches = [url for _, tag, url in free if tag.rsplit(",", 1)[-1].strip() == name]
+            if len(matches) != 1 or marker not in matches[0]:
+                raise SystemExit(f"freewifi: incorrect GCH route: {name}")
+    for name in ("グリーンチャンネル MAIN HQ", "グリーンチャンネル (5002直)", "グリーンチャンネル（coffee）", "グリーンチャンネル MAIN LQ", "グリーンチャンネル（sinori）"):
         if name in names:
             raise SystemExit(f"freewifi: retired GCH source returned: {name}")
     print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; 5002 and sinori preserved; yovi unchanged")
