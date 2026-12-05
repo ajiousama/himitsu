@@ -161,7 +161,7 @@ def main():
  # MAIN direct and Coffee are visible on race days or detected live specials.
  # EAST/WEST/LOCAL HQ/LQ are visible only on verified JRA race dates.
  official_fallback=[]
- active=(['jra.gch'] if jra_race_day or gch_special else [])+x for x in SOURCES if x in JRA_RACE_IDS and jra_race_day]
+ active=(['jra.gch'] if jra_race_day or gch_special else [])+[x for x in SOURCES if x in JRA_RACE_IDS and jra_race_day]
  base=strip(FREEWIFI.read_text(encoding='utf-8-sig',errors='replace')); rows=[]; exposed=[]
  for source in active:
   for filename in SOURCES[source][1:3]:
