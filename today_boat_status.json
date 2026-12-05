@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T16:03:15.203154+09:00",
+  "generated_at": "2026-12-05T16:05:40.855109+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
-  "schedule_checked_at": "2026-12-05T15:49:01.434435+09:00",
+  "schedule_checked_at": "2026-12-05T16:05:40.855109+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -20,15 +20,16 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 12,
-  "stream_ready_count": 7,
+  "stream_ready_count": 6,
   "waiting_count": 1,
-  "finished_guidance_count": 4,
+  "finished_guidance_count": 5,
   "end_grace_minutes": 45,
-  "active_count": 7,
+  "active_count": 6,
   "ended_kept": [
     "戸田",
     "江戸川",
     "常滑",
+    "びわこ",
     "宮島"
   ],
   "seed_required": false,
@@ -45,9 +46,9 @@
     },
     "day": {
       "held": 7,
-      "acquired": 3,
-      "active": 3,
-      "ended": 4,
+      "acquired": 2,
+      "active": 2,
+      "ended": 5,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -61,13 +62,13 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
-    "fetched": 7,
+    "requested": 7,
+    "fetched": 6,
     "failures": [
       {
         "jcd": "19",
         "name": "下関",
-        "error": "cloud and official acquisition unavailable: HTTPError"
+        "error": "HTTPError: playback check failed"
       }
     ],
     "deferred": []
@@ -534,8 +535,8 @@
       "name": "びわこ",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -543,13 +544,13 @@
       "last_race": "16:02",
       "alert_from": "2026-12-05T09:58:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-05T16:50:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-05T16:50:00+09:00",
       "first_verified_at": "2026-12-05T09:51:10.802326+09:00",
@@ -617,9 +618,7 @@
           "name": "予選特選"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/15542ad4bfe949f2b4955a8c51c8b6c2/a4bdd586f8a640e9970e10c38d066840/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwNTIwMCwic3RhcnQiOjE3OTY0MzE4MDAsImlvcyI6MTgsImNwIjoiMjE4NjI3NDAwXzIxODY3MDU5OSIsInBwdyI6IjQwayJ9.2zqKQ4ARqFQg-tnIJ6Tc1Ro4Wo3ycEofTgttqdsawi0",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.suminoe": {
       "jcd": "12",
@@ -922,7 +921,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-05T17:08:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
