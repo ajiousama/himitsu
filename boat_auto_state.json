@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T10:08:19.355663+09:00",
+  "generated_at": "2026-12-05T10:09:32.451899+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
   "schedule_checked_at": "2026-12-05T10:01:09.648632+09:00",
@@ -20,8 +20,8 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 14,
-  "stream_ready_count": 7,
-  "waiting_count": 7,
+  "stream_ready_count": 8,
+  "waiting_count": 6,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
   "active_count": 6,
@@ -40,7 +40,7 @@
     },
     "day": {
       "held": 7,
-      "acquired": 5,
+      "acquired": 6,
       "active": 4,
       "ended": 0,
       "seed_required": 0,
@@ -57,18 +57,13 @@
   },
   "cloud_acquisition": {
     "requested": 9,
-    "fetched": 7,
+    "fetched": 8,
     "failures": [],
     "deferred": [
       {
         "jcd": "03",
         "name": "江戸川",
         "start": "2026-12-05T10:25:00+09:00"
-      },
-      {
-        "jcd": "22",
-        "name": "福岡",
-        "start": "2026-12-05T10:10:00+09:00"
       }
     ]
   },
@@ -172,6 +167,22 @@
         "ok": true,
         "sequence": 9270722,
         "last_segment": "/ef30eb215099449d8106af819e2f6136/297440983ff54738b8103559afc5f292/manifest_1_9271869.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.fukuoka": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0ddefc29e0e441d9897c0e57216c2611/ef2237e384744c52a1c256d2a7182663/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwODgwMCwic3RhcnQiOjE3OTY0MzMwMDAsImlvcyI6MTgsImNwIjoiMjE4NjI4NjAwXzIxODY3MTc5OSIsInBwdyI6IjQwayJ9.K82qZS8E-wecKMmd0pLeBvA-4tQOIF-vdmKghTg0PGs",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-05T10:10:27.112433+09:00",
+      "checked_at": "2026-12-05T10:10:27.112433+09:00",
+      "first_verified_at": "2026-12-05T10:10:27.112433+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9278190,
+        "last_segment": "/0ddefc29e0e441d9897c0e57216c2611/ef2237e384744c52a1c256d2a7182663/manifest_1_9278193.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1253,12 +1264,12 @@
       "guidance_switch_at": "2026-12-05T17:18:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-05T17:18:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-05T10:10:27.112433+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-05T08:13:00+09:00",
       "races": [
         {
@@ -1322,8 +1333,9 @@
           "name": "福岡選抜"
         }
       ],
-      "provider_stream_start": "2026-12-05T10:10:00+09:00",
-      "source": "公式BR配信開始待ち 10:10"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0ddefc29e0e441d9897c0e57216c2611/ef2237e384744c52a1c256d2a7182663/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwODgwMCwic3RhcnQiOjE3OTY0MzMwMDAsImlvcyI6MTgsImNwIjoiMjE4NjI4NjAwXzIxODY3MTc5OSIsInBwdyI6IjQwayJ9.K82qZS8E-wecKMmd0pLeBvA-4tQOIF-vdmKghTg0PGs",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.karatsu": {
       "jcd": "23",
