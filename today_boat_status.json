@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T14:23:39.982036+09:00",
+  "generated_at": "2026-12-05T14:24:46.883338+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
   "schedule_checked_at": "2026-12-05T14:11:49.162003+09:00",
@@ -20,8 +20,8 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 14,
-  "stream_ready_count": 8,
-  "waiting_count": 4,
+  "stream_ready_count": 9,
+  "waiting_count": 3,
   "finished_guidance_count": 2,
   "end_grace_minutes": 45,
   "active_count": 7,
@@ -51,7 +51,7 @@
     },
     "night": {
       "held": 5,
-      "acquired": 1,
+      "acquired": 2,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -60,14 +60,9 @@
   },
   "cloud_acquisition": {
     "requested": 11,
-    "fetched": 8,
+    "fetched": 9,
     "failures": [],
     "deferred": [
-      {
-        "jcd": "12",
-        "name": "住之江",
-        "start": "2026-12-05T14:25:00+09:00"
-      },
       {
         "jcd": "20",
         "name": "若松",
@@ -148,6 +143,22 @@
         "ok": true,
         "sequence": 9266634,
         "last_segment": "/15542ad4bfe949f2b4955a8c51c8b6c2/a4bdd586f8a640e9970e10c38d066840/manifest_4_9269356.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.suminoe": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/726b3329acfd48089400486c1005e65f/f1aee1d24e264ca488e1d5f7b8a9185b/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYyMzIwMCwic3RhcnQiOjE3OTY0NDgzMDAsImlvcyI6MTgsImNwIjoiMjE4NjQzOTAwXzIxODY4NTU5OSIsInBwdyI6IjQwayJ9.LOhA0CmNyHQter5sojoXKlWlU75k8n7sZfkE7tE5i8o",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-05T14:25:41.094749+09:00",
+      "checked_at": "2026-12-05T14:25:41.094749+09:00",
+      "first_verified_at": "2026-12-05T14:25:41.094749+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9257676,
+        "last_segment": "/726b3329acfd48089400486c1005e65f/f1aee1d24e264ca488e1d5f7b8a9185b/manifest_4_9257682.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -653,12 +664,12 @@
       "guidance_switch_at": "2026-12-05T21:24:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-05T21:24:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-05T14:25:41.094749+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-05T12:57:00+09:00",
       "races": [
         {
@@ -722,8 +733,9 @@
           "name": "優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-05T14:25:00+09:00",
-      "source": "公式BR配信開始待ち 14:25"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/726b3329acfd48089400486c1005e65f/f1aee1d24e264ca488e1d5f7b8a9185b/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYyMzIwMCwic3RhcnQiOjE3OTY0NDgzMDAsImlvcyI6MTgsImNwIjoiMjE4NjQzOTAwXzIxODY4NTU5OSIsInBwdyI6IjQwayJ9.LOhA0CmNyHQter5sojoXKlWlU75k8n7sZfkE7tE5i8o",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.marugame": {
       "jcd": "15",
@@ -936,7 +948,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-05T17:08:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
