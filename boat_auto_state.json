@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T16:46:01.364092+09:00",
+  "generated_at": "2026-12-05T16:48:10.119611+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
   "schedule_checked_at": "2026-12-05T16:38:58.278415+09:00",
@@ -19,14 +19,13 @@
   "alert_lead_minutes": 30,
   "card_count": 14,
   "held_count": 14,
-  "visible_count": 9,
+  "visible_count": 8,
   "stream_ready_count": 4,
   "waiting_count": 1,
-  "finished_guidance_count": 4,
+  "finished_guidance_count": 3,
   "end_grace_minutes": 45,
   "active_count": 4,
   "ended_kept": [
-    "江戸川",
     "びわこ",
     "徳山",
     "福岡"
@@ -81,22 +80,6 @@
     "kind": "healthy"
   },
   "streams": {
-    "boat.edogawa": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/6ee38cddacaa4d4c99ccf59104e1350d/4364c25efad543a499ec5e315037532f/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwODgwMCwic3RhcnQiOjE3OTY0MzM5MDAsImlvcyI6MTgsImNwIjoiMjE4NjI5NTAwXzIxODY3MjY5OSIsInBwdyI6IjQwayJ9.7itsnhBfQZsiLYxne2pmsBh4u6D6nYDuves2_vcv_wU",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-05T10:25:46.361356+09:00",
-      "checked_at": "2026-12-05T15:54:39.116309+09:00",
-      "first_verified_at": "2026-12-05T10:25:46.361356+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9257051,
-        "last_segment": "/6ee38cddacaa4d4c99ccf59104e1350d/4364c25efad543a499ec5e315037532f/manifest_1_9260347.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
     "boat.biwako": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/15542ad4bfe949f2b4955a8c51c8b6c2/a4bdd586f8a640e9970e10c38d066840/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwNTIwMCwic3RhcnQiOjE3OTY0MzE4MDAsImlvcyI6MTgsImNwIjoiMjE4NjI3NDAwXzIxODY3MDU5OSIsInBwdyI6IjQwayJ9.2zqKQ4ARqFQg-tnIJ6Tc1Ro4Wo3ycEofTgttqdsawi0",
       "source": "automatic acquisition + audio/video decode",
@@ -305,7 +288,7 @@
       "jcd": "03",
       "name": "江戸川",
       "held": true,
-      "visible": true,
+      "visible": false,
       "ended": true,
       "active": false,
       "cancelled": false,
@@ -315,7 +298,7 @@
       "last_race": "16:00",
       "alert_from": "2026-12-05T10:32:00+09:00",
       "next_race": null,
-      "stream_window": "ended_guidance",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-05T16:48:00+09:00",
       "seed_required": false,
@@ -410,12 +393,12 @@
       "guidance_switch_at": "2026-12-05T16:46:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": true,
+      "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-05T16:46:00+09:00",
-      "first_verified_at": "2026-12-05T09:45:10.992505+09:00",
-      "ready_before_first_race": true,
+      "first_verified_at": null,
+      "ready_before_first_race": false,
       "acquire_from": "2026-12-05T07:48:00+09:00",
       "races": [
         {
