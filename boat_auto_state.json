@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T10:07:08.768558+09:00",
+  "generated_at": "2026-12-05T10:08:19.355663+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261205.json",
   "schedule_checked_at": "2026-12-05T10:01:09.648632+09:00",
@@ -20,8 +20,8 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 14,
-  "stream_ready_count": 6,
-  "waiting_count": 8,
+  "stream_ready_count": 7,
+  "waiting_count": 7,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
   "active_count": 6,
@@ -40,7 +40,7 @@
     },
     "day": {
       "held": 7,
-      "acquired": 4,
+      "acquired": 5,
       "active": 4,
       "ended": 0,
       "seed_required": 0,
@@ -57,14 +57,9 @@
   },
   "cloud_acquisition": {
     "requested": 9,
-    "fetched": 6,
+    "fetched": 7,
     "failures": [],
     "deferred": [
-      {
-        "jcd": "02",
-        "name": "戸田",
-        "start": "2026-12-05T10:09:00+09:00"
-      },
       {
         "jcd": "03",
         "name": "江戸川",
@@ -86,6 +81,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.toda": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/552ddcc5b2094d62940cb0fec76663ec/c77697daebf84beebb555c9ecdb56786/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwODgwMCwic3RhcnQiOjE3OTY0MzI5NDAsImlvcyI6MTgsImNwIjoiMjE4NjI4NTQwXzIxODY3MTczOSIsInBwdyI6IjQwayJ9.jTsvQOvJX3PBrWAyvcXDP7pBjzSfffFRGbTPjch5Sg4",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-05T10:09:13.628223+09:00",
+      "checked_at": "2026-12-05T10:09:13.628223+09:00",
+      "first_verified_at": "2026-12-05T10:09:13.628223+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9257103,
+        "last_segment": "/552ddcc5b2094d62940cb0fec76663ec/c77697daebf84beebb555c9ecdb56786/manifest_4_9257105.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.tokoname": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/45f6007c04164914b57cd920cb370f0b/cd27ee5245bd47d2ad52ce66f8564116/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwNTIwMCwic3RhcnQiOjE3OTY0MzE1MDAsImlvcyI6MTgsImNwIjoiMjE4NjI3MTAwXzIxODY3MDI5OSIsInBwdyI6IjQwayJ9.X1cXVFRojOF30S_9mNFnUiKzcTqmNmpNwXS-sNC5K8c",
       "source": "automatic acquisition + audio/video decode",
@@ -206,12 +217,12 @@
       "guidance_switch_at": "2026-12-05T16:43:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-05T16:43:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-05T10:09:13.628223+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-05T08:15:00+09:00",
       "races": [
         {
@@ -275,8 +286,9 @@
           "name": "記者選抜戦"
         }
       ],
-      "provider_stream_start": "2026-12-05T10:09:00+09:00",
-      "source": "公式BR配信開始待ち 10:09"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/552ddcc5b2094d62940cb0fec76663ec/c77697daebf84beebb555c9ecdb56786/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjYwODgwMCwic3RhcnQiOjE3OTY0MzI5NDAsImlvcyI6MTgsImNwIjoiMjE4NjI4NTQwXzIxODY3MTczOSIsInBwdyI6IjQwayJ9.jTsvQOvJX3PBrWAyvcXDP7pBjzSfffFRGbTPjch5Sg4",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.edogawa": {
       "jcd": "03",
@@ -1334,7 +1346,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-05T15:05:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
