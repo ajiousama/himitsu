@@ -80,6 +80,7 @@ EXPLICIT = {
     "SakuranboTV.jp@JOCYDTV": ["jcom_2_19496_32453", "SakuranboTV.jp@JOCYDTV", "JOCYDTV.jp"],
     "TVUYamagata.jp@JOWIDTV": ["jcom_2_19488_32452", "TVUYamagata.jp@JOWIDTV", "JOWIDTV.jp"],
     "YTSYamagataTV.jp@JOYIDTV": ["jcom_2_19480_32451", "YTSYamagataTV.jp@JOYIDTV", "JOYIDTV.jp"],
+    "BBCNews_jp": ["BBCNews.uk@AsiaPacific", "BBCニュース_jp"],
     "tver_ntv": ["ntv"], "tver_ex": ["ex"], "tver_tbs": ["tbs"], "tver_tx": ["tx"], "tver_cx": ["cx"],
     "日本テレビ_jp": ["JOAXDTV.jp", "jcom_2_1040_32738"], "TBS_jp": ["JORXDTV.jp", "jcom_2_1048_32739"],
     "フジテレビ_jp": ["JOCXDTV.jp", "jcom_2_1056_32740"], "テレビ朝日_jp": ["JOEXDTV.jp", "jcom_2_1064_32741"],
