@@ -156,15 +156,15 @@ def main():
  except Exception: pass
  race_active=[x for x in dict.fromkeys(reported) if x != 'jra.gch']
  jra_race_day=any(x in JRA_RACE_IDS for x in race_active)
- # All regional HQ/LQ routes are visible on any verified JRA race date, regardless of weekday or venue.
+ # All regional HQ routes are visible on any verified JRA race date, regardless of weekday or venue.
  # Keep the actual meeting IDs separately for programme/venue metadata.
  # MAIN HQ, direct and Coffee are always visible.
- # EAST/WEST/LOCAL HQ/LQ are visible only on verified JRA race dates.
+ # EAST/WEST/LOCAL HQ are visible only on verified JRA race dates.
  official_fallback=[]
  active=['jra.gch']+[x for x in SOURCES if x in JRA_RACE_IDS and jra_race_day]
  base=strip(FREEWIFI.read_text(encoding='utf-8-sig',errors='replace')); rows=[]; exposed=[]
  for source in active:
-  for filename in SOURCES[source][1:3]:
+  for filename in SOURCES[source][1:2]:
    if not Path(filename).is_file():
     raise SystemExit(f'Local JRA source missing: {filename}')
  for source in active:
@@ -176,7 +176,7 @@ def main():
    rows += [f'#EXTINF:-1 tvg-id="{GCH_COFFEE_ID}" tvg-name="{GCH_COFFEE_NAME}" tvg-logo="{GCH_COFFEE_LOGO}" group-title="{GROUP}" {coffee_archive_attrs(coffee_entry("☕Green Channel（coffee）")[0])},{GCH_COFFEE_NAME}',gch_coffee_url(),'']
   name,hq,lq,hqlogo,lqlogo=SOURCES[source]
   outbase='jra.local' if source=='jra.hokkaido' else source
-  for q,stream,logo in (() if source=='jra.gch' else (('hq',hq,hqlogo),('lq',lq,lqlogo))):
+  for q,stream,logo in (() if source=='jra.gch' else (('hq',hq,hqlogo),)):
    cid=f'{outbase}.{q}'; label=f'{name} {q.upper()}'
    logo_url=LOGO+'/'+logo
    rows += [f'#EXTINF:-1 tvg-id="{cid}" tvg-name="{label}" tvg-logo="{logo_url}" group-title="{GROUP}",{label}',f'{RAW}/{stream}','']
@@ -185,9 +185,9 @@ def main():
  for coffee_name in COFFEE_EXTRA_NAMES:
   inf,url=coffee_entry(coffee_name)
   rows += [re.sub(r'group-title="[^"]*"', 'group-title="Coffee"', inf, count=1),url,'']
- managed=START+'\n## 本日の開催場（JRA / ajiousama HQ・LQ）\n'+'\n'.join(rows).rstrip()+('\n' if rows else '')+END
+ managed=START+'\n## 本日の開催場（JRA / ajiousama HQ）\n'+'\n'.join(rows).rstrip()+('\n' if rows else '')+END
  text=base.rstrip()+'\n\n'+managed+'\n'
  FREEWIFI.write_text(text.rstrip()+'\n',encoding='utf-8')
- STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'gch_reason':('MAIN three routes always visible; regional channels on race day' if jra_race_day else 'MAIN three routes always visible; regional channels hidden'),'channels':{x:{'active':x in active,'source':'ajiousama HQ/LQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
- print('JRA ajiousama HQ/LQ active:',exposed)
+ STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'gch_reason':('MAIN three routes always visible; regional channels on race day' if jra_race_day else 'MAIN three routes always visible; regional channels hidden'),'channels':{x:{'active':x in active,'source':'ajiousama HQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ print('JRA ajiousama HQ active:',exposed)
 if __name__=='__main__': main()

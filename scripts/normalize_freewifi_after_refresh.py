@@ -62,7 +62,7 @@ def normalize(text):
             if target in title and group(inf).startswith(("BS ", "CS ")):
                 inf = re.sub(r'group-title="(?:BS|CS) ', f'group-title="{band} ', inf, count=1)
         item["inf"] = inf
-        if title in GCH_RETIRED:
+        if title in GCH_RETIRED or (channel_id(inf).startswith("jra.") and channel_id(inf).endswith(".lq")):
             item["removed"] = True
             continue
         if title in GCH_ALLOWED:

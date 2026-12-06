@@ -106,6 +106,8 @@ def check():
     for name in ("グリーンチャンネル MAIN HQ", "グリーンチャンネル (5002直)", "グリーンチャンネル（coffee）", "グリーンチャンネル MAIN LQ", "グリーンチャンネル（sinori）"):
         if name in names:
             raise SystemExit(f"freewifi: retired GCH source returned: {name}")
+    if any(cid.startswith("jra.") and cid.endswith(".lq") for cid, _, _ in free):
+        raise SystemExit("freewifi: retired JRA LQ route returned")
     print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; 5002 and sinori preserved; yovi unchanged")
 
 
