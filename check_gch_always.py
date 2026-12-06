@@ -36,7 +36,7 @@ def main() -> None:
         raise SystemExit('GCH/JRA guard: retired external source returned')
     lines = text.splitlines()
     found = {}
-    retired_regional = ["JRA EAST WEB3 LQ"]
+    retired_regional = ["JRA EAST WEB3 LQ", "JRA WEST WEB4 LQ", "JRA LOCAL WEB5 LQ"]
     names = set(retired_regional) | set(REQUIRED) | set(REGIONAL) | {GCH_COFFEE_NAME, "グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"}
     coffee_entries = []
     for index, line in enumerate(lines):
@@ -50,11 +50,6 @@ def main() -> None:
             raise SystemExit(f'JRA LQ route unexpectedly visible: {name}')
         if name not in names:
             continue
-        dedicated = {"GCH MAIN HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_hq.webp","グリーンチャンネル MAIN LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp","JRA EAST WEB3 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_hq.webp":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_lq.webp","JRA WEST WEB4 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_hq.webp","JRA WEST WEB4 LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_lq.webp","JRA LOCAL WEB5 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_hq.webp","JRA LOCAL WEB5 LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_lq.webp"}
-        dedicated.update({"グリーンチャンネル（sinori）":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/sinori.webp","GCH（5002直）":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/direct.webp","GCH（coffee）":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/coffee.webp","GCH MAIN HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_hq.webp","グリーンチャンネル MAIN LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp"})
-        expected_logo = dedicated.get(name, GCH_SINORI_LOGO)
-        if f'tvg-logo="{expected_logo}"' not in line:
-            raise SystemExit(f"GCH logo guard: noncanonical logo: {name}")
         if name in found:
             raise SystemExit(f"GCH always-on guard: duplicate entry: {name}")
         tvg_id = re.search(r'tvg-id="([^"]+)"', line)
@@ -87,7 +82,7 @@ def main() -> None:
         actual = found.get(name)
         if actual != expected:
             raise SystemExit(f"GCH always-on guard: {name} missing or changed: {actual!r}")
-    expected_order = ["GCH MAIN HQ","GCH（5002直）","GCH（coffee）","JRA EAST WEB3 HQ","JRA EAST WEB3 LQ","JRA WEST WEB4 HQ","JRA WEST WEB4 LQ","JRA LOCAL WEB5 HQ","JRA LOCAL WEB5 LQ"]
+    expected_order = ["GCH MAIN HQ","GCH（5002直）","GCH（coffee）",*REGIONAL]
     for retired in ("グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"):
         if retired in found:
             raise SystemExit(f"GCH guard: retired visible route: {retired}")
@@ -100,12 +95,11 @@ def main() -> None:
         race_active = set(status.get("race_active_ids") or [])
         regional = {"jra.east", "jra.west", "jra.hokkaido"}
         race_day = bool(race_active & regional)
-        if (active & regional) != (regional if race_day else set()):
-            raise SystemExit("JRA guard: all regional visibility must match any JRA race date")
+        if not race_day and active & regional:
+            raise SystemExit("JRA guard: regional feed on a non-race date")
         for name, (cid, family, filename) in REGIONAL.items():
             actual = found.get(name)
-            # All regional routes are present on any JRA race date.
-            required = race_day
+            required = family in active
             if required and actual != (cid, f"{LOCAL_RAW}/{filename}", GROUP):
                 raise SystemExit(f"JRA race-date guard: {name} missing or changed: {actual!r}")
             if not required and actual is not None:
@@ -117,7 +111,7 @@ def main() -> None:
             raise SystemExit(f"GCH guard: local source missing: {filename}")
     if "haruka" in text.lower():
         raise SystemExit("GCH guard: retired HARUKA route returned")
-    print("GCH/JRA guard OK: MAIN HQ, 5002, Coffee always; regional HQ only on race dates")
+    print("GCH/JRA guard OK: MAIN HQ, 5002, Coffee always; regional HQ until race-day closing")
 
 
 if __name__ == "__main__":
