@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T16:30:46.743057+09:00",
+  "generated_at": "2026-12-06T16:33:07.423413+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261206.json",
   "schedule_checked_at": "2026-12-06T16:23:38.116519+09:00",
@@ -20,17 +20,18 @@
   "card_count": 13,
   "held_count": 13,
   "visible_count": 9,
-  "stream_ready_count": 4,
+  "stream_ready_count": 3,
   "waiting_count": 0,
-  "finished_guidance_count": 5,
+  "finished_guidance_count": 6,
   "end_grace_minutes": 45,
-  "active_count": 4,
+  "active_count": 3,
   "ended_kept": [
     "戸田",
     "江戸川",
     "常滑",
     "びわこ",
-    "徳山"
+    "徳山",
+    "福岡"
   ],
   "seed_required": false,
   "seed_required_venues": [],
@@ -46,9 +47,9 @@
     },
     "day": {
       "held": 7,
-      "acquired": 1,
-      "active": 1,
-      "ended": 6,
+      "acquired": 0,
+      "active": 0,
+      "ended": 7,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -62,8 +63,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
-    "fetched": 4,
+    "requested": 3,
+    "fetched": 3,
     "failures": [],
     "deferred": []
   },
@@ -1137,8 +1138,8 @@
       "name": "福岡",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -1146,13 +1147,13 @@
       "last_race": "16:30",
       "alert_from": "2026-12-06T10:19:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-06T17:18:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-06T17:18:00+09:00",
       "first_verified_at": "2026-12-06T10:10:21.371070+09:00",
@@ -1220,9 +1221,7 @@
           "name": "福岡選抜"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e2d876fc765c4036bad0ef394a83bed7/9f64d2677ee84a479d9a95446493b554/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjY5NTIwMCwic3RhcnQiOjE3OTY1MTk0MDAsImlvcyI6MTgsImNwIjoiMjE4NzE1MDAwXzIxODc1ODE5OSIsInBwdyI6IjQwayJ9.gHf0NbSNTond-Fk67eoVz4WWrGHkQIqewiELpwqy4uI",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.karatsu": {
       "jcd": "23",
