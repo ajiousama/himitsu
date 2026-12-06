@@ -182,6 +182,10 @@ jobs:
             python publish_public_sports.py
             # Never let an older build snapshot overwrite the latest official TVer schedule.
             python tver/official_epg_overlay.py
+            # Rebuild live-event EPG from the newest official status after resetting main.
+            python tver/epg.py
+            python -m epg.align_freewifi_logos
+            python -m epg.final_epg_audit
 
             python - <<'PY'
           import xml.etree.ElementTree as ET
