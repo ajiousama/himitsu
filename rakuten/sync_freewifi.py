@@ -38,7 +38,7 @@ def strip_retired_haruka(text: str) -> str:
     kept = []
     i = 0
     while i < len(lines):
-        if lines[i].startswith("#EXTINF:") and "haruka" in lines[i].lower():
+        if lines[i].startswith("#EXTINF:") and ("haruka" in lines[i].lower() or 'tvg-id="rch_113"' in lines[i]):
             i += 1
             while i < len(lines) and not lines[i].strip():
                 i += 1
