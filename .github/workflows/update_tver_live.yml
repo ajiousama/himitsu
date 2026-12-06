@@ -8,12 +8,16 @@ on:
   push:
     paths:
       - ".github/workflows/update_tver_live.yml"
+      - "tver/update_live.py"
+      - "tver/sync_freewifi.py"
+      - "tver/test_update_live.py"
 
 permissions:
   contents: write
 
 concurrency:
-  group: himitsu-freewifi-state-writer
+  # This writer resets to latest main and changes only its own managed block.
+  group: himitsu-tver-live-writer
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +45,6 @@ jobs:
         run: |
           python tver/update_live.py
           python tver/sync_freewifi.py
-          python patapata/sync_freewifi.py
           python tver/epg.py --build-only
 
       - name: Publish TVer live state safely
@@ -65,7 +68,6 @@ jobs:
             cp "$snapshot/live_status.json" tver/live_status.json
             cp "$snapshot/tver_epg.xml" tver/tver_epg.xml
             python tver/sync_freewifi.py
-            python patapata/sync_freewifi.py
             python tver/epg.py --merge-only
 
 
