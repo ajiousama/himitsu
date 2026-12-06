@@ -2,6 +2,10 @@ name: Public Sports Update Watchdog
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Update FreeWiFi ALL（ajiousama単独 / 自動EPG）"]
+    types: [completed]
+    branches: [main]
   push:
     branches:
       - main
@@ -23,6 +27,7 @@ concurrency:
 
 jobs:
   recover:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
