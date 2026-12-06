@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T08:11:52.221613+09:00",
+  "generated_at": "2026-12-07T08:17:52.224338+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261207.json",
   "schedule_checked_at": "2026-12-07T08:05:52.271779+09:00",
@@ -24,7 +24,7 @@
   "waiting_count": 9,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
-  "active_count": 1,
+  "active_count": 2,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -33,7 +33,7 @@
     "morning": {
       "held": 2,
       "acquired": 2,
-      "active": 1,
+      "active": 2,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -56,7 +56,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 6,
+    "requested": 7,
     "fetched": 2,
     "failures": [],
     "deferred": [
@@ -79,6 +79,11 @@
         "jcd": "18",
         "name": "徳山",
         "start": "2026-12-07T10:00:00+09:00"
+      },
+      {
+        "jcd": "22",
+        "name": "福岡",
+        "start": "2026-12-07T10:10:00+09:00"
       }
     ]
   },
@@ -95,13 +100,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e61a1dab5e844eb9a2d2809283d8947f/518842a3d777403d97ca03add19d1941/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc3NDQwMCwic3RhcnQiOjE3OTY1OTg3MjAsImlvcyI6MTgsImNwIjoiMjE4Nzk0MzIwXzIxODgzNzUxOSIsInBwdyI6IjQwayJ9.jQ5R5jkGp4VNduU5wI0xCCaqgYSKZhWB4niiUZa6GWo",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-07T08:12:19.652383+09:00",
-      "checked_at": "2026-12-07T08:12:19.652383+09:00",
+      "checked_at": "2026-12-07T08:18:24.879712+09:00",
       "first_verified_at": "2026-12-07T08:12:19.652383+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9279245,
-        "last_segment": "/e61a1dab5e844eb9a2d2809283d8947f/518842a3d777403d97ca03add19d1941/manifest_4_9279248.ts",
+        "last_segment": "/e61a1dab5e844eb9a2d2809283d8947f/518842a3d777403d97ca03add19d1941/manifest_4_9279308.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -111,13 +116,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/19db1615eaef40f1b1779b70182c3703/7bdac8caa57b4de8a0fb27fb170d491c/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc3NDQwMCwic3RhcnQiOjE3OTY1OTgwMDAsImlvcyI6MTgsImNwIjoiMjE4NzkzNjAwXzIxODgzNjc5OSIsInBwdyI6IjQwayJ9.P7GxHHwvIEWqWHXDa2Hbs8A34cjTBVZ0A3MjU3yo3tc",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-07T08:00:19.530993+09:00",
-      "checked_at": "2026-12-07T08:12:19.652967+09:00",
+      "checked_at": "2026-12-07T08:18:24.880469+09:00",
       "first_verified_at": "2026-12-07T08:00:19.530993+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9306714,
-        "last_segment": "/19db1615eaef40f1b1779b70182c3703/7bdac8caa57b4de8a0fb27fb170d491c/manifest_1_9306836.ts",
+        "last_segment": "/19db1615eaef40f1b1779b70182c3703/7bdac8caa57b4de8a0fb27fb170d491c/manifest_1_9306897.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -411,7 +416,7 @@
       "held": true,
       "visible": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -422,7 +427,7 @@
         "race": 1,
         "start": "08:47"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-07T15:14:00+09:00",
       "seed_required": false,
@@ -1061,7 +1066,8 @@
           "name": "福岡選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-07T10:10:00+09:00",
+      "source": "公式BR配信開始待ち 10:10"
     },
     "boat.omura": {
       "jcd": "24",
