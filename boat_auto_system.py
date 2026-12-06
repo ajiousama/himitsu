@@ -223,21 +223,31 @@ def cached_cards(state: dict, day: date) -> dict:
 
 def official_cards(day: date) -> dict:
     base = 'https://www.boatrace.jp/owpc/pc/race/'
-    source = boat_playback.read_url(f'{base}index?hd={day:%Y%m%d}').decode('utf-8')
+    def read_card(url, stage):
+        # Retry only the failed official request. Keep the playback probe's
+        # timeout unchanged; never mix a partial official card with cached times.
+        for attempt in range(2):
+            try:
+                return boat_playback.read_url(url).decode('utf-8')
+            except Exception as exc:
+                if attempt == 1:
+                    raise RuntimeError(f'{stage}: {type(exc).__name__}') from exc
+                time_module.sleep(0.7)
+    source = read_card(f'{base}index?hd={day:%Y%m%d}', 'venue index')
     codes = sorted(set(re.findall(r'(?:[?&]|&amp;)jcd=(\d{2})', source)) & set(VENUES))
     if not codes:
         raise ValueError('official venue index empty')
     def get(code):
-        source = boat_playback.read_url(f'{base}raceindex?hd={day:%Y%m%d}&jcd={code}').decode('utf-8')
+        source = read_card(f'{base}raceindex?hd={day:%Y%m%d}&jcd={code}', f'venue {code}')
         text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', source)))
         times = dict(re.findall(r'(?<!\d)(1[0-2]|[1-9])R\s+([0-2][0-9]:[0-5][0-9])', text))
         races = [{'race': int(n), 'start': datetime.combine(day, time.fromisoformat(t), tzinfo=JST),
                   'name': 'ボートレース（公式締切予定時刻）'} for n, t in times.items()]
         races.sort(key=lambda r: r['race'])
-        if len(races) != 12:
-            raise ValueError(f'official incomplete race card: {code}')
+        if [r['race'] for r in races] != list(range(1, 13)) or not all(a['start'] < b['start'] for a, b in zip(races, races[1:])):
+            raise ValueError(f'official incomplete or unordered race card: {code}')
         return code, races
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         return dict(pool.map(get, codes))
 
 
@@ -262,7 +272,8 @@ def load_schedule(now: datetime, state: dict) -> tuple[dict, str, list]:
             return {**cached, **cards}, now.isoformat(), errors
         except Exception as exc:
             suffix = ' HTTP Error 404' if schedule_not_published_error(exc) else ''
-            errors.append(f'{provider_name}: {type(exc).__name__}{suffix}')
+            detail = f' ({str(exc)[:120]})' if provider_name == 'official_cards' else ''
+            errors.append(f'{provider_name}: {type(exc).__name__}{suffix}{detail}')
     if cached:
         return cached, checked, errors
     raise RuntimeError(' / '.join(errors))
