@@ -1,5 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <tv generator-info-name="FreeWiFi merged EPG" generator-info-url="https://github.com/ajiousama/himitsu">
+  <channel id="auto.sanyo">
+    <display-name>山陽オート</display-name>
+  </channel>
   <channel id="nhk_fm_fukuoka">
     <display-name lang="ja">NHK FM（東京）</display-name>
   </channel>
@@ -894,6 +897,34 @@
   <channel id="tver_tbs_newsdig">
     <display-name>Tver TBS NEWSDIG</display-name>
   </channel>
+  <channel id="tver.tbs_newsdig">
+    <display-name lang="ja">TBS NEWS DIG Powered by JNN</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver.tbs_newsdig_65e73997.png" />
+  </channel>
+  <channel id="tver.news24">
+    <display-name lang="ja">日テレNEWS24</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver.news24_ecf50e0e.png" />
+  </channel>
+  <channel id="tver.special.leap0c7y8u">
+    <display-name lang="ja">大会2日目 決勝 全7階級 実況解説つき</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
+  </channel>
+  <channel id="tver.special.leqhy5l73f">
+    <display-name lang="ja">第34回 全国中学校駅伝大会</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
+  </channel>
+  <channel id="tver.special.leufp4qt4c">
+    <display-name lang="ja">阪神ジュベナイルフィリーズ・GⅠ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
+  </channel>
+  <channel id="tver.special.leorkoydse">
+    <display-name lang="ja">朝日杯フューチュリティステークス・GⅠ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
+  </channel>
+  <channel id="tver.special.lefpap2o7z">
+    <display-name lang="ja">有馬記念・GⅠ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
+  </channel>
   <channel id="jra.east.hq">
     <display-name>JRA EAST WEB3 HQ</display-name>
     <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_hq.webp" />
@@ -924,34 +955,6 @@
   <channel id="jra.gch.lq">
     <display-name>グリーンチャンネル MAIN LQ</display-name>
     <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp" />
-  </channel>
-  <channel id="tver.tbs_newsdig">
-    <display-name lang="ja">TBS NEWS DIG Powered by JNN</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver.tbs_newsdig_65e73997.png" />
-  </channel>
-  <channel id="tver.news24">
-    <display-name lang="ja">日テレNEWS24</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver.news24_ecf50e0e.png" />
-  </channel>
-  <channel id="tver.special.leap0c7y8u">
-    <display-name lang="ja">大会2日目 決勝 全7階級 実況解説つき</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
-  </channel>
-  <channel id="tver.special.leqhy5l73f">
-    <display-name lang="ja">第34回 全国中学校駅伝大会</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
-  </channel>
-  <channel id="tver.special.leufp4qt4c">
-    <display-name lang="ja">阪神ジュベナイルフィリーズ・GⅠ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
-  </channel>
-  <channel id="tver.special.leorkoydse">
-    <display-name lang="ja">朝日杯フューチュリティステークス・GⅠ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
-  </channel>
-  <channel id="tver.special.lefpap2o7z">
-    <display-name lang="ja">有馬記念・GⅠ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
   </channel>
   <programme start="19700101000000 +0000" channel="日テレジータス_jp" />
   <programme start="20261006150000 +0900" stop="20270105160000 +0900" channel="tver.news24">
@@ -11568,16 +11571,6 @@
     <title lang="ja">城山公園第２期整備エリア　オープン式典</title>
     <category lang="ja">地域情報</category>
   </programme>
-  <programme start="20261130040000 +0000" stop="20261130073000 +0000" channel="jra.gch.hq">
-    <title lang="ja">[生]中央競馬全レース中継</title>
-    <desc lang="ja">中央競馬全レース生中継！JRAで行われる全レースを中心にお届けします。</desc>
-    <category lang="ja">スポーツ</category>
-  </programme>
-  <programme start="20261130040000 +0000" stop="20261130073000 +0000" channel="jra.gch.lq">
-    <title lang="ja">[生]中央競馬全レース中継</title>
-    <desc lang="ja">中央競馬全レース生中継！JRAで行われる全レースを中心にお届けします。</desc>
-    <category lang="ja">スポーツ</category>
-  </programme>
   <programme start="20261130040000 +0900" stop="20261130050000 +0900" channel="ecatv.event_selection">
     <title lang="ja">第３０回市民ミュージカル「オズの魔法使い」午前の部</title>
     <category lang="ja">地域情報</category>
@@ -11605,9 +11598,6 @@
   <programme start="20261130050000 +0900" stop="20261130051500 +0900" channel="ecatv.town_premium">
     <title lang="ja">第４３回愛媛県レクリエーション大会</title>
     <category lang="ja">地域情報</category>
-  </programme>
-  <programme start="20261130050055 +0000" stop="20261130073055 +0000" channel="Pigoo_jp">
-    <title lang="ja">東宮梨紗「pride」</title>
   </programme>
   <programme start="20261130051500 +0900" stop="20261130053000 +0900" channel="ecatv.town_premium">
     <title lang="ja">第１２回「坂の上の雲」のまち松山　サイクルロゲイニング大会ｉｎ久谷</title>
@@ -11665,10 +11655,6 @@
     <title lang="ja">ＥＸＰＥＲＩＥＮＣＥ　ＥＨＩＭＥ　ＪＡＰＡＮ</title>
     <category lang="ja">地域情報</category>
   </programme>
-  <programme start="20261130070000 +0000" stop="20261130080000 +0000" channel="フジテレビONE_jp">
-    <title lang="ja">麻雀最極決定戦！サバイバルバトル 極雀 season63　#3</title>
-    <desc lang="ja">第3ゲーム ＜出演＞月亭八光　じゃい（インスタントジョンソン）　竹内元太（最高位戦日本プロ麻雀協会）　山本ひかる ＜MC＞柴田英嗣（アンタッチャブル）</desc>
-  </programme>
   <programme start="20261130070000 +0900" stop="20261130071500 +0900" channel="ecatv.bousai">
     <title lang="ja">令和7年 松山市総合防災訓練</title>
     <category lang="ja">地域情報</category>
@@ -11693,24 +11679,9 @@
     <title lang="ja">愛媛新聞リポート</title>
     <category lang="ja">地域情報</category>
   </programme>
-  <programme start="20261130072000 +0000" stop="20261130090000 +0000" channel="フジテレビTWO_jp">
-    <title lang="ja">外科医鳩村周五郎 8　　　　船越英一郎主演の人気ミステリー第8弾</title>
-    <desc lang="ja">呪われた村で起きた無差別毒殺事件再び！あの鍋に誰が毒を？…呪いか？たたりか？村を“病”に陥れた悪の正体が今暴かれる！ （地上波放送日　2011年7月1日）</desc>
-    <category lang="ja">ドラマ</category>
-  </programme>
   <programme start="20261130072500 +0900" stop="20261130073000 +0900" channel="ecatv.town_premium">
     <title lang="ja">みんなの秋祭り２０２６市民の皆さんの投稿動画ミニ番組</title>
     <category lang="ja">地域情報</category>
-  </programme>
-  <programme start="20261130073000 +0000" stop="20261130080000 +0000" channel="jra.gch.hq">
-    <title lang="ja">俯瞰で見る名馬 #10</title>
-    <desc lang="ja">騎乗していたジョッキーをゲストにパトロールビデオで振り返る。</desc>
-    <category lang="ja">スポーツ</category>
-  </programme>
-  <programme start="20261130073000 +0000" stop="20261130080000 +0000" channel="jra.gch.lq">
-    <title lang="ja">俯瞰で見る名馬 #10</title>
-    <desc lang="ja">騎乗していたジョッキーをゲストにパトロールビデオで振り返る。</desc>
-    <category lang="ja">スポーツ</category>
   </programme>
   <programme start="20261130073000 +0900" stop="20261130093000 +0900" channel="ecatv.bousai">
     <title lang="ja">えひめ自主防災フォーラム</title>
@@ -11731,20 +11702,6 @@
   <programme start="20261130074500 +0900" stop="20261130080000 +0900" channel="ecatv.event_premium">
     <title lang="ja">EXPERIENCE EHIME JAPAN</title>
     <category lang="ja">地域情報</category>
-  </programme>
-  <programme start="20261130080000 +0000" stop="20261130090000 +0000" channel="jra.gch.hq">
-    <title lang="ja">重賞メモリアル #1040</title>
-    <desc lang="ja">当該週に行われる重賞競走の過去のレース映像をお届けします。</desc>
-    <category lang="ja">スポーツ</category>
-  </programme>
-  <programme start="20261130080000 +0000" stop="20261130090000 +0000" channel="jra.gch.lq">
-    <title lang="ja">重賞メモリアル #1040</title>
-    <desc lang="ja">当該週に行われる重賞競走の過去のレース映像をお届けします。</desc>
-    <category lang="ja">スポーツ</category>
-  </programme>
-  <programme start="20261130080000 +0000" stop="20261130090000 +0000" channel="フジテレビONE_jp">
-    <title lang="ja">麻雀最極決定戦！サバイバルバトル 極雀 season63　#4</title>
-    <desc lang="ja">第4ゲーム ＜出演＞月亭八光　じゃい（インスタントジョンソン）　竹内元太（最高位戦日本プロ麻雀協会）　山本ひかる ＜MC＞柴田英嗣（アンタッチャブル）</desc>
   </programme>
   <programme start="20261130080000 +0900" stop="20261130090000 +0900" channel="ecatv.event_premium">
     <title lang="ja">ＱＶＣ</title>
@@ -11787,11 +11744,6 @@
   <programme start="20261130090000 +0000" stop="20261130100000 +0000" channel="フジテレビONE_jp">
     <title lang="ja">麻雀最極決定戦！サバイバルバトル 極雀 season63　#5</title>
     <desc lang="ja">第5ゲーム ＜出演＞月亭八光　じゃい（インスタントジョンソン）　竹内元太（最高位戦日本プロ麻雀協会）　山本ひかる ＜MC＞柴田英嗣（アンタッチャブル）</desc>
-  </programme>
-  <programme start="20261130090000 +0000" stop="20261130092500 +0000" channel="フジテレビTWO_jp">
-    <title lang="ja">ワンピース ゾウ編　#19</title>
-    <desc lang="ja">第769話「赤い石！“ひとつなぎの大秘宝”への道標」 （地上波放送日　2016年12月18日） ＜原作＞尾田栄一郎 ＜声の出演＞田中真弓　ほか</desc>
-    <category lang="ja">アニメ／特撮</category>
   </programme>
   <programme start="20261130090000 +0900" stop="20261130100000 +0900" channel="ecatv.event_premium">
     <title lang="ja">ショップチャンネル</title>
@@ -12180,10 +12132,6 @@
     <title lang="ja">令和８年度赤十字健康大学「肺がんの治療に携わってきて、気付いたこと」</title>
     <category lang="ja">地域情報</category>
   </programme>
-  <programme start="20261130160000 +0900" stop="20261130170000 +0900" channel="ヌーヴェルパラダイス_jp">
-    <title lang="ja">池袋のリフレ店のエロ尻お姉さんは多分ヤレる</title>
-    <desc lang="ja">◆池袋のリフレ店に通っているＡＶ男優がイチオシだと豪語するプリケツがエロすぎるヤリマン顔のお姉さんが２人いる。ＣＡコスがウリのその店で、ＳＥＸ目指して潜入した…</desc>
-  </programme>
   <programme start="20261130161000 +0000" stop="20261130172000 +0000" channel="フジテレビTWO_jp">
     <title lang="ja">韓国ドラマ「たった一人の私の味方」#49　【日本語字幕版】　（全53話）</title>
     <desc lang="ja">第49話　＜出演＞チェ・スジョン　ユイ　イ・ジャンウ　ナ・ヘミ　パク・ソンフン　ほか ▽家族愛と共感をテーマにした最高傑作！ヒューマンラブストーリー</desc>
@@ -12225,10 +12173,6 @@
   <programme start="20261130170000 +0900" stop="20261130171500 +0900" channel="ecatv.town_premium">
     <title lang="ja">つなぐ駅まちプロジェクト　ひだまり木工市</title>
     <category lang="ja">地域情報</category>
-  </programme>
-  <programme start="20261130170000 +0900" stop="20261130180000 +0900" channel="ヌーヴェルパラダイス_jp">
-    <title lang="ja">フェチキングｖｏｌ．２　レオタードマニア</title>
-    <desc lang="ja">◆「人には言えないけど実は○○フェチ」…そんなアナタに贈るフェチシリーズ第２弾！今回は女の子のボディラインをクッキリと浮かび上がらせるレオタードの魅力をお届け。</desc>
   </programme>
   <programme start="20261130171500 +0900" stop="20261130191500 +0900" channel="ecatv.bousai">
     <title lang="ja">ジャパン・レジリエンス・アワード 内閣総理大臣賞受賞記念シンポジウム</title>
@@ -57348,11 +57292,11 @@ MCと一緒に動画を見て楽しめます!お気に入りの動画にも出�
 一般</desc>
   </programme>
   <programme channel="chihou.obihiro" start="20261206164800 +0900" stop="20261206172300 +0900">
-    <title lang="ja">🌙 【７Ｒ】 17:20発走  🏇【モうすぐ住之江女王決戦Ｂ４－５ 直200m 曇 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【７Ｒ】 17:20発走  🏇【モうすぐ住之江女王決戦Ｂ４－５ 直200m 小雪 3.6 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 17:20
-モうすぐ住之江女王決戦Ｂ４－５ 直200m 曇 3.5 10</desc>
+モうすぐ住之江女王決戦Ｂ４－５ 直200m 小雪 3.6 10</desc>
   </programme>
   <programme start="20261206164938 +0900" stop="20261206171715 +0900" channel="rch_30">
     <title lang="ja">旅番組まかせちゃいます！ TOKYO COOL「メイドカフェを体験する旅」</title>
@@ -58301,11 +58245,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/tokimeku_tbsr" target="_blan
     <icon src="https://tvguide.myjcom.jp/monomedia/ch_logo/otd/logo-7D66-051-400x400.png" />
   </programme>
   <programme channel="keirin.seibuen" start="20261206171000 +0900" stop="20261206173400 +0900">
-    <title lang="ja">🌙 【５Ｒ】 17:31発走  🚲【一 般 🚲】</title>
+    <title lang="ja">🌙 【５Ｒ】 17:31発走  🚲【一般 🚲】</title>
     <desc lang="ja">競輪 西武園
 開催区分: ナイター
 発走予定: 17:31
-一 般</desc>
+一般</desc>
   </programme>
   <programme channel="boat.omura" start="20261206171300 +0900" stop="20261206174000 +0900">
     <title lang="ja">🌙 【６Ｒ】 17:37締切  🚤【BOATRACE大村 🚤】</title>
@@ -58493,11 +58437,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/tokimeku_tbsr" target="_blan
     <category lang="ja">楽天Rチャンネル</category>
   </programme>
   <programme channel="chihou.obihiro" start="20261206172300 +0900" stop="20261206175800 +0900">
-    <title lang="ja">🌙 【８Ｒ】 17:55発走  🏇【ヨソウを超える大村ＧＰ！２歳Ａ－１ 直200m 曇 3.5 9 🏇】</title>
+    <title lang="ja">🌙 【８Ｒ】 17:55発走  🏇【ヨソウを超える大村ＧＰ！２歳Ａ－１ 直200m 小雪 3.6 9 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 17:55
-ヨソウを超える大村ＧＰ！２歳Ａ－１ 直200m 曇 3.5 9</desc>
+ヨソウを超える大村ＧＰ！２歳Ａ－１ 直200m 小雪 3.6 9</desc>
   </programme>
   <programme channel="関西テレビ_jp" start="20261206172400 +0000" stop="20261206175200 +0000">
     <title>野生のラスボスが現れた!　#22</title>
@@ -59196,11 +59140,11 @@ MCと一緒に動画を見て楽しめます!お気に入りの動画にも出�
 釜揚げ8</desc>
   </programme>
   <programme channel="chihou.obihiro" start="20261206175800 +0900" stop="20261206183300 +0900">
-    <title lang="ja">🌙 【９Ｒ】 18:30発走  🏇【ロマンあふれる女王決戦Ｂ３－６ 直200m 曇 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【９Ｒ】 18:30発走  🏇【ロマンあふれる女王決戦Ｂ３－６ 直200m 曇 3.7 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 18:30
-ロマンあふれる女王決戦Ｂ３－６ 直200m 曇 3.5 10</desc>
+ロマンあふれる女王決戦Ｂ３－６ 直200m 曇 3.7 10</desc>
   </programme>
   <programme channel="keirin.seibuen" start="20261206175800 +0900" stop="20261206182200 +0900">
     <title lang="ja">🌙 【７Ｒ】 18:19発走  🚲【一 般 🚲】</title>
@@ -60121,11 +60065,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/datesama_TBSR" target="_blan
     <icon src="https://tvguide.myjcom.jp/monomedia/ch_logo/otd/logo-7FE0-011-400x400.png" />
   </programme>
   <programme channel="keirin.seibuen" start="20261206182200 +0900" stop="20261206184600 +0900">
-    <title lang="ja">🌙 【８Ｒ】 18:43発走  🚲【特選 🚲】</title>
+    <title lang="ja">🌙 【８Ｒ】 18:43発走  🚲【特 選 🚲】</title>
     <desc lang="ja">競輪 西武園
 開催区分: ナイター
 発走予定: 18:43
-特選</desc>
+特 選</desc>
   </programme>
   <programme start="20261206182307 +0900" stop="20261206192454 +0900" channel="rch_124">
     <title lang="ja">性の逃避行　夜につがう人妻 [R15+]</title>
@@ -60469,11 +60413,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/datesama_TBSR" target="_blan
     <category lang="ja">情報／ワイドショー</category>
   </programme>
   <programme channel="chihou.obihiro" start="20261206183300 +0900" stop="20261206190300 +0900">
-    <title lang="ja">🌙 【１０Ｒ】 19:00発走  🏇【シンの王者決定大村ＧＰ！Ｂ３－１ 直200m 曇 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【１０Ｒ】 19:00発走  🏇【シンの王者決定大村ＧＰ！Ｂ３－１ 直200m 曇 3.7 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 19:00
-シンの王者決定大村ＧＰ！Ｂ３－１ 直200m 曇 3.5 10</desc>
+シンの王者決定大村ＧＰ！Ｂ３－１ 直200m 曇 3.7 10</desc>
   </programme>
   <programme start="20261206183400 +0000" stop="20261206190000 +0000" channel="NHK・BSP_jp">
     <title lang="ja">[4K]ホットスポット・ミュージック「アンデス山脈　パタゴニア」[5.1]</title>
@@ -61431,11 +61375,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/KawashimaNegoto" target="_bl
     <category lang="ja">情報／ワイドショー</category>
   </programme>
   <programme channel="chihou.obihiro" start="20261206190300 +0900" stop="20261206193300 +0900">
-    <title lang="ja">🌙 【１１Ｒ】 19:30発走  🏇【特別 クイーンズ住之江決戦オープン─２ 直200m 曇 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【１１Ｒ】 19:30発走  🏇【特別 クイーンズ住之江決戦オープン─２ 直200m 曇 3.7 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 19:30
-特別 クイーンズ住之江決戦オープン─２ 直200m 曇 3.5 10</desc>
+特別 クイーンズ住之江決戦オープン─２ 直200m 曇 3.7 10</desc>
   </programme>
   <programme start="20261206190429 +0900" stop="20261206191902 +0900" channel="rch_86">
     <title lang="ja">PECO TV【癒やしのペット動画】ワンコ_Vol.85</title>
@@ -62188,11 +62132,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/KawashimaNegoto" target="_bl
     <category lang="ja">楽天Rチャンネル</category>
   </programme>
   <programme channel="chihou.obihiro" start="20261206193300 +0900" stop="20261206200300 +0900">
-    <title lang="ja">🌙 【１２Ｒ】 20:00発走  🏇【ネンマツは大村＆住之江Ｂ１－５ 直200m 曇 3.5 9 🏇】</title>
+    <title lang="ja">🌙 【１２Ｒ】 20:00発走  🏇【ネンマツは大村＆住之江Ｂ１－５ 直200m 曇 3.7 9 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 20:00
-ネンマツは大村＆住之江Ｂ１－５ 直200m 曇 3.5 9</desc>
+ネンマツは大村＆住之江Ｂ１－５ 直200m 曇 3.7 9</desc>
   </programme>
   <programme start="20261206193556 +0900" stop="20261206200134 +0900" channel="rch_46">
     <title lang="ja">ルアルアチャンネル 青木将晴さんと和歌山県田辺沖でイカメタル</title>
@@ -97406,6 +97350,10 @@ Facebook：&lt;a href="https://www.facebook.com/ss954" target="_blank"&gt;&lt;u&
   <programme start="20261207193059 +0000" stop="20261207200059 +0000" channel="衛星劇場_jp">
     <title lang="ja">落語◆柳家小さん（五代目）「湯屋番」</title>
     <image>https://pm-img-ap.skyperfectv.co.jp/uploads/thumbnail_origin/image/95684/S_0e44d2c7f8804a1c89f1302e549085d3_20261119131230596.jpg</image>
+  </programme>
+  <programme channel="auto.sanyo" start="20261207193300 +0900" stop="20261207202300 +0900">
+    <title lang="ja">山陽オート ミッドナイト 開催予定</title>
+    <desc lang="ja">AutoRace.JP公式出走表で2026-12-07の開催を確認。</desc>
   </programme>
   <programme channel="chihou.saga" start="20261207193300 +0900" stop="20261207200800 +0900">
     <title lang="ja">🌙 【１１Ｒ】 20:05発走  🏇【大雪賞Ａ２ 🏇】</title>
