@@ -568,8 +568,10 @@ def logo_url(filename: str) -> str:
     return f"{LOGO_PROXY}/logos/public_sports/venues/{filename}&output=png"
 
 
-def make_entry(name: str, tvg_id: str, logo: str, url: str, label: str = "") -> list[str]:
+def make_entry(name: str, tvg_id: str, logo: str, url: str, label: str = "", mode: str = "") -> list[str]:
     display = f"BOATRACE{name}" + (f"【{label}】" if label else "")
+    if mode in MODE_ICON:
+        display = f"{MODE_ICON[mode]} {display}"
     return [
         f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{display}" tvg-logo="{logo}" group-title="{GROUP}",{display}',
         url,
@@ -714,7 +716,7 @@ def build_venue_state(
                 "mode": mode,
                 "first": first,
                 "block": make_entry(name, tvg_id, logo_url(logo),
-                                    url if playable else waiting_url(jcd), label),
+                                    url if playable else waiting_url(jcd), label, mode),
             })
         venues[tvg_id] = item
         phase_counts[mode]["held"] += 1
