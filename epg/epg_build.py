@@ -81,6 +81,8 @@ EXPLICIT = {
     "TVUYamagata.jp@JOWIDTV": ["jcom_2_19488_32452", "TVUYamagata.jp@JOWIDTV", "JOWIDTV.jp"],
     "YTSYamagataTV.jp@JOYIDTV": ["jcom_2_19480_32451", "YTSYamagataTV.jp@JOYIDTV", "JOYIDTV.jp"],
     "BBCNews_jp": ["BBCNews.uk@AsiaPacific", "BBCニュース_jp"],
+    # BS102 is a subservice; never guess from the main BS101 title.
+    "nhk_bs_2": ["BS102", "NHK・BS2_jp", "NHKBS2.jp", "nhk_bs_2"],
     "tver_ntv": ["ntv"], "tver_ex": ["ex"], "tver_tbs": ["tbs"], "tver_tx": ["tx"], "tver_cx": ["cx"],
     "日本テレビ_jp": ["JOAXDTV.jp", "jcom_2_1040_32738"], "TBS_jp": ["JORXDTV.jp", "jcom_2_1048_32739"],
     "フジテレビ_jp": ["JOCXDTV.jp", "jcom_2_1056_32740"], "テレビ朝日_jp": ["JOEXDTV.jp", "jcom_2_1064_32741"],
@@ -207,7 +209,11 @@ def add_fallback(out_root, target_id, target_name, target_group="", sports_statu
     group_norm = unicodedata.normalize("NFKC", target_group or "").upper(); is_24h_name = ("CATV" in group_norm) or ("ABEMA" in group_norm)
     sport = (sports_status or {}).get(target_id, {})
     next_text = str(sport.get("next_race_text") or "").strip()
-    if target_id in ("jra.gch.hq", "jra.gch.lq"):
+    if target_id == "nhk_bs_2":
+        title = "NHK BS 102｜サブチャンネル番組表取得待ち"
+        desc = "BS102専用の番組情報を確認できていません。通常のNHK BSの番組表は転用しません。放送休止を意味しません。"
+        category = "番組情報"
+    elif target_id in ("jra.gch.hq", "jra.gch.lq"):
         title = "グリーンチャンネル｜番組表取得待ち"
         desc = "番組情報を取得できていません。放送休止を意味する案内ではありません。"
         category = "番組情報"
@@ -318,8 +324,9 @@ def main():
         candidates = []
         for sid in EXPLICIT.get(target_id, []): candidates += id_index.get(sid, [])
         candidates += id_index.get(target_id, [])
-        for val in (target_name, target_id):
-            for a in aliases(val): candidates += name_index.get(a, [])
+        if target_id != "nhk_bs_2":
+            for val in (target_name, target_id):
+                for a in aliases(val): candidates += name_index.get(a, [])
         uniq, seen = [], set()
         for item in sorted(candidates):
             key = (item[1], item[2])
