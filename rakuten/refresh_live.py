@@ -174,6 +174,10 @@ def main():
             continue
 
         candidates = []
+        # Retain a working, manually supplied manifest before trying alternatives.
+        current = current_url_by_tvg_id(updated, meta["tvg_id"])
+        if current:
+            candidates.append(("current", current))
         b = browser.get(str(channel_id)) or browser.get(meta["title"]) or browser.get(meta["tvg_id"])
         if isinstance(b, str) and b.startswith("http"):
             candidates.append(("browser", b))
