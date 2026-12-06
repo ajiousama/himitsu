@@ -13,6 +13,7 @@ on:
       - ".github/workflows/public_sports_watchdog.yml"
       - ".github/workflows/update_boat_auto.yml"
       - ".github/workflows/update_public_sports_fast.yml"
+      - ".github/workflows/update_tver_live.yml"
   schedule:
     # Independent recovery path. Runs every 5 minutes and only dispatches stale/failed targets.
     - cron: "*/5 * * * *"
@@ -179,6 +180,32 @@ jobs:
           }
 
           recover_public_sports_status
+
+          # TVer special broadcasts must appear at startAt and disappear at endAt.
+          # A stale successful workflow is not sufficient; check published catalogue age.
+          recover_tver_status() {
+            local id status_json generated now epoch age runs latest run_status
+            id="$(find_id "^Update TVer live streams$")"
+            if [ -z "$id" ]; then
+              echo "::warning::TVer live workflow not found"
+              return 0
+            fi
+            status_json="$(gh api "repos/$REPO/contents/tver/live_status.json?ref=main" --jq '.content' | tr -d '\n' | base64 -d 2>/dev/null || true)"
+            generated="$(printf '%s' "$status_json" | jq -r '.generated_at // empty' 2>/dev/null || true)"
+            now="$(date -u +%s)"
+            epoch="$(date -u -d "$generated" +%s 2>/dev/null || echo 0)"
+            [ -n "$generated" ] || epoch=0
+            age=$(( (now - epoch) / 60 ))
+            echo "TVer live catalogue age=${age}m"
+            [ "$age" -ge 15 ] || return 0
+            runs="$(gh api "repos/$REPO/actions/workflows/$id/runs?per_page=3")"
+            latest="$(printf '%s' "$runs" | jq -c '.workflow_runs[0] // empty')"
+            run_status="$(printf '%s' "$latest" | jq -r '.status // ""')"
+            case "$run_status" in in_progress|queued|pending|waiting|requested) return 0 ;; esac
+            echo "::warning::TVer catalogue stale; dispatching recovery"
+            gh api -X POST "repos/$REPO/actions/workflows/$id/dispatches" -f ref=main
+          }
+          recover_tver_status
 
           # Main FreeWiFi/EPG and GCH fallback are hourly jobs.
           recover "Update FreeWiFi ALL" 80
