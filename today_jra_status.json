@@ -1,11 +1,8 @@
 {
   "generated_at": "2026-12-06T19:39:54.468255+09:00",
-  "active_count": 4,
+  "active_count": 1,
   "active_ids": [
-    "jra.gch",
-    "jra.east",
-    "jra.west",
-    "jra.hokkaido"
+    "jra.gch"
   ],
   "fixed_visible_ids": [
     "jra.gch"
@@ -16,36 +13,34 @@
     "jra.hokkaido"
   ],
   "active_labels": [
-    "グリーンチャンネル MAIN",
-    "JRA EAST WEB3",
-    "JRA WEST WEB4",
-    "JRA LOCAL WEB5"
+    "グリーンチャンネル MAIN"
   ],
-  "exposed_quality_ids": [
-    "jra.east.hq",
-    "jra.west.hq",
-    "jra.local.hq"
-  ],
+  "exposed_quality_ids": [],
   "gch_special_broadcasts": [],
   "gch_official_broadcasts": [],
   "jra_race_day": true,
-  "gch_reason": "MAIN three routes always visible; regional channels on race day",
+  "gch_reason": "MAIN three routes always visible; regional channels until scheduled race-day close",
   "channels": {
     "jra.gch": {
       "active": true,
       "source": "ajiousama HQ canonical"
     },
     "jra.east": {
-      "active": true,
+      "active": false,
       "source": "ajiousama HQ canonical"
     },
     "jra.west": {
-      "active": true,
+      "active": false,
       "source": "ajiousama HQ canonical"
     },
     "jra.hokkaido": {
-      "active": true,
+      "active": false,
       "source": "ajiousama HQ canonical"
     }
+  },
+  "regional_end_at": {
+    "jra.east": "2026-12-06T17:00:00+09:00",
+    "jra.west": "2026-12-06T16:45:00+09:00",
+    "jra.hokkaido": "2026-12-06T17:10:00+09:00"
   }
 }
