@@ -148,6 +148,42 @@ def strip(text):
   out.append(line); i+=1
  return '\n'.join(out).rstrip()+'\n'
 
+def regional_end_times(now):
+ ends={}
+ try: root=ET.parse(LOCAL_EPG).getroot()
+ except (OSError,ET.ParseError): return ends
+ for cid in JRA_RACE_IDS:
+  rows=[]
+  for p in root.findall('programme'):
+   if p.get('channel')!=cid: continue
+   try:
+    start=datetime.strptime(p.get('start',''),'%Y%m%d%H%M%S %z').astimezone(JST)
+    stop=datetime.strptime(p.get('stop',''),'%Y%m%d%H%M%S %z').astimezone(JST)
+   except ValueError: continue
+   if start.date()!=now.date() or stop<=start: continue
+   rows.append((start,stop,p.findtext('title') or '',p.findtext('desc') or ''))
+  finals=[b for a,b,t,d in rows if re.match(r'^【(?:１２|12)[ＲR]】',t) and d.startswith('JRA ') and '発走予定:' in d]
+  if not finals: continue
+  last=max(finals)
+  if any(b>last and d.startswith('JRA ') and '発走予定:' in d for a,b,t,d in rows): continue
+  notices=[b for a,b,t,d in rows if a==last and t.strip()=='本日の開催は終了しました']
+  ends[cid]=max(notices) if notices else last+timedelta(minutes=45)
+ return ends
+
+def regional_visibility(now,reported):
+ ends=regional_end_times(now)
+ try:
+  old=json.loads(STATUS.read_text(encoding='utf-8-sig'))
+  for cid,value in (old.get('regional_end_at') or {}).items():
+   stop=datetime.fromisoformat(value).astimezone(JST)
+   if cid in JRA_RACE_IDS and stop.date()==now.date() and cid not in ends: ends[cid]=stop
+ except (OSError,ValueError,TypeError): pass
+ if not reported: return set(),ends
+ for cid in JRA_RACE_IDS-set(reported):
+  if cid not in ends and set(reported)<=set(ends):
+   ends[cid]=max(ends[x] for x in reported)
+ return {cid for cid in JRA_RACE_IDS if cid not in ends or now<ends[cid]},ends
+
 def main():
  now=datetime.now(JST); reported=[]; gch_special=gch_special_broadcasts_today(now)
  try:
@@ -156,12 +192,13 @@ def main():
  except Exception: pass
  race_active=[x for x in dict.fromkeys(reported) if x != 'jra.gch']
  jra_race_day=any(x in JRA_RACE_IDS for x in race_active)
- # All regional HQ routes are visible on any verified JRA race date, regardless of weekday or venue.
+ # Regional HQ routes expire at their confirmed race-day closing times.
  # Keep the actual meeting IDs separately for programme/venue metadata.
  # MAIN HQ, direct and Coffee are always visible.
  # EAST/WEST/LOCAL HQ are visible only on verified JRA race dates.
  official_fallback=[]
- active=['jra.gch']+[x for x in SOURCES if x in JRA_RACE_IDS and jra_race_day]
+ regional_active,regional_ends=regional_visibility(now,race_active)
+ active=['jra.gch']+[x for x in SOURCES if x in regional_active]
  base=strip(FREEWIFI.read_text(encoding='utf-8-sig',errors='replace')); rows=[]; exposed=[]
  for source in active:
   for filename in SOURCES[source][1:2]:
@@ -188,6 +225,6 @@ def main():
  managed=START+'\n## 本日の開催場（JRA / ajiousama HQ）\n'+'\n'.join(rows).rstrip()+('\n' if rows else '')+END
  text=base.rstrip()+'\n\n'+managed+'\n'
  FREEWIFI.write_text(text.rstrip()+'\n',encoding='utf-8')
- STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'gch_reason':('MAIN three routes always visible; regional channels on race day' if jra_race_day else 'MAIN three routes always visible; regional channels hidden'),'channels':{x:{'active':x in active,'source':'ajiousama HQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'regional_end_at':{cid:t.isoformat() for cid,t in regional_ends.items()},'gch_reason':('MAIN three routes always visible; regional channels until scheduled race-day close' if jra_race_day else 'MAIN three routes always visible; regional channels hidden'),'channels':{x:{'active':x in active,'source':'ajiousama HQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('JRA ajiousama HQ active:',exposed)
 if __name__=='__main__': main()
