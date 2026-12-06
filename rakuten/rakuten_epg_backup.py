@@ -4,6 +4,7 @@ import copy
 import json
 import re
 import subprocess
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -49,6 +50,26 @@ RAKUTEN_OFFICIAL_NUMBERS = {
     242: "rch_123",
     243: "rch_122",
 }
+
+# Official website programme-list IDs; require the official channel title
+# to agree before treating a list ID as a schedule channel ID.
+PROVIDER_ID_HINTS = {"135": "rch_30", "130": "rch_37", "136": "rch_46", "121": "rch_41"}
+
+def channel_title_key(value):
+    value = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    return re.sub(r"\s", "", value.replace("’", "'").replace("〜", "~"))
+
+def official_catalog_aliases(data):
+    aliases = {}
+    if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+        return aliases
+    for target, title in RAKUTEN_CHANNELS.items():
+        matches = [str(ch.get("id", "")) for ch in data["data"]
+                   if isinstance(ch, dict) and channel_title_key(ch.get("title")) == channel_title_key(title)
+                   and str(ch.get("id", "")).isdigit()]
+        if len(set(matches)) == 1 and matches:
+            aliases[matches[0]] = target
+    return aliases
 
 TITLE_KEYS = {
     "title", "programtitle", "programmetitle", "programname", "name",
@@ -414,7 +435,7 @@ def fetch_official_browser(days) -> tuple[dict[str, list[tuple[datetime, datetim
             merged[cid].extend(rows)
     return merged, errors
 
-def parse_dated_grid(data: Any) -> dict[str, list[tuple[datetime, datetime, str]]]:
+def parse_dated_grid(data: Any, catalog_aliases=None) -> dict[str, list[tuple[datetime, datetime, str]]]:
     """Parse the official WEB grid using its internal channel IDs, not display numbers."""
     found = {cid: [] for cid in RAKUTEN_CHANNELS}
     # A renamed provider ID is usable only if both the official channel name
@@ -438,10 +459,16 @@ def parse_dated_grid(data: Any) -> dict[str, list[tuple[datetime, datetime, str]
             continue
         source_id = str(channel.get("id", ""))
         cid = "rch_" + source_id
-        if cid not in found:
+        title_key = channel_title_key(channel.get("title"))
+        alias = (catalog_aliases or {}).get(source_id) or PROVIDER_ID_HINTS.get(source_id)
+        if alias in found and title_key == channel_title_key(RAKUTEN_CHANNELS[alias]):
+            cid = alias
+        elif cid in found and (not title_key or title_key == channel_title_key(RAKUTEN_CHANNELS[cid])):
+            pass
+        else:
             matches = [
                 target for target, name in RAKUTEN_CHANNELS.items()
-                if channel.get("title") == name
+                if title_key == channel_title_key(name)
                 and stream_by_id.get(target)
                 and channel.get("manifestUrl") == stream_by_id[target]
             ]
@@ -459,7 +486,7 @@ def parse_dated_grid(data: Any) -> dict[str, list[tuple[datetime, datetime, str]
     return found
 
 
-def fetch_now_playing() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], list[str]]:
+def fetch_now_playing(catalog_aliases=None) -> tuple[dict[str, list[tuple[datetime, datetime, str]]], list[str]]:
     """Public homepage metadata fallback; never fabricate future programme slots."""
     url = "https://backendapi.channel.rakuten.co.jp/platform/content/now-playing?platform=WEB"
     empty = {cid: [] for cid in RAKUTEN_CHANNELS}
@@ -493,7 +520,7 @@ def fetch_now_playing() -> tuple[dict[str, list[tuple[datetime, datetime, str]]]
             # by parse_dated_grid; a programme ID is not a channel ID.
             channel_id = channel.get("channelId") or channel.get("id")
             adapted.append({**channel, "id": channel_id, "programs": rows})
-        found = parse_dated_grid({"status": 200, "data": adapted})
+        found = parse_dated_grid({"status": 200, "data": adapted}, catalog_aliases)
         now = datetime.now(JST)
         for cid, rows in found.items():
             found[cid] = [r for r in rows if r[0] <= now < r[1]]
@@ -507,6 +534,21 @@ def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], l
     merged = {cid: [] for cid in RAKUTEN_CHANNELS}
     errors: list[str] = []
     today = datetime.now(JST).date()
+
+    # Resolve renamed provider IDs using the official channel catalogue.
+    catalog_aliases = {}
+    try:
+        req = urllib.request.Request(
+            "https://backendapi.channel.rakuten.co.jp/platform/content/channels?platform=WEB",
+            headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json",
+                     "Referer": "https://channel.rakuten.co.jp/"})
+        with urllib.request.urlopen(req, timeout=20) as response:
+            catalog_aliases = official_catalog_aliases(json.load(response))
+        errors.append("Rakuten verified catalogue IDs: " + json.dumps(catalog_aliases, ensure_ascii=False, sort_keys=True))
+        for provider_id, target in catalog_aliases.items():
+            KARENDA_CHANNEL_ALIASES[target] = "rch_" + provider_id
+    except Exception as exc:
+        errors.append(f"Rakuten catalogue: {type(exc).__name__}: {exc}")
 
     # Primary path: Rakuten's public backend API used by the schedule page.
     # The API exposes visible channel numbers (e.g. 241 for アイドル・グラビア),
@@ -529,7 +571,7 @@ def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], l
                 )
                 with urllib.request.urlopen(req, timeout=20) as response:
                     data = json.load(response)
-                parsed = parse_dated_grid(data)
+                parsed = parse_dated_grid(data, catalog_aliases)
                 if not any(parsed.values()) and not (isinstance(data, dict) and isinstance(data.get("data"), list)):
                     walk_json(data, parsed)
                 count = sum(len(rows) for rows in parsed.values())
@@ -578,7 +620,7 @@ def fetch_official() -> tuple[dict[str, list[tuple[datetime, datetime, str]]], l
     missing_current = [cid for cid, rows in merged.items()
                        if not any(a <= now < b for a, b, _ in rows)]
     if missing_current:
-        live_rows, live_errors = fetch_now_playing()
+        live_rows, live_errors = fetch_now_playing(catalog_aliases)
         errors.extend(live_errors)
         for cid in missing_current:
             for start, stop, title in live_rows.get(cid, []):
