@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T07:58:52.271451+09:00",
+  "generated_at": "2026-12-07T07:59:52.271119+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261207.json",
   "schedule_checked_at": "2026-12-07T07:47:52.270980+09:00",
@@ -20,8 +20,8 @@
   "card_count": 11,
   "held_count": 11,
   "visible_count": 11,
-  "stream_ready_count": 0,
-  "waiting_count": 11,
+  "stream_ready_count": 1,
+  "waiting_count": 10,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
   "active_count": 0,
@@ -32,7 +32,7 @@
   "phase_counts": {
     "morning": {
       "held": 2,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -57,7 +57,7 @@
   },
   "cloud_acquisition": {
     "requested": 5,
-    "fetched": 0,
+    "fetched": 1,
     "failures": [],
     "deferred": [
       {
@@ -76,11 +76,6 @@
         "start": "2026-12-07T09:50:00+09:00"
       },
       {
-        "jcd": "14",
-        "name": "鳴門",
-        "start": "2026-12-07T08:00:00+09:00"
-      },
-      {
         "jcd": "17",
         "name": "宮島",
         "start": "2026-12-07T09:40:00+09:00"
@@ -95,7 +90,24 @@
     "active": false,
     "kind": "healthy"
   },
-  "streams": {},
+  "streams": {
+    "boat.naruto": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/19db1615eaef40f1b1779b70182c3703/7bdac8caa57b4de8a0fb27fb170d491c/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc3NDQwMCwic3RhcnQiOjE3OTY1OTgwMDAsImlvcyI6MTgsImNwIjoiMjE4NzkzNjAwXzIxODgzNjc5OSIsInBwdyI6IjQwayJ9.P7GxHHwvIEWqWHXDa2Hbs8A34cjTBVZ0A3MjU3yo3tc",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-07T08:00:19.530993+09:00",
+      "checked_at": "2026-12-07T08:00:19.530993+09:00",
+      "first_verified_at": "2026-12-07T08:00:19.530993+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9306714,
+        "last_segment": "/19db1615eaef40f1b1779b70182c3703/7bdac8caa57b4de8a0fb27fb170d491c/manifest_1_9306717.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    }
+  },
   "venues": {
     "boat.edogawa": {
       "jcd": "03",
@@ -587,12 +599,12 @@
       "guidance_switch_at": "2026-12-07T14:58:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-07T14:58:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-07T08:00:19.530993+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-07T06:05:00+09:00",
       "races": [
         {
@@ -656,8 +668,9 @@
           "name": "特選"
         }
       ],
-      "provider_stream_start": "2026-12-07T08:00:00+09:00",
-      "source": "公式BR配信開始待ち 08:00"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/19db1615eaef40f1b1779b70182c3703/7bdac8caa57b4de8a0fb27fb170d491c/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc3NDQwMCwic3RhcnQiOjE3OTY1OTgwMDAsImlvcyI6MTgsImNwIjoiMjE4NzkzNjAwXzIxODgzNjc5OSIsInBwdyI6IjQwayJ9.P7GxHHwvIEWqWHXDa2Hbs8A34cjTBVZ0A3MjU3yo3tc",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.marugame": {
       "jcd": "15",
