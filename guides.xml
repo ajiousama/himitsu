@@ -1,5 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <tv generator-info-name="FreeWiFi merged EPG" generator-info-url="https://github.com/ajiousama/himitsu">
+  <channel id="auto.kawaguchi">
+    <display-name>川口オート</display-name>
+  </channel>
   <channel id="tver_cx">
     <display-name>Tver フジ系</display-name>
     <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver_cx_71e6080a.png" />
@@ -893,37 +896,6 @@
   <channel id="tver_tbs_newsdig">
     <display-name>Tver TBS NEWSDIG</display-name>
   </channel>
-  <channel id="jra.east.hq">
-    <display-name>JRA EAST WEB3 HQ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_hq.webp" />
-  </channel>
-  <channel id="jra.east.lq">
-    <display-name>JRA EAST WEB3 LQ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_lq.webp" />
-  </channel>
-  <channel id="jra.west.hq">
-    <display-name>JRA WEST WEB4 HQ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_hq.webp" />
-  </channel>
-  <channel id="jra.west.lq">
-    <display-name>JRA WEST WEB4 LQ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_lq.webp" />
-  </channel>
-  <channel id="jra.local.hq">
-    <display-name>JRA LOCAL WEB5 HQ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_hq.webp" />
-  </channel>
-  <channel id="jra.local.lq">
-    <display-name>JRA LOCAL WEB5 LQ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_lq.webp" />
-  </channel>
-  <channel id="jra.gch.hq">
-    <display-name>グリーンチャンネル MAIN HQ</display-name>
-  </channel>
-  <channel id="jra.gch.lq">
-    <display-name>グリーンチャンネル MAIN LQ</display-name>
-    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp" />
-  </channel>
   <channel id="tver.tbs_newsdig">
     <display-name lang="ja">TBS NEWS DIG Powered by JNN</display-name>
     <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver.tbs_newsdig_65e73997.png" />
@@ -959,6 +931,37 @@
   <channel id="tver.special.lefpap2o7z">
     <display-name lang="ja">有馬記念・GⅠ</display-name>
     <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/tver/logos/sports_live.jpg" />
+  </channel>
+  <channel id="jra.east.hq">
+    <display-name>JRA EAST WEB3 HQ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_hq.webp" />
+  </channel>
+  <channel id="jra.east.lq">
+    <display-name>JRA EAST WEB3 LQ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_lq.webp" />
+  </channel>
+  <channel id="jra.west.hq">
+    <display-name>JRA WEST WEB4 HQ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_hq.webp" />
+  </channel>
+  <channel id="jra.west.lq">
+    <display-name>JRA WEST WEB4 LQ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_lq.webp" />
+  </channel>
+  <channel id="jra.local.hq">
+    <display-name>JRA LOCAL WEB5 HQ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_hq.webp" />
+  </channel>
+  <channel id="jra.local.lq">
+    <display-name>JRA LOCAL WEB5 LQ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_lq.webp" />
+  </channel>
+  <channel id="jra.gch.hq">
+    <display-name>グリーンチャンネル MAIN HQ</display-name>
+  </channel>
+  <channel id="jra.gch.lq">
+    <display-name>グリーンチャンネル MAIN LQ</display-name>
+    <icon src="https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp" />
   </channel>
   <programme start="19700101000000 +0000" channel="日テレジータス_jp" />
   <programme start="20261006150000 +0900" stop="20270105160000 +0900" channel="tver.news24">
@@ -33538,12 +33541,12 @@ MCと一緒に動画を見て楽しめます!お気に入りの動画にも出�
     <category lang="ja">地域情報</category>
   </programme>
   <programme channel="jra.east.hq" start="20261206000000 +0900" stop="20261206092000 +0900">
-    <title lang="ja">☀️ 本日JRA EAST開催　1R09:50発走</title>
-    <desc lang="ja">JRA EASTは本日開催です。1R発走予定: 09:50</desc>
+    <title lang="ja">☀️ 本日JRA EAST WEB3 HQ開催　1R09:50発走</title>
+    <desc lang="ja">JRA EAST WEB3 HQは本日開催です。1R発走予定: 09:50</desc>
   </programme>
   <programme channel="jra.east.lq" start="20261206000000 +0900" stop="20261206092000 +0900">
-    <title lang="ja">☀️ 本日JRA EAST開催　1R09:50発走</title>
-    <desc lang="ja">JRA EASTは本日開催です。1R発走予定: 09:50</desc>
+    <title lang="ja">☀️ 本日JRA EAST WEB3 LQ開催　1R09:50発走</title>
+    <desc lang="ja">JRA EAST WEB3 LQは本日開催です。1R発走予定: 09:50</desc>
   </programme>
   <programme start="20261206000000 +0900" stop="20261206010000 +0900" channel="jra.gch.hq">
     <title lang="ja">[再]日曜レース展望KEIBAコンシェルジュ #1036</title>
@@ -33556,20 +33559,20 @@ MCと一緒に動画を見て楽しめます!お気に入りの動画にも出�
     <category lang="ja">スポーツ</category>
   </programme>
   <programme channel="jra.local.hq" start="20261206000000 +0900" stop="20261206093000 +0900">
-    <title lang="ja">☀️ 本日JRA LOCAL開催　1R10:00発走</title>
-    <desc lang="ja">JRA LOCALは本日開催です。1R発走予定: 10:00</desc>
+    <title lang="ja">☀️ 本日JRA LOCAL WEB5 HQ開催　1R10:00発走</title>
+    <desc lang="ja">JRA LOCAL WEB5 HQは本日開催です。1R発走予定: 10:00</desc>
   </programme>
   <programme channel="jra.local.lq" start="20261206000000 +0900" stop="20261206093000 +0900">
-    <title lang="ja">☀️ 本日JRA LOCAL開催　1R10:00発走</title>
-    <desc lang="ja">JRA LOCALは本日開催です。1R発走予定: 10:00</desc>
+    <title lang="ja">☀️ 本日JRA LOCAL WEB5 LQ開催　1R10:00発走</title>
+    <desc lang="ja">JRA LOCAL WEB5 LQは本日開催です。1R発走予定: 10:00</desc>
   </programme>
   <programme channel="jra.west.hq" start="20261206000000 +0900" stop="20261206091000 +0900">
-    <title lang="ja">☀️ 本日JRA WEST開催　1R09:40発走</title>
-    <desc lang="ja">JRA WESTは本日開催です。1R発走予定: 09:40</desc>
+    <title lang="ja">☀️ 本日JRA WEST WEB4 HQ開催　1R09:40発走</title>
+    <desc lang="ja">JRA WEST WEB4 HQは本日開催です。1R発走予定: 09:40</desc>
   </programme>
   <programme channel="jra.west.lq" start="20261206000000 +0900" stop="20261206091000 +0900">
-    <title lang="ja">☀️ 本日JRA WEST開催　1R09:40発走</title>
-    <desc lang="ja">JRA WESTは本日開催です。1R発走予定: 09:40</desc>
+    <title lang="ja">☀️ 本日JRA WEST WEB4 LQ開催　1R09:40発走</title>
+    <desc lang="ja">JRA WEST WEB4 LQは本日開催です。1R発走予定: 09:40</desc>
   </programme>
   <programme channel="keirin.beppu" start="20261206000000 +0900" stop="20261206104700 +0900">
     <title lang="ja">☀️ 本日別府開催　1R11:17発走</title>
@@ -48425,11 +48428,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/onej_sunday" target="_blank"
     <icon src="https://tvguide.myjcom.jp/monomedia/ch_logo/otd/logo-7FD2-041-400x400.png" />
   </programme>
   <programme channel="keirin.beppu" start="20261206135400 +0900" stop="20261206142200 +0900">
-    <title lang="ja">☀️ 【８Ｒ】 14:19発走  🚲【特選 🚲】</title>
+    <title lang="ja">☀️ 【８Ｒ】 14:19発走  🚲【特 選 🚲】</title>
     <desc lang="ja">競輪 別府
 開催区分: デイ
 発走予定: 14:19
-特選</desc>
+特 選</desc>
   </programme>
   <programme start="20261206135500 +0000" stop="20261206140000 +0000" channel="日経CNBC_jp">
     <title lang="ja">テイク・ファイブ</title>
@@ -49899,11 +49902,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/onej_sunday" target="_blank"
     <image>https://tvguide.myjcom.jp/monomedia/si/2026/20261206/18845730/image/b300687b568f3cc2de466b510668edb8.jpg</image>
   </programme>
   <programme channel="keirin.beppu" start="20261206145000 +0900" stop="20261206151800 +0900">
-    <title lang="ja">☀️ 【１０Ｒ】 15:15発走  🚲【特秀 🚲】</title>
+    <title lang="ja">☀️ 【１０Ｒ】 15:15発走  🚲【特 秀 🚲】</title>
     <desc lang="ja">競輪 別府
 開催区分: デイ
 発走予定: 15:15
-特秀</desc>
+特 秀</desc>
   </programme>
   <programme start="20261206145059 +0000" stop="20261205155559 +0000" channel="映画・チャンネルNECO_jp">
     <title lang="ja">熟女スイミングスクール</title>
@@ -50831,11 +50834,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/onej_sunday" target="_blank"
 Ｃ２－１５組</desc>
   </programme>
   <programme channel="keirin.beppu" start="20261206151800 +0900" stop="20261206155000 +0900">
-    <title lang="ja">☀️ 【１１Ｒ】 15:47発走  🚲【特秀 🚲】</title>
+    <title lang="ja">☀️ 【１１Ｒ】 15:47発走  🚲【特 秀 🚲】</title>
     <desc lang="ja">競輪 別府
 開催区分: デイ
 発走予定: 15:47
-特秀</desc>
+特 秀</desc>
   </programme>
   <programme channel="boat.omura" start="20261206151900 +0900" stop="20261206154300 +0900">
     <title lang="ja">🌙 【２Ｒ】 15:40締切  🚤【BOATRACE大村 🚤】</title>
@@ -51156,11 +51159,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/onej_sunday" target="_blank"
     <desc lang="ja">BOATRACE宮島の本日の開催は終了しました。</desc>
   </programme>
   <programme channel="chihou.obihiro" start="20261206153800 +0900" stop="20261206161300 +0900">
-    <title lang="ja">🌙 【５Ｒ】 16:10発走  🏇【オンナの頂点住之江ＱＣ！Ｃ１－３ 直200m 小雪 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【５Ｒ】 16:10発走  🏇【オンナの頂点住之江ＱＣ！Ｃ１－３ 直200m 曇 3.5 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 16:10
-オンナの頂点住之江ＱＣ！Ｃ１－３ 直200m 小雪 3.5 10</desc>
+オンナの頂点住之江ＱＣ！Ｃ１－３ 直200m 曇 3.5 10</desc>
   </programme>
   <programme start="20261206153807 +0900" stop="20261206160035 +0900" channel="rch_46">
     <title lang="ja">ガッ釣り関西 和歌山版 和歌山県白浜町椿 底物釣りを楽しみます。</title>
@@ -52179,11 +52182,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/onej_sunday" target="_blank"
 予選</desc>
   </programme>
   <programme channel="chihou.obihiro" start="20261206161300 +0900" stop="20261206164800 +0900">
-    <title lang="ja">🌙 【６Ｒ】 16:45発走  🏇【トップ集結大村ＧＰ決戦２歳Ｂ－３ 直200m 小雪 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【６Ｒ】 16:45発走  🏇【トップ集結大村ＧＰ決戦２歳Ｂ－３ 直200m 曇 3.5 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 16:45
-トップ集結大村ＧＰ決戦２歳Ｂ－３ 直200m 小雪 3.5 10</desc>
+トップ集結大村ＧＰ決戦２歳Ｂ－３ 直200m 曇 3.5 10</desc>
   </programme>
   <programme channel="KBS京都_jp" start="20261206161500 +0000" stop="20261206171000 +0000">
     <title>ケンコバのバコバコナイト</title>
@@ -52758,11 +52761,11 @@ MCと一緒に動画を見て楽しめます!お気に入りの動画にも出�
 一般</desc>
   </programme>
   <programme channel="chihou.obihiro" start="20261206164800 +0900" stop="20261206172300 +0900">
-    <title lang="ja">🌙 【７Ｒ】 17:20発走  🏇【モうすぐ住之江女王決戦Ｂ４－５ 直200m 小雪 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【７Ｒ】 17:20発走  🏇【モうすぐ住之江女王決戦Ｂ４－５ 直200m 曇 3.5 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 17:20
-モうすぐ住之江女王決戦Ｂ４－５ 直200m 小雪 3.5 10</desc>
+モうすぐ住之江女王決戦Ｂ４－５ 直200m 曇 3.5 10</desc>
   </programme>
   <programme start="20261206164938 +0900" stop="20261206171715 +0900" channel="rch_30">
     <title lang="ja">旅番組まかせちゃいます！ TOKYO COOL「メイドカフェを体験する旅」</title>
@@ -53672,11 +53675,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/tokimeku_tbsr" target="_blan
     <category lang="ja">楽天Rチャンネル</category>
   </programme>
   <programme channel="chihou.obihiro" start="20261206172300 +0900" stop="20261206175800 +0900">
-    <title lang="ja">🌙 【８Ｒ】 17:55発走  🏇【ヨソウを超える大村ＧＰ！２歳Ａ－１ 直200m 小雪 3.5 9 🏇】</title>
+    <title lang="ja">🌙 【８Ｒ】 17:55発走  🏇【ヨソウを超える大村ＧＰ！２歳Ａ－１ 直200m 曇 3.5 9 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 17:55
-ヨソウを超える大村ＧＰ！２歳Ａ－１ 直200m 小雪 3.5 9</desc>
+ヨソウを超える大村ＧＰ！２歳Ａ－１ 直200m 曇 3.5 9</desc>
   </programme>
   <programme channel="関西テレビ_jp" start="20261206172400 +0000" stop="20261206175200 +0000">
     <title>野生のラスボスが現れた!　#22</title>
@@ -54291,11 +54294,11 @@ MCと一緒に動画を見て楽しめます!お気に入りの動画にも出�
 釜揚げ8</desc>
   </programme>
   <programme channel="chihou.obihiro" start="20261206175800 +0900" stop="20261206183300 +0900">
-    <title lang="ja">🌙 【９Ｒ】 18:30発走  🏇【ロマンあふれる女王決戦Ｂ３－６ 直200m 小雪 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【９Ｒ】 18:30発走  🏇【ロマンあふれる女王決戦Ｂ３－６ 直200m 曇 3.5 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 18:30
-ロマンあふれる女王決戦Ｂ３－６ 直200m 小雪 3.5 10</desc>
+ロマンあふれる女王決戦Ｂ３－６ 直200m 曇 3.5 10</desc>
   </programme>
   <programme channel="keirin.seibuen" start="20261206175800 +0900" stop="20261206182200 +0900">
     <title lang="ja">🌙 【７Ｒ】 18:19発走  🚲【一 般 🚲】</title>
@@ -55090,11 +55093,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/datesama_TBSR" target="_blan
     <icon src="https://tvguide.myjcom.jp/monomedia/ch_logo/otd/logo-7FE0-011-400x400.png" />
   </programme>
   <programme channel="keirin.seibuen" start="20261206182200 +0900" stop="20261206184600 +0900">
-    <title lang="ja">🌙 【８Ｒ】 18:43発走  🚲【特 選 🚲】</title>
+    <title lang="ja">🌙 【８Ｒ】 18:43発走  🚲【特選 🚲】</title>
     <desc lang="ja">競輪 西武園
 開催区分: ナイター
 発走予定: 18:43
-特 選</desc>
+特選</desc>
   </programme>
   <programme start="20261206182307 +0900" stop="20261206192454 +0900" channel="rch_124">
     <title lang="ja">性の逃避行　夜につがう人妻 [R15+]</title>
@@ -55438,11 +55441,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/datesama_TBSR" target="_blan
     <category lang="ja">情報／ワイドショー</category>
   </programme>
   <programme channel="chihou.obihiro" start="20261206183300 +0900" stop="20261206190300 +0900">
-    <title lang="ja">🌙 【１０Ｒ】 19:00発走  🏇【シンの王者決定大村ＧＰ！Ｂ３－１ 直200m 小雪 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【１０Ｒ】 19:00発走  🏇【シンの王者決定大村ＧＰ！Ｂ３－１ 直200m 曇 3.5 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 19:00
-シンの王者決定大村ＧＰ！Ｂ３－１ 直200m 小雪 3.5 10</desc>
+シンの王者決定大村ＧＰ！Ｂ３－１ 直200m 曇 3.5 10</desc>
   </programme>
   <programme start="20261206183400 +0000" stop="20261206190000 +0000" channel="NHK・BSP_jp">
     <title lang="ja">[4K]ホットスポット・ミュージック「アンデス山脈　パタゴニア」[5.1]</title>
@@ -56288,11 +56291,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/KawashimaNegoto" target="_bl
     <category lang="ja">情報／ワイドショー</category>
   </programme>
   <programme channel="chihou.obihiro" start="20261206190300 +0900" stop="20261206193300 +0900">
-    <title lang="ja">🌙 【１１Ｒ】 19:30発走  🏇【特別 クイーンズ住之江決戦オープン─２ 直200m 小雪 3.5 10 🏇】</title>
+    <title lang="ja">🌙 【１１Ｒ】 19:30発走  🏇【特別 クイーンズ住之江決戦オープン─２ 直200m 曇 3.5 10 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 19:30
-特別 クイーンズ住之江決戦オープン─２ 直200m 小雪 3.5 10</desc>
+特別 クイーンズ住之江決戦オープン─２ 直200m 曇 3.5 10</desc>
   </programme>
   <programme start="20261206190429 +0900" stop="20261206191902 +0900" channel="rch_86">
     <title lang="ja">PECO TV【癒やしのペット動画】ワンコ_Vol.85</title>
@@ -56779,11 +56782,11 @@ X（旧Twitter）：&lt;a href="https://twitter.com/KawashimaNegoto" target="_bl
     <category lang="ja">楽天Rチャンネル</category>
   </programme>
   <programme channel="chihou.obihiro" start="20261206193300 +0900" stop="20261206200300 +0900">
-    <title lang="ja">🌙 【１２Ｒ】 20:00発走  🏇【ネンマツは大村＆住之江Ｂ１－５ 直200m 小雪 3.5 9 🏇】</title>
+    <title lang="ja">🌙 【１２Ｒ】 20:00発走  🏇【ネンマツは大村＆住之江Ｂ１－５ 直200m 曇 3.5 9 🏇】</title>
     <desc lang="ja">地方競馬 帯広
 開催区分: ナイター
 発走予定: 20:00
-ネンマツは大村＆住之江Ｂ１－５ 直200m 小雪 3.5 9</desc>
+ネンマツは大村＆住之江Ｂ１－５ 直200m 曇 3.5 9</desc>
   </programme>
   <programme start="20261206193556 +0900" stop="20261206200134 +0900" channel="rch_46">
     <title lang="ja">ルアルアチャンネル 青木将晴さんと和歌山県田辺沖でイカメタル</title>
@@ -75566,6 +75569,10 @@ instagram：&lt;a href="https://www.instagram.com/flat_954/" target="_blank"&gt;
   </programme>
   <programme start="20261207103559 +0000" stop="20261207105559 +0000" channel="日経CNBC_jp">
     <title lang="ja">Morning Call</title>
+  </programme>
+  <programme channel="auto.kawaguchi" start="20261207103600 +0900" stop="20261207112600 +0900">
+    <title lang="ja">川口オート デイ 開催予定</title>
+    <desc lang="ja">AutoRace.JP公式出走表で2026-12-07の開催を確認。</desc>
   </programme>
   <programme start="20261207103600 +0900" stop="20261207120000 +0900" channel="radiko.RKB">
     <title lang="ja">Ｔｏｉ　ｔｏｉ　ｔｏｉ（２）</title>
