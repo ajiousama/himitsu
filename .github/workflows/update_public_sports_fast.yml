@@ -2,6 +2,12 @@ name: Update Public Sports Fast
 
 on:
   workflow_dispatch:
+  # Recovery: a completed full EPG rebuild can restart the fast worker
+  # when GitHub delays or drops its regular cron runs.
+  workflow_run:
+    workflows: ["Update FreeWiFi ALL（ajiousama単独 / 自動EPG）"]
+    types: [completed]
+    branches: [main]
   schedule:
     # Lightweight KEIRIN / AutoRace / NAR refresh every 10 minutes.
     - cron: "2,12,22,32,42,52 * * * *"
@@ -36,6 +42,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -51,6 +58,9 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+
+      - name: Compile changed publication code before updating any outputs
+        run: python -m py_compile freewifi_today_jra.py finalize_today_public_sports.py scripts/check_tv_source_partition.py
 
       - name: Publish confirmed venue expiry before external acquisition
         shell: bash
@@ -106,7 +116,7 @@ jobs:
             # days without scheduled races; this job runs every ten minutes.
             python freewifi_today_jra.py
             python scripts/normalize_freewifi_after_refresh.py
-            # Refresh the regional JRA HQ/LQ EPG with the same venue mapping
+            # Refresh the regional JRA HQ EPG with the same venue mapping
             # in the 10-minute loop, not just in the hourly full rebuild.
             python -m epg.jra_epg_merge
             python finalize_today_public_sports.py
