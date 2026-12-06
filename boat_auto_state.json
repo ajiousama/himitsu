@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T13:43:01.067162+09:00",
+  "generated_at": "2026-12-06T13:44:06.965236+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261206.json",
   "schedule_checked_at": "2026-12-06T13:35:55.366213+09:00",
@@ -58,13 +58,14 @@
   "cloud_acquisition": {
     "requested": 13,
     "fetched": 10,
-    "failures": [],
-    "deferred": [
+    "failures": [
       {
         "jcd": "07",
         "name": "蒲郡",
-        "start": "2026-12-06T13:45:00+09:00"
-      },
+        "error": "HTTPError: playback check failed"
+      }
+    ],
+    "deferred": [
       {
         "jcd": "15",
         "name": "丸亀",
@@ -529,8 +530,7 @@
           "name": "ドリーム戦"
         }
       ],
-      "provider_stream_start": "2026-12-06T13:45:00+09:00",
-      "source": "公式BR配信開始待ち 13:45"
+      "source": "automatic cloud SEED pending"
     },
     "boat.tokoname": {
       "jcd": "08",
