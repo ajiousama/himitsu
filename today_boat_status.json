@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T09:57:45.354269+09:00",
+  "generated_at": "2026-12-06T09:58:57.271501+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261206.json",
-  "schedule_checked_at": "2026-12-06T09:43:28.717708+09:00",
+  "schedule_checked_at": "2026-12-06T09:58:57.271501+09:00",
   "schedule_warnings": [
     "official_cards: TimeoutError"
   ],
@@ -24,7 +24,7 @@
   "waiting_count": 7,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
-  "active_count": 5,
+  "active_count": 6,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -41,7 +41,7 @@
     "day": {
       "held": 7,
       "acquired": 3,
-      "active": 2,
+      "active": 3,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -58,7 +58,13 @@
   "cloud_acquisition": {
     "requested": 10,
     "fetched": 6,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "18",
+        "name": "徳山",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
       {
         "jcd": "02",
@@ -69,11 +75,6 @@
         "jcd": "03",
         "name": "江戸川",
         "start": "2026-12-06T10:25:00+09:00"
-      },
-      {
-        "jcd": "18",
-        "name": "徳山",
-        "start": "2026-12-06T10:00:00+09:00"
       },
       {
         "jcd": "22",
@@ -666,7 +667,7 @@
       "held": true,
       "visible": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -677,7 +678,7 @@
         "race": 1,
         "start": "10:28"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-06T16:53:00+09:00",
       "seed_required": false,
@@ -1129,8 +1130,7 @@
           "name": "予選"
         }
       ],
-      "provider_stream_start": "2026-12-06T10:00:00+09:00",
-      "source": "公式BR配信開始待ち 10:00"
+      "source": "automatic cloud SEED pending"
     },
     "boat.fukuoka": {
       "jcd": "22",
