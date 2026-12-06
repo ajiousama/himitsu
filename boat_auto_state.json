@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T21:27:14.424322+09:00",
+  "generated_at": "2026-12-06T21:33:39.679484+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261206.json",
-  "schedule_checked_at": "2026-12-06T21:18:24.771374+09:00",
+  "schedule_checked_at": "2026-12-06T21:33:39.679484+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -19,15 +19,13 @@
   "alert_lead_minutes": 30,
   "card_count": 13,
   "held_count": 13,
-  "visible_count": 1,
+  "visible_count": 0,
   "stream_ready_count": 0,
   "waiting_count": 0,
-  "finished_guidance_count": 1,
+  "finished_guidance_count": 0,
   "end_grace_minutes": 45,
   "active_count": 0,
-  "ended_kept": [
-    "蒲郡"
-  ],
+  "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
@@ -73,24 +71,7 @@
     "active": false,
     "kind": "healthy"
   },
-  "streams": {
-    "boat.gamagori": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/8302136130be4c8f9afabfe50e0a52ce/46cf390c789b4ef38961d651921338fb/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjcwNjAwMCwic3RhcnQiOjE3OTY1MzIzMDAsImlvcyI6MTgsImNwIjoiMjE4NzI3OTAwXzIxODc3MTA5OSIsInBwdyI6IjQwayJ9.JCmK1qxFFhM1ThmT1mRyMlTZi6Ls712zsLuauMqF9TY",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-06T13:48:10.136560+09:00",
-      "checked_at": "2026-12-06T20:46:25.306149+09:00",
-      "first_verified_at": "2026-12-06T13:48:10.136560+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9272056,
-        "last_segment": "/8302136130be4c8f9afabfe50e0a52ce/46cf390c789b4ef38961d651921338fb/manifest_4_9276269.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    }
-  },
+  "streams": {},
   "venues": {
     "boat.toda": {
       "jcd": "02",
@@ -276,7 +257,7 @@
       "jcd": "07",
       "name": "蒲郡",
       "held": true,
-      "visible": true,
+      "visible": false,
       "ended": true,
       "active": false,
       "cancelled": false,
@@ -286,7 +267,7 @@
       "last_race": "20:45",
       "alert_from": "2026-12-06T14:54:00+09:00",
       "next_race": null,
-      "stream_window": "ended_guidance",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-06T21:33:00+09:00",
       "seed_required": false,
