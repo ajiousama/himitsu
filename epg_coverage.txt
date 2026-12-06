@@ -1,10 +1,10 @@
 FreeWiFi merged EPG coverage
-wanted=177
+wanted=164
 matched_real=121
-fallback=56
-unmatched_real=56
-covered_total=177
-output_bytes=9690562
+fallback=43
+unmatched_real=43
+covered_total=164
+output_bytes=9457290
 
 [source errors]
 none
@@ -17,7 +17,7 @@ OK	TBS_jp	TBS	jcom	jcom_2_1048_32739	86 programmes
 OK	tver_tbs	Tver TBS系	tver	tbs	50 programmes
 OK	毎日テレビ_jp	MBS毎日放送	jcom	jcom_2_2064_32722	108 programmes
 OK	テレビ朝日_jp	テレビ朝日	jcom	jcom_2_1064_32741	116 programmes
-FALLBACK	tver_ex	Tver テレ朝系	地上波 TVer	12 programmes
+OK	tver_ex	Tver テレ朝系	tver	ex	26 programmes
 OK	ABCテレビ_jp	ABCテレビ	jcom	jcom_2_2072_32723	128 programmes
 OK	テレ東_jp	テレビ東京	jcom	jcom_2_1072_32742	136 programmes
 OK	tver_tx	Tver テレ東系	tver	tx	48 programmes
@@ -88,7 +88,7 @@ OK	衛星劇場_jp	衛星劇場（sinori）	japanterebi	EiseiGekijo.jp	196 progr
 OK	ゴルフネットワーク_jp	ゴルフネットワーク（sinori）	japanterebi	GolfNetwork.jp	242 programmes
 OK	ヒストリーチャンネル_jp	ヒストリーチャンネル（sinori）	japanterebi	History.jp	164 programmes
 OK	時代劇専門チャンネル_jp	時代劇専門チャンネル（sinori）	japanterebi	JidaigekiSenmonChannel.jp	151 programmes
-OK	ミュージック・ジャパンTV_jp	ミュージック・ジャパンTV（sinori）	japanterebi	MusicJapanTV.jp	193 programmes
+OK	ミュージック・ジャパンTV_jp	ミュージック・ジャパンTV（sinori）	sky	Ch.639	193 programmes
 OK	アニメシアター(AT-X)_jp	AT-X（coffee）	japanterebi	ATX.jp	283 programmes
 OK	アクションチャンネル_jp	アクションチャンネル（coffee）	japanterebi	ActionChannel.jp	114 programmes
 OK	Dlife(ディーライフ)_jp	Dlife（coffee）	japanterebi	Dlife.jp	176 programmes
@@ -151,49 +151,36 @@ FALLBACK	ecatv.ehime_channel	えひめチャンネル	愛媛CATV	12 programmes
 OK	ecatv.bousai	えひめ・防災チャンネル	ecatv	115	1123 programmes
 OK	囲碁・将棋チャンネル_jp	囲碁・将棋チャンネル	japanterebi	IgoShogiChannel.jp	264 programmes
 OK	日経CNBC_jp	日経CNBC	japanterebi	NikkeiCNBC.jp	403 programmes
-OK_BACKUP	rch_30	鉄道・旅	rakuten-official	77 programmes
-OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	123 programmes
-OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	55 programmes
-OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	206 programmes
-OK_BACKUP	rch_113	ぷれいば！ ～ゲーム専門チャンネル～	rakuten-official	52 programmes
+OK_BACKUP	rch_30	鉄道・旅	rakuten-official	76 programmes
+OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	122 programmes
+OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	56 programmes
+OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	207 programmes
 OK_BACKUP	rch_46	釣り	rakuten-official	174 programmes
-OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	82 programmes
-OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	114 programmes
+OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	81 programmes
+OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	115 programmes
 OK_BACKUP	rch_41	アイドル・グラビア	rakuten-official	38 programmes
-OK_BACKUP	rch_123	刺激ストロング	rakuten-official	109 programmes
+OK_BACKUP	rch_123	刺激ストロング	rakuten-official	108 programmes
 OK_BACKUP	rch_122	映画（年齢制限あり）	rakuten-official	47 programmes
 OK	ヌーヴェルパラダイス_jp	ヌーヴェルパラダイス（coffee）	karenda	ヌーヴェルパラダイス_jp	132 programmes
 OK	Pigoo_jp	Pigoo（coffee）	japanterebi	Pigoo.jp	77 programmes
 OK	V-パラダイス_jp	V☆パラダイス（coffee）	japanterebi	VParadise.jp	184 programmes
 FALLBACK	weather_news	ウェザーニュース（coffee）	その他 coffee	12 programmes
 FALLBACK	tver.tbs_newsdig	TBS NEWS DIG Powered by JNN	TVerﾘｱﾙﾀｲﾑ	12 programmes
-FALLBACK	tver.special.leap0c7y8u	大会2日目 決勝 全7階級 実況解説つき	TVerﾘｱﾙﾀｲﾑ	12 programmes
 OK	tver.news24	日テレNEWS24	japanterebi	NTVNEWS24.jp	32 programmes
 FALLBACK	kick.nogizaka	乃木坂	その他	12 programmes
-FALLBACK	boat.omura	🌙 BOATRACE大村	今日の開催場	12 programmes
-FALLBACK	boat.marugame	🌙 BOATRACE丸亀	今日の開催場	12 programmes
-FALLBACK	boat.gamagori	🌙 BOATRACE蒲郡	今日の開催場	12 programmes
-FALLBACK	keirin.tamano	🌙 玉野けいりん	今日の開催場	12 programmes
-FALLBACK	chihou.kochi_keiba	🌙 こうちけいば（高知競馬）	今日の開催場	12 programmes
-FALLBACK	keirin.seibuen	🌙 西武園けいりん	今日の開催場	12 programmes
-FALLBACK	chihou.obihiro	🌙 帯広けいば（ばんえい競馬）	今日の開催場	12 programmes
-FALLBACK	chihou.saga	🌙 佐賀けいば（佐賀競馬）	今日の開催場	12 programmes
 FALLBACK	keirin.gifu	⭐️ 岐阜けいりん	今日の開催場	12 programmes
 FALLBACK	keirin.nara	⭐️ 奈良けいりん	今日の開催場	12 programmes
 FALLBACK	auto.iizuka	⭐️ 飯塚オート	今日の開催場	12 programmes
 FALLBACK	kick.nogizaka.replay.9e7d6815-64f	📼 乃木坂配信中（11/28 01:11）	KICK系VOD	12 programmes
 FALLBACK	kick.nogizaka.replay.bac67287-728	📼 乃木坂配信中（11/24 20:31）	KICK系VOD	12 programmes
 OK	jra.gch.hq	GCH MAIN HQ	japanterebi	GreenChannel.jp	208 programmes
-FALLBACK	jra.east.hq	JRA EAST WEB3 HQ	今日の開催場	12 programmes
-FALLBACK	jra.west.hq	JRA WEST WEB4 HQ	今日の開催場	12 programmes
-FALLBACK	jra.local.hq	JRA LOCAL WEB5 HQ	今日の開催場	12 programmes
 
 [Rakuten official backup diagnostics]
-Rakuten verified catalogue IDs: {"113": "rch_113", "121": "rch_41", "122": "rch_122", "123": "rch_123", "124": "rch_124", "125": "rch_125", "130": "rch_37", "134": "rch_35", "135": "rch_30", "136": "rch_46", "137": "rch_86"}
+Rakuten verified catalogue IDs: {"121": "rch_41", "122": "rch_122", "123": "rch_123", "124": "rch_124", "125": "rch_125", "130": "rch_37", "134": "rch_35", "135": "rch_30", "136": "rch_46", "137": "rch_86"}
 
 [FINAL MERGED EPG AUDIT]
-generated=2026-12-06T18:46:44.809375+09:00
-healthy_current_real=168
+generated=2026-12-06T22:28:49.644973+09:00
+healthy_current_real=155
 fallback_only_current=9
 missing_tvg_id_entries=0
 xml_channel_missing=0
@@ -214,15 +201,15 @@ none
 none
 
 [FINAL FALLBACK_ONLY_CURRENT]
-ecatv.ehime_channel	current=14	group=愛媛CATV	name=えひめチャンネル
-ecatv.info	current=14	group=愛媛CATV	name=お知らせチャンネル
-ecatv.machicam24	current=14	group=愛媛CATV	name=街カメ24
-ecatv.program_promo	current=14	group=愛媛CATV	name=番組宣伝ch
-kick.nogizaka	current=10	group=その他	name=乃木坂(KICK)
-kick.nogizaka.replay.9e7d6815-64f	current=10	group=KICK系VOD	name=📼 乃木坂配信中（11/28 01:11）
-kick.nogizaka.replay.bac67287-728	current=10	group=KICK系VOD	name=📼 乃木坂配信中（11/24 20:31）
-nhk_bs_2	current=10	group=BS coffee	name=NHK BS 2（coffee）
-weather_news	current=10	group=その他 coffee	name=ウェザーニュース（coffee）
+ecatv.ehime_channel	current=13	group=愛媛CATV	name=えひめチャンネル
+ecatv.info	current=13	group=愛媛CATV	name=お知らせチャンネル
+ecatv.machicam24	current=13	group=愛媛CATV	name=街カメ24
+ecatv.program_promo	current=13	group=愛媛CATV	name=番組宣伝ch
+kick.nogizaka	current=9	group=その他	name=乃木坂(KICK)
+kick.nogizaka.replay.9e7d6815-64f	current=9	group=KICK系VOD	name=📼 乃木坂配信中（11/28 01:11）
+kick.nogizaka.replay.bac67287-728	current=9	group=KICK系VOD	name=📼 乃木坂配信中（11/24 20:31）
+nhk_bs_2	current=9	group=BS coffee	name=NHK BS 2（coffee）
+weather_news	current=9	group=その他 coffee	name=ウェザーニュース（coffee）
 
 [FINAL PUBLIC_SPORTS_INVALID]
 none
