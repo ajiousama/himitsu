@@ -260,7 +260,7 @@ def _tables(url: str) -> list[list[list[str]]]:
     parser = _Tables()
     parser.feed(_fetch(url))
     timed_tables: list[list[list[str]]] = []
-    rx = re.compile(r"^\s*(\d{1,2})[:：](\d{2})\s*$")
+    rx = re.compile(r"^\s*(\d{1,2})[:：](\d{2})\s*[〜～~]?\s*$")
     for table in parser.tables:
         timed = sum(1 for row in table if row and rx.match(_clean(row[0])))
         if timed >= 5:
@@ -272,7 +272,7 @@ def _tables(url: str) -> list[list[list[str]]]:
 
 
 def _parse_clock(text: str) -> tuple[int, int] | None:
-    m = re.match(r"^\s*(\d{1,2})[:：](\d{2})\s*$", _clean(text))
+    m = re.match(r"^\s*(\d{1,2})[:：](\d{2})\s*[〜～~]?\s*$", _clean(text))
     if not m:
         return None
     h, minute = int(m.group(1)), int(m.group(2))
@@ -345,11 +345,22 @@ def _niihama(day: dt.date):
 
 
 def _gaiya(day: dt.date):
-    return _weekly_programme_day(
-        day,
-        "https://gaiya769.jp/time_table/",
-        "FMがいや",
-    )
+    # Official timetable is ordered 05:00 through the following 04:59,
+    # using 0:00 (not 24:00) and optional Japanese wave dashes.
+    tables = _tables("https://gaiya769.jp/time_table/")
+    starts = []
+    for offset, index in ((-1, (day.weekday() - 1) % 7), (0, day.weekday()), (1, (day.weekday() + 1) % 7)):
+        broadcast_day = day + dt.timedelta(days=offset)
+        for h, minute, title in _table_starts(tables[index]):
+            hour = h % 24
+            actual_day = broadcast_day + dt.timedelta(days=1 if h >= 24 or hour < 5 else 0)
+            starts.append((dt.datetime.combine(actual_day, dt.time(hour, minute), JST), title))
+    ordered = sorted(dict(starts).items())
+    begin = dt.datetime.combine(day, dt.time(0, 0), JST)
+    end = begin + dt.timedelta(days=1)
+    return [(max(a, begin), min(b, end), title)
+            for (a, title), (b, _) in zip(ordered, ordered[1:])
+            if max(a, begin) < min(b, end)]
 
 
 def _at(day: dt.date, hhmm: str, *, next_day_for_24: bool = True) -> dt.datetime:
