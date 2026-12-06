@@ -236,7 +236,27 @@ def add_fallback(out_root, target_id, target_name, target_group="", sports_statu
             p = ET.SubElement(out_root, "programme", {"start": xmltv_time(st), "stop": xmltv_time(en), "channel": target_id})
             ET.SubElement(p, "title", {"lang": "ja"}).text = title; ET.SubElement(p, "desc", {"lang": "ja"}).text = desc; ET.SubElement(p, "category", {"lang": "ja"}).text = category
 
+def programme_freshness(rows, now):
+    """Prefer a current real interval, then future data, then history."""
+    current = future = False
+    for p in rows:
+        try:
+            def parse(value):
+                value = (value or "").strip()
+                if len(value) == 14:
+                    value += " +0900"
+                return datetime.strptime(value, "%Y%m%d%H%M%S %z")
+            start, stop = parse(p.get("start")), parse(p.get("stop"))
+            if stop <= start:
+                continue
+            current |= start <= now < stop
+            future |= stop > now
+        except ValueError:
+            continue
+    return 0 if current else 1 if future else 2 if rows else 3
+
 def main():
+    now = datetime.now(JST)
     wanted = parse_playlists(); loaded, errors = [], []
     sports_status = load_sports_status()
     ecatv_epg, ecatv_errors = load_ecatv_epg(); errors.extend(ecatv_errors)
@@ -305,10 +325,11 @@ def main():
             if key not in seen: seen.add(key); uniq.append(item)
         usable = []
         for item in uniq:
-            _, sn, sid = item; pc = len(source_map[sn][3].get(sid, [])); usable.append((0 if pc else 1, item[0], -pc, sn, sid))
+            _, sn, sid = item; rows = source_map[sn][3].get(sid, []); pc = len(rows); usable.append((programme_freshness(rows, now), item[0], -pc, sn, sid))
         usable.sort()
         if target_id in {"tver_ntv", "tver_ex", "tver_tbs", "tver_tx", "tver_cx"}:
             usable = [item for item in usable if item[0] == 0 and item[3] == "tver"]
+        usable = [item for item in usable if item[0] < 3]
         if not usable:
             add_fallback(out_root, target_id, target_name, target_group, sports_status); fallback += 1; missing.append((target_id, target_name)); coverage.append(f"FALLBACK\t{target_id}\t{target_name}\t{target_group}\t12 programmes"); continue
         _, _, _, source_name, source_id = usable[0]; _, by_id, _, programmes = source_map[source_name]; ch = clone(by_id[source_id]); ch.set("id", target_id); out_root.append(ch)
