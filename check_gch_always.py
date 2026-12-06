@@ -17,11 +17,11 @@ REGIONAL = {
     "JRA LOCAL WEB5 LQ": ("jra.local.lq", "jra.hokkaido", "gch_hokkaido_LQ.m3u8"),
 }
 REQUIRED = {
-    "グリーンチャンネル MAIN HQ": (
+    "GCH MAIN HQ": (
         "jra.gch.hq",
         "https://raw.githubusercontent.com/ajiousama/himitsu/main/gchmain_master.m3u8",
     ),
-    "グリーンチャンネル (5002直)": (
+    "GCH（5002直）": (
         "jra.gch.hq",
         "http://67.215.237.218:5002/bs14.m3u8?gid=bs14&token=guoziyun&channel=zhongying&uin=159413&ts=0&sign=&playseek=0",
     ),
@@ -50,8 +50,8 @@ def main() -> None:
             coffee_entries.append(name)
         if name not in names:
             continue
-        dedicated = {"グリーンチャンネル MAIN HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_hq.webp","グリーンチャンネル MAIN LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp","JRA EAST WEB3 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_hq.webp","JRA EAST WEB3 LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_lq.webp","JRA WEST WEB4 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_hq.webp","JRA WEST WEB4 LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_lq.webp","JRA LOCAL WEB5 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_hq.webp","JRA LOCAL WEB5 LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_lq.webp"}
-        dedicated.update({"グリーンチャンネル（sinori）":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/sinori.webp","グリーンチャンネル (5002直)":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/direct.webp","グリーンチャンネル（coffee）":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/coffee.webp","グリーンチャンネル MAIN HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_hq.webp","グリーンチャンネル MAIN LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp"})
+        dedicated = {"GCH MAIN HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_hq.webp","グリーンチャンネル MAIN LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp","JRA EAST WEB3 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_hq.webp","JRA EAST WEB3 LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/east_lq.webp","JRA WEST WEB4 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_hq.webp","JRA WEST WEB4 LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/west_lq.webp","JRA LOCAL WEB5 HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_hq.webp","JRA LOCAL WEB5 LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/local_lq.webp"}
+        dedicated.update({"グリーンチャンネル（sinori）":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/sinori.webp","GCH（5002直）":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/direct.webp","GCH（coffee）":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/coffee.webp","GCH MAIN HQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_hq.webp","グリーンチャンネル MAIN LQ":"https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/public_sports/jra_quality/main_lq.webp"})
         expected_logo = dedicated.get(name, GCH_SINORI_LOGO)
         if f'tvg-logo="{expected_logo}"' not in line:
             raise SystemExit(f"GCH logo guard: noncanonical logo: {name}")
@@ -87,7 +87,7 @@ def main() -> None:
         actual = found.get(name)
         if actual != expected:
             raise SystemExit(f"GCH always-on guard: {name} missing or changed: {actual!r}")
-    expected_order = ["グリーンチャンネル MAIN HQ","グリーンチャンネル (5002直)","グリーンチャンネル（coffee）","JRA EAST WEB3 HQ","JRA EAST WEB3 LQ","JRA WEST WEB4 HQ","JRA WEST WEB4 LQ","JRA LOCAL WEB5 HQ","JRA LOCAL WEB5 LQ"]
+    expected_order = ["GCH MAIN HQ","GCH（5002直）","GCH（coffee）","JRA EAST WEB3 HQ","JRA EAST WEB3 LQ","JRA WEST WEB4 HQ","JRA WEST WEB4 LQ","JRA LOCAL WEB5 HQ","JRA LOCAL WEB5 LQ"]
     for retired in ("グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"):
         if retired in found:
             raise SystemExit(f"GCH guard: retired visible route: {retired}")

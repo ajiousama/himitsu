@@ -10,7 +10,7 @@ import re
 PATH = Path("freewifi")
 JRA_START = "# === TODAY_JRA_START ==="
 JRA_END = "# === TODAY_JRA_END ==="
-GCH_ALLOWED = {"グリーンチャンネル MAIN HQ", "グリーンチャンネル (5002直)", "グリーンチャンネル（coffee）"}
+GCH_ALLOWED = {"GCH MAIN HQ", "GCH（5002直）", "GCH（coffee）"}
 GCH_RETIRED = {"グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"}
 MOVES = {"日本映画専門チャンネル": "CS", "時代劇専門チャンネル": "BS"}
 
