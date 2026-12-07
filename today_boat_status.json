@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T09:47:55.906918+09:00",
+  "generated_at": "2026-12-07T09:49:55.959384+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261207.json",
   "schedule_checked_at": "2026-12-07T09:44:55.906587+09:00",
@@ -20,11 +20,11 @@
   "card_count": 11,
   "held_count": 11,
   "visible_count": 11,
-  "stream_ready_count": 4,
-  "waiting_count": 7,
+  "stream_ready_count": 5,
+  "waiting_count": 6,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
-  "active_count": 3,
+  "active_count": 4,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -40,8 +40,8 @@
     },
     "day": {
       "held": 6,
-      "acquired": 2,
-      "active": 1,
+      "acquired": 3,
+      "active": 2,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -57,18 +57,13 @@
   },
   "cloud_acquisition": {
     "requested": 8,
-    "fetched": 4,
+    "fetched": 5,
     "failures": [],
     "deferred": [
       {
         "jcd": "03",
         "name": "江戸川",
         "start": "2026-12-07T10:25:00+09:00"
-      },
-      {
-        "jcd": "11",
-        "name": "びわこ",
-        "start": "2026-12-07T09:50:00+09:00"
       },
       {
         "jcd": "18",
@@ -118,6 +113,22 @@
         "ok": true,
         "sequence": 9279245,
         "last_segment": "/e61a1dab5e844eb9a2d2809283d8947f/518842a3d777403d97ca03add19d1941/manifest_4_9280181.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.biwako": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b77ce6e228164132a33097d2f7b92a3d/c956b8c8d1a44dccb6212da53f29c01e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc3ODAwMCwic3RhcnQiOjE3OTY2MDQ2MDAsImlvcyI6MTgsImNwIjoiMjE4ODAwMjAwXzIxODg0MzM5OSIsInBwdyI6IjQwayJ9.7UZJuifNDZz6fsWAq5eeWgTnhF1oJPCxTpvErZlslQU",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-07T09:50:23.304748+09:00",
+      "checked_at": "2026-12-07T09:50:23.304748+09:00",
+      "first_verified_at": "2026-12-07T09:50:23.304748+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9295434,
+        "last_segment": "/b77ce6e228164132a33097d2f7b92a3d/c956b8c8d1a44dccb6212da53f29c01e/manifest_4_9295437.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -350,7 +361,7 @@
       "held": true,
       "visible": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -361,7 +372,7 @@
         "race": 1,
         "start": "10:19"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-07T16:38:00+09:00",
       "seed_required": false,
@@ -556,12 +567,12 @@
       "guidance_switch_at": "2026-12-07T16:52:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-07T16:52:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-07T09:50:23.304748+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-07T07:58:00+09:00",
       "races": [
         {
@@ -625,8 +636,9 @@
           "name": "優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-07T09:50:00+09:00",
-      "source": "公式BR配信開始待ち 09:50"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b77ce6e228164132a33097d2f7b92a3d/c956b8c8d1a44dccb6212da53f29c01e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc3ODAwMCwic3RhcnQiOjE3OTY2MDQ2MDAsImlvcyI6MTgsImNwIjoiMjE4ODAwMjAwXzIxODg0MzM5OSIsInBwdyI6IjQwayJ9.7UZJuifNDZz6fsWAq5eeWgTnhF1oJPCxTpvErZlslQU",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.naruto": {
       "jcd": "14",
