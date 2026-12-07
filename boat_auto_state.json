@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T09:58:55.909120+09:00",
+  "generated_at": "2026-12-07T09:59:56.009533+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261207.json",
-  "schedule_checked_at": "2026-12-07T09:44:55.906587+09:00",
+  "schedule_checked_at": "2026-12-07T09:59:56.009533+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -20,8 +20,8 @@
   "card_count": 11,
   "held_count": 11,
   "visible_count": 11,
-  "stream_ready_count": 5,
-  "waiting_count": 6,
+  "stream_ready_count": 6,
+  "waiting_count": 5,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
   "active_count": 5,
@@ -40,7 +40,7 @@
     },
     "day": {
       "held": 6,
-      "acquired": 3,
+      "acquired": 4,
       "active": 3,
       "ended": 0,
       "seed_required": 0,
@@ -57,18 +57,13 @@
   },
   "cloud_acquisition": {
     "requested": 8,
-    "fetched": 5,
+    "fetched": 6,
     "failures": [],
     "deferred": [
       {
         "jcd": "03",
         "name": "江戸川",
         "start": "2026-12-07T10:25:00+09:00"
-      },
-      {
-        "jcd": "18",
-        "name": "徳山",
-        "start": "2026-12-07T10:00:00+09:00"
       },
       {
         "jcd": "22",
@@ -161,6 +156,22 @@
         "ok": true,
         "sequence": 9271633,
         "last_segment": "/6e5c310a41e248e483f56394bd96b068/4e19b0ad7ccc4eb1ba433c11a5d33d56/manifest_1_9271826.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.tokuyama": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e202c09d18be4c07a8fa26ccfef482ef/c9e0f976f3a94a549e5a092a39433b17/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc4MTYwMCwic3RhcnQiOjE3OTY2MDUyMDAsImlvcyI6MTgsImNwIjoiMjE4ODAwODAwXzIxODg0Mzk5OSIsInBwdyI6IjQwayJ9.6AvkLMgbMiQdEEozikegtK9HAupZ7W5UzjMEoWmSM7k",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-07T10:00:40.308969+09:00",
+      "checked_at": "2026-12-07T10:00:40.308969+09:00",
+      "first_verified_at": "2026-12-07T10:00:40.308969+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9285913,
+        "last_segment": "/e202c09d18be4c07a8fa26ccfef482ef/c9e0f976f3a94a549e5a092a39433b17/manifest_1_9285919.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -945,12 +956,12 @@
       "guidance_switch_at": "2026-12-07T17:08:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-07T17:08:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-07T10:00:40.308969+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-07T08:07:00+09:00",
       "races": [
         {
@@ -1014,8 +1025,9 @@
           "name": "準優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-07T10:00:00+09:00",
-      "source": "公式BR配信開始待ち 10:00"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e202c09d18be4c07a8fa26ccfef482ef/c9e0f976f3a94a549e5a092a39433b17/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc4MTYwMCwic3RhcnQiOjE3OTY2MDUyMDAsImlvcyI6MTgsImNwIjoiMjE4ODAwODAwXzIxODg0Mzk5OSIsInBwdyI6IjQwayJ9.6AvkLMgbMiQdEEozikegtK9HAupZ7W5UzjMEoWmSM7k",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.fukuoka": {
       "jcd": "22",
