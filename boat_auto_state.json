@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-07",
-  "generated_at": "2026-12-07T14:11:34.138747+09:00",
+  "generated_at": "2026-12-07T14:13:38.801966+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261207.json",
   "schedule_checked_at": "2026-12-07T14:07:33.083775+09:00",
@@ -20,21 +20,23 @@
   "card_count": 11,
   "held_count": 11,
   "visible_count": 11,
-  "stream_ready_count": 10,
+  "stream_ready_count": 9,
   "waiting_count": 1,
-  "finished_guidance_count": 0,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
-  "active_count": 8,
-  "ended_kept": [],
+  "active_count": 7,
+  "ended_kept": [
+    "鳴門"
+  ],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
   "phase_counts": {
     "morning": {
       "held": 2,
-      "acquired": 2,
-      "active": 2,
-      "ended": 0,
+      "acquired": 1,
+      "active": 1,
+      "ended": 1,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -56,8 +58,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 11,
-    "fetched": 10,
+    "requested": 10,
+    "fetched": 9,
     "failures": [],
     "deferred": [
       {
@@ -639,7 +641,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-07T16:52:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -718,8 +720,8 @@
       "name": "鳴門",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -727,13 +729,13 @@
       "last_race": "14:10",
       "alert_from": "2026-12-07T08:05:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-07T14:58:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-07T14:58:00+09:00",
       "first_verified_at": "2026-12-07T08:00:19.530993+09:00",
@@ -801,9 +803,7 @@
           "name": "特選"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/19db1615eaef40f1b1779b70182c3703/7bdac8caa57b4de8a0fb27fb170d491c/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njc3NDQwMCwic3RhcnQiOjE3OTY1OTgwMDAsImlvcyI6MTgsImNwIjoiMjE4NzkzNjAwXzIxODgzNjc5OSIsInBwdyI6IjQwayJ9.P7GxHHwvIEWqWHXDa2Hbs8A34cjTBVZ0A3MjU3yo3tc",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.marugame": {
       "jcd": "15",
