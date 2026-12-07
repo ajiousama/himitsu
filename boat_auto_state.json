@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T08:07:28.926561+09:00",
+  "generated_at": "2026-12-08T08:12:28.929475+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261208.json",
   "schedule_checked_at": "2026-12-08T08:03:28.926097+09:00",
@@ -20,8 +20,8 @@
   "card_count": 11,
   "held_count": 11,
   "visible_count": 11,
-  "stream_ready_count": 1,
-  "waiting_count": 10,
+  "stream_ready_count": 2,
+  "waiting_count": 9,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
   "active_count": 1,
@@ -32,7 +32,7 @@
   "phase_counts": {
     "morning": {
       "held": 2,
-      "acquired": 1,
+      "acquired": 2,
       "active": 1,
       "ended": 0,
       "seed_required": 0,
@@ -57,7 +57,7 @@
   },
   "cloud_acquisition": {
     "requested": 6,
-    "fetched": 1,
+    "fetched": 2,
     "failures": [],
     "deferred": [
       {
@@ -69,11 +69,6 @@
         "jcd": "08",
         "name": "常滑",
         "start": "2026-12-08T09:45:00+09:00"
-      },
-      {
-        "jcd": "10",
-        "name": "三国",
-        "start": "2026-12-08T08:12:00+09:00"
       },
       {
         "jcd": "13",
@@ -96,17 +91,33 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.mikuni": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e165d8ae98564f9298e9f0dfd6e161c4/abe0471c84eb4ec583e28846d4aa0421/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2MDgwMCwic3RhcnQiOjE3OTY2ODUxMjAsImlvcyI6MTgsImNwIjoiMjE4ODgwNzIwXzIxODkyMzkxOSIsInBwdyI6IjQwayJ9.SW4GQyTYBRj9ADD9W_Ft2aKIl1ENX8lbZ8f2eRi0adk",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-08T08:12:56.211179+09:00",
+      "checked_at": "2026-12-08T08:12:56.211179+09:00",
+      "first_verified_at": "2026-12-08T08:12:56.211179+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9293645,
+        "last_segment": "/e165d8ae98564f9298e9f0dfd6e161c4/abe0471c84eb4ec583e28846d4aa0421/manifest_4_9293654.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.naruto": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b065206505f84a22a980497cd56cbb18/40c1b4ae3b194ed38da58da9abd35306/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2MDgwMCwic3RhcnQiOjE3OTY2ODQ0MDAsImlvcyI6MTgsImNwIjoiMjE4ODgwMDAwXzIxODkyMzE5OSIsInBwdyI6IjQwayJ9.UGfKioMijrdD8lVRFL4_fD2RtEaNsZW9DqwpJV2XNNc",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-08T08:00:56.163728+09:00",
-      "checked_at": "2026-12-08T08:07:56.194392+09:00",
+      "checked_at": "2026-12-08T08:12:56.211692+09:00",
       "first_verified_at": "2026-12-08T08:00:56.163728+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9321114,
-        "last_segment": "/b065206505f84a22a980497cd56cbb18/40c1b4ae3b194ed38da58da9abd35306/manifest_1_9321192.ts",
+        "last_segment": "/b065206505f84a22a980497cd56cbb18/40c1b4ae3b194ed38da58da9abd35306/manifest_1_9321242.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -510,12 +521,12 @@
       "guidance_switch_at": "2026-12-08T15:15:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-08T15:15:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-08T08:12:56.211179+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-08T06:17:00+09:00",
       "races": [
         {
@@ -579,8 +590,9 @@
           "name": "カニ坊選抜"
         }
       ],
-      "provider_stream_start": "2026-12-08T08:12:00+09:00",
-      "source": "公式BR配信開始待ち 08:12"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e165d8ae98564f9298e9f0dfd6e161c4/abe0471c84eb4ec583e28846d4aa0421/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2MDgwMCwic3RhcnQiOjE3OTY2ODUxMjAsImlvcyI6MTgsImNwIjoiMjE4ODgwNzIwXzIxODkyMzkxOSIsInBwdyI6IjQwayJ9.SW4GQyTYBRj9ADD9W_Ft2aKIl1ENX8lbZ8f2eRi0adk",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.amagasaki": {
       "jcd": "13",
