@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T08:20:39.834434+09:00",
+  "generated_at": "2026-12-08T08:29:43.117158+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261208.json",
   "schedule_checked_at": "2026-12-08T08:20:39.834434+09:00",
@@ -56,10 +56,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 7,
+    "requested": 8,
     "fetched": 2,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "03",
+        "name": "江戸川",
+        "start": "2026-12-08T10:25:00+09:00"
+      },
       {
         "jcd": "05",
         "name": "多摩川",
@@ -100,13 +105,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e165d8ae98564f9298e9f0dfd6e161c4/abe0471c84eb4ec583e28846d4aa0421/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2MDgwMCwic3RhcnQiOjE3OTY2ODUxMjAsImlvcyI6MTgsImNwIjoiMjE4ODgwNzIwXzIxODkyMzkxOSIsInBwdyI6IjQwayJ9.SW4GQyTYBRj9ADD9W_Ft2aKIl1ENX8lbZ8f2eRi0adk",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-08T08:12:56.211179+09:00",
-      "checked_at": "2026-12-08T08:21:24.012108+09:00",
+      "checked_at": "2026-12-08T08:30:10.385582+09:00",
       "first_verified_at": "2026-12-08T08:12:56.211179+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9293645,
-        "last_segment": "/e165d8ae98564f9298e9f0dfd6e161c4/abe0471c84eb4ec583e28846d4aa0421/manifest_4_9293738.ts",
+        "last_segment": "/e165d8ae98564f9298e9f0dfd6e161c4/abe0471c84eb4ec583e28846d4aa0421/manifest_4_9293826.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -116,13 +121,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b065206505f84a22a980497cd56cbb18/40c1b4ae3b194ed38da58da9abd35306/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2MDgwMCwic3RhcnQiOjE3OTY2ODQ0MDAsImlvcyI6MTgsImNwIjoiMjE4ODgwMDAwXzIxODkyMzE5OSIsInBwdyI6IjQwayJ9.UGfKioMijrdD8lVRFL4_fD2RtEaNsZW9DqwpJV2XNNc",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-08T08:00:56.163728+09:00",
-      "checked_at": "2026-12-08T08:21:24.012803+09:00",
+      "checked_at": "2026-12-08T08:30:10.386294+09:00",
       "first_verified_at": "2026-12-08T08:00:56.163728+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9321114,
-        "last_segment": "/b065206505f84a22a980497cd56cbb18/40c1b4ae3b194ed38da58da9abd35306/manifest_1_9321327.ts",
+        "last_segment": "/b065206505f84a22a980497cd56cbb18/40c1b4ae3b194ed38da58da9abd35306/manifest_1_9321415.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -221,7 +226,8 @@
           "name": "優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-08T10:25:00+09:00",
+      "source": "公式BR配信開始待ち 10:25"
     },
     "boat.tamagawa": {
       "jcd": "05",
