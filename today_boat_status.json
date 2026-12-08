@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T14:27:55.549050+09:00",
+  "generated_at": "2026-12-08T14:30:05.982894+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261208.json",
   "schedule_checked_at": "2026-12-08T14:19:35.666925+09:00",
@@ -20,12 +20,13 @@
   "card_count": 11,
   "held_count": 11,
   "visible_count": 11,
-  "stream_ready_count": 9,
+  "stream_ready_count": 8,
   "waiting_count": 1,
-  "finished_guidance_count": 1,
+  "finished_guidance_count": 2,
   "end_grace_minutes": 45,
-  "active_count": 7,
+  "active_count": 6,
   "ended_kept": [
+    "三国",
     "鳴門"
   ],
   "seed_required": false,
@@ -34,9 +35,9 @@
   "phase_counts": {
     "morning": {
       "held": 2,
-      "acquired": 1,
-      "active": 1,
-      "ended": 1,
+      "acquired": 0,
+      "active": 0,
+      "ended": 2,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -58,8 +59,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 10,
-    "fetched": 9,
+    "requested": 9,
+    "fetched": 8,
     "failures": [],
     "deferred": [
       {
@@ -254,14 +255,14 @@
       "last_race": "16:03",
       "alert_from": "2026-12-08T10:37:00+09:00",
       "next_race": {
-        "race": 9,
-        "start": "14:30"
+        "race": 10,
+        "start": "15:02"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-08T16:51:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -625,8 +626,8 @@
       "name": "三国",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -634,13 +635,13 @@
       "last_race": "14:27",
       "alert_from": "2026-12-08T08:17:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-08T15:15:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-08T15:15:00+09:00",
       "first_verified_at": "2026-12-08T08:12:56.211179+09:00",
@@ -708,9 +709,7 @@
           "name": "カニ坊選抜"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e165d8ae98564f9298e9f0dfd6e161c4/abe0471c84eb4ec583e28846d4aa0421/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2MDgwMCwic3RhcnQiOjE3OTY2ODUxMjAsImlvcyI6MTgsImNwIjoiMjE4ODgwNzIwXzIxODkyMzkxOSIsInBwdyI6IjQwayJ9.SW4GQyTYBRj9ADD9W_Ft2aKIl1ENX8lbZ8f2eRi0adk",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.amagasaki": {
       "jcd": "13",
