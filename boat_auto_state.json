@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T16:12:45.769169+09:00",
+  "generated_at": "2026-12-08T16:15:14.631268+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261208.json",
   "schedule_checked_at": "2026-12-08T16:12:45.769169+09:00",
@@ -20,15 +20,16 @@
   "card_count": 11,
   "held_count": 11,
   "visible_count": 9,
-  "stream_ready_count": 6,
+  "stream_ready_count": 5,
   "waiting_count": 0,
-  "finished_guidance_count": 3,
+  "finished_guidance_count": 4,
   "end_grace_minutes": 45,
-  "active_count": 6,
+  "active_count": 5,
   "ended_kept": [
     "江戸川",
     "多摩川",
-    "常滑"
+    "常滑",
+    "尼崎"
   ],
   "seed_required": false,
   "seed_required_venues": [],
@@ -44,9 +45,9 @@
     },
     "day": {
       "held": 6,
-      "acquired": 3,
-      "active": 3,
-      "ended": 3,
+      "acquired": 2,
+      "active": 2,
+      "ended": 4,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -60,8 +61,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 6,
-    "fetched": 6,
+    "requested": 5,
+    "fetched": 5,
     "failures": [],
     "deferred": []
   },
@@ -680,8 +681,8 @@
       "name": "尼崎",
       "held": true,
       "visible": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -689,13 +690,13 @@
       "last_race": "16:12",
       "alert_from": "2026-12-08T10:03:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-08T17:00:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-08T17:00:00+09:00",
       "first_verified_at": "2026-12-08T10:02:17.176874+09:00",
@@ -763,9 +764,7 @@
           "name": "ドリーム戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4f1d9051dc1e4a74ac06cfddc0c4c63c/efab5392d5a64c0c9ddea0fdc1607fc4/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTE3MjAsImlvcyI6MTgsImNwIjoiMjE4ODg3MzIwXzIxODkzMDUxOSIsInBwdyI6IjQwayJ9.g4y8_KG-qL3Mkijv4aGg6bL33F-r8OLT7L6wd_Llp7U",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.naruto": {
       "jcd": "14",
@@ -1163,7 +1162,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-08T17:18:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
