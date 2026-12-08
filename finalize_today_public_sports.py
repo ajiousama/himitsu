@@ -34,16 +34,16 @@ def parse_xmltv_time(value):
     return base.replace(tzinfo=JST)
 
 
-def epg_state(text, now):
+def epg_state(text, now, *, meeting_day=None):
     root = ET.fromstring(text)
-    today = now.date()
+    meeting_day = meeting_day or now.astimezone(JST).date()
     state = {}
     for p in root.findall('programme'):
         cid = p.get('channel') or ''
         start = parse_xmltv_time(p.get('start'))
         stop = parse_xmltv_time(p.get('stop'))
         race = race_time(p)
-        if not cid or not race or race['day'] != today:
+        if not cid or not race or race['day'] != meeting_day:
             continue
         title = (p.findtext('title') or '').strip()
         s = state.setdefault(cid, {'last_stop': None, 'next_race': None, 'has_today': True})
@@ -194,13 +194,18 @@ def expire_only(now=None):
     Do not advance generated_at: that timestamp belongs to fresh acquisition.
     The separate end_check_at records this lightweight publication.
     """
-    now = now or datetime.now(JST)
+    now = (now or datetime.now(JST)).astimezone(JST)
     status = json.loads(STATUS_JSON.read_text(encoding='utf-8-sig'))
     generated = datetime.fromisoformat(status['generated_at']).astimezone(JST)
-    if generated.date() != now.date():
-        print('Expiry-only: waiting for current-day acquisition')
+    source_day = generated.date()
+    age_days = (now.date() - source_day).days
+    if age_days not in (0, 1):
+        print('Expiry-only: snapshot is not from today or yesterday (JST)')
         return 0
-    state = epg_state(LOCAL_EPG.read_text(encoding='utf-8-sig'), now)
+    # Before the next acquisition, the playlist still represents yesterday.
+    # Use its meeting date, but compare race deadlines against the real clock.
+    # A 24:xx race still belongs to yesterday and must finish before expiry.
+    state = epg_state(LOCAL_EPG.read_text(encoding='utf-8-sig'), now, meeting_day=source_day)
     original = FREEWIFI.read_text(encoding='utf-8-sig')
     entries, match = parse_managed_entries(original)
     if match is None:
