@@ -1,13 +1,13 @@
 {
   "system": "boat-auto-v3",
   "architecture_version": 4,
-  "date": "2026-12-04",
-  "generated_at": "2026-12-04T19:33:58.228741+09:00",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T15:45:37.665256+09:00",
   "last_update_ok": true,
-  "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261204.json",
-  "schedule_checked_at": "2026-12-04T19:23:57.422279+09:00",
+  "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261208.json",
+  "schedule_checked_at": "2026-12-08T15:40:50.739596+09:00",
   "schedule_warnings": [
-    "official_cards: TimeoutError"
+    "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
   "cancelled_jcd": [],
   "cancelled_venues": [],
@@ -17,14 +17,14 @@
   "epg_finished_title": "本日の開催は終了しました",
   "acquire_lead_minutes": 150,
   "alert_lead_minutes": 30,
-  "card_count": 13,
-  "held_count": 13,
-  "visible_count": 4,
-  "stream_ready_count": 4,
+  "card_count": 11,
+  "held_count": 11,
+  "visible_count": 9,
+  "stream_ready_count": 9,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
-  "active_count": 4,
+  "active_count": 9,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -39,96 +39,176 @@
       "cancelled": 0
     },
     "day": {
-      "held": 7,
-      "acquired": 0,
-      "active": 0,
-      "ended": 7,
+      "held": 6,
+      "acquired": 6,
+      "active": 6,
+      "ended": 0,
       "seed_required": 0,
       "cancelled": 0
     },
     "night": {
-      "held": 4,
-      "acquired": 4,
-      "active": 4,
+      "held": 3,
+      "acquired": 3,
+      "active": 3,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
-    "fetched": 4,
+    "requested": 9,
+    "fetched": 9,
     "failures": [],
     "deferred": []
   },
   "epg_programmes_written": {
-    "public_sports_epg_local.xml": 182,
-    "guides.xml": 182
+    "public_sports_epg_local.xml": 154,
+    "guides.xml": 154
   },
   "alert": {
     "active": false,
     "kind": "healthy"
   },
   "streams": {
-    "boat.suminoe": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d1cdde9c51fd44bd9d076b7b81aa3810/394fa7f7fd80471e8da67ce9f658c396/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjUzNjgwMCwic3RhcnQiOjE3OTYzNjE5MDAsImlvcyI6MTgsImNwIjoiMjE4NTU3NTAwXzIxODU5OTE5OSIsInBwdyI6IjQwayJ9.aKMhXVmnYpPA6FCxcOj-UOgSOmCzyXfClwpZCyhQ5pE",
+    "boat.edogawa": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3287f7a310094d4aa91846e7e5ea1769/9ec867158276412b8ca5baaf44c6518d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTMxMDAsImlvcyI6MTgsImNwIjoiMjE4ODg4NzAwXzIxODkzMTg5OSIsInBwdyI6IjQwayJ9.HPR8oi4iZvb5grUosNALilZ0W18Ns09dGHlH98Hu5wo",
       "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-04T14:25:49.697954+09:00",
-      "checked_at": "2026-12-04T19:31:36.025414+09:00",
-      "first_verified_at": "2026-12-04T14:25:49.697954+09:00",
+      "acquired_at": "2026-12-08T10:25:37.580035+09:00",
+      "checked_at": "2026-12-08T15:42:01.950418+09:00",
+      "first_verified_at": "2026-12-08T10:25:37.580035+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
-        "sequence": 9243276,
-        "last_segment": "/d1cdde9c51fd44bd9d076b7b81aa3810/394fa7f7fd80471e8da67ce9f658c396/manifest_4_9246341.ts",
+        "sequence": 9300251,
+        "last_segment": "/3287f7a310094d4aa91846e7e5ea1769/9ec867158276412b8ca5baaf44c6518d/manifest_1_9303421.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.tamagawa": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4d12584926ff4fdb92036bb35d43e6ad/21a22f33bdd54b02866bbdd340f9c9e4/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2NDQwMCwic3RhcnQiOjE3OTY2OTEzNjAsImlvcyI6MTgsImNwIjoiMjE4ODg2OTYwXzIxODkzMDE1OSIsInBwdyI6IjQwayJ9.WrCOPfh9xI3FfpLwqnYuJYgECW8W1MjFwTdBq_wuPJw",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-08T09:56:17.164028+09:00",
+      "checked_at": "2026-12-08T15:42:01.950794+09:00",
+      "first_verified_at": "2026-12-08T09:56:17.164028+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9322760,
+        "last_segment": "/4d12584926ff4fdb92036bb35d43e6ad/21a22f33bdd54b02866bbdd340f9c9e4/manifest_1_9326219.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.gamagori": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ab86b629025849a38b1987efe73fd945/c947d80492d3418b9a7d491ff5dfccb0/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg3ODgwMCwic3RhcnQiOjE3OTY3MDUxMDAsImlvcyI6MTgsImNwIjoiMjE4OTAwNzAwXzIxODk0Mzg5OSIsInBwdyI6IjQwayJ9.COE_iE4zAi_b1lYHP8VApn8oyt_meVqln7FHL-TFkcI",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-08T13:46:03.033667+09:00",
+      "checked_at": "2026-12-08T15:42:01.951138+09:00",
+      "first_verified_at": "2026-12-08T13:46:03.033667+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9300856,
+        "last_segment": "/ab86b629025849a38b1987efe73fd945/c947d80492d3418b9a7d491ff5dfccb0/manifest_4_9302025.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.tokoname": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4d2c27c84b7e47b5a7e01dc237d20249/c34c487f60ec4b4fa5642f54e33ce979/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2NDQwMCwic3RhcnQiOjE3OTY2OTA3MDAsImlvcyI6MTgsImNwIjoiMjE4ODg2MzAwXzIxODkyOTQ5OSIsInBwdyI6IjQwayJ9.uz0VkPnb6KU-d_B3sU84x3tzwWqRy_MYOzOUITcfyjA",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-08T09:45:17.221745+09:00",
+      "checked_at": "2026-12-08T15:42:01.951749+09:00",
+      "first_verified_at": "2026-12-08T09:45:17.221745+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9299461,
+        "last_segment": "/4d2c27c84b7e47b5a7e01dc237d20249/c34c487f60ec4b4fa5642f54e33ce979/manifest_4_9303030.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.amagasaki": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4f1d9051dc1e4a74ac06cfddc0c4c63c/efab5392d5a64c0c9ddea0fdc1607fc4/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTE3MjAsImlvcyI6MTgsImNwIjoiMjE4ODg3MzIwXzIxODkzMDUxOSIsInBwdyI6IjQwayJ9.g4y8_KG-qL3Mkijv4aGg6bL33F-r8OLT7L6wd_Llp7U",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-08T10:02:17.176874+09:00",
+      "checked_at": "2026-12-08T15:42:01.952071+09:00",
+      "first_verified_at": "2026-12-08T10:02:17.176874+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9320725,
+        "last_segment": "/4f1d9051dc1e4a74ac06cfddc0c4c63c/efab5392d5a64c0c9ddea0fdc1607fc4/manifest_4_9324124.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.marugame": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/537b066d0b58493cb18a4bf2ffa467c8/98a26462eba4446885b7e43895f493d6/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg3ODgwMCwic3RhcnQiOjE3OTY3MDU3MDAsImlvcyI6MTgsImNwIjoiMjE4OTAxMzAwXzIxODk0NDQ5OSIsInBwdyI6IjQwayJ9.QLgGD93BZMiu8VWl-YPVpXTJrf6x3Z4WF3e6FTISwCc",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-08T13:55:32.354674+09:00",
+      "checked_at": "2026-12-08T15:42:01.952452+09:00",
+      "first_verified_at": "2026-12-08T13:55:32.354674+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9324703,
+        "last_segment": "/537b066d0b58493cb18a4bf2ffa467c8/98a26462eba4446885b7e43895f493d6/manifest_4_9325773.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.tokuyama": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/6b19239fc69444d39c62e6e3569f19f4/ffa63d4764e14cc8bd81269cf855fe8a/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTE2MDAsImlvcyI6MTgsImNwIjoiMjE4ODg3MjAwXzIxODkzMDM5OSIsInBwdyI6IjQwayJ9.bCHrpjm0u9sdw4R0U4QWj7KeVLm2XaikzuSzIwTxm-A",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-08T10:00:17.286752+09:00",
+      "checked_at": "2026-12-08T15:42:01.952819+09:00",
+      "first_verified_at": "2026-12-08T10:00:17.286752+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9300313,
+        "last_segment": "/6b19239fc69444d39c62e6e3569f19f4/ffa63d4764e14cc8bd81269cf855fe8a/manifest_1_9303732.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
       "consecutive_failures": 0
     },
     "boat.shimonoseki": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/6ca277eabaf548f18c127ec9cbd3afb9/69b1d879163f4fcf8965659bbe456b23/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjU0NzYwMCwic3RhcnQiOjE3OTYzNzE1MDAsImlvcyI6MTgsImNwIjoiMjE4NTY3MTAwXzIxODU5OTE5OSIsInBwdyI6IjQwayJ9.-3pyRKV_c8wvDq9TUbKmZOazYgw-DLcAuTXRiZKub4g",
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/1b95a125b329407d94d25eb561f7aabb/ef4471acf1cb4d969de925f2054f20eb/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg4MjQwMCwic3RhcnQiOjE3OTY3MDg3MDAsImlvcyI6MTgsImNwIjoiMjE4OTA0MzAwXzIxODk0NDc5OSIsInBwdyI6IjQwayJ9.Uul927ntpKqcwyucgErdjeQUkgJrKVOuZh0TeluvOzY",
       "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-04T17:05:59.862505+09:00",
-      "checked_at": "2026-12-04T19:31:36.025789+09:00",
-      "first_verified_at": "2026-12-04T17:05:59.862505+09:00",
+      "acquired_at": "2026-12-08T14:45:35.263168+09:00",
+      "checked_at": "2026-12-08T15:42:01.953232+09:00",
+      "first_verified_at": "2026-12-08T14:45:35.263168+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
-        "sequence": 9255921,
-        "last_segment": "/6ca277eabaf548f18c127ec9cbd3afb9/69b1d879163f4fcf8965659bbe456b23/manifest_4_9257386.ts",
+        "sequence": 9312121,
+        "last_segment": "/1b95a125b329407d94d25eb561f7aabb/ef4471acf1cb4d969de925f2054f20eb/manifest_4_9312690.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
       "consecutive_failures": 0
     },
-    "boat.wakamatsu": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/009a2db98d27409486fa91a46d3bed33/4a219d6bd1384b1a851da21e939099d9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjUzNjgwMCwic3RhcnQiOjE3OTYzNjMxMDAsImlvcyI6MTgsImNwIjoiMjE4NTU4NzAwXzIxODU5OTE5OSIsInBwdyI6IjQwayJ9.KoOcrT6lil5Uuz3VvMVQYa8xQYvasRRDRZLANhqtKP4",
+    "boat.fukuoka": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/8142b5d2c4ac411697baf6e12b1fae8e/6b2f76848bba4259a73972a5ae349dbb/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTIyMDAsImlvcyI6MTgsImNwIjoiMjE4ODg3ODAwXzIxODkzMDk5OSIsInBwdyI6IjQwayJ9.ObrQCY3auhC2bXtvkpt86X8KnIxqo60nUR-cvle2eys",
       "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-04T14:45:28.016101+09:00",
-      "checked_at": "2026-12-04T19:31:36.026020+09:00",
-      "first_verified_at": "2026-12-04T14:45:28.016101+09:00",
+      "acquired_at": "2026-12-08T10:10:34.031072+09:00",
+      "checked_at": "2026-12-08T15:42:01.953734+09:00",
+      "first_verified_at": "2026-12-08T10:10:34.031072+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
-        "sequence": 9246573,
-        "last_segment": "/009a2db98d27409486fa91a46d3bed33/4a219d6bd1384b1a851da21e939099d9/manifest_4_9249438.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
-    "boat.omura": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/a34b3ed3f7a5471abc0736e8b85547d7/7dd403645b6b472d85a60c4951c99347/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjUzNjgwMCwic3RhcnQiOjE3OTYzNjMxMDAsImlvcyI6MTgsImNwIjoiMjE4NTU4NzAwXzIxODU5OTE5OSIsInBwdyI6IjQwayJ9.KoOcrT6lil5Uuz3VvMVQYa8xQYvasRRDRZLANhqtKP4",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-04T14:45:28.016447+09:00",
-      "checked_at": "2026-12-04T19:31:36.026313+09:00",
-      "first_verified_at": "2026-12-04T14:45:28.016447+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9246328,
-        "last_segment": "/a34b3ed3f7a5471abc0736e8b85547d7/7dd403645b6b472d85a60c4951c99347/manifest_1_9249192.ts",
+        "sequence": 9321390,
+        "last_segment": "/8142b5d2c4ac411697baf6e12b1fae8e/6b2f76848bba4259a73972a5ae349dbb/manifest_1_9324710.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -136,306 +216,134 @@
     }
   },
   "venues": {
-    "boat.toda": {
-      "jcd": "02",
-      "name": "戸田",
+    "boat.edogawa": {
+      "jcd": "03",
+      "name": "江戸川",
       "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
+      "visible": true,
+      "ended": false,
+      "active": true,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
-      "first_race": "10:45",
-      "last_race": "15:55",
-      "alert_from": "2026-12-04T10:15:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
+      "first_race": "11:07",
+      "last_race": "16:03",
+      "alert_from": "2026-12-08T10:37:00+09:00",
+      "next_race": {
+        "race": 12,
+        "start": "16:03"
+      },
+      "stream_window": "live_or_prestart",
       "intermission": null,
-      "guidance_switch_at": "2026-12-04T16:43:00+09:00",
+      "guidance_switch_at": "2026-12-08T16:51:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
-      "remove_at": "2026-12-04T16:43:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T08:15:00+09:00",
+      "remove_at": "2026-12-08T16:51:00+09:00",
+      "first_verified_at": "2026-12-08T10:25:37.580035+09:00",
+      "ready_before_first_race": true,
+      "acquire_from": "2026-12-08T08:37:00+09:00",
       "races": [
         {
           "race": 1,
-          "start": "10:45",
-          "name": "予選"
+          "start": "11:07",
+          "name": "一般"
         },
         {
           "race": 2,
-          "start": "11:12",
-          "name": "予選"
+          "start": "11:32",
+          "name": "一般"
         },
         {
           "race": 3,
-          "start": "11:39",
-          "name": "予選"
+          "start": "11:57",
+          "name": "一般"
         },
         {
           "race": 4,
-          "start": "12:06",
-          "name": "予選"
+          "start": "12:22",
+          "name": "一般"
         },
         {
           "race": 5,
-          "start": "12:33",
-          "name": "ウインウイン5"
+          "start": "12:47",
+          "name": "一般"
         },
         {
           "race": 6,
-          "start": "13:00",
-          "name": "予選"
+          "start": "13:12",
+          "name": "一般"
         },
         {
           "race": 7,
-          "start": "13:27",
-          "name": "ウインウイン7"
+          "start": "13:37",
+          "name": "一般"
         },
         {
           "race": 8,
-          "start": "13:55",
-          "name": "予選"
+          "start": "14:03",
+          "name": "一般"
         },
         {
           "race": 9,
-          "start": "14:23",
-          "name": "戸田特賞"
+          "start": "14:30",
+          "name": "一般特選"
         },
         {
           "race": 10,
-          "start": "14:52",
-          "name": "戸田特賞"
+          "start": "14:59",
+          "name": "選抜戦"
         },
         {
           "race": 11,
-          "start": "15:23",
-          "name": "戸田特選"
+          "start": "15:29",
+          "name": "選抜戦"
         },
         {
           "race": 12,
-          "start": "15:55",
-          "name": "記者選抜戦"
+          "start": "16:03",
+          "name": "優勝戦"
         }
       ],
-      "source": "本日の開催は終了しました"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3287f7a310094d4aa91846e7e5ea1769/9ec867158276412b8ca5baaf44c6518d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTMxMDAsImlvcyI6MTgsImNwIjoiMjE4ODg4NzAwXzIxODkzMTg5OSIsInBwdyI6IjQwayJ9.HPR8oi4iZvb5grUosNALilZ0W18Ns09dGHlH98Hu5wo",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.tamagawa": {
       "jcd": "05",
       "name": "多摩川",
       "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
+      "visible": true,
+      "ended": false,
+      "active": true,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
       "first_race": "10:30",
-      "last_race": "15:49",
-      "alert_from": "2026-12-04T10:00:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
+      "last_race": "15:48",
+      "alert_from": "2026-12-08T10:00:00+09:00",
+      "next_race": {
+        "race": 12,
+        "start": "15:48"
+      },
+      "stream_window": "live_or_prestart",
       "intermission": null,
-      "guidance_switch_at": "2026-12-04T16:37:00+09:00",
+      "guidance_switch_at": "2026-12-08T16:36:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "reverify_due": true,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
-      "remove_at": "2026-12-04T16:37:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T08:00:00+09:00",
+      "remove_at": "2026-12-08T16:36:00+09:00",
+      "first_verified_at": "2026-12-08T09:56:17.164028+09:00",
+      "ready_before_first_race": true,
+      "acquire_from": "2026-12-08T08:00:00+09:00",
       "races": [
         {
           "race": 1,
           "start": "10:30",
-          "name": "一般"
-        },
-        {
-          "race": 2,
-          "start": "11:01",
-          "name": "一般"
-        },
-        {
-          "race": 3,
-          "start": "11:30",
-          "name": "一般"
-        },
-        {
-          "race": 4,
-          "start": "11:58",
-          "name": "一般"
-        },
-        {
-          "race": 5,
-          "start": "12:27",
-          "name": "一般"
-        },
-        {
-          "race": 6,
-          "start": "12:53",
-          "name": "一般"
-        },
-        {
-          "race": 7,
-          "start": "13:19",
-          "name": "一般"
-        },
-        {
-          "race": 8,
-          "start": "13:48",
-          "name": "一般"
-        },
-        {
-          "race": 9,
-          "start": "14:16",
-          "name": "静波まつり選抜"
-        },
-        {
-          "race": 10,
-          "start": "14:46",
-          "name": "選抜戦"
-        },
-        {
-          "race": 11,
-          "start": "15:16",
-          "name": "選抜戦"
-        },
-        {
-          "race": 12,
-          "start": "15:49",
-          "name": "優勝戦"
-        }
-      ],
-      "source": "本日の開催は終了しました"
-    },
-    "boat.tokoname": {
-      "jcd": "08",
-      "name": "常滑",
-      "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
-      "cancelled": false,
-      "mode": "day",
-      "mode_label": "デイ",
-      "first_race": "10:19",
-      "last_race": "15:59",
-      "alert_from": "2026-12-04T09:49:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
-      "intermission": null,
-      "guidance_switch_at": "2026-12-04T16:47:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": false,
-      "remove_at": "2026-12-04T16:47:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T07:49:00+09:00",
-      "races": [
-        {
-          "race": 1,
-          "start": "10:19",
-          "name": "朝トコ小判R"
-        },
-        {
-          "race": 2,
-          "start": "10:49",
-          "name": "予選"
-        },
-        {
-          "race": 3,
-          "start": "11:16",
-          "name": "予選"
-        },
-        {
-          "race": 4,
-          "start": "11:42",
-          "name": "予選"
-        },
-        {
-          "race": 5,
-          "start": "12:10",
-          "name": "三A傑戦"
-        },
-        {
-          "race": 6,
-          "start": "12:40",
-          "name": "昼トコ小判R"
-        },
-        {
-          "race": 7,
-          "start": "13:10",
-          "name": "予選"
-        },
-        {
-          "race": 8,
-          "start": "13:42",
-          "name": "予選"
-        },
-        {
-          "race": 9,
-          "start": "14:12",
-          "name": "予選特賞"
-        },
-        {
-          "race": 10,
-          "start": "14:50",
-          "name": "予選特賞"
-        },
-        {
-          "race": 11,
-          "start": "15:25",
-          "name": "予選特選"
-        },
-        {
-          "race": 12,
-          "start": "15:59",
-          "name": "予選ドリーム戦"
-        }
-      ],
-      "source": "本日の開催は終了しました"
-    },
-    "boat.biwako": {
-      "jcd": "11",
-      "name": "びわこ",
-      "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
-      "cancelled": false,
-      "mode": "day",
-      "mode_label": "デイ",
-      "first_race": "10:28",
-      "last_race": "16:02",
-      "alert_from": "2026-12-04T09:58:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
-      "intermission": null,
-      "guidance_switch_at": "2026-12-04T16:50:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": false,
-      "remove_at": "2026-12-04T16:50:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T07:58:00+09:00",
-      "races": [
-        {
-          "race": 1,
-          "start": "10:28",
           "name": "予選"
         },
         {
@@ -445,60 +353,62 @@
         },
         {
           "race": 3,
-          "start": "11:26",
+          "start": "11:24",
           "name": "予選"
         },
         {
           "race": 4,
-          "start": "11:55",
+          "start": "11:54",
           "name": "予選"
         },
         {
           "race": 5,
-          "start": "12:25",
+          "start": "12:20",
           "name": "予選"
         },
         {
           "race": 6,
-          "start": "12:55",
+          "start": "12:47",
           "name": "予選"
         },
         {
           "race": 7,
-          "start": "13:26",
+          "start": "13:17",
           "name": "予選"
         },
         {
           "race": 8,
-          "start": "13:57",
+          "start": "13:43",
           "name": "予選"
         },
         {
           "race": 9,
-          "start": "14:28",
-          "name": "予選"
+          "start": "14:15",
+          "name": "予選特賞"
         },
         {
           "race": 10,
-          "start": "14:59",
+          "start": "14:47",
           "name": "予選特賞"
         },
         {
           "race": 11,
-          "start": "15:29",
+          "start": "15:20",
           "name": "予選特選"
         },
         {
           "race": 12,
-          "start": "16:02",
-          "name": "予選特選"
+          "start": "15:48",
+          "name": "ドリーム戦"
         }
       ],
-      "source": "本日の開催は終了しました"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4d12584926ff4fdb92036bb35d43e6ad/21a22f33bdd54b02866bbdd340f9c9e4/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2NDQwMCwic3RhcnQiOjE3OTY2OTEzNjAsImlvcyI6MTgsImNwIjoiMjE4ODg2OTYwXzIxODkzMDE1OSIsInBwdyI6IjQwayJ9.WrCOPfh9xI3FfpLwqnYuJYgECW8W1MjFwTdBq_wuPJw",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
-    "boat.suminoe": {
-      "jcd": "12",
-      "name": "住之江",
+    "boat.gamagori": {
+      "jcd": "07",
+      "name": "蒲郡",
       "held": true,
       "visible": true,
       "ended": false,
@@ -506,270 +416,650 @@
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
-      "first_race": "15:27",
-      "last_race": "20:38",
-      "alert_from": "2026-12-04T14:57:00+09:00",
+      "first_race": "15:24",
+      "last_race": "20:45",
+      "alert_from": "2026-12-08T14:54:00+09:00",
       "next_race": {
-        "race": 10,
-        "start": "19:39"
+        "race": 2,
+        "start": "15:55"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
-      "guidance_switch_at": "2026-12-04T21:26:00+09:00",
+      "guidance_switch_at": "2026-12-08T21:33:00+09:00",
       "seed_required": false,
       "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
-      "remove_at": "2026-12-04T21:26:00+09:00",
-      "first_verified_at": "2026-12-04T14:25:49.697954+09:00",
+      "remove_at": "2026-12-08T21:33:00+09:00",
+      "first_verified_at": "2026-12-08T13:46:03.033667+09:00",
       "ready_before_first_race": true,
-      "acquire_from": "2026-12-04T12:57:00+09:00",
+      "acquire_from": "2026-12-08T12:54:00+09:00",
       "races": [
         {
           "race": 1,
-          "start": "15:27",
-          "name": "一般戦"
+          "start": "15:24",
+          "name": "予選"
         },
         {
           "race": 2,
-          "start": "15:51",
-          "name": "一般戦"
+          "start": "15:55",
+          "name": "予選"
         },
         {
           "race": 3,
-          "start": "16:15",
-          "name": "一般戦"
+          "start": "16:27",
+          "name": "予選"
         },
         {
           "race": 4,
-          "start": "16:43",
-          "name": "一般戦"
+          "start": "16:52",
+          "name": "予選"
         },
         {
           "race": 5,
-          "start": "17:09",
-          "name": "住之江ファイブ"
+          "start": "17:19",
+          "name": "予選"
         },
         {
           "race": 6,
-          "start": "17:34",
-          "name": "一般戦"
+          "start": "17:46",
+          "name": "予選"
         },
         {
           "race": 7,
-          "start": "18:02",
-          "name": "一般戦"
+          "start": "18:13",
+          "name": "予選"
         },
         {
           "race": 8,
-          "start": "18:41",
-          "name": "一般戦"
+          "start": "18:43",
+          "name": "予選"
         },
         {
           "race": 9,
-          "start": "19:10",
-          "name": "準優勝戦"
+          "start": "19:14",
+          "name": "予選"
         },
         {
           "race": 10,
-          "start": "19:39",
+          "start": "19:47",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "20:16",
+          "name": "予選"
+        },
+        {
+          "race": 12,
+          "start": "20:45",
+          "name": "予選"
+        }
+      ],
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ab86b629025849a38b1987efe73fd945/c947d80492d3418b9a7d491ff5dfccb0/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg3ODgwMCwic3RhcnQiOjE3OTY3MDUxMDAsImlvcyI6MTgsImNwIjoiMjE4OTAwNzAwXzIxODk0Mzg5OSIsInBwdyI6IjQwayJ9.COE_iE4zAi_b1lYHP8VApn8oyt_meVqln7FHL-TFkcI",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
+    },
+    "boat.tokoname": {
+      "jcd": "08",
+      "name": "常滑",
+      "held": true,
+      "visible": true,
+      "ended": false,
+      "active": true,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:18",
+      "last_race": "15:51",
+      "alert_from": "2026-12-08T09:48:00+09:00",
+      "next_race": {
+        "race": 12,
+        "start": "15:51"
+      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-08T16:39:00+09:00",
+      "seed_required": false,
+      "reverify_due": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
+      "remove_at": "2026-12-08T16:39:00+09:00",
+      "first_verified_at": "2026-12-08T09:45:17.221745+09:00",
+      "ready_before_first_race": true,
+      "acquire_from": "2026-12-08T07:48:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:18",
+          "name": "朝トコ小判R"
+        },
+        {
+          "race": 2,
+          "start": "10:44",
+          "name": "一般"
+        },
+        {
+          "race": 3,
+          "start": "11:11",
+          "name": "一般"
+        },
+        {
+          "race": 4,
+          "start": "11:40",
+          "name": "一般"
+        },
+        {
+          "race": 5,
+          "start": "12:10",
+          "name": "三A傑戦"
+        },
+        {
+          "race": 6,
+          "start": "12:42",
+          "name": "昼トコ小判R"
+        },
+        {
+          "race": 7,
+          "start": "13:08",
+          "name": "一般"
+        },
+        {
+          "race": 8,
+          "start": "13:34",
+          "name": "一般"
+        },
+        {
+          "race": 9,
+          "start": "14:01",
+          "name": "一般"
+        },
+        {
+          "race": 10,
+          "start": "14:35",
           "name": "準優勝戦"
         },
         {
           "race": 11,
-          "start": "20:10",
+          "start": "15:08",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 12,
+          "start": "15:51",
+          "name": "準優勝戦"
+        }
+      ],
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4d2c27c84b7e47b5a7e01dc237d20249/c34c487f60ec4b4fa5642f54e33ce979/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2NDQwMCwic3RhcnQiOjE3OTY2OTA3MDAsImlvcyI6MTgsImNwIjoiMjE4ODg2MzAwXzIxODkyOTQ5OSIsInBwdyI6IjQwayJ9.uz0VkPnb6KU-d_B3sU84x3tzwWqRy_MYOzOUITcfyjA",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
+    },
+    "boat.mikuni": {
+      "jcd": "10",
+      "name": "三国",
+      "held": true,
+      "visible": false,
+      "ended": true,
+      "active": false,
+      "cancelled": false,
+      "mode": "morning",
+      "mode_label": "モーニング",
+      "first_race": "08:47",
+      "last_race": "14:27",
+      "alert_from": "2026-12-08T08:17:00+09:00",
+      "next_race": null,
+      "stream_window": "ended_hidden",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-08T15:15:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-08T15:15:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-08T06:17:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "08:47",
+          "name": "みくにあさイチ"
+        },
+        {
+          "race": 2,
+          "start": "09:13",
+          "name": "みくにあさガチ"
+        },
+        {
+          "race": 3,
+          "start": "09:39",
+          "name": "みくにあさズバ"
+        },
+        {
+          "race": 4,
+          "start": "10:05",
+          "name": "みくにあさ推し"
+        },
+        {
+          "race": 5,
+          "start": "10:35",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "11:04",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "11:32",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "12:03",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "12:38",
+          "name": "予選特賞"
+        },
+        {
+          "race": 10,
+          "start": "13:12",
+          "name": "予選特賞"
+        },
+        {
+          "race": 11,
+          "start": "13:48",
+          "name": "記者特選"
+        },
+        {
+          "race": 12,
+          "start": "14:27",
+          "name": "カニ坊選抜"
+        }
+      ],
+      "source": "本日の開催は終了しました"
+    },
+    "boat.amagasaki": {
+      "jcd": "13",
+      "name": "尼崎",
+      "held": true,
+      "visible": true,
+      "ended": false,
+      "active": true,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:33",
+      "last_race": "16:12",
+      "alert_from": "2026-12-08T10:03:00+09:00",
+      "next_race": {
+        "race": 12,
+        "start": "16:12"
+      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-08T17:00:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
+      "remove_at": "2026-12-08T17:00:00+09:00",
+      "first_verified_at": "2026-12-08T10:02:17.176874+09:00",
+      "ready_before_first_race": true,
+      "acquire_from": "2026-12-08T08:03:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:33",
+          "name": "朝からセンプル"
+        },
+        {
+          "race": 2,
+          "start": "11:02",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "11:29",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "12:00",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "12:26",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "12:56",
+          "name": "昼どきピンクル"
+        },
+        {
+          "race": 7,
+          "start": "13:24",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "13:56",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "14:25",
+          "name": "予選特賞"
+        },
+        {
+          "race": 10,
+          "start": "14:57",
+          "name": "予選特賞"
+        },
+        {
+          "race": 11,
+          "start": "15:36",
+          "name": "予選特選"
+        },
+        {
+          "race": 12,
+          "start": "16:12",
+          "name": "ドリーム戦"
+        }
+      ],
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4f1d9051dc1e4a74ac06cfddc0c4c63c/efab5392d5a64c0c9ddea0fdc1607fc4/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTE3MjAsImlvcyI6MTgsImNwIjoiMjE4ODg3MzIwXzIxODkzMDUxOSIsInBwdyI6IjQwayJ9.g4y8_KG-qL3Mkijv4aGg6bL33F-r8OLT7L6wd_Llp7U",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
+    },
+    "boat.naruto": {
+      "jcd": "14",
+      "name": "鳴門",
+      "held": true,
+      "visible": false,
+      "ended": true,
+      "active": false,
+      "cancelled": false,
+      "mode": "morning",
+      "mode_label": "モーニング",
+      "first_race": "08:35",
+      "last_race": "14:19",
+      "alert_from": "2026-12-08T08:05:00+09:00",
+      "next_race": null,
+      "stream_window": "ended_hidden",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-08T15:07:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-08T15:07:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-08T06:05:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "08:35",
+          "name": "一般"
+        },
+        {
+          "race": 2,
+          "start": "09:01",
+          "name": "一般"
+        },
+        {
+          "race": 3,
+          "start": "09:27",
+          "name": "一般"
+        },
+        {
+          "race": 4,
+          "start": "09:53",
+          "name": "一般"
+        },
+        {
+          "race": 5,
+          "start": "10:21",
+          "name": "一般"
+        },
+        {
+          "race": 6,
+          "start": "10:50",
+          "name": "一般"
+        },
+        {
+          "race": 7,
+          "start": "11:20",
+          "name": "一般"
+        },
+        {
+          "race": 8,
+          "start": "11:56",
+          "name": "一般"
+        },
+        {
+          "race": 9,
+          "start": "12:28",
+          "name": "一般"
+        },
+        {
+          "race": 10,
+          "start": "13:01",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 11,
+          "start": "13:38",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 12,
+          "start": "14:19",
+          "name": "準優勝戦"
+        }
+      ],
+      "source": "本日の開催は終了しました"
+    },
+    "boat.marugame": {
+      "jcd": "15",
+      "name": "丸亀",
+      "held": true,
+      "visible": true,
+      "ended": false,
+      "active": true,
+      "cancelled": false,
+      "mode": "night",
+      "mode_label": "ナイター",
+      "first_race": "15:21",
+      "last_race": "20:38",
+      "alert_from": "2026-12-08T14:51:00+09:00",
+      "next_race": {
+        "race": 3,
+        "start": "16:09"
+      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-08T21:26:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
+      "remove_at": "2026-12-08T21:26:00+09:00",
+      "first_verified_at": "2026-12-08T13:55:32.354674+09:00",
+      "ready_before_first_race": true,
+      "acquire_from": "2026-12-08T12:51:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "15:21",
+          "name": "一般"
+        },
+        {
+          "race": 2,
+          "start": "15:45",
+          "name": "一般"
+        },
+        {
+          "race": 3,
+          "start": "16:09",
+          "name": "一般"
+        },
+        {
+          "race": 4,
+          "start": "16:43",
+          "name": "一般"
+        },
+        {
+          "race": 5,
+          "start": "17:10",
+          "name": "一般"
+        },
+        {
+          "race": 6,
+          "start": "17:37",
+          "name": "かけうどん6"
+        },
+        {
+          "race": 7,
+          "start": "18:04",
+          "name": "ざるうどん7"
+        },
+        {
+          "race": 8,
+          "start": "18:33",
+          "name": "釜揚げ8"
+        },
+        {
+          "race": 9,
+          "start": "19:04",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 10,
+          "start": "19:36",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 11,
+          "start": "20:07",
           "name": "準優勝戦"
         },
         {
           "race": 12,
           "start": "20:38",
-          "name": "一般戦"
+          "name": "一般"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d1cdde9c51fd44bd9d076b7b81aa3810/394fa7f7fd80471e8da67ce9f658c396/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjUzNjgwMCwic3RhcnQiOjE3OTYzNjE5MDAsImlvcyI6MTgsImNwIjoiMjE4NTU3NTAwXzIxODU5OTE5OSIsInBwdyI6IjQwayJ9.aKMhXVmnYpPA6FCxcOj-UOgSOmCzyXfClwpZCyhQ5pE",
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/537b066d0b58493cb18a4bf2ffa467c8/98a26462eba4446885b7e43895f493d6/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg3ODgwMCwic3RhcnQiOjE3OTY3MDU3MDAsImlvcyI6MTgsImNwIjoiMjE4OTAxMzAwXzIxODk0NDQ5OSIsInBwdyI6IjQwayJ9.QLgGD93BZMiu8VWl-YPVpXTJrf6x3Z4WF3e6FTISwCc",
       "source": "automatic acquisition + audio/video decode",
       "token_expired": false
-    },
-    "boat.miyajima": {
-      "jcd": "17",
-      "name": "宮島",
-      "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
-      "cancelled": false,
-      "mode": "day",
-      "mode_label": "デイ",
-      "first_race": "10:16",
-      "last_race": "15:35",
-      "alert_from": "2026-12-04T09:46:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
-      "intermission": null,
-      "guidance_switch_at": "2026-12-04T16:23:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": false,
-      "remove_at": "2026-12-04T16:23:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T07:46:00+09:00",
-      "races": [
-        {
-          "race": 1,
-          "start": "10:16",
-          "name": "ファーストB"
-        },
-        {
-          "race": 2,
-          "start": "10:40",
-          "name": "予選"
-        },
-        {
-          "race": 3,
-          "start": "11:04",
-          "name": "予選"
-        },
-        {
-          "race": 4,
-          "start": "11:28",
-          "name": "予選"
-        },
-        {
-          "race": 5,
-          "start": "11:53",
-          "name": "予選"
-        },
-        {
-          "race": 6,
-          "start": "12:23",
-          "name": "予選"
-        },
-        {
-          "race": 7,
-          "start": "12:51",
-          "name": "ランチ特賞"
-        },
-        {
-          "race": 8,
-          "start": "13:22",
-          "name": "予選"
-        },
-        {
-          "race": 9,
-          "start": "14:05",
-          "name": "予選"
-        },
-        {
-          "race": 10,
-          "start": "14:37",
-          "name": "予選特賞"
-        },
-        {
-          "race": 11,
-          "start": "15:08",
-          "name": "予選特選"
-        },
-        {
-          "race": 12,
-          "start": "15:35",
-          "name": "モンタ特選"
-        }
-      ],
-      "source": "本日の開催は終了しました"
     },
     "boat.tokuyama": {
       "jcd": "18",
       "name": "徳山",
       "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
+      "visible": true,
+      "ended": false,
+      "active": true,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
       "first_race": "10:37",
       "last_race": "16:20",
-      "alert_from": "2026-12-04T10:07:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
+      "alert_from": "2026-12-08T10:07:00+09:00",
+      "next_race": {
+        "race": 12,
+        "start": "16:20"
+      },
+      "stream_window": "live_or_prestart",
       "intermission": null,
-      "guidance_switch_at": "2026-12-04T17:08:00+09:00",
+      "guidance_switch_at": "2026-12-08T17:08:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
-      "remove_at": "2026-12-04T17:08:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T08:07:00+09:00",
+      "remove_at": "2026-12-08T17:08:00+09:00",
+      "first_verified_at": "2026-12-08T10:00:17.286752+09:00",
+      "ready_before_first_race": true,
+      "acquire_from": "2026-12-08T08:07:00+09:00",
       "races": [
         {
           "race": 1,
           "start": "10:37",
-          "name": "予選"
+          "name": "一般"
         },
         {
           "race": 2,
           "start": "11:06",
-          "name": "予選"
+          "name": "一般"
         },
         {
           "race": 3,
           "start": "11:35",
-          "name": "予選"
+          "name": "一般"
         },
         {
           "race": 4,
           "start": "12:05",
-          "name": "予選"
+          "name": "一般"
         },
         {
           "race": 5,
           "start": "12:35",
-          "name": "予選"
+          "name": "一般"
         },
         {
           "race": 6,
           "start": "13:05",
-          "name": "予選"
+          "name": "一般"
         },
         {
           "race": 7,
-          "start": "13:36",
-          "name": "予選"
+          "start": "13:35",
+          "name": "一般"
         },
         {
           "race": 8,
-          "start": "14:07",
-          "name": "予選"
+          "start": "14:06",
+          "name": "一般"
         },
         {
           "race": 9,
-          "start": "14:39",
-          "name": "予選"
+          "start": "14:37",
+          "name": "一般"
         },
         {
           "race": 10,
-          "start": "15:11",
-          "name": "予選"
+          "start": "15:10",
+          "name": "特別選抜戦"
         },
         {
           "race": 11,
-          "start": "15:44",
-          "name": "予選"
+          "start": "15:43",
+          "name": "特別選抜戦"
         },
         {
           "race": 12,
           "start": "16:20",
-          "name": "クラウンDR"
+          "name": "優勝戦"
         }
       ],
-      "source": "本日の開催は終了しました"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/6b19239fc69444d39c62e6e3569f19f4/ffa63d4764e14cc8bd81269cf855fe8a/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTE2MDAsImlvcyI6MTgsImNwIjoiMjE4ODg3MjAwXzIxODkzMDM5OSIsInBwdyI6IjQwayJ9.bCHrpjm0u9sdw4R0U4QWj7KeVLm2XaikzuSzIwTxm-A",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.shimonoseki": {
       "jcd": "19",
@@ -781,489 +1071,29 @@
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
-      "first_race": "17:41",
-      "last_race": "22:45",
-      "alert_from": "2026-12-04T17:11:00+09:00",
+      "first_race": "15:18",
+      "last_race": "20:30",
+      "alert_from": "2026-12-08T14:48:00+09:00",
       "next_race": {
-        "race": 6,
-        "start": "19:56"
+        "race": 3,
+        "start": "16:06"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
-      "guidance_switch_at": "2026-12-04T23:33:00+09:00",
+      "guidance_switch_at": "2026-12-08T21:18:00+09:00",
       "seed_required": false,
       "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
-      "remove_at": "2026-12-04T23:33:00+09:00",
-      "first_verified_at": "2026-12-04T17:05:59.862505+09:00",
+      "remove_at": "2026-12-08T21:18:00+09:00",
+      "first_verified_at": "2026-12-08T14:45:35.263168+09:00",
       "ready_before_first_race": true,
-      "acquire_from": "2026-12-04T15:11:00+09:00",
+      "acquire_from": "2026-12-08T12:48:00+09:00",
       "races": [
         {
           "race": 1,
-          "start": "17:41",
-          "name": "一般"
-        },
-        {
-          "race": 2,
-          "start": "18:08",
-          "name": "一般"
-        },
-        {
-          "race": 3,
-          "start": "18:34",
-          "name": "一般"
-        },
-        {
-          "race": 4,
-          "start": "19:03",
-          "name": "一般"
-        },
-        {
-          "race": 5,
-          "start": "19:30",
-          "name": "シーモ"
-        },
-        {
-          "race": 6,
-          "start": "19:56",
-          "name": "一般"
-        },
-        {
-          "race": 7,
-          "start": "20:25",
-          "name": "ふく〜る"
-        },
-        {
-          "race": 8,
-          "start": "20:59",
-          "name": "一般"
-        },
-        {
-          "race": 9,
-          "start": "21:25",
-          "name": "準優勝戦"
-        },
-        {
-          "race": 10,
-          "start": "21:51",
-          "name": "準優勝戦"
-        },
-        {
-          "race": 11,
-          "start": "22:20",
-          "name": "準優勝戦"
-        },
-        {
-          "race": 12,
-          "start": "22:45",
-          "name": "一般"
-        }
-      ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/6ca277eabaf548f18c127ec9cbd3afb9/69b1d879163f4fcf8965659bbe456b23/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjU0NzYwMCwic3RhcnQiOjE3OTYzNzE1MDAsImlvcyI6MTgsImNwIjoiMjE4NTY3MTAwXzIxODU5OTE5OSIsInBwdyI6IjQwayJ9.-3pyRKV_c8wvDq9TUbKmZOazYgw-DLcAuTXRiZKub4g",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
-    },
-    "boat.wakamatsu": {
-      "jcd": "20",
-      "name": "若松",
-      "held": true,
-      "visible": true,
-      "ended": false,
-      "active": true,
-      "cancelled": false,
-      "mode": "night",
-      "mode_label": "ナイター",
-      "first_race": "15:21",
-      "last_race": "20:31",
-      "alert_from": "2026-12-04T14:51:00+09:00",
-      "next_race": {
-        "race": 11,
-        "start": "20:03"
-      },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
-      "guidance_switch_at": "2026-12-04T21:19:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
-      "playback_verified": true,
-      "stream_ready": true,
-      "waiting": false,
-      "remove_at": "2026-12-04T21:19:00+09:00",
-      "first_verified_at": "2026-12-04T14:45:28.016101+09:00",
-      "ready_before_first_race": true,
-      "acquire_from": "2026-12-04T12:51:00+09:00",
-      "races": [
-        {
-          "race": 1,
-          "start": "15:21",
-          "name": "一般戦"
-        },
-        {
-          "race": 2,
-          "start": "15:47",
-          "name": "一般戦"
-        },
-        {
-          "race": 3,
-          "start": "16:11",
-          "name": "一般戦"
-        },
-        {
-          "race": 4,
-          "start": "16:35",
-          "name": "一般戦"
-        },
-        {
-          "race": 5,
-          "start": "17:01",
-          "name": "進入固定戦隊"
-        },
-        {
-          "race": 6,
-          "start": "17:27",
-          "name": "一般戦"
-        },
-        {
-          "race": 7,
-          "start": "17:55",
-          "name": "一般戦"
-        },
-        {
-          "race": 8,
-          "start": "18:25",
-          "name": "エイトビート"
-        },
-        {
-          "race": 9,
-          "start": "18:55",
-          "name": "準優勝戦"
-        },
-        {
-          "race": 10,
-          "start": "19:23",
-          "name": "準優勝戦"
-        },
-        {
-          "race": 11,
-          "start": "20:03",
-          "name": "準優勝戦"
-        },
-        {
-          "race": 12,
-          "start": "20:31",
-          "name": "一般戦"
-        }
-      ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/009a2db98d27409486fa91a46d3bed33/4a219d6bd1384b1a851da21e939099d9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjUzNjgwMCwic3RhcnQiOjE3OTYzNjMxMDAsImlvcyI6MTgsImNwIjoiMjE4NTU4NzAwXzIxODU5OTE5OSIsInBwdyI6IjQwayJ9.KoOcrT6lil5Uuz3VvMVQYa8xQYvasRRDRZLANhqtKP4",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
-    },
-    "boat.ashiya": {
-      "jcd": "21",
-      "name": "芦屋",
-      "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
-      "cancelled": false,
-      "mode": "morning",
-      "mode_label": "モーニング",
-      "first_race": "08:47",
-      "last_race": "14:20",
-      "alert_from": "2026-12-04T08:17:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
-      "intermission": null,
-      "guidance_switch_at": "2026-12-04T15:08:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": false,
-      "remove_at": "2026-12-04T15:08:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T06:17:00+09:00",
-      "races": [
-        {
-          "race": 1,
-          "start": "08:47",
-          "name": "サンライズV戦"
-        },
-        {
-          "race": 2,
-          "start": "09:13",
-          "name": "サンライズW戦"
-        },
-        {
-          "race": 3,
-          "start": "09:39",
-          "name": "サンライズX戦"
-        },
-        {
-          "race": 4,
-          "start": "10:05",
-          "name": "サンライズY戦"
-        },
-        {
-          "race": 5,
-          "start": "10:33",
-          "name": "サンライズZ戦"
-        },
-        {
-          "race": 6,
-          "start": "11:02",
-          "name": "一般"
-        },
-        {
-          "race": 7,
-          "start": "11:32",
-          "name": "一般"
-        },
-        {
-          "race": 8,
-          "start": "12:01",
-          "name": "一般"
-        },
-        {
-          "race": 9,
-          "start": "12:30",
-          "name": "一般"
-        },
-        {
-          "race": 10,
-          "start": "13:02",
-          "name": "準優勝戦"
-        },
-        {
-          "race": 11,
-          "start": "13:40",
-          "name": "準優勝戦"
-        },
-        {
-          "race": 12,
-          "start": "14:20",
-          "name": "準優勝戦"
-        }
-      ],
-      "source": "本日の開催は終了しました"
-    },
-    "boat.fukuoka": {
-      "jcd": "22",
-      "name": "福岡",
-      "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
-      "cancelled": false,
-      "mode": "day",
-      "mode_label": "デイ",
-      "first_race": "10:43",
-      "last_race": "16:30",
-      "alert_from": "2026-12-04T10:13:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
-      "intermission": null,
-      "guidance_switch_at": "2026-12-04T17:18:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": false,
-      "remove_at": "2026-12-04T17:18:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T08:13:00+09:00",
-      "races": [
-        {
-          "race": 1,
-          "start": "10:43",
-          "name": "カタメン1予選"
-        },
-        {
-          "race": 2,
-          "start": "11:19",
-          "name": "予選"
-        },
-        {
-          "race": 3,
-          "start": "11:46",
-          "name": "カタメン3予選"
-        },
-        {
-          "race": 4,
-          "start": "12:15",
-          "name": "予選"
-        },
-        {
-          "race": 5,
-          "start": "12:46",
-          "name": "予選"
-        },
-        {
-          "race": 6,
-          "start": "13:15",
-          "name": "予選"
-        },
-        {
-          "race": 7,
-          "start": "13:52",
-          "name": "予選"
-        },
-        {
-          "race": 8,
-          "start": "14:26",
-          "name": "予選"
-        },
-        {
-          "race": 9,
-          "start": "14:54",
-          "name": "予選特賞"
-        },
-        {
-          "race": 10,
-          "start": "15:19",
-          "name": "予選特賞"
-        },
-        {
-          "race": 11,
-          "start": "15:53",
-          "name": "予選特選"
-        },
-        {
-          "race": 12,
-          "start": "16:30",
-          "name": "ドリームレース"
-        }
-      ],
-      "source": "本日の開催は終了しました"
-    },
-    "boat.karatsu": {
-      "jcd": "23",
-      "name": "唐津",
-      "held": true,
-      "visible": false,
-      "ended": true,
-      "active": false,
-      "cancelled": false,
-      "mode": "morning",
-      "mode_label": "モーニング",
-      "first_race": "08:35",
-      "last_race": "14:18",
-      "alert_from": "2026-12-04T08:05:00+09:00",
-      "next_race": null,
-      "stream_window": "ended_hidden",
-      "intermission": null,
-      "guidance_switch_at": "2026-12-04T15:06:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": false,
-      "remove_at": "2026-12-04T15:06:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
-      "acquire_from": "2026-12-04T06:05:00+09:00",
-      "races": [
-        {
-          "race": 1,
-          "start": "08:35",
-          "name": "朝1戦"
-        },
-        {
-          "race": 2,
-          "start": "09:01",
-          "name": "モー2ング戦"
-        },
-        {
-          "race": 3,
-          "start": "09:27",
-          "name": "3ライズ戦"
-        },
-        {
-          "race": 4,
-          "start": "09:53",
-          "name": "おは4戦"
-        },
-        {
-          "race": 5,
-          "start": "10:23",
-          "name": "レッツ5特賞"
-        },
-        {
-          "race": 6,
-          "start": "10:52",
-          "name": "予選"
-        },
-        {
-          "race": 7,
-          "start": "11:21",
-          "name": "予選"
-        },
-        {
-          "race": 8,
-          "start": "11:50",
-          "name": "8っぴータイム"
-        },
-        {
-          "race": 9,
-          "start": "12:19",
-          "name": "予選"
-        },
-        {
-          "race": 10,
-          "start": "12:58",
-          "name": "予選特賞"
-        },
-        {
-          "race": 11,
-          "start": "13:34",
-          "name": "宝当特選"
-        },
-        {
-          "race": 12,
-          "start": "14:18",
-          "name": "からっキー選抜"
-        }
-      ],
-      "source": "本日の開催は終了しました"
-    },
-    "boat.omura": {
-      "jcd": "24",
-      "name": "大村",
-      "held": true,
-      "visible": true,
-      "ended": false,
-      "active": true,
-      "cancelled": false,
-      "mode": "night",
-      "mode_label": "ナイター",
-      "first_race": "15:17",
-      "last_race": "20:45",
-      "alert_from": "2026-12-04T14:47:00+09:00",
-      "next_race": {
-        "race": 10,
-        "start": "19:48"
-      },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
-      "guidance_switch_at": "2026-12-04T21:33:00+09:00",
-      "seed_required": false,
-      "reverify_due": true,
-      "playback_verified": true,
-      "stream_ready": true,
-      "waiting": false,
-      "remove_at": "2026-12-04T21:33:00+09:00",
-      "first_verified_at": "2026-12-04T14:45:28.016447+09:00",
-      "ready_before_first_race": true,
-      "acquire_from": "2026-12-04T12:47:00+09:00",
-      "races": [
-        {
-          "race": 1,
-          "start": "15:17",
+          "start": "15:18",
           "name": "予選"
         },
         {
@@ -1273,56 +1103,151 @@
         },
         {
           "race": 3,
-          "start": "16:27",
+          "start": "16:06",
           "name": "予選"
         },
         {
           "race": 4,
-          "start": "16:51",
+          "start": "16:35",
           "name": "予選"
         },
         {
           "race": 5,
-          "start": "17:17",
-          "name": "予選"
+          "start": "17:01",
+          "name": "シーモ戦"
         },
         {
           "race": 6,
-          "start": "17:48",
+          "start": "17:28",
           "name": "予選"
         },
         {
           "race": 7,
-          "start": "18:17",
-          "name": "予選"
+          "start": "17:55",
+          "name": "ふく〜る特賞"
         },
         {
           "race": 8,
-          "start": "18:48",
+          "start": "18:23",
           "name": "予選"
         },
         {
           "race": 9,
-          "start": "19:16",
-          "name": "予選特賞"
+          "start": "18:54",
+          "name": "予選"
         },
         {
           "race": 10,
-          "start": "19:48",
+          "start": "19:25",
           "name": "予選特賞"
         },
         {
           "race": 11,
-          "start": "20:17",
+          "start": "19:58",
           "name": "予選特選"
         },
         {
           "race": 12,
-          "start": "20:45",
-          "name": "予選特選"
+          "start": "20:30",
+          "name": "ドリーム戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/a34b3ed3f7a5471abc0736e8b85547d7/7dd403645b6b472d85a60c4951c99347/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NjUzNjgwMCwic3RhcnQiOjE3OTYzNjMxMDAsImlvcyI6MTgsImNwIjoiMjE4NTU4NzAwXzIxODU5OTE5OSIsInBwdyI6IjQwayJ9.KoOcrT6lil5Uuz3VvMVQYa8xQYvasRRDRZLANhqtKP4",
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/1b95a125b329407d94d25eb561f7aabb/ef4471acf1cb4d969de925f2054f20eb/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg4MjQwMCwic3RhcnQiOjE3OTY3MDg3MDAsImlvcyI6MTgsImNwIjoiMjE4OTA0MzAwXzIxODk0NDc5OSIsInBwdyI6IjQwayJ9.Uul927ntpKqcwyucgErdjeQUkgJrKVOuZh0TeluvOzY",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
+    },
+    "boat.fukuoka": {
+      "jcd": "22",
+      "name": "福岡",
+      "held": true,
+      "visible": true,
+      "ended": false,
+      "active": true,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:47",
+      "last_race": "16:30",
+      "alert_from": "2026-12-08T10:17:00+09:00",
+      "next_race": {
+        "race": 11,
+        "start": "16:03"
+      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-08T17:18:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
+      "remove_at": "2026-12-08T17:18:00+09:00",
+      "first_verified_at": "2026-12-08T10:10:34.031072+09:00",
+      "ready_before_first_race": true,
+      "acquire_from": "2026-12-08T08:17:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:47",
+          "name": "カタメン1一般"
+        },
+        {
+          "race": 2,
+          "start": "11:16",
+          "name": "一般戦"
+        },
+        {
+          "race": 3,
+          "start": "11:46",
+          "name": "カタメン3一般"
+        },
+        {
+          "race": 4,
+          "start": "12:14",
+          "name": "一般戦"
+        },
+        {
+          "race": 5,
+          "start": "12:52",
+          "name": "一般戦"
+        },
+        {
+          "race": 6,
+          "start": "13:21",
+          "name": "一般戦"
+        },
+        {
+          "race": 7,
+          "start": "13:52",
+          "name": "一般戦"
+        },
+        {
+          "race": 8,
+          "start": "14:22",
+          "name": "一般戦"
+        },
+        {
+          "race": 9,
+          "start": "14:52",
+          "name": "一般戦"
+        },
+        {
+          "race": 10,
+          "start": "15:33",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 11,
+          "start": "16:03",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 12,
+          "start": "16:30",
+          "name": "準優勝戦"
+        }
+      ],
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/8142b5d2c4ac411697baf6e12b1fae8e/6b2f76848bba4259a73972a5ae349dbb/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njg2ODAwMCwic3RhcnQiOjE3OTY2OTIyMDAsImlvcyI6MTgsImNwIjoiMjE4ODg3ODAwXzIxODkzMDk5OSIsInBwdyI6IjQwayJ9.ObrQCY3auhC2bXtvkpt86X8KnIxqo60nUR-cvle2eys",
       "source": "automatic acquisition + audio/video decode",
       "token_expired": false
     }
