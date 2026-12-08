@@ -1,5 +1,5 @@
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/151 Safari/537.36";
-const VERSION = "2026-10-07-tver-follow-v1";
+const VERSION = "2026-12-09-tver-current-metadata-trial";
 const ORIGIN = "https://tver.jp";
 const PLATFORM = "https://platform-api.tver.jp/service/api/v1";
 const BROWSER_CREATE = "https://platform-api.tver.jp/v2/api/platform_users/browser/create";
@@ -201,7 +201,7 @@ async function ssaiUrl(playback, projectFallback, clearSources, currentId) {
 
 async function playbackUrl(project, mediaId, keys, currentId) {
   const ref = String(mediaId).startsWith("ref:") ? String(mediaId) : "ref:" + String(mediaId);
-  const endpoint = PLAYBACK + "/" + encodeURIComponent(project) + "/medias/" + encodeURIComponent(ref);
+  const endpoint = PLAYBACK + "/" + encodeURIComponent(project) + "/medias/" + encodeURIComponent(ref).replace(/^ref%3A/i, "ref:");
   let playback = null;
   let last = null;
 
@@ -285,41 +285,62 @@ async function resolveSimul(id) {
   return { id: ch.id, title: current.title || ch.name, hls };
 }
 
-async function resolveSpecial(id) {
-  if (!/^le[a-z0-9]+$/i.test(String(id))) throw new Error("invalid Special Live id");
-
+// Read programme metadata before resolving its current public playback identity.
+// The live episode ID remains stable even when the broadcaster changes media.
+async function liveEpisodeMetadata(id) {
+  const versions = [];
   try {
-    const hls = await playbackUrl("tver-splive", "ref:" + id, [id], id);
-    let title = id;
-    try {
-      const meta = await fetchJson("https://statics.tver.jp/content/live/" + encodeURIComponent(id) + ".json?v=3", { headers: { Origin: ORIGIN, Referer: ORIGIN + "/" } });
-      title = String(meta.title || meta.seriesTitle || id);
-    } catch {}
-    return { id, title, hls };
-  } catch (first) {
-    let meta = null;
-    for (const version of [3,2,1]) {
-      try {
-        meta = await fetchJson(
-          "https://statics.tver.jp/content/live/" + encodeURIComponent(id) + ".json?v=" + version,
-          { headers: { Origin: ORIGIN, Referer: ORIGIN + "/" } }
-        );
-        break;
-      } catch {}
-    }
-    if (!meta) throw first;
-    const v = meta.liveVideo || meta.video || {};
-    const project = String(v.projectID || v.projectId || "");
-    const mediaId = String(v.mediaID || v.mediaId || "");
-    const direct = String(v.apiKey || v.api_key || "");
-    if (!project || !mediaId) throw first;
-    const keys = await apiKeys(project, direct);
-    if (!keys.length) throw first;
-    const hls = await playbackUrl(project, mediaId, keys, String(meta.id || id));
-    return { id, title: String(meta.title || meta.seriesTitle || id), hls };
+    const cred = await browserCredentials();
+    const reply = await platform("callLiveEpisode/" + encodeURIComponent(id), cred);
+    const content = reply?.result?.episode?.content || reply?.result?.Episode?.Content || {};
+    const version = Number(content.version ?? content.Version ?? 0);
+    if (Number.isInteger(version) && version > 0) versions.push(version);
+  } catch {}
+  for (const v of [3,1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]) {
+    if (!versions.includes(v)) versions.push(v);
   }
+  for (const version of versions) {
+    try {
+      const meta = await fetchJson(
+        "https://statics.tver.jp/content/live/" + encodeURIComponent(id) + ".json?v=" + version,
+        { headers: { Origin: ORIGIN, Referer: ORIGIN + "/" } }
+      );
+      if (meta?.liveVideo || meta?.video || meta?.streaks) return meta;
+    } catch {}
+  }
+  throw new Error("current live programme metadata unavailable");
 }
 
+export function liveMediaIdentity(meta) {
+  // Never select dvrVideo for a live stream or invent an ID.
+  const v = meta?.liveVideo || meta?.video || meta?.streaks || {};
+  const project = String(v.projectID || v.projectId || v.project_id || "");
+  const ref = String(v.videoRefID || v.videoRefId || v.video_ref_id || v.mediaID || v.mediaId || "");
+  const direct = String(v.apiKey || v.api_key || "");
+  return { project, ref, direct };
+}
+
+async function resolveSpecial(id) {
+  if (!/^le[a-z0-9]+$/i.test(String(id))) throw new Error("invalid Special Live id");
+  let detail;
+  try {
+    const meta = await liveEpisodeMetadata(id);
+    const { project, ref, direct } = liveMediaIdentity(meta);
+    if (!project || !ref) throw new Error("current live media identity missing");
+    const keys = await apiKeys(project, direct);
+    if (!keys.length) throw new Error("current playback configuration missing");
+    const hls = await playbackUrl(project, ref, keys, id);
+    return { id, title: String(meta.title || meta.seriesTitle || id), hls };
+  } catch (error) {
+    detail = String(error?.message || error);
+  }
+  try {
+    const hls = await playbackUrl("tver-splive", "ref:" + id, [id], id);
+    return { id, title: id, hls };
+  } catch (error) {
+    throw new Error("current metadata route: " + detail + "; legacy route: " + String(error?.message || error));
+  }
+}
 
 async function fetchText(url) {
   const r = await fetch(url, {
@@ -350,6 +371,7 @@ function idsFromHtml(html) {
 async function discoverPlayableSpecials() {
   const candidates = [];
   const pages = [
+    "https://tver.jp/live/special",
     "https://tver.jp/live",
     "https://tver.jp/corner/f0048951"
   ];
