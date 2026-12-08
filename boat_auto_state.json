@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T12:46:49.469413+09:00",
+  "generated_at": "2026-12-08T12:48:19.959147+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261208.json",
   "schedule_checked_at": "2026-12-08T12:46:49.469413+09:00",
@@ -56,10 +56,16 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
+    "requested": 9,
     "fetched": 8,
     "failures": [],
-    "deferred": []
+    "deferred": [
+      {
+        "jcd": "19",
+        "name": "下関",
+        "start": "2026-12-08T14:45:00+09:00"
+      }
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 154,
@@ -214,14 +220,14 @@
       "last_race": "16:00",
       "alert_from": "2026-12-08T10:37:00+09:00",
       "next_race": {
-        "race": 5,
-        "start": "12:47"
+        "race": 6,
+        "start": "13:13"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-08T16:48:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -309,14 +315,14 @@
       "last_race": "15:48",
       "alert_from": "2026-12-08T10:00:00+09:00",
       "next_race": {
-        "race": 6,
-        "start": "12:47"
+        "race": 7,
+        "start": "13:17"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-08T16:36:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1142,7 +1148,8 @@
           "name": "ドリーム戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-08T14:45:00+09:00",
+      "source": "公式BR配信開始待ち 14:45"
     },
     "boat.fukuoka": {
       "jcd": "22",
