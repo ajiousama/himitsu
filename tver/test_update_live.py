@@ -19,6 +19,10 @@ class TVerExpiryTests(unittest.TestCase):
     def test_always_on_feed_without_end_is_preserved(self):
         self.assertTrue(is_on_air({"start_at": 1, "end_at": None}, 500))
 
+    def test_live_catalog_uses_current_playback_resolver(self):
+        rows = normalize([{"id": "le123abc", "title": "TVer test", "startAt": 100, "endAt": 200}])
+        self.assertEqual(rows[0]["url"], "https://himitsu-six.vercel.app/api/tver-special?special=le123abc")
+
     def test_live_catalog_accepts_prior_cached_entries(self):
         rows = normalize([{"id": "le123abc", "title": "TVer test", "start_at": 100, "end_at": 200}])
         self.assertEqual(len(rows), 1)

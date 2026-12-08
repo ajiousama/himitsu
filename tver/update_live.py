@@ -10,6 +10,7 @@ from urllib.parse import quote
 import requests
 
 RESOLVER = "https://ihhiymkepuydykrhmzwo.supabase.co/functions/v1/tver-live"
+PLAYBACK_RESOLVER = "https://himitsu-six.vercel.app/api/tver-special"
 OUT = Path("tver/playlist.m3u")
 STATUS = Path("tver/live_status.json")
 TIMEOUT = 45
@@ -138,7 +139,7 @@ def normalize(items: list[dict]) -> list[dict]:
             "broadcaster": clean_title(item.get("broadcasterName")),
             "tvg_id": tvg_id_for(title, live_id),
             "logo": logo_for(title, clean_title(item.get("seriesTitle"))),
-            "url": RESOLVER + "?special=" + quote(live_id, safe="") + "&forceFunctionRegion=ap-northeast-1",
+            "url": PLAYBACK_RESOLVER + "?special=" + quote(live_id, safe=""),
             "start_at": item.get("startAt") if item.get("startAt") is not None else item.get("start_at"),
             "end_at": item.get("endAt") if item.get("endAt") is not None else item.get("end_at"),
         })
