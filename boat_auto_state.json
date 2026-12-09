@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T08:07:17.067659+09:00",
+  "generated_at": "2026-12-10T08:13:57.968910+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261210.json",
   "schedule_checked_at": "2026-12-10T08:05:51.866768+09:00",
@@ -25,7 +25,7 @@
   "waiting_count": 10,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 1,
+  "active_count": 2,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -34,7 +34,7 @@
     "morning": {
       "held": 3,
       "acquired": 2,
-      "active": 1,
+      "active": 2,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 7,
+    "requested": 8,
     "fetched": 2,
     "failures": [],
     "deferred": [
@@ -82,6 +82,11 @@
         "start": "2026-12-10T10:02:00+09:00"
       },
       {
+        "jcd": "16",
+        "name": "児島",
+        "start": "2026-12-10T09:40:00+09:00"
+      },
+      {
         "jcd": "17",
         "name": "宮島",
         "start": "2026-12-10T09:40:00+09:00"
@@ -101,13 +106,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/34012c66b2024bae8ee96dd2cebc285e/78ba725944764a47a74bf1090edbd2c9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzAzMzYwMCwic3RhcnQiOjE3OTY4NTc2ODAsImlvcyI6MTgsImNwIjoiMjE5MDUzMjgwXzIxOTA5NjQ3OSIsInBwdyI6IjQwayJ9.2Sl6Upche0r_yUQm9sfblYkR372uprU3R5i597WFc6k",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-10T08:08:11.308378+09:00",
-      "checked_at": "2026-12-10T08:08:11.308378+09:00",
+      "checked_at": "2026-12-10T08:14:52.154243+09:00",
       "first_verified_at": "2026-12-10T08:08:11.308378+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9342682,
-        "last_segment": "/34012c66b2024bae8ee96dd2cebc285e/78ba725944764a47a74bf1090edbd2c9/manifest_1_9342683.ts",
+        "last_segment": "/34012c66b2024bae8ee96dd2cebc285e/78ba725944764a47a74bf1090edbd2c9/manifest_1_9342749.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -117,13 +122,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/5ddd7b1531054179897eb76d1fcaac9b/bbe6694fd3ec4a6185d32efaa4fb0973/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzAzMzYwMCwic3RhcnQiOjE3OTY4NTcyMDAsImlvcyI6MTgsImNwIjoiMjE5MDUyODAwXzIxOTA5NTk5OSIsInBwdyI6IjQwayJ9.gAp7uQpGzvju_6e5KTqiRXbT7dLhLzQL54CRArO-bco",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-10T08:01:20.857653+09:00",
-      "checked_at": "2026-12-10T08:07:02.769897+09:00",
+      "checked_at": "2026-12-10T08:14:52.154432+09:00",
       "first_verified_at": "2026-12-10T08:01:20.857653+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9330161,
-        "last_segment": "/5ddd7b1531054179897eb76d1fcaac9b/bbe6694fd3ec4a6185d32efaa4fb0973/manifest_4_9330231.ts",
+        "last_segment": "/5ddd7b1531054179897eb76d1fcaac9b/bbe6694fd3ec4a6185d32efaa4fb0973/manifest_4_9330309.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -798,7 +803,8 @@
           "name": "トーター選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-10T09:40:00+09:00",
+      "source": "公式BR配信開始待ち 09:40"
     },
     "boat.miyajima": {
       "jcd": "17",
@@ -1094,7 +1100,7 @@
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1105,7 +1111,7 @@
         "race": 1,
         "start": "08:43"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-10T15:09:00+09:00",
       "seed_required": false,
