@@ -43,6 +43,7 @@ ACQUIRE_LEAD_MINUTES = 150
 ALERT_LEAD_MINUTES = 30
 CANCELLATION_LEAD_MINUTES = 180
 RACE_SWITCH_MINUTES = 3
+PLAYLIST_PUBLISH_TIME = time(8, 0)
 INTERMISSION_MIN_GAP_MINUTES = 60
 REVERIFY_ALERT_LEAD_MINUTES = 15
 SCHEDULE_API = "https://boatraceopenapi.github.io/api/v1/{year}/{ymd}.json"
@@ -629,6 +630,7 @@ def build_venue_state(
     provider_deferred = dict(provider_deferred or {})
     venues = {}
     rows = []
+    publish_at = datetime.combine(now.astimezone(JST).date(), PLAYLIST_PUBLISH_TIME, JST)
     phase_counts = {
         mode: {"held": 0, "acquired": 0, "active": 0, "ended": 0, "seed_required": 0, "cancelled": 0}
         for mode in MODE_ORDER
@@ -655,7 +657,8 @@ def build_venue_state(
         # Schedule visibility is independent of stream readiness. Never reuse
         # yesterday's stream or advertise an unverified source as live.
         # Cancelled venues without an existing same-day stream stay hidden.
-        visible = bool(now < guidance_switch and (not is_cancelled or current_url))
+        eligible = bool(now < guidance_switch and (not is_cancelled or current_url))
+        visible = now >= publish_at and eligible
         playable = bool(visible and not ended and source_ready)
         upcoming = next((race for race in races if race["start"] >= now), None)
         ever_verified = bool(stream.get('first_verified_at'))
@@ -677,6 +680,8 @@ def build_venue_state(
             "name": name,
             "held": True,
             "visible": visible,
+            "playlist_publish_at": publish_at.isoformat(),
+            "retain_stream_cache": eligible,
             "ended": ended,
             "active": active,
             "cancelled": is_cancelled,
@@ -721,7 +726,7 @@ def build_venue_state(
         if visible:
             label = "" if playable else ("本日終了" if ended else
                       "開催予定変更" if is_cancelled else
-                      "配信復旧待ち" if active else "配信開始待ち")
+                      "配信復旧待ち" if active and ever_verified else "放送開始待ち")
             rows.append({
                 "name": name,
                 "mode": mode,
@@ -973,7 +978,7 @@ def write_schedule_pending(now: datetime) -> int:
         "generated_at": now.isoformat(),
         "last_update_ok": True,
         "schedule_pending": True,
-        "retention_policy": "当日の開催確定場は配信取得前から表示。最終R締切3分後から終了案内45分、締切48分後に非表示。前日URLは使用しない。",
+        "retention_policy": "当日の開催確定場は08:00 JST以降の最初の更新で一覧に表示し、再生未確認は放送開始待ち。最終R締切3分後から終了案内45分、締切48分後に非表示。前日URLは使用しない。",
         "epg_finished_title": "本日の開催は終了しました",
         "card_count": 0,
         "held_count": 0,
@@ -1087,7 +1092,7 @@ def main() -> int:
     state_streams = {
         tvg_id: streams[tvg_id]
         for tvg_id, item in venues.items()
-        if item.get("visible") and tvg_id in streams
+        if item.get("retain_stream_cache") and tvg_id in streams
     }
     state = {
         "system": "boat-auto-v3",
@@ -1102,7 +1107,7 @@ def main() -> int:
         "cancelled_venues": [VENUES[jcd][0] for jcd in sorted(cancelled_jcd)],
         "stream_source": "cloud + official Playback API; audio/video decoded before acceptance",
         "stream_acquisition_policy": "1R150分前から監視。公式BR配信開始前は待機扱い、開始後は毎分取得。再生確認済みURLは保持し5分ごとに異常のみ確認。失敗場だけ自動復旧。",
-        "retention_policy": "当日の開催確定場は配信取得前から表示。最終R締切3分後から終了案内45分、締切48分後に非表示。前日URLは使用しない。",
+        "retention_policy": "当日の開催確定場は08:00 JST以降の最初の更新で一覧に表示し、再生未確認は放送開始待ち。最終R締切3分後から終了案内45分、締切48分後に非表示。前日URLは使用しない。",
         "epg_finished_title": "本日の開催は終了しました",
         "acquire_lead_minutes": ACQUIRE_LEAD_MINUTES,
         "alert_lead_minutes": ALERT_LEAD_MINUTES,

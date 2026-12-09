@@ -31,22 +31,32 @@ class BoatAutoSystemTests(unittest.TestCase):
         self.assertTrue(boat.schedule_not_published_error(RuntimeError("HTTPError: HTTP Error 404: Not Found")))
         self.assertFalse(boat.schedule_not_published_error(RuntimeError("HTTP Error 500: Server Error")))
 
-    def test_confirmed_venue_visible_before_stream_acquisition(self):
+    def test_all_confirmed_venues_publish_at_0800_jst(self):
         day = date(2026, 9, 8)
-        now = datetime(2026, 9, 8, 0, 5, tzinfo=boat.JST)
-        venues, rows, phases = boat.build_venue_state({"10": card(day, 8)}, {}, now)
-        item = venues["boat.mikuni"]
-        self.assertTrue(item["visible"])
-        self.assertTrue(item["waiting"])
-        self.assertFalse(item["stream_ready"])
-        self.assertEqual(phases["morning"]["acquired"], 0)
-        self.assertIn("配信開始待ち", rows[0]["block"][0])
-        self.assertEqual(rows[0]["block"][1], boat.waiting_url("10"))
+        cards = {"10": card(day, 8, 30), "02": card(day, 10), "24": card(day, 15)}
+        ready_url = fake_stream(day)
+        streams = {"boat.mikuni": {"url": ready_url, "playback_verified": True}}
+        from unittest.mock import patch
+        with patch.object(boat, "token_expired", return_value=False):
+            prev, early_rows, _ = boat.build_venue_state(
+                cards, streams, datetime(2026, 9, 8, 7, 59, 59, tzinfo=boat.JST))
+            venues, rows, phases = boat.build_venue_state(
+                cards, streams, datetime(2026, 9, 8, 8, tzinfo=boat.JST))
+        self.assertEqual(early_rows, [])
+        self.assertTrue(prev["boat.mikuni"]["retain_stream_cache"])
+        self.assertTrue(all(not venue["visible"] for venue in prev.values()))
+        self.assertTrue(all(venue["visible"] for venue in venues.values()))
+        self.assertEqual([row["name"] for row in rows], ["三国", "戸田", "大村"])
+        self.assertEqual(rows[0]["block"][1], ready_url)
+        self.assertEqual(phases["morning"]["acquired"], 1)
+        for row, code in zip(rows[1:], ("02", "24")):
+            self.assertIn("放送開始待ち", row["block"][0])
+            self.assertEqual(row["block"][1], boat.waiting_url(code))
 
     def test_verified_stream_replaces_waiting_without_changing_id(self):
         from unittest.mock import patch
         day = date(2026, 9, 8)
-        now = datetime(2026, 9, 8, 7, 50, tzinfo=boat.JST)
+        now = datetime(2026, 9, 8, 8, tzinfo=boat.JST)
         url = fake_stream(day)
         with patch.object(boat, "token_expired", return_value=False):
             venues, rows, phases = boat.build_venue_state(
@@ -60,7 +70,7 @@ class BoatAutoSystemTests(unittest.TestCase):
 
     def test_yesterday_url_never_used_for_waiting_venue(self):
         day = date(2026, 9, 8)
-        now = datetime(2026, 9, 8, 0, 5, tzinfo=boat.JST)
+        now = datetime(2026, 9, 8, 8, tzinfo=boat.JST)
         url = fake_stream(day - timedelta(days=1))
         venues, rows, _ = boat.build_venue_state({"10":card(day,8)},
             {"boat.mikuni":{"url":url,"playback_verified":True}},now)
