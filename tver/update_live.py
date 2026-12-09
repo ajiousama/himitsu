@@ -4,16 +4,19 @@ from __future__ import annotations
 import json
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
 import requests
 
-RESOLVER = "https://ihhiymkepuydykrhmzwo.supabase.co/functions/v1/tver-live"
+CONTENTS_API = "https://contents-api.tver.jp/contents/api"
 PLAYBACK_RESOLVER = "https://himitsu-six.vercel.app/api/tver-special"
 OUT = Path("tver/playlist.m3u")
 STATUS = Path("tver/live_status.json")
-TIMEOUT = 45
+TIMEOUT = 12
+CATALOG_SOURCE = "tver_public_sports_listing_v1"
 
 LOGOS = {
     "news24": "https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver.news24_ecf50e0e.png",
@@ -78,6 +81,7 @@ def cached_catalog() -> dict:
         "schedule": previous.get("schedule") or [],
         "resolver": previous.get("resolver"),
         "region": previous.get("resolver_region"),
+        "simul": previous.get("simul_on_air") or [],
     }
 
 
@@ -104,17 +108,101 @@ def tvg_id_for(title: str, live_id: str) -> str:
     return "tver.special." + safe_id(live_id)
 
 
-def fetch_catalog() -> dict:
+def public_json(path: str, params: dict | None = None) -> dict:
     r = requests.get(
-        RESOLVER,
-        params={"catalog": "1", "forceFunctionRegion": "ap-northeast-1"},
-        headers={"Cache-Control": "no-cache", "Pragma": "no-cache"},
+        CONTENTS_API + path, params=params,
+        headers={"x-tver-platform-type": "web", "Cache-Control": "no-cache"},
         timeout=TIMEOUT,
     )
     r.raise_for_status()
-    data = r.json()
-    if not data.get("ok"):
-        raise RuntimeError("resolver catalog returned ok=false")
+    return r.json()
+
+
+def list_specials(kind: str) -> dict:
+    items = {}
+    cursor = ""
+    seen = set()
+    for _ in range(6):
+        params = {"type": kind}
+        if cursor:
+            params["cursor"] = cursor
+        floor = public_json("/v1/page/special_live/list", params)["floor"]
+        for section in floor["sections"]:
+            for item in section.get("items", []):
+                live_id = item.get("id") or ""
+                if item.get("item_type") == "special_live" and re.fullmatch(r"le[a-z0-9]{6,20}", live_id):
+                    items[live_id] = item
+        cursor = floor.get("cursor")
+        if not cursor:
+            return items
+        if cursor in seen:
+            break
+        seen.add(cursor)
+    raise RuntimeError(f"TVer {kind} listing pagination incomplete")
+
+
+def timestamp(value) -> int:
+    if not isinstance(value, str):
+        return 0
+    try:
+        date = datetime.fromisoformat(value)
+        return int(date.timestamp()) if date.tzinfo else 0
+    except ValueError:
+        return 0
+
+
+def sports_row(item: dict) -> dict | None:
+    live_id = item["id"]
+    doc = public_json("/v2/live_episodes/" + live_id)
+    detail = doc["live_episode"]
+    if detail.get("id") != live_id:
+        raise ValueError("TVer detail does not match listed programme")
+    if not any(g.get("id") == "sports" for g in detail.get("genres", [])):
+        return None
+    start, end = timestamp(detail.get("start_at")), timestamp(detail.get("end_at"))
+    title = clean_title(detail.get("title") or item.get("title"))
+    if not (0 < start < end and useful_title(title)):
+        raise ValueError("Missing official sports broadcast window or title")
+    series = doc.get("series") or {}
+    return {
+        "id": live_id, "title": title,
+        "seriesTitle": clean_title(series.get("title")),
+        "broadcasterName": detail.get("broadcast_provider_id"),
+        "startAt": start, "endAt": end,
+    }
+
+
+def fetch_catalog() -> dict:
+    """Discover sports via TVer's public metadata; leave news and playback untouched."""
+    try:
+        data = cached_catalog()
+    except (FileNotFoundError, RuntimeError):
+        data = {"special": [], "schedule": []}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        scheduled, onair = pool.map(list_specials, ("scheduled", "onair"))
+        candidates = {**scheduled, **onair}
+
+        def fetch(item):
+            try:
+                return sports_row(item), None
+            except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as exc:
+                return None, f"{item['id']}: {exc}"
+
+        results = list(pool.map(fetch, candidates.values()))
+
+    fresh = {row["id"]: row for row, _ in results if row}
+    errors = [err for _, err in results if err]
+    # Retain previously known entries on a partial response or if the public
+    # listing temporarily drops an item. The original deadline filter still runs.
+    data["special"] = [row for row in data["special"] if row.get("id") not in fresh]
+    data["schedule"] = [
+        row for row in data["schedule"] if row.get("id") not in fresh
+    ] + list(fresh.values())
+    data.update(
+        resolver=CONTENTS_API, region=None,
+        discovery_source=CATALOG_SOURCE, discovery_count=len(fresh),
+        discovery_error="; ".join(errors) if errors else None,
+    )
     return data
 
 
@@ -152,7 +240,8 @@ def build() -> None:
     try:
         data = fetch_catalog()
         if not (data.get("special") or data.get("schedule")):
-            raise RuntimeError("TVer discovery returned no live or scheduled programmes")
+            raise RuntimeError("TVer discovery and cache contain no live or scheduled programmes")
+        discovery_error = data.get("discovery_error")
     except Exception as exc:
         discovery_error = str(exc)
         print(f"TVer discovery unavailable; pruning old catalog by end_at: {exc}")
@@ -195,7 +284,8 @@ def build() -> None:
                 "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "resolver": data.get("resolver"),
                 "resolver_region": data.get("region"),
-                "discovery_source": "tver_official_special_listing_plus_search_v14",
+                "discovery_source": data.get("discovery_source", "cached"),
+                "discovery_count": data.get("discovery_count", 0),
                 "discovery_error": discovery_error,
                 "expires_by_end_at": True,
                 "special_count": len(active),
