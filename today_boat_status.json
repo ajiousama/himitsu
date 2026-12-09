@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T16:30:48.184255+09:00",
+  "generated_at": "2026-12-09T16:33:01.085234+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261209.json",
   "schedule_checked_at": "2026-12-09T16:28:08.480388+09:00",
@@ -19,17 +19,17 @@
   "alert_lead_minutes": 30,
   "card_count": 10,
   "held_count": 10,
-  "visible_count": 8,
-  "stream_ready_count": 4,
+  "visible_count": 7,
+  "stream_ready_count": 3,
   "waiting_count": 0,
   "finished_guidance_count": 4,
   "end_grace_minutes": 45,
-  "active_count": 4,
+  "active_count": 3,
   "ended_kept": [
     "戸田",
-    "多摩川",
     "常滑",
-    "尼崎"
+    "尼崎",
+    "福岡"
   ],
   "seed_required": false,
   "seed_required_venues": [],
@@ -45,9 +45,9 @@
     },
     "day": {
       "held": 5,
-      "acquired": 1,
-      "active": 1,
-      "ended": 4,
+      "acquired": 0,
+      "active": 0,
+      "ended": 5,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -61,8 +61,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
-    "fetched": 4,
+    "requested": 3,
+    "fetched": 3,
     "failures": [],
     "deferred": []
   },
@@ -86,22 +86,6 @@
         "ok": true,
         "sequence": 9314703,
         "last_segment": "/8ba57e5720b74074bbb139de1a8ee2bb/981858911e354be3b789d120352738ae/manifest_4_9318170.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
-    "boat.tamagawa": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/950d7dac4cd846c4be3a8894c243bc2c/ba2b23bf836149cfa70d1d38894585f2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njk1MDgwMCwic3RhcnQiOjE3OTY3Nzc3NjAsImlvcyI6MTgsImNwIjoiMjE4OTczMzYwXzIxOTAxNjU1OSIsInBwdyI6IjQwayJ9.FFkGCWMc_BhW6ScOMatXM0u0_C-zjJ89iQocSu2HfKw",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-09T09:56:56.328224+09:00",
-      "checked_at": "2026-12-09T15:41:54.874723+09:00",
-      "first_verified_at": "2026-12-09T09:56:56.328224+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9337160,
-        "last_segment": "/950d7dac4cd846c4be3a8894c243bc2c/ba2b23bf836149cfa70d1d38894585f2/manifest_1_9340618.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -301,9 +285,9 @@
       "jcd": "05",
       "name": "多摩川",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2026-12-09T08:00:00+09:00",
-      "retain_stream_cache": true,
+      "retain_stream_cache": false,
       "ended": true,
       "active": false,
       "cancelled": false,
@@ -313,7 +297,7 @@
       "last_race": "15:45",
       "alert_from": "2026-12-09T10:00:00+09:00",
       "next_race": null,
-      "stream_window": "ended_guidance",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-09T16:33:00+09:00",
       "seed_required": false,
@@ -1055,8 +1039,8 @@
       "visible": true,
       "playlist_publish_at": "2026-12-09T08:00:00+09:00",
       "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -1064,13 +1048,13 @@
       "last_race": "16:30",
       "alert_from": "2026-12-09T10:18:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-09T17:18:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-09T17:18:00+09:00",
       "first_verified_at": "2026-12-09T10:10:57.995174+09:00",
@@ -1138,9 +1122,7 @@
           "name": "優勝戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/c49ea6a23a444b078577c6aed5017295/dfc790760b364474b49ca8080dd563cf/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njk1NDQwMCwic3RhcnQiOjE3OTY3Nzg2MDAsImlvcyI6MTgsImNwIjoiMjE4OTc0MjAwXzIxOTAxNzM5OSIsInBwdyI6IjQwayJ9.JGZZH1ckDJqE5A4SPfmWaFABe-qyyBEGWdHW0wRFB9E",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     }
   }
 }
