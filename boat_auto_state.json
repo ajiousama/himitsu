@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T08:13:57.968910+09:00",
+  "generated_at": "2026-12-10T08:15:06.481479+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261210.json",
   "schedule_checked_at": "2026-12-10T08:05:51.866768+09:00",
@@ -57,10 +57,21 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
+    "requested": 9,
     "fetched": 2,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "10",
+        "name": "三国",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
+      {
+        "jcd": "02",
+        "name": "戸田",
+        "start": "2026-12-10T10:09:00+09:00"
+      },
       {
         "jcd": "05",
         "name": "多摩川",
@@ -70,11 +81,6 @@
         "jcd": "09",
         "name": "津",
         "start": "2026-12-10T09:55:00+09:00"
-      },
-      {
-        "jcd": "10",
-        "name": "三国",
-        "start": "2026-12-10T08:16:00+09:00"
       },
       {
         "jcd": "13",
@@ -229,7 +235,8 @@
           "name": "記者選抜戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-10T10:09:00+09:00",
+      "source": "公式BR配信開始待ち 10:09"
     },
     "boat.tamagawa": {
       "jcd": "05",
@@ -611,8 +618,7 @@
           "name": "準優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-10T08:16:00+09:00",
-      "source": "公式BR配信開始待ち 08:16"
+      "source": "automatic cloud SEED pending"
     },
     "boat.amagasaki": {
       "jcd": "13",
