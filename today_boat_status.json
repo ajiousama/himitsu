@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T07:50:34.727624+09:00",
+  "generated_at": "2026-12-10T08:00:26.687969+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261210.json",
   "schedule_checked_at": "2026-12-10T07:50:34.727624+09:00",
@@ -20,9 +20,9 @@
   "alert_lead_minutes": 30,
   "card_count": 12,
   "held_count": 12,
-  "visible_count": 0,
-  "stream_ready_count": 0,
-  "waiting_count": 0,
+  "visible_count": 12,
+  "stream_ready_count": 1,
+  "waiting_count": 11,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
   "active_count": 0,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -57,10 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
-    "fetched": 0,
+    "requested": 5,
+    "fetched": 1,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "05",
+        "name": "多摩川",
+        "start": "2026-12-10T09:56:00+09:00"
+      },
       {
         "jcd": "10",
         "name": "三国",
@@ -75,11 +80,6 @@
         "jcd": "21",
         "name": "芦屋",
         "start": "2026-12-10T08:08:00+09:00"
-      },
-      {
-        "jcd": "23",
-        "name": "唐津",
-        "start": "2026-12-10T08:00:00+09:00"
       }
     ]
   },
@@ -91,13 +91,30 @@
     "active": false,
     "kind": "healthy"
   },
-  "streams": {},
+  "streams": {
+    "boat.karatsu": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/5ddd7b1531054179897eb76d1fcaac9b/bbe6694fd3ec4a6185d32efaa4fb0973/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzAzMzYwMCwic3RhcnQiOjE3OTY4NTcyMDAsImlvcyI6MTgsImNwIjoiMjE5MDUyODAwXzIxOTA5NTk5OSIsInBwdyI6IjQwayJ9.gAp7uQpGzvju_6e5KTqiRXbT7dLhLzQL54CRArO-bco",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-10T08:01:20.857653+09:00",
+      "checked_at": "2026-12-10T08:01:20.857653+09:00",
+      "first_verified_at": "2026-12-10T08:01:20.857653+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9330161,
+        "last_segment": "/5ddd7b1531054179897eb76d1fcaac9b/bbe6694fd3ec4a6185d32efaa4fb0973/manifest_4_9330174.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    }
+  },
   "venues": {
     "boat.toda": {
       "jcd": "02",
       "name": "戸田",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -119,7 +136,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T15:58:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -192,7 +209,7 @@
       "jcd": "05",
       "name": "多摩川",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -214,7 +231,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T15:47:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -281,13 +298,14 @@
           "name": "記者選抜戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-10T09:56:00+09:00",
+      "source": "公式BR配信開始待ち 09:56"
     },
     "boat.gamagori": {
       "jcd": "07",
       "name": "蒲郡",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -309,7 +327,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T20:48:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -382,7 +400,7 @@
       "jcd": "09",
       "name": "津",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -404,7 +422,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T16:08:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -477,7 +495,7 @@
       "jcd": "10",
       "name": "三国",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -499,7 +517,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T14:30:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -573,7 +591,7 @@
       "jcd": "13",
       "name": "尼崎",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -595,7 +613,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T16:18:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -668,7 +686,7 @@
       "jcd": "16",
       "name": "児島",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -690,7 +708,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T16:16:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -763,7 +781,7 @@
       "jcd": "17",
       "name": "宮島",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -785,7 +803,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T15:36:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -859,7 +877,7 @@
       "jcd": "19",
       "name": "下関",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -881,7 +899,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T20:41:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -954,7 +972,7 @@
       "jcd": "20",
       "name": "若松",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -976,7 +994,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T20:33:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -1049,7 +1067,7 @@
       "jcd": "21",
       "name": "芦屋",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -1071,7 +1089,7 @@
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": false,
+      "waiting": true,
       "remove_at": "2026-12-10T14:24:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
@@ -1145,7 +1163,7 @@
       "jcd": "23",
       "name": "唐津",
       "held": true,
-      "visible": false,
+      "visible": true,
       "playlist_publish_at": "2026-12-10T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
@@ -1165,12 +1183,12 @@
       "guidance_switch_at": "2026-12-10T15:03:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-10T14:18:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-10T08:01:20.857653+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-10T06:05:00+09:00",
       "races": [
         {
@@ -1234,8 +1252,9 @@
           "name": "ドリーム"
         }
       ],
-      "provider_stream_start": "2026-12-10T08:00:00+09:00",
-      "source": "公式BR配信開始待ち 08:00"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/5ddd7b1531054179897eb76d1fcaac9b/bbe6694fd3ec4a6185d32efaa4fb0973/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzAzMzYwMCwic3RhcnQiOjE3OTY4NTcyMDAsImlvcyI6MTgsImNwIjoiMjE5MDUyODAwXzIxOTA5NTk5OSIsInBwdyI6IjQwayJ9.gAp7uQpGzvju_6e5KTqiRXbT7dLhLzQL54CRArO-bco",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     }
   }
 }
