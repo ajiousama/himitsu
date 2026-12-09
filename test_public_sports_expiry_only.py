@@ -40,6 +40,7 @@ class ExpiryOnlyTests(unittest.TestCase):
                 f.expire_only(datetime.fromisoformat('2026-11-29T22:00:00+09:00'))
                 result = json.loads(status.read_text(encoding='utf-8'))
                 self.assertEqual(result['generated_at'],generated)
+                self.assertEqual(result['end_grace_minutes'], 0)
                 self.assertEqual(result['end_check_removed'],['chihou.finished','keirin.finished'])
                 expected = body.replace(row('keirin.finished'),'').replace(row('chihou.finished'),'')
                 self.assertEqual(playlist.read_text(encoding='utf-8'),expected)
@@ -83,13 +84,11 @@ class ExpiryOnlyTests(unittest.TestCase):
                 self.assertEqual(playlist.read_text(encoding='utf-8'), expected)
 
             with patch.multiple(f, FREEWIFI=playlist, STATUS_JSON=status, LOCAL_EPG=epg):
-                check('00:07', ())
-                check('00:08', ids[:1])
-                check('00:17', ids[:1])
-                check('00:18', ids[:2])
-                check('00:28', ids[:3])
-                check('01:07', ids[:3])
-                check('01:08', ids[:4])
+                check('00:00', ids[:3])
+                check('00:19', ids[:3])
+                check('00:20', ids[:3])
+                check('00:22', ids[:3])
+                check('00:23', ids[:4])
 
             # A freshly acquired Dec 9 list must never be pruned from Dec 8 EPG.
             status.write_text(json.dumps({'generated_at': '2026-12-09T01:09:00+09:00',
