@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T16:56:15.366846+09:00",
+  "generated_at": "2026-12-09T17:00:02.662640+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261209.json",
-  "schedule_checked_at": "2026-12-09T16:43:28.471165+09:00",
+  "schedule_checked_at": "2026-12-09T17:00:02.662640+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -19,14 +19,13 @@
   "alert_lead_minutes": 30,
   "card_count": 10,
   "held_count": 10,
-  "visible_count": 5,
+  "visible_count": 4,
   "stream_ready_count": 3,
   "waiting_count": 0,
-  "finished_guidance_count": 2,
+  "finished_guidance_count": 1,
   "end_grace_minutes": 45,
   "active_count": 3,
   "ended_kept": [
-    "尼崎",
     "福岡"
   ],
   "seed_required": false,
@@ -84,22 +83,6 @@
         "ok": true,
         "sequence": 9315256,
         "last_segment": "/68a33036c02a4ec6b484a6e8c661ea1d/e27e394970ed406982da4a80c32dc282/manifest_4_9317177.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
-    "boat.amagasaki": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/987215862b0a484da5d15b9ce5dda9ce/ac0050831d5d4f1ba426caf0a099de8e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njk1NDQwMCwic3RhcnQiOjE3OTY3NzgxMjAsImlvcyI6MTgsImNwIjoiMjE4OTczNzIwXzIxOTAxNjkxOSIsInBwdyI6IjQwayJ9.38GDD-QokebZhryL7fpeSqQ73xX4l-lcr3remSz9FOU",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-09T10:02:56.552545+09:00",
-      "checked_at": "2026-12-09T16:11:08.353742+09:00",
-      "first_verified_at": "2026-12-09T10:02:56.552545+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9335125,
-        "last_segment": "/987215862b0a484da5d15b9ce5dda9ce/ac0050831d5d4f1ba426caf0a099de8e/manifest_4_9338815.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -624,9 +607,9 @@
       "jcd": "13",
       "name": "尼崎",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2026-12-09T08:00:00+09:00",
-      "retain_stream_cache": true,
+      "retain_stream_cache": false,
       "ended": true,
       "active": false,
       "cancelled": false,
@@ -636,7 +619,7 @@
       "last_race": "16:12",
       "alert_from": "2026-12-09T10:07:00+09:00",
       "next_race": null,
-      "stream_window": "ended_guidance",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-09T17:00:00+09:00",
       "seed_required": false,
