@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T09:53:27.953129+09:00",
+  "generated_at": "2026-12-09T09:56:29.079895+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261209.json",
   "schedule_checked_at": "2026-12-09T09:53:27.953129+09:00",
@@ -20,8 +20,8 @@
   "card_count": 10,
   "held_count": 10,
   "visible_count": 10,
-  "stream_ready_count": 3,
-  "waiting_count": 7,
+  "stream_ready_count": 4,
+  "waiting_count": 6,
   "finished_guidance_count": 0,
   "end_grace_minutes": 45,
   "active_count": 3,
@@ -40,7 +40,7 @@
     },
     "day": {
       "held": 5,
-      "acquired": 1,
+      "acquired": 2,
       "active": 1,
       "ended": 0,
       "seed_required": 0,
@@ -57,18 +57,13 @@
   },
   "cloud_acquisition": {
     "requested": 7,
-    "fetched": 3,
+    "fetched": 4,
     "failures": [],
     "deferred": [
       {
         "jcd": "02",
         "name": "戸田",
         "start": "2026-12-09T10:09:00+09:00"
-      },
-      {
-        "jcd": "05",
-        "name": "多摩川",
-        "start": "2026-12-09T09:56:00+09:00"
       },
       {
         "jcd": "13",
@@ -91,6 +86,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.tamagawa": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/950d7dac4cd846c4be3a8894c243bc2c/ba2b23bf836149cfa70d1d38894585f2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njk1MDgwMCwic3RhcnQiOjE3OTY3Nzc3NjAsImlvcyI6MTgsImNwIjoiMjE4OTczMzYwXzIxOTAxNjU1OSIsInBwdyI6IjQwayJ9.FFkGCWMc_BhW6ScOMatXM0u0_C-zjJ89iQocSu2HfKw",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-09T09:56:56.328224+09:00",
+      "checked_at": "2026-12-09T09:56:56.328224+09:00",
+      "first_verified_at": "2026-12-09T09:56:56.328224+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9337160,
+        "last_segment": "/950d7dac4cd846c4be3a8894c243bc2c/ba2b23bf836149cfa70d1d38894585f2/manifest_1_9337169.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.tokoname": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/32d813d13eb24e02817f43461b1a371e/2a5bc75571414561ba5349e50d3431aa/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njk1MDgwMCwic3RhcnQiOjE3OTY3NzcxMDAsImlvcyI6MTgsImNwIjoiMjE4OTcyNzAwXzIxOTAxNTg5OSIsInBwdyI6IjQwayJ9.EUZnoMw5XQ-mm3JTUDlDm_DwWyrmXmE3KVUKcLJQ-aU",
       "source": "automatic acquisition + audio/video decode",
@@ -261,12 +272,12 @@
       "guidance_switch_at": "2026-12-09T16:33:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-09T16:33:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-09T09:56:56.328224+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-09T08:00:00+09:00",
       "races": [
         {
@@ -330,8 +341,9 @@
           "name": "記者選抜戦"
         }
       ],
-      "provider_stream_start": "2026-12-09T09:56:00+09:00",
-      "source": "公式BR配信開始待ち 09:56"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/950d7dac4cd846c4be3a8894c243bc2c/ba2b23bf836149cfa70d1d38894585f2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njk1MDgwMCwic3RhcnQiOjE3OTY3Nzc3NjAsImlvcyI6MTgsImNwIjoiMjE4OTczMzYwXzIxOTAxNjU1OSIsInBwdyI6IjQwayJ9.FFkGCWMc_BhW6ScOMatXM0u0_C-zjJ89iQocSu2HfKw",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.gamagori": {
       "jcd": "07",
