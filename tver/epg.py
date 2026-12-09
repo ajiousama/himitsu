@@ -48,6 +48,20 @@ def clean_title(value: str, fallback: str) -> str:
     return title or fallback
 
 
+def news_windows(start, stop, generated):
+    """Use bounded programme slots for continuous news, not a months-long row."""
+    day = generated.astimezone(JST).replace(hour=0, minute=0, second=0, microsecond=0)
+    lower = max(start or day, day)
+    upper = min(stop or day + timedelta(days=3), day + timedelta(days=3))
+    cursor = day
+    while cursor < upper:
+        following = cursor + timedelta(hours=6)
+        a, b = max(cursor, lower), min(following, upper)
+        if a < b:
+            yield a, b
+        cursor = following
+
+
 def build_overlay() -> None:
     data = json.loads(STATUS.read_text(encoding="utf-8"))
     generated = parse_iso(data.get("generated_at")).astimezone(JST)
@@ -69,7 +83,9 @@ def build_overlay() -> None:
         # Do not resurrect completed live events in a cached EPG overlay.
         if stop is not None and stop <= datetime.now(JST):
             continue
-        if start is None:
+        if cid in STATIC_TVER_IDS:
+            windows = list(news_windows(start, stop, generated))
+        elif start is None:
             # Continuous/always-on live feeds without explicit wall-clock times
             # get a rolling slot that refreshes every 10 minutes.
             minute = (generated.minute // 10) * 10
@@ -81,24 +97,30 @@ def build_overlay() -> None:
             # use a conservative four-hour placeholder until endAt appears.
             stop = start + timedelta(hours=4)
 
+        if cid not in STATIC_TVER_IDS:
+            windows = [(start, stop)]
+        if not windows:
+            continue
+
         ch = ET.SubElement(root, "channel", {"id": cid})
         ET.SubElement(ch, "display-name", {"lang": "ja"}).text = title
         logo = str(row.get("logo") or "").strip()
         if logo.startswith("https://"):
             ET.SubElement(ch, "icon", {"src": logo})
 
-        p = ET.SubElement(root, "programme", {
-            "start": xmltv(start),
-            "stop": xmltv(stop),
-            "channel": cid,
-        })
-        ET.SubElement(p, "title", {"lang": "ja"}).text = title
-        state = "配信予定" if start > generated else "配信中"
-        ET.SubElement(p, "desc", {"lang": "ja"}).text = (
-            f"TVer Special Live｜{state}。TVer公開ページを10分ごとに確認し、"
-            "配信時は再生時に最新ストリームへ解決します。"
-        )
-        ET.SubElement(p, "category", {"lang": "ja"}).text = "TVer LIVE"
+        for slot_start, slot_stop in windows:
+            p = ET.SubElement(root, "programme", {
+                "start": xmltv(slot_start),
+                "stop": xmltv(slot_stop),
+                "channel": cid,
+            })
+            ET.SubElement(p, "title", {"lang": "ja"}).text = title
+            state = "ニュースライブ" if cid in STATIC_TVER_IDS else ("配信予定" if slot_start > generated else "配信中")
+            ET.SubElement(p, "desc", {"lang": "ja"}).text = (
+                f"TVer Special Live｜{state}。TVer公開ページを10分ごとに確認し、"
+                "配信時は再生時に最新ストリームへ解決します。"
+            )
+            ET.SubElement(p, "category", {"lang": "ja"}).text = "TVer LIVE"
         count += 1
 
     ET.indent(root, space="  ")

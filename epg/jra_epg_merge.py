@@ -9,6 +9,7 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 import copy
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 
 GUIDES = Path("guides.xml")
@@ -117,6 +118,28 @@ def placeholder(start, stop):
     return p
 
 
+def gch_title_key(p):
+    title = unicodedata.normalize("NFKC", p.findtext("title") or "")
+    title = re.sub(r"\[(?:無|字|再|新|終|初|解|二|多|生)\]", "", title)
+    return re.sub(r"\s+", "", title).translate(str.maketrans("〜～", "~~"))
+
+
+def collapse_gch_near_duplicates(rows):
+    """Prefer whole-minute listings when a second feed repeats a slot."""
+    accepted = {}
+    tolerance = timedelta(seconds=90)
+    # Quality schedules can differ only by a short per-feed offset.
+    for a, b, p in sorted(rows, key=lambda row: (
+        row[0].second != 0 or row[1].second != 0, row[0], row[1]
+    )):
+        matches = accepted.setdefault(gch_title_key(p), [])
+        if any(abs(a - x) <= tolerance and abs(b - y) <= tolerance and a < y and b > x
+               for x, y, _ in matches):
+            continue
+        matches.append((a, b, p))
+    return sorted((row for sub in accepted.values() for row in sub), key=lambda row: (row[0], row[1]))
+
+
 def build_gch_schedule(programmes, start, end):
     """Keep source programmes and cover only missing intervals with honest labels."""
     found = []
@@ -135,7 +158,7 @@ def build_gch_schedule(programmes, start, end):
         cp.set("start", xmltv_time(a))
         cp.set("stop", xmltv_time(b))
         found.append((a, b, cp))
-    found.sort(key=lambda row: (row[0], row[1]))
+    found = collapse_gch_near_duplicates(found)
     result = []
     cursor = start
     for a, b, p in found:
