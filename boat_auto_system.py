@@ -4,8 +4,8 @@ from __future__ import annotations
 """BOAT Auto v4 (v3 status schema retained for existing consumers).
 
 One self-contained updater owns today's BOAT schedule, current-day stream cache,
-FreeWiFi playlist block, BOAT EPG overlay and alert state.  A venue remains visible for 45 minutes after the final race +3 transition.
-Its live stream is no longer offered during the finished guidance period.
+FreeWiFi playlist block, BOAT EPG overlay and alert state. The playlist hides a
+venue at the final race's EPG stop; historical EPG guidance remains separate.
 """
 
 import argparse
@@ -44,6 +44,7 @@ ALERT_LEAD_MINUTES = 30
 CANCELLATION_LEAD_MINUTES = 180
 RACE_SWITCH_MINUTES = 3
 PLAYLIST_PUBLISH_TIME = time(8, 0)
+PLAYLIST_RETENTION_POLICY = "当日の開催確定場は08:00 JST以降の最初の更新で一覧に表示し、再生未確認は放送開始待ち。最終R締切3分後（最終EPG枠終了）に一覧から非表示。前日URLは使用しない。"
 INTERMISSION_MIN_GAP_MINUTES = 60
 REVERIFY_ALERT_LEAD_MINUTES = 15
 SCHEDULE_API = "https://boatraceopenapi.github.io/api/v1/{year}/{ymd}.json"
@@ -647,8 +648,6 @@ def build_venue_state(
         intermission = intermission_window(races, now) if not is_cancelled else None
         ended = now >= finish and not is_cancelled
         active = alert_from <= now < finish and not is_cancelled and not intermission
-        # Keep the venue visible for the common post-finish guidance window.
-        # Stop offering the live URL immediately at the final race +3 transition.
         stream = streams.get(tvg_id) or {}
         url = str(stream.get("url") or "")
         current_url = current_day_stream(url, now.date())
@@ -657,7 +656,7 @@ def build_venue_state(
         # Schedule visibility is independent of stream readiness. Never reuse
         # yesterday's stream or advertise an unverified source as live.
         # Cancelled venues without an existing same-day stream stay hidden.
-        eligible = bool(now < guidance_switch and (not is_cancelled or current_url))
+        eligible = bool(now < finish and (not is_cancelled or current_url))
         visible = now >= publish_at and eligible
         playable = bool(visible and not ended and source_ready)
         upcoming = next((race for race in races if race["start"] >= now), None)
@@ -691,7 +690,7 @@ def build_venue_state(
             "last_race": last.strftime("%H:%M"),
             "alert_from": alert_from.isoformat(),
             "next_race": next_race(races, now),
-            "stream_window": ("ended_guidance" if visible else "ended_hidden") if ended else ("intermission" if intermission else ("live_or_prestart" if active else "scheduled")),
+            "stream_window": "ended_hidden" if ended else ("intermission" if intermission else ("live_or_prestart" if active else "scheduled")),
             "intermission": intermission,
             "guidance_switch_at": guidance_switch.isoformat(),
             "seed_required": seed_required,
@@ -699,7 +698,7 @@ def build_venue_state(
             "playback_verified": source_ready,
             "stream_ready": playable,
             "waiting": visible and not playable and not ended,
-            "remove_at": guidance_switch.isoformat(),
+            "remove_at": finish.isoformat(),
             "first_verified_at": stream.get('first_verified_at'),
             "ready_before_first_race": bool(stream.get('first_verified_at') and datetime.fromisoformat(stream['first_verified_at']) <= first),
             "acquire_from": (first - timedelta(minutes=ACQUIRE_LEAD_MINUTES)).isoformat(),
@@ -978,7 +977,8 @@ def write_schedule_pending(now: datetime) -> int:
         "generated_at": now.isoformat(),
         "last_update_ok": True,
         "schedule_pending": True,
-        "retention_policy": "当日の開催確定場は08:00 JST以降の最初の更新で一覧に表示し、再生未確認は放送開始待ち。最終R締切3分後から終了案内45分、締切48分後に非表示。前日URLは使用しない。",
+        "retention_policy": PLAYLIST_RETENTION_POLICY,
+        "end_grace_minutes": 0,
         "epg_finished_title": "本日の開催は終了しました",
         "card_count": 0,
         "held_count": 0,
@@ -1107,7 +1107,8 @@ def main() -> int:
         "cancelled_venues": [VENUES[jcd][0] for jcd in sorted(cancelled_jcd)],
         "stream_source": "cloud + official Playback API; audio/video decoded before acceptance",
         "stream_acquisition_policy": "1R150分前から監視。公式BR配信開始前は待機扱い、開始後は毎分取得。再生確認済みURLは保持し5分ごとに異常のみ確認。失敗場だけ自動復旧。",
-        "retention_policy": "当日の開催確定場は08:00 JST以降の最初の更新で一覧に表示し、再生未確認は放送開始待ち。最終R締切3分後から終了案内45分、締切48分後に非表示。前日URLは使用しない。",
+        "retention_policy": PLAYLIST_RETENTION_POLICY,
+        "end_grace_minutes": 0,
         "epg_finished_title": "本日の開催は終了しました",
         "acquire_lead_minutes": ACQUIRE_LEAD_MINUTES,
         "alert_lead_minutes": ALERT_LEAD_MINUTES,
@@ -1117,7 +1118,7 @@ def main() -> int:
         "stream_ready_count": sum(1 for item in venues.values() if item.get("stream_ready")),
         "waiting_count": sum(1 for item in venues.values() if item.get("waiting")),
         "finished_guidance_count": len(ended_kept),
-        "end_grace_minutes": END_GRACE_MINUTES,
+        "epg_end_guidance_minutes": END_GRACE_MINUTES,
         "active_count": sum(1 for item in venues.values() if item.get("active")),
         "ended_kept": ended_kept,
         "seed_required": bool(seed_required),
