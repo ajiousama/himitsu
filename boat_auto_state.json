@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T20:45:50.112770+09:00",
+  "generated_at": "2026-12-09T20:48:05.951536+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261209.json",
   "schedule_checked_at": "2026-12-09T20:41:06.814432+09:00",
@@ -20,12 +20,13 @@
   "card_count": 10,
   "held_count": 10,
   "visible_count": 3,
-  "stream_ready_count": 1,
+  "stream_ready_count": 0,
   "waiting_count": 0,
-  "finished_guidance_count": 2,
+  "finished_guidance_count": 3,
   "end_grace_minutes": 45,
-  "active_count": 1,
+  "active_count": 0,
   "ended_kept": [
+    "蒲郡",
     "丸亀",
     "下関"
   ],
@@ -51,18 +52,20 @@
     },
     "night": {
       "held": 3,
-      "acquired": 1,
-      "active": 1,
-      "ended": 2,
+      "acquired": 0,
+      "active": 0,
+      "ended": 3,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 1,
-    "fetched": 1,
+    "requested": 0,
+    "fetched": 0,
     "failures": [],
-    "deferred": []
+    "deferred": [],
+    "deferred_count": 10,
+    "reason": "stream acquisition waits until each venue 1R prefetch window"
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 140,
@@ -314,8 +317,8 @@
       "visible": true,
       "playlist_publish_at": "2026-12-09T08:00:00+09:00",
       "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -323,13 +326,13 @@
       "last_race": "20:45",
       "alert_from": "2026-12-09T14:52:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_guidance",
       "intermission": null,
       "guidance_switch_at": "2026-12-09T21:33:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-09T21:33:00+09:00",
       "first_verified_at": "2026-12-09T13:45:31.735522+09:00",
@@ -397,9 +400,7 @@
           "name": "一般戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/68a33036c02a4ec6b484a6e8c661ea1d/e27e394970ed406982da4a80c32dc282/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Njk2NTIwMCwic3RhcnQiOjE3OTY3OTE1MDAsImlvcyI6MTgsImNwIjoiMjE4OTg3MTAwXzIxOTAzMDI5OSIsInBwdyI6IjQwayJ9.9UFdAY4aEfuKQAdyz3t6tP2UVMglbfbaz3Jc0yrzGrc",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.tokoname": {
       "jcd": "08",
