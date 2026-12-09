@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-10",
-  "generated_at": "2026-12-10T08:15:06.481479+09:00",
+  "generated_at": "2026-12-10T08:16:10.281759+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261210.json",
   "schedule_checked_at": "2026-12-10T08:05:51.866768+09:00",
@@ -21,8 +21,8 @@
   "card_count": 12,
   "held_count": 12,
   "visible_count": 12,
-  "stream_ready_count": 2,
-  "waiting_count": 10,
+  "stream_ready_count": 3,
+  "waiting_count": 9,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
   "active_count": 2,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 2,
+      "acquired": 3,
       "active": 2,
       "ended": 0,
       "seed_required": 0,
@@ -58,14 +58,8 @@
   },
   "cloud_acquisition": {
     "requested": 9,
-    "fetched": 2,
-    "failures": [
-      {
-        "jcd": "10",
-        "name": "三国",
-        "error": "HTTPError: playback check failed"
-      }
-    ],
+    "fetched": 3,
+    "failures": [],
     "deferred": [
       {
         "jcd": "02",
@@ -108,6 +102,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.mikuni": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/41e89efba0a64bad87819f1501edb7ef/0aa70e5dd2d04921883fea9f14927077/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzAzMzYwMCwic3RhcnQiOjE3OTY4NTgxNjAsImlvcyI6MTgsImNwIjoiMjE5MDUzNzYwXzIxOTA5Njk1OSIsInBwdyI6IjQwayJ9.6W-yOMQ2DS9w-0S1-RY_XmhRhfUKEjUiD1Bp2PjaeeU",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-10T08:17:04.403626+09:00",
+      "checked_at": "2026-12-10T08:17:04.403626+09:00",
+      "first_verified_at": "2026-12-10T08:17:04.403626+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9322485,
+        "last_segment": "/41e89efba0a64bad87819f1501edb7ef/0aa70e5dd2d04921883fea9f14927077/manifest_4_9322495.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.ashiya": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/34012c66b2024bae8ee96dd2cebc285e/78ba725944764a47a74bf1090edbd2c9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzAzMzYwMCwic3RhcnQiOjE3OTY4NTc2ODAsImlvcyI6MTgsImNwIjoiMjE5MDUzMjgwXzIxOTA5NjQ3OSIsInBwdyI6IjQwayJ9.2Sl6Upche0r_yUQm9sfblYkR372uprU3R5i597WFc6k",
       "source": "automatic acquisition + audio/video decode",
@@ -549,12 +559,12 @@
       "guidance_switch_at": "2026-12-10T15:15:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-10T14:30:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-10T08:17:04.403626+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-10T06:21:00+09:00",
       "races": [
         {
@@ -618,7 +628,9 @@
           "name": "準優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/41e89efba0a64bad87819f1501edb7ef/0aa70e5dd2d04921883fea9f14927077/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzAzMzYwMCwic3RhcnQiOjE3OTY4NTgxNjAsImlvcyI6MTgsImNwIjoiMjE5MDUzNzYwXzIxOTA5Njk1OSIsInBwdyI6IjQwayJ9.6W-yOMQ2DS9w-0S1-RY_XmhRhfUKEjUiD1Bp2PjaeeU",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.amagasaki": {
       "jcd": "13",
