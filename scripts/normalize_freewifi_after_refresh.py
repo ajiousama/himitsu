@@ -6,7 +6,6 @@ Preserves stream URLs and archive metadata. Provider-owned generation runs first
 from __future__ import annotations
 from pathlib import Path
 import re
-from coffee_channel_ids import replace_legacy_coffee_urls
 
 PATH = Path("freewifi")
 JRA_START = "# === TODAY_JRA_START ==="
@@ -49,7 +48,6 @@ def read_entries(text):
     return entries
 
 def normalize(text):
-    text = replace_legacy_coffee_urls(text)
     items = read_entries(text)
     seen_coffee = {}
     seen_gch = set()

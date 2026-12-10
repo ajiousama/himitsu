@@ -44,7 +44,7 @@ def main() -> None:
             continue
         name = line.rsplit(",", 1)[-1].strip()
         candidate_url = lines[index + 1].strip() if index + 1 < len(lines) else ""
-        if "himitsu-six.vercel.app/api/coffee?" in candidate_url:
+        if "coffee.linxei.biz.id/" in candidate_url:
             coffee_entries.append(name)
         if name in retired_regional:
             raise SystemExit(f'JRA LQ route unexpectedly visible: {name}')
