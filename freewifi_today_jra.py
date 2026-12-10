@@ -43,7 +43,7 @@ def gch_coffee_url():
  lines=GCH_COFFEE_SOURCE.read_text(encoding='utf-8-sig').splitlines()
  matches=[lines[i+1].strip() for i,line in enumerate(lines[:-1])
           if line.startswith('#EXTINF:') and line.rsplit(',',1)[-1].strip()=='☕Green Channel（coffee）']
- if len(matches)!=1 or not re.fullmatch(r'https://coffee\.linxei\.biz\.id/stream/jp/green_channel/stream-output\.m3u8(?:\?[^\s]*)?',matches[0]):
+ if len(matches)!=1 or not re.fullmatch(r'https://freewifi-coffee-production\.up\.railway\.app/coffee\?ch=bs14',matches[0]):
   raise SystemExit('Coffee GCH source missing or unexpected')
  return matches[0]
 
