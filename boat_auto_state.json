@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T06:21:46.577878+09:00",
+  "generated_at": "2026-12-11T06:59:47.629458+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261211.json",
-  "schedule_checked_at": "2026-12-11T06:21:46.577878+09:00",
+  "schedule_checked_at": "2026-12-11T06:59:47.629458+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -61,11 +61,6 @@
     "fetched": 0,
     "failures": [
       {
-        "jcd": "10",
-        "name": "三国",
-        "error": "cloud and official acquisition unavailable: HTTPError"
-      },
-      {
         "jcd": "21",
         "name": "芦屋",
         "error": "cloud and official acquisition unavailable: HTTPError"
@@ -76,7 +71,13 @@
         "error": "cloud and official acquisition unavailable: HTTPError"
       }
     ],
-    "deferred": []
+    "deferred": [
+      {
+        "jcd": "10",
+        "name": "三国",
+        "start": "2026-12-11T08:16:00+09:00"
+      }
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 182,
@@ -561,7 +562,8 @@
           "name": "優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-11T08:16:00+09:00",
+      "source": "公式BR配信開始待ち 08:16"
     },
     "boat.biwako": {
       "jcd": "11",
