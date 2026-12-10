@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T06:13:46.623076+09:00",
+  "generated_at": "2026-12-11T06:21:46.577878+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261211.json",
-  "schedule_checked_at": "2026-12-11T06:05:45.711323+09:00",
+  "schedule_checked_at": "2026-12-11T06:21:46.577878+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -57,9 +57,14 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 2,
+    "requested": 3,
     "fetched": 0,
     "failures": [
+      {
+        "jcd": "10",
+        "name": "三国",
+        "error": "cloud and official acquisition unavailable: HTTPError"
+      },
       {
         "jcd": "21",
         "name": "芦屋",
