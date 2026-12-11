@@ -2,8 +2,8 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T20:39:01.190480+09:00",
-  "last_update_ok": false,
+  "generated_at": "2026-12-11T20:41:28.777226+09:00",
+  "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261211.json",
   "schedule_checked_at": "2026-12-11T20:39:01.190480+09:00",
   "schedule_warnings": [
@@ -20,20 +20,16 @@
   "alert_lead_minutes": 30,
   "card_count": 13,
   "held_count": 13,
-  "visible_count": 2,
+  "visible_count": 1,
   "stream_ready_count": 1,
-  "waiting_count": 1,
+  "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 2,
+  "active_count": 1,
   "ended_kept": [],
-  "seed_required": true,
-  "seed_required_venues": [
-    "下関"
-  ],
-  "system_errors": [
-    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
-  ],
+  "seed_required": false,
+  "seed_required_venues": [],
+  "system_errors": [],
   "phase_counts": {
     "morning": {
       "held": 3,
@@ -54,22 +50,16 @@
     "night": {
       "held": 3,
       "acquired": 1,
-      "active": 2,
-      "ended": 1,
-      "seed_required": 1,
+      "active": 1,
+      "ended": 2,
+      "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 2,
+    "requested": 1,
     "fetched": 1,
-    "failures": [
-      {
-        "jcd": "19",
-        "name": "下関",
-        "error": "cloud and official acquisition unavailable: HTTPError"
-      }
-    ],
+    "failures": [],
     "deferred": []
   },
   "epg_programmes_written": {
@@ -77,8 +67,8 @@
     "guides.xml": 182
   },
   "alert": {
-    "active": true,
-    "kind": "system_error"
+    "active": false,
+    "kind": "healthy"
   },
   "streams": {
     "boat.gamagori": {
@@ -96,22 +86,6 @@
         "audio_decoded": true
       },
       "consecutive_failures": 0
-    },
-    "boat.shimonoseki": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e56ce666408443aa9421cffed414dcdd/be8a55cfe87942e3a6fe295d98c5011b/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzE0MTYwMCwibWlkIjoiZTU2Y2U2NjY0MDg0NDNhYTk0MjFjZmZlZDQxNGRjZGQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTY5Njc5MDAsImlvcyI6MTgsImNwIjoiMjE5MTYzNTAwXzIxOTIwMzk5OSIsInBwdyI6IjQwayJ9.LEyUrwIsoszqzaSYXXjisEG9xFYrgxpbc4IsDy5y3r0",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-11T14:45:49.500308+09:00",
-      "checked_at": "2026-12-11T20:40:12.318526+09:00",
-      "first_verified_at": "2026-12-11T14:45:49.500308+09:00",
-      "playback_verified": false,
-      "probe": {
-        "ok": true,
-        "sequence": 9355321,
-        "last_segment": "/e56ce666408443aa9421cffed414dcdd/be8a55cfe87942e3a6fe295d98c5011b/manifest_4_9358311.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 45
     }
   },
   "venues": {
@@ -952,11 +926,11 @@
       "jcd": "19",
       "name": "下関",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2026-12-11T08:00:00+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -964,14 +938,14 @@
       "last_race": "20:38",
       "alert_from": "2026-12-11T14:49:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-11T21:26:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": true,
+      "waiting": false,
       "remove_at": "2026-12-11T20:41:00+09:00",
       "first_verified_at": "2026-12-11T14:45:49.500308+09:00",
       "ready_before_first_race": true,
@@ -1038,7 +1012,7 @@
           "name": "一般シーボー選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "source": "本日の開催は終了しました"
     },
     "boat.wakamatsu": {
       "jcd": "20",
