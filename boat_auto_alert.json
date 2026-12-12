@@ -1,13 +1,19 @@
 {
   "system": "boat-auto-v3",
   "date": "2026-12-13",
-  "checked_at": "2026-12-13T00:20:44.798725+09:00",
+  "checked_at": "2026-12-13T06:05:36.825391+09:00",
   "active": false,
   "kind": "healthy",
   "title": "BOAT自動更新 正常",
   "message": "朝・デイ・ナイターを自動取得中です。",
   "seed_required_venues": [],
   "system_errors": [],
-  "cloud_failures": [],
+  "cloud_failures": [
+    {
+      "jcd": "23",
+      "name": "唐津",
+      "error": "cloud and official acquisition unavailable: HTTPError"
+    }
+  ],
   "recovery": "automatic retry; no manual SEED dependency"
 }
