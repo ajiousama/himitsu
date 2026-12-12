@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-12",
-  "generated_at": "2026-12-12T14:27:11.603409+09:00",
+  "generated_at": "2026-12-12T14:29:22.454172+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261212.json",
   "schedule_checked_at": "2026-12-12T14:19:28.658766+09:00",
@@ -20,12 +20,12 @@
   "alert_lead_minutes": 30,
   "card_count": 14,
   "held_count": 14,
-  "visible_count": 12,
-  "stream_ready_count": 10,
+  "visible_count": 11,
+  "stream_ready_count": 9,
   "waiting_count": 2,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 9,
+  "active_count": 8,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -33,9 +33,9 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 1,
-      "active": 1,
-      "ended": 2,
+      "acquired": 0,
+      "active": 0,
+      "ended": 3,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -57,8 +57,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 12,
-    "fetched": 10,
+    "requested": 11,
+    "fetched": 9,
     "failures": [],
     "deferred": [
       {
@@ -221,22 +221,6 @@
         "ok": true,
         "sequence": 9343633,
         "last_segment": "/3e00d2ac67c24f5bafaf39c2b744827c/a6a1c15884cd4611a0a49080129c057a/manifest_1_9346499.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
-    "boat.ashiya": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0eb6cf0565aa4393a072c6e449f21cff/e203a39c22284bf5b6e7d88ba4e352a4/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzIwNjQwMCwibWlkIjoiMGViNmNmMDU2NWFhNDM5M2EwNzJjNmU0NDlmMjFjZmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTcwMzA5NjAsImlvcyI6MTgsImNwIjoiMjE5MjI2NTYwXzIxOTI2OTc1OSIsInBwdyI6IjQwayJ9.YRtGr4K0cHZhO5ujfcTGahdyyssA0cXwourF0ZljI8A",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-12T08:16:23.929983+09:00",
-      "checked_at": "2026-12-12T14:26:41.964878+09:00",
-      "first_verified_at": "2026-12-12T08:16:23.929983+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9371562,
-        "last_segment": "/0eb6cf0565aa4393a072c6e449f21cff/e203a39c22284bf5b6e7d88ba4e352a4/manifest_1_9375269.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -454,14 +438,14 @@
       "last_race": "15:59",
       "alert_from": "2026-12-12T10:07:00+09:00",
       "next_race": {
-        "race": 9,
-        "start": "14:29"
+        "race": 10,
+        "start": "14:58"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-12T16:47:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -946,7 +930,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-12T17:01:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1405,11 +1389,11 @@
       "jcd": "21",
       "name": "芦屋",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2026-12-12T08:00:00+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1417,13 +1401,13 @@
       "last_race": "14:26",
       "alert_from": "2026-12-12T08:21:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-12T15:14:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-12T14:29:00+09:00",
       "first_verified_at": "2026-12-12T08:16:23.929983+09:00",
@@ -1491,9 +1475,7 @@
           "name": "予選特選"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0eb6cf0565aa4393a072c6e449f21cff/e203a39c22284bf5b6e7d88ba4e352a4/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzIwNjQwMCwibWlkIjoiMGViNmNmMDU2NWFhNDM5M2EwNzJjNmU0NDlmMjFjZmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTcwMzA5NjAsImlvcyI6MTgsImNwIjoiMjE5MjI2NTYwXzIxOTI2OTc1OSIsInBwdyI6IjQwayJ9.YRtGr4K0cHZhO5ujfcTGahdyyssA0cXwourF0ZljI8A",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.karatsu": {
       "jcd": "23",
