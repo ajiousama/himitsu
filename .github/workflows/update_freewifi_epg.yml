@@ -92,17 +92,14 @@ jobs:
           python - <<'PY'
           import xml.etree.ElementTree as ET
           from pathlib import Path
+          from datetime import datetime
+          from publish_public_sports import groups, JST
           local = ET.parse('public_sports_epg_local.xml').getroot()
           guides = ET.parse('guides.xml').getroot()
-          today_ids = sorted({
-              p.get('channel')
-              for p in local.findall('programme')
-              if (p.get('channel') or '').startswith('boat.')
-          })
-          counts = {
-              cid: sum(1 for p in guides.findall('programme') if p.get('channel') == cid)
-              for cid in today_ids
-          }
+          today = datetime.now(JST).date()
+          today_ids = sorted(cid for cid in groups(local, today) if cid.startswith('boat.'))
+          projected = groups(guides, today)
+          counts = {cid: len(projected.get(cid, ())) for cid in today_ids}
           print('BOAT EPG in guides:', counts)
           missing = [cid for cid, count in counts.items() if count == 0]
           if missing:

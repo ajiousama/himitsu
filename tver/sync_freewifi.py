@@ -77,6 +77,40 @@ def payload():
         print(f"TVer expired/unlisted entries suppressed on sync: {suppressed}")
     return "\n".join(visible).strip() + "\n\n"
 
+def prune_expired(now=None):
+    """Drop only known ended official event entries; never refresh URLs here."""
+    state_path = Path("tver/live_status.json")
+    if not state_path.is_file():
+        return
+    now = int(time.time()) if now is None else now
+    expired = set()
+    for entry in json.loads(state_path.read_text(encoding="utf-8")).get("entries") or []:
+        cid = str(entry.get("tvg_id") or "")
+        try:
+            end = int(entry.get("end_at") or 0)
+        except (TypeError, ValueError):
+            continue
+        if cid.startswith("tver.special.") and 0 < end <= now:
+            expired.add(cid)
+    if not expired:
+        return
+    text = FREEWIFI.read_text(encoding="utf-8-sig")
+    start = text.find(START)
+    ends = [text.find(marker, start + len(START)) for marker in END_CANDIDATES]
+    if start < 0 or not any(pos >= 0 for pos in ends):
+        return
+    end = min(pos for pos in ends if pos >= 0)
+    body = text[start:end]
+    entries = re.split(r"(?m)(?=^#EXTINF:)", body)
+    retained = [block for block in entries if not (
+        (m := re.search(r'tvg-id="([^"]+)"', block.splitlines()[0] if block else ""))
+        and m.group(1) in expired
+    )]
+    if len(retained) != len(entries):
+        FREEWIFI.write_text(text[:start] + "".join(retained) + text[end:], encoding="utf-8")
+        print("TVer expiry-only removed:", len(entries) - len(retained))
+
+
 def main():
     text = FREEWIFI.read_text(encoding="utf-8-sig", errors="replace")
     a = text.find(START)
@@ -96,4 +130,5 @@ def main():
     print(f"TVer realtime synced from tver/playlist.m3u; reused white-card logos={reused}")
 
 if __name__ == "__main__":
-    main()
+    import sys
+    prune_expired() if "--expiry-only" in sys.argv else main()

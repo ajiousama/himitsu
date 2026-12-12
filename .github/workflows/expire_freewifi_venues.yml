@@ -10,6 +10,7 @@ on:
     paths:
       - ".github/workflows/expire_freewifi_venues.yml"
       - "finalize_today_public_sports.py"
+      - "tver/sync_freewifi.py"
       - "test_public_sports_expiry_only.py"
 
 permissions:
@@ -47,6 +48,7 @@ jobs:
               timeout 25 git fetch --depth=1 origin main || continue
               git reset --hard FETCH_HEAD || continue
               python3 finalize_today_public_sports.py --expiry-only || return 1
+              python3 tver/sync_freewifi.py --expiry-only || return 1
               if git diff --quiet -- freewifi today_public_sports_status.json; then
                 return 0
               fi
