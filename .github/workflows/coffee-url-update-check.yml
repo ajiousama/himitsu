@@ -1,0 +1,50 @@
+name: Coffee URL update connectivity check
+on:
+  push:
+    branches: [coffee-direct-update-check-20261214]
+    paths: ['.github/workflows/coffee-url-update-check.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read catalog and check a sample (no playback or upload)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, urllib.request, urllib.error, urllib.parse, re
+          origin = 'https://coffee.linxei.biz.id'
+          master = origin + '/stream/master.m3u?mode=hls'
+          def get(url):
+              try:
+                  with urllib.request.urlopen(url, timeout=8) as r:
+                      return r.status, r.read(524288).decode(errors='replace')
+              except urllib.error.HTTPError as e:
+                  return e.code, ''
+              except OSError:
+                  return 0, ''
+          status, data = get(master)
+          print('catalog HTTP', status, flush=True)
+          if status != 200 or not data.startswith('#EXTM3U'):
+              raise SystemExit(1)
+          print('catalog entries', data.count('#EXTINF:'), flush=True)
+          labels = {'gd04':'TBS', 'gd03':'NTV', 'gx03':'KTV', 'gd05':'Fuji', 'bs_11':'BS11'}
+          tasks = []
+          lines = data.splitlines()
+          for i, line in enumerate(lines):
+              match = re.search(r'tvg-id="([^"]+)"', line)
+              if not match or match[1] not in labels:
+                  continue
+              raw = next((j for j in lines[i+1:] if j.strip() and not j.startswith('#')), '')
+              url = urllib.parse.urljoin(master, raw)
+              if urllib.parse.urlsplit(url).netloc != urllib.parse.urlsplit(origin).netloc:
+                  continue
+              tasks.append((labels[match[1]],url))
+          def check(row):
+              name,url = row
+              status, data = get(url)
+              print(name, status, 'HLS' if data.startswith('#EXTM3U') else 'no-HLS', flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as x:
+              list(x.map(check,tasks))
+          PY
