@@ -1,10 +1,11 @@
 import http from 'node:http';
+import https from 'node:https';
 
 const MASTER = 'https://coffee.linxei.biz.id/stream/master.m3u?mode=hls';
 const COFFEE_ORIGIN = 'https://coffee.linxei.biz.id';
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/151 Safari/537.36';
-const VERSION = '2026-12-13-railway-v3';
+const VERSION = '2026-12-13-railway-v4';
 // Public Coffee catalog snapshot; only the existing FreeWiFi channels, no media or credentials.
 const PUBLIC_ROUTES = Object.freeze({
 "gd05":[
@@ -480,21 +481,19 @@ function catchupUrl(template, start) {
   return new URL(replaced, MASTER).toString();
 }
 
-async function fetchText(url, catalog = false) {
+async function fetchText(url) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
   try {
     const response = await fetch(url, {
-      headers: catalog ? {
-        Accept: 'application/vnd.apple.mpegurl,application/x-mpegURL,text/plain,*/*',
-      } : {
+      headers: {
         'User-Agent': USER_AGENT,
         Accept: 'application/vnd.apple.mpegurl,application/x-mpegURL,text/plain,*/*',
         Referer: COFFEE_ORIGIN + '/',
         'Cache-Control': 'no-cache, no-store, max-age=0',
         Pragma: 'no-cache',
       },
-      cache: catalog ? 'default' : 'no-store',
+      cache: 'no-store',
       redirect: 'follow',
       signal: controller.signal,
     });
@@ -530,11 +529,51 @@ function isTemporary(error) {
     error?.name === 'AbortError' || error?.name === 'TypeError';
 }
 
+function fetchCatalog() {
+  return new Promise((resolve, reject) => {
+    const request = https.get(MASTER, {
+      family: 4,
+      headers: { Accept: 'application/vnd.apple.mpegurl, */*', 'User-Agent': 'FreeWiFi-Coffee/4.0' },
+    }, (res) => {
+      const status = res.statusCode || 502;
+      const chunks = [];
+      let size = 0;
+      res.on('error', reject);
+      res.on('data', (chunk) => {
+        size += chunk.length;
+        if (size > 1024 * 1024) {
+          res.destroy(new Error('Coffee catalog exceeds 1 MiB'));
+          return;
+        }
+        chunks.push(chunk);
+      });
+      res.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        if (status !== 200) {
+          console.warn(JSON.stringify({
+            event: 'coffee_catalog_failure', status,
+            edge: String(res.headers.server || '').slice(0, 40),
+            cfError: (text.match(/(?:error code:\s*|cf-error-code[^>]*>\s*)(\d{3,4})/i) || [])[1],
+            gatewayResponse: /^\s*bad gateway\s*$/i.test(text),
+          }));
+          const error = new Error('HTTP ' + status + ' /stream/master.m3u');
+          error.upstreamStatus = status;
+          reject(error);
+          return;
+        }
+        resolve({ text });
+      });
+    });
+    request.setTimeout(10000, () => request.destroy(Object.assign(new Error('Coffee catalog timed out'), { name: 'AbortError' })));
+    request.on('error', reject);
+  });
+}
+
 async function loadCatalog() {
   if (catalog && Date.now() < catalogUntil) return catalog;
   if (catalogRequest) return catalogRequest;
   catalogRequest = (async () => {
-    const response = await fetchText(MASTER, true);
+    const response = await fetchCatalog();
     const entries = parseMaster(response.text);
     if (!response.text.startsWith('#EXTM3U') || !entries.length) {
       throw new Error('invalid upstream catalog');
@@ -694,5 +733,6 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(JSON.stringify({ event: 'listening', port: PORT, resolver: VERSION }));
 });
+
 
 
