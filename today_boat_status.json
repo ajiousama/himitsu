@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T20:30:22.981881+09:00",
+  "generated_at": "2026-12-13T20:33:49.412397+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261213.json",
   "schedule_checked_at": "2026-12-13T20:30:22.981881+09:00",
@@ -20,12 +20,12 @@
   "alert_lead_minutes": 30,
   "card_count": 17,
   "held_count": 17,
-  "visible_count": 4,
-  "stream_ready_count": 4,
+  "visible_count": 3,
+  "stream_ready_count": 3,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 4,
+  "active_count": 3,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -49,16 +49,16 @@
     },
     "night": {
       "held": 4,
-      "acquired": 4,
-      "active": 4,
-      "ended": 0,
+      "acquired": 3,
+      "active": 3,
+      "ended": 1,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
-    "fetched": 4,
+    "requested": 3,
+    "fetched": 3,
     "failures": [],
     "deferred": []
   },
@@ -114,22 +114,6 @@
         "ok": true,
         "sequence": 9384121,
         "last_segment": "/3e435b1b963e45bc9181947a9f03b037/0da7b1c29e5d418f8710d11d3d357839/manifest_4_9387590.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
-    "boat.wakamatsu": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b2a68eec6192404fa8a152120348e1b5/f45dcdcc33f64d358e24ac1872d91ebe/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzMxNDQwMCwibWlkIjoiYjJhNjhlZWM2MTkyNDA0ZmE4YTE1MjEyMDM0OGUxYjUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTcxNDA3MDAsImlvcyI6MTgsImNwIjoiMjE5MzM2MzAwXzIxOTM3Njc5OSIsInBwdyI6IjQwayJ9.emxIqQpFpwrgoX9K2tcbjIYpS2ite9HJXBkNHI2MV8o",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-13T14:46:51.738462+09:00",
-      "checked_at": "2026-12-13T20:32:01.061474+09:00",
-      "first_verified_at": "2026-12-13T14:46:51.738462+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9376173,
-        "last_segment": "/b2a68eec6192404fa8a152120348e1b5/f45dcdcc33f64d358e24ac1872d91ebe/manifest_4_9379642.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1352,11 +1336,11 @@
       "jcd": "20",
       "name": "若松",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2026-12-13T08:00:00+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -1364,13 +1348,13 @@
       "last_race": "20:30",
       "alert_from": "2026-12-13T14:49:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-13T21:18:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-13T20:33:00+09:00",
       "first_verified_at": "2026-12-13T14:46:51.738462+09:00",
@@ -1438,9 +1422,7 @@
           "name": "一般戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b2a68eec6192404fa8a152120348e1b5/f45dcdcc33f64d358e24ac1872d91ebe/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzMxNDQwMCwibWlkIjoiYjJhNjhlZWM2MTkyNDA0ZmE4YTE1MjEyMDM0OGUxYjUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTcxNDA3MDAsImlvcyI6MTgsImNwIjoiMjE5MzM2MzAwXzIxOTM3Njc5OSIsInBwdyI6IjQwayJ9.emxIqQpFpwrgoX9K2tcbjIYpS2ite9HJXBkNHI2MV8o",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.ashiya": {
       "jcd": "21",
