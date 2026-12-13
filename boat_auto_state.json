@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T09:35:34.439815+09:00",
+  "generated_at": "2026-12-13T09:39:06.400112+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261213.json",
   "schedule_checked_at": "2026-12-13T09:28:16.101769+09:00",
@@ -59,7 +59,18 @@
   "cloud_acquisition": {
     "requested": 13,
     "fetched": 3,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "16",
+        "name": "児島",
+        "error": "HTTPError: playback check failed"
+      },
+      {
+        "jcd": "17",
+        "name": "宮島",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
       {
         "jcd": "02",
@@ -95,16 +106,6 @@
         "jcd": "13",
         "name": "尼崎",
         "start": "2026-12-13T10:02:00+09:00"
-      },
-      {
-        "jcd": "16",
-        "name": "児島",
-        "start": "2026-12-13T09:40:00+09:00"
-      },
-      {
-        "jcd": "17",
-        "name": "宮島",
-        "start": "2026-12-13T09:40:00+09:00"
       },
       {
         "jcd": "22",
@@ -1127,8 +1128,7 @@
           "name": "記者選抜戦"
         }
       ],
-      "provider_stream_start": "2026-12-13T09:40:00+09:00",
-      "source": "公式BR配信開始待ち 09:40"
+      "source": "automatic cloud SEED pending"
     },
     "boat.miyajima": {
       "jcd": "17",
@@ -1223,8 +1223,7 @@
           "name": "優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-13T09:40:00+09:00",
-      "source": "公式BR配信開始待ち 09:40"
+      "source": "automatic cloud SEED pending"
     },
     "boat.tokuyama": {
       "jcd": "18",
@@ -1729,7 +1728,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-13T15:00:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
