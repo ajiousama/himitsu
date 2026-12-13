@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T08:13:58.048607+09:00",
+  "generated_at": "2026-12-14T08:15:10.915897+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261214.json",
   "schedule_checked_at": "2026-12-14T08:02:17.279780+09:00",
@@ -57,10 +57,21 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
+    "requested": 9,
     "fetched": 2,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "21",
+        "name": "芦屋",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
+      {
+        "jcd": "02",
+        "name": "戸田",
+        "start": "2026-12-14T10:09:00+09:00"
+      },
       {
         "jcd": "06",
         "name": "浜名湖",
@@ -85,11 +96,6 @@
         "jcd": "16",
         "name": "児島",
         "start": "2026-12-14T09:40:00+09:00"
-      },
-      {
-        "jcd": "21",
-        "name": "芦屋",
-        "start": "2026-12-14T08:16:00+09:00"
       }
     ]
   },
@@ -229,7 +235,8 @@
           "name": "優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-14T10:09:00+09:00",
+      "source": "公式BR配信開始待ち 10:09"
     },
     "boat.edogawa": {
       "jcd": "03",
@@ -1281,8 +1288,7 @@
           "name": "優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-14T08:16:00+09:00",
-      "source": "公式BR配信開始待ち 08:16"
+      "source": "automatic cloud SEED pending"
     },
     "boat.fukuoka": {
       "jcd": "22",
