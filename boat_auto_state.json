@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T08:16:19.586658+09:00",
+  "generated_at": "2026-12-14T08:20:16.173368+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261214.json",
-  "schedule_checked_at": "2026-12-14T08:02:17.279780+09:00",
+  "schedule_checked_at": "2026-12-14T08:20:16.173368+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 9,
+    "requested": 10,
     "fetched": 3,
     "failures": [],
     "deferred": [
@@ -90,6 +90,11 @@
         "jcd": "16",
         "name": "児島",
         "start": "2026-12-14T09:40:00+09:00"
+      },
+      {
+        "jcd": "22",
+        "name": "福岡",
+        "start": "2026-12-14T10:10:00+09:00"
       }
     ]
   },
@@ -106,13 +111,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/a0be3c554a7c43b89c4e2074c630f529/6d4d38253d0d49cd8de9ba0af551ad65/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzM3OTIwMCwibWlkIjoiYTBiZTNjNTU0YTdjNDNiODljNGUyMDc0YzYzMGY1MjkiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTcyMDMyODAsImlvcyI6MTgsImNwIjoiMjE5Mzk4ODgwXzIxOTQ0MjA3OSIsInBwdyI6IjQwayJ9.q2J-JZ04qDF8ECkEwNynqiyT36gOc0YizUlSVoUAG1c",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-14T08:09:10.934053+09:00",
-      "checked_at": "2026-12-14T08:14:52.554500+09:00",
+      "checked_at": "2026-12-14T08:21:27.158266+09:00",
       "first_verified_at": "2026-12-14T08:09:10.934053+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9385593,
-        "last_segment": "/a0be3c554a7c43b89c4e2074c630f529/6d4d38253d0d49cd8de9ba0af551ad65/manifest_1_9385661.ts",
+        "last_segment": "/a0be3c554a7c43b89c4e2074c630f529/6d4d38253d0d49cd8de9ba0af551ad65/manifest_1_9385727.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -138,13 +143,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/01bc34baa01443fd893e2befe34ebd5e/8ed1dc40a4b94cdfbd3bc93774f6d9d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzM3OTIwMCwibWlkIjoiMDFiYzM0YmFhMDE0NDNmZDg5M2UyYmVmZTM0ZWJkNWUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTcyMDI4MDAsImlvcyI6MTgsImNwIjoiMjE5Mzk4NDAwXzIxOTQ0MTU5OSIsInBwdyI6IjQwayJ9.9HOVnGTNfLNPfVLBp0PkCf0hRlFVVZ1tj9UYBvR-3qo",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-14T08:01:58.790970+09:00",
-      "checked_at": "2026-12-14T08:14:52.555055+09:00",
+      "checked_at": "2026-12-14T08:21:27.158776+09:00",
       "first_verified_at": "2026-12-14T08:01:58.790970+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9387761,
-        "last_segment": "/01bc34baa01443fd893e2befe34ebd5e/8ed1dc40a4b94cdfbd3bc93774f6d9d2/manifest_4_9387909.ts",
+        "last_segment": "/01bc34baa01443fd893e2befe34ebd5e/8ed1dc40a4b94cdfbd3bc93774f6d9d2/manifest_4_9387975.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1395,7 +1400,8 @@
           "name": "福岡選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-14T10:10:00+09:00",
+      "source": "公式BR配信開始待ち 10:10"
     },
     "boat.karatsu": {
       "jcd": "23",
@@ -1420,7 +1426,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-14T15:00:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
