@@ -4,403 +4,403 @@ const MASTER = 'https://coffee.linxei.biz.id/stream/master.m3u?mode=hls';
 const COFFEE_ORIGIN = 'https://coffee.linxei.biz.id';
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/151 Safari/537.36';
-const VERSION = '2026-12-13-railway-v2';
+const VERSION = '2026-12-13-railway-v3';
 // Public Coffee catalog snapshot; only the existing FreeWiFi channels, no media or credentials.
 const PUBLIC_ROUTES = Object.freeze({
-"gd05": [
-"0bd2e5dd4035aba5",
+"gd05":[
+"ccb4d6f018d4adf0",
 true
 ],
-"gd02": [
-"c83dfb7743a1410f",
+"gd02":[
+"96d1ac0ba2f65752",
 true
 ],
-"nhk_g_tky": [
-"5cd2305d56ef2131",
+"nhk_g_tky":[
+"67525ab91edb5b5c",
 true
 ],
-"gd03": [
-"fab5a8563a0267b3",
+"gd03":[
+"10d5f2f3f2e9bea6",
 true
 ],
-"gd04": [
-"23d8b4e25a6f10ba",
+"gd04":[
+"ed7c6408c9592c9f",
 true
 ],
-"gd08": [
-"ec384cfdbd473749",
+"gd08":[
+"7f0bff6167deee84",
 true
 ],
-"tokyo_mx2": [
-"f9f26f7350c663d6",
+"tokyo_mx2":[
+"b7f4fc146c7aadbb",
 true
 ],
-"gd06": [
-"840140e97a3243df",
+"gd06":[
+"66b416d130badc82",
 true
 ],
-"gd07": [
-"965581e11da2d565",
+"gd07":[
+"ffc5ddb54e8ca630",
 true
 ],
-"gx02": [
-"52a60c49c0bc4dc3",
+"gx02":[
+"d57abe4b79298316",
 true
 ],
-"kbs": [
-"c83e695351b047f5",
+"kbs":[
+"c6ad1dc384856220",
 true
 ],
-"gx03": [
-"b422b4c7a05863bc",
+"gx03":[
+"a511e49652227a61",
 true
 ],
-"gx01": [
-"2e25a6fd9a8ea217",
+"gx01":[
+"991c8702c245c52a",
 true
 ],
-"gx06": [
-"35cd5044be015d72",
+"gx06":[
+"384b012ff45d43c7",
 true
 ],
-"gx07": [
-"f8d0ae8f4a9f2505",
+"gx07":[
+"632decd110a4f450",
 true
 ],
-"gx05": [
-"e189785e1eab587c",
+"gx05":[
+"7b0812ee28c1f0a1",
 true
 ],
-"gx04": [
-"745855e8fe9ba780",
+"gx04":[
+"0f0034d7d2d921a5",
 true
 ],
-"bs15": [
-"2d5cb61006d299a5",
+"bs15":[
+"ee3ea722df719bf0",
 true
 ],
-"bs08": [
-"6c5d3401dceb1efc",
+"bs08":[
+"05dbce91e701b721",
 true
 ],
-"bs_12": [
-"d147fd8898c9d731",
+"bs_12":[
+"dbc827e460b6115c",
 true
 ],
-"bs03": [
-"ce52b2d55b93e2e4",
+"bs03":[
+"df8d0347f47b83d9",
 true
 ],
-"bs06": [
-"bfb77766d9ed5210",
+"bs06":[
+"ecbd0c8419873c55",
 true
 ],
-"bs02": [
-"624d20f229c0159c",
+"bs02":[
+"a7f9d0c34f8981c1",
 true
 ],
-"bs04": [
-"7b44198469a901a9",
+"bs04":[
+"bbf8e12931652164",
 true
 ],
-"bs05": [
-"603db929e2a8b38c",
+"bs05":[
+"12424e497919d1d1",
 true
 ],
-"bs_yoshimoto": [
-"178337707d9cf351",
+"bs_yoshimoto":[
+"c63dea2005d3217c",
 true
 ],
-"bs10": [
-"7fd26ec86b5c4a03",
+"bs10":[
+"b08983354657bcd6",
 true
 ],
-"bs_11": [
-"7d58ed9ab69109a2",
+"bs_11":[
+"e42636ee5f9aea57",
 true
 ],
-"bs24": [
-"0e53640f79fc4dd0",
+"bs24":[
+"981d86152b8d2595",
 true
 ],
-"bs25": [
-"07f914b48bd2dd63",
+"bs25":[
+"39b23e5d99144ab6",
 true
 ],
-"bs14": [
-"be932d59c3b19e57",
+"bs14":[
+"80fba29d931df2ea",
 true
 ],
-"bs31": [
-"5571adf894100dcd",
+"bs31":[
+"0ada5ba8b15b50a8",
 true
 ],
-"bs18": [
-"60eee95972e05598",
+"bs18":[
+"2f1d9263444d716d",
 true
 ],
-"bs19": [
-"cd8d3298636a0127",
+"bs19":[
+"4c14e4c2e181ef9a",
 true
 ],
-"bs21": [
-"bd9bccde591eb0f6",
+"bs21":[
+"26e08c52fb6b835b",
 true
 ],
-"bs22": [
-"d86cd57f625a4f75",
+"bs22":[
+"d6db89ef952f69a0",
 true
 ],
-"bs11": [
-"4328f960ec7e52ef",
+"bs11":[
+"667929f7bfd10bb2",
 true
 ],
-"nhk_bs_2": [
-"590f192de81ade49",
+"nhk_bs_2":[
+"ebe2cb9192b29584",
 true
 ],
-"bs01": [
-"513ead502e65877a",
+"bs01":[
+"7253f1b54504d4df",
 true
 ],
-"bs23": [
-"fd2c47d4e57fb0ab",
+"bs23":[
+"1e310dc32d39c06e",
 true
 ],
-"bs07": [
-"796dadc865b1ed05",
+"bs07":[
+"e3caec0a2bb7bc50",
 true
 ],
-"bs20": [
-"75f6d330a87e4d56",
+"bs20":[
+"33f95fd1c432973b",
 true
 ],
-"wowow_plus": [
-"75d8fbe749ea6e08",
+"wowow_plus":[
+"5c8d5f80a7b1a33d",
 true
 ],
-"bs12": [
-"26e279698c47c201",
+"bs12":[
+"c3c019f3bf8fff8c",
 true
 ],
-"at-x": [
-"262833d911029921",
+"at-x":[
+"17c35465b84a2c2c",
 true
 ],
-"action_channel": [
-"a9b77d3c43f9a46e",
+"action_channel":[
+"74d1da717f4a8c83",
 true
 ],
-"cs24": [
-"a017eaa12e1a3585",
+"cs24":[
+"0a7528e2f42004d0",
 true
 ],
-"cs15": [
-"d81688ad995d728d",
+"cs15":[
+"df9dd3f2941c2ae8",
 true
 ],
-"cs16": [
-"d16b42b5a448a73e",
+"cs16":[
+"01d58d8f848a8af3",
 true
 ],
-"cs25": [
-"3794fa4147bd13db",
+"cs25":[
+"ef4a18cb92d24e7e",
 true
 ],
-"cs29": [
-"c4f4ed58817756a8",
+"cs29":[
+"fdc73bb0c218705d",
 true
 ],
-"dlife": [
-"35e2f9fe39fd6eb5",
+"dlife":[
+"dcdf192fc51ba460",
 true
 ],
-"cs08": [
-"491703a9057b0db4",
+"cs08":[
+"46bf81f648003049",
 true
 ],
-"cs23": [
-"825453b7a73bc2a4",
+"cs23":[
+"eaff3968e7d6e219",
 true
 ],
-"cs22": [
-"4ebc8072152dbccd",
+"cs22":[
+"04252e223278ffa8",
 true
 ],
-"cs20": [
-"d94be6df1df0dee3",
+"cs20":[
+"0b0510882b324c36",
 true
 ],
-"fighting_tv_samurai": [
-"f7c11b211d77eeb9",
+"fighting_tv_samurai":[
+"f2e15fac926ccd94",
 true
 ],
-"cs26": [
-"f82d39a470787968",
+"cs26":[
+"88711d3b58cec49d",
 true
 ],
-"fuji_tv_one": [
-"42ec57caed279555",
+"fuji_tv_one":[
+"98cba179c7b02e00",
 true
 ],
-"fuji_tv_two": [
-"c4c4bd615ce27d73",
+"fuji_tv_two":[
+"837272c06e12efe6",
 true
 ],
-"cs17": [
-"223fed14fffe97b0",
+"cs17":[
+"a3166cf123e3faf5",
 true
 ],
-"cs03": [
-"e5cf187e76c0f94b",
+"cs03":[
+"b4b5f3addba1248e",
 true
 ],
-"cs09": [
-"96cf4d4f5add4e4f",
+"cs09":[
+"bcd3932261e5e312",
 true
 ],
-"cs05": [
-"210f482127572880",
+"cs05":[
+"bbb7270ffb94a2a5",
 true
 ],
-"cs04": [
-"c44980c731bab12c",
+"cs04":[
+"1d2980a81f050971",
 true
 ],
-"kbs-world_jp": [
-"1c085d1b6e18bd7d",
+"kbs-world_jp":[
+"115ebab6d904a638",
 true
 ],
-"kntv": [
-"d994c227d3a32d08",
+"kntv":[
+"c04925c1316a623d",
 true
 ],
-"cs13": [
-"92a9519460ec338b",
+"cs13":[
+"0a1e97851e172d4e",
 true
 ],
-"cs07": [
-"134c81c5c98c51fc",
+"cs07":[
+"accb1c55d3a2ea21",
 true
 ],
-"cs19": [
-"0f069228dd498f01",
+"cs19":[
+"abe432b31091cc8c",
 true
 ],
-"cs18": [
-"3fe6c921ede2dbac",
+"cs18":[
+"98c6c902db2d33f1",
 true
 ],
-"me-tele_next": [
-"2ecae5b7f518cd2f",
+"me-tele_next":[
+"faaa811020b80772",
 true
 ],
-"mnet_jp": [
-"e0ba2dc7d817d9fb",
+"mnet_jp":[
+"9cd7618e5856381e",
 true
 ],
-"cs21": [
-"184a558637a619d4",
+"cs21":[
+"be823e94d277bde9",
 true
 ],
-"movie_plus": [
-"f9c6534636d72609",
+"movie_plus":[
+"deb6a33ebedeecc4",
 true
 ],
-"cs06": [
-"ba76f1f12ff40754",
+"cs06":[
+"60aedaffcac5ab69",
 true
 ],
-"music_on_tv": [
-"ea80a78bf18cc9b1",
+"music_on_tv":[
+"f500d1e7b97903dc",
 true
 ],
-"mystery_channel": [
-"9fd8bc967c2aa861",
+"mystery_channel":[
+"3f573f8e46022bec",
 true
 ],
-"neco_ch": [
-"e562f59fa6e59a55",
+"neco_ch":[
+"3b423f4e816e3300",
 true
 ],
-"cs10": [
-"80afde0446c250a0",
+"cs10":[
+"18b6da85847084c5",
 true
 ],
-"cs02": [
-"f9ada5b00b872294",
+"cs02":[
+"f2032c5383ca8929",
 true
 ],
-"nittele_plus": [
-"f34515603e0fbc3e",
+"nittele_plus":[
+"23af603a1e519ff3",
 true
 ],
-"nouve_para": [
-"054f5410076fc5fe",
+"nouve_para":[
+"927f2bd259aa4a33",
 true
 ],
-"pigoo_nsfw": [
-"c8ea632d1d71c529",
+"pigoo_nsfw":[
+"099f2ad1e52de4e4",
 true
 ],
-"shogi_channel": [
-"e74ae34967be4e7e",
+"shogi_channel":[
+"747abb0bb9f8d2b3",
 true
 ],
-"cs01": [
-"e866e628e934999d",
+"cs01":[
+"2ed8cc1cff4c4a58",
 true
 ],
-"bs26": [
-"abc4eb30d984b271",
+"bs26":[
+"5ed3804df9bbbb1c",
 true
 ],
-"sport_live_plus": [
-"d44b80c6fd7a5393",
+"sport_live_plus":[
+"4543adcd66622706",
 true
 ],
-"tbs_channel_1": [
-"6c345e1c96e179ba",
+"tbs_channel_1":[
+"35d80d4305cb959f",
 true
 ],
-"tbs_channel_2": [
-"6100de63e89ae75d",
+"tbs_channel_2":[
+"0438514070ab3898",
 true
 ],
-"cs11": [
-"c12f6b58e2ccf877",
+"cs11":[
+"de6fc3056239c98a",
 true
 ],
-"tv_asahi_channel_1": [
-"13bc5b107eea357f",
+"tv_asahi_channel_1":[
+"4a401bb719be4722",
 true
 ],
-"tv_asahi_channel_2": [
-"52b448ffd0d363b0",
+"tv_asahi_channel_2":[
+"d38ac8dbf4b8c6f5",
 true
 ],
-"cs12": [
-"17001922b30a6a2e",
+"cs12":[
+"343813eccbcd14c3",
 true
 ],
-"cs28": [
-"7a1f14cf99622385",
+"cs28":[
+"e47c53115f67f2d0",
 true
 ],
-"the_cinema": [
-"9f60e1f5a3d8304f",
+"the_cinema":[
+"c56527c8aae0c512",
 true
 ],
-"cs27": [
-"402e4a5939a2ab29",
+"cs27":[
+"80e311fe015ecae4",
 true
 ],
-"v_paradise_nsfw": [
-"b35f4ac6e626dd5c",
+"v_paradise_nsfw":[
+"a19b6559643ccb01",
 true
 ],
-"weather_news": [
-"d8152ba6f9833930",
+"weather_news":[
+"58ebab831d689c75",
 true
 ]
 });
@@ -480,19 +480,21 @@ function catchupUrl(template, start) {
   return new URL(replaced, MASTER).toString();
 }
 
-async function fetchText(url) {
+async function fetchText(url, catalog = false) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
   try {
     const response = await fetch(url, {
-      headers: {
+      headers: catalog ? {
+        Accept: 'application/vnd.apple.mpegurl,application/x-mpegURL,text/plain,*/*',
+      } : {
         'User-Agent': USER_AGENT,
         Accept: 'application/vnd.apple.mpegurl,application/x-mpegURL,text/plain,*/*',
         Referer: COFFEE_ORIGIN + '/',
         'Cache-Control': 'no-cache, no-store, max-age=0',
         Pragma: 'no-cache',
       },
-      cache: 'no-store',
+      cache: catalog ? 'default' : 'no-store',
       redirect: 'follow',
       signal: controller.signal,
     });
@@ -532,7 +534,7 @@ async function loadCatalog() {
   if (catalog && Date.now() < catalogUntil) return catalog;
   if (catalogRequest) return catalogRequest;
   catalogRequest = (async () => {
-    const response = await fetchText(MASTER);
+    const response = await fetchText(MASTER, true);
     const entries = parseMaster(response.text);
     if (!response.text.startsWith('#EXTM3U') || !entries.length) {
       throw new Error('invalid upstream catalog');
@@ -692,4 +694,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(JSON.stringify({ event: 'listening', port: PORT, resolver: VERSION }));
 });
+
 
