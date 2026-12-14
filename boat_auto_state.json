@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T13:52:11.673216+09:00",
+  "generated_at": "2026-12-14T13:54:38.744851+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261214.json",
   "schedule_checked_at": "2026-12-14T13:43:46.138687+09:00",
@@ -21,8 +21,8 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 14,
-  "stream_ready_count": 11,
-  "waiting_count": 3,
+  "stream_ready_count": 12,
+  "waiting_count": 2,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
   "active_count": 11,
@@ -49,7 +49,7 @@
     },
     "night": {
       "held": 3,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -58,18 +58,13 @@
   },
   "cloud_acquisition": {
     "requested": 14,
-    "fetched": 11,
+    "fetched": 12,
     "failures": [],
     "deferred": [
       {
         "jcd": "12",
         "name": "住之江",
         "start": "2026-12-14T14:25:00+09:00"
-      },
-      {
-        "jcd": "15",
-        "name": "丸亀",
-        "start": "2026-12-14T13:55:00+09:00"
       },
       {
         "jcd": "20",
@@ -178,6 +173,22 @@
         "ok": true,
         "sequence": 9396234,
         "last_segment": "/5f11973f7ba449b6aa99acec63b06d1d/6f3644c744864bc28d6ec343375a48d4/manifest_4_9398664.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.marugame": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/a376ab1d863a407797678dd6ed4fe32c/4dd26f4c097e447fbd0e1b8bf8598bfb/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzM5NzIwMCwibWlkIjoiYTM3NmFiMWQ4NjNhNDA3Nzk3Njc4ZGQ2ZWQ0ZmUzMmMiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTcyMjQxMDAsImlvcyI6MTgsImNwIjoiMjE5NDE5NzAwXzIxOTQ2Mjg5OSIsInBwdyI6IjQwayJ9.rHhv228q_XkJXX-ljoJGosffkyRhgP7uPLa1jqUf0HQ",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-14T13:55:33.457092+09:00",
+      "checked_at": "2026-12-14T13:55:33.457092+09:00",
+      "first_verified_at": "2026-12-14T13:55:33.457092+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9411103,
+        "last_segment": "/a376ab1d863a407797678dd6ed4fe32c/4dd26f4c097e447fbd0e1b8bf8598bfb/manifest_4_9411108.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -967,12 +978,12 @@
       "guidance_switch_at": "2026-12-14T21:33:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-14T20:48:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-14T13:55:33.457092+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-14T12:55:00+09:00",
       "races": [
         {
@@ -1036,8 +1047,9 @@
           "name": "予選選抜"
         }
       ],
-      "provider_stream_start": "2026-12-14T13:55:00+09:00",
-      "source": "公式BR配信開始待ち 13:55"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/a376ab1d863a407797678dd6ed4fe32c/4dd26f4c097e447fbd0e1b8bf8598bfb/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjUwOWM4Y2ExZDEwMjRlZGViOGMyNTE0ZDFmZWJmYmQzIiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzM5NzIwMCwibWlkIjoiYTM3NmFiMWQ4NjNhNDA3Nzk3Njc4ZGQ2ZWQ0ZmUzMmMiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTcyMjQxMDAsImlvcyI6MTgsImNwIjoiMjE5NDE5NzAwXzIxOTQ2Mjg5OSIsInBwdyI6IjQwayJ9.rHhv228q_XkJXX-ljoJGosffkyRhgP7uPLa1jqUf0HQ",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.kojima": {
       "jcd": "16",
