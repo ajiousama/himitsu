@@ -71,10 +71,10 @@ def payload():
 
 
 def preserve_non_rch(section: str) -> str:
-    """Keep user's Coffee/other entries between Rch and today's venues.
+    """Keep user's manual entries between Rch and today's venues.
 
     The Rch updater owns ONLY group-title="Rch"; resetting the whole section
-    used to erase manually moved CS Coffee and weather-news entries.
+    used to erase manually moved CS and weather-news entries.
     """
     import re
     lines = section.splitlines(keepends=True)

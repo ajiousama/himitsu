@@ -6,12 +6,11 @@ Preserves stream URLs and archive metadata. Provider-owned generation runs first
 from __future__ import annotations
 from pathlib import Path
 import re
-from coffee_channel_ids import replace_legacy_coffee_urls
 
 PATH = Path("freewifi")
 JRA_START = "# === TODAY_JRA_START ==="
 JRA_END = "# === TODAY_JRA_END ==="
-GCH_ALLOWED = {"GCH MAIN HQ", "GCH（5002直）", "GCH（coffee）"}
+GCH_ALLOWED = {"GCH MAIN HQ", "GCH（5002直）"}
 GCH_RETIRED = {"グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"}
 MOVES = {"日本映画専門チャンネル": "CS", "時代劇専門チャンネル": "BS"}
 
@@ -25,9 +24,6 @@ def channel_id(line):
 
 def name(line):
     return line.rsplit(",", 1)[-1].strip()
-
-def is_coffee(line):
-    return "coffee" in name(line).lower()
 
 def read_entries(text):
     lines = text.splitlines(keepends=True)
@@ -49,16 +45,16 @@ def read_entries(text):
     return entries
 
 def normalize(text):
-    text = replace_legacy_coffee_urls(text)
     items = read_entries(text)
-    seen_coffee = {}
     seen_gch = set()
     for item in items:
         if item["kind"] != "channel":
             continue
         inf = item["inf"]
         title = name(inf)
-        url = item["url"].strip()
+        if "coffee" in title.lower() or "coffee" in group(inf).lower() or re.search(r"^https?://(?:coffee[.]linxei[.]biz[.]id|freewifi-coffee-production[.]up[.]railway[.]app)/", item["url"], re.I):
+            item["removed"] = True
+            continue
         # Channel band migration does not modify the IPTV stream endpoint.
         for target, band in MOVES.items():
             if target in title and group(inf).startswith(("BS ", "CS ")):
@@ -71,45 +67,6 @@ def normalize(text):
             if title in seen_gch:
                 item["removed"] = True
             seen_gch.add(title)
-        if is_coffee(inf):
-            if not all(re.search(p, inf) for p in (r'catchup="[^"]+"', r'catchup-source="[^"]+"')):
-                raise ValueError(f"Coffee archive metadata missing: {title}")
-            if url in seen_coffee:
-                old = seen_coffee[url]
-                # Prefer the existing broadcaster-area row rather than
-                # a generic Coffee group or a JRA-injected trailing copy.
-                oldgroup = group(old["inf"])
-                newgroup = group(inf)
-                if oldgroup == "Coffee" and newgroup != "Coffee":
-                    old["removed"] = True
-                    seen_coffee[url] = item
-                else:
-                    item["removed"] = True
-            else:
-                seen_coffee[url] = item
-
-    # Relocate Coffee immediately after the corresponding existing channel.
-    # Preserve independent Coffee-only stations in their own original section.
-    for coffee in list(items):
-        if coffee["kind"] != "channel" or coffee["removed"] or not is_coffee(coffee["inf"]):
-            continue
-        cid = channel_id(coffee["inf"])
-        if not cid:
-            continue
-        matches = [x for x in items if x["kind"] == "channel" and not x["removed"]
-                   and not is_coffee(x["inf"]) and channel_id(x["inf"]) == cid]
-        if not matches:
-            continue
-        anchor = matches[-1]
-        if coffee is anchor:
-            continue
-        idx = items.index(anchor)
-        old_idx = items.index(coffee)
-        if old_idx == idx + 1:
-            continue
-        items.pop(old_idx)
-        idx = items.index(anchor)
-        items.insert(idx+1, coffee)
     rendered = "".join(
         item["text"] if item["kind"] == "other" else
         (item["inf"] + item["between"] + item["url"] if not item["removed"] else "")

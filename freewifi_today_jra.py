@@ -22,31 +22,6 @@ GCH_SINORI_NAME='グリーンチャンネル（sinori）'
 GCH_SINORI_URL='https://ri.shinori.my.id/pxx.php?shk_cid=bs14'
 GCH_SINORI_LOGO=LOGO+'/sinori.webp'
 GCH_DIRECT_LOGO=LOGO+'/direct.webp'
-GCH_COFFEE_LOGO=LOGO+'/coffee.webp'
-GCH_COFFEE_NAME='GCH（coffee）'
-GCH_COFFEE_ID='jra.gch.hq'
-GCH_COFFEE_SOURCE=Path('cafeaulait.m3u')
-
-def coffee_archive_attrs(inf):
- return ' '.join(m.group(0) for m in re.finditer(r'\b(?:catchup|catchup-days|catchup-source)="[^"]+"',inf))
-
-def coffee_entry(name):
- lines=GCH_COFFEE_SOURCE.read_text(encoding='utf-8-sig').splitlines()
- matches=[(line,lines[i+1].strip()) for i,line in enumerate(lines[:-1]) if line.startswith('#EXTINF:') and line.rsplit(',',1)[-1].strip()==name]
- if len(matches)!=1 or not coffee_archive_attrs(matches[0][0]):
-  raise SystemExit('Coffee archive metadata missing: '+name)
- return matches[0]
-
-COFFEE_EXTRA_NAMES=["☕Fuji TV ONE（coffee）","☕Fuji TV TWO（coffee）","☕Nouvelle Paradise（coffee）","☕Pigoo NSFW（coffee）"]
-
-def gch_coffee_url():
- lines=GCH_COFFEE_SOURCE.read_text(encoding='utf-8-sig').splitlines()
- matches=[lines[i+1].strip() for i,line in enumerate(lines[:-1])
-          if line.startswith('#EXTINF:') and line.rsplit(',',1)[-1].strip()=='☕Green Channel（coffee）']
- if len(matches)!=1 or not re.fullmatch(r'https://freewifi-coffee-production\.up\.railway\.app/coffee\?ch=bs14',matches[0]):
-  raise SystemExit('Coffee GCH source missing or unexpected')
- return matches[0]
-
 # Additional viewing routes; programme EPG remains tied to jra.gch.hq.
 GCH_PROVIDER_BACKUPS=(
  ('GCH（5002直）', 'http://67.215.237.218:5002/bs14.m3u8?gid=bs14&token=guoziyun&channel=zhongying&uin=159413&ts=0&sign=&playseek=0'),
@@ -194,7 +169,7 @@ def main():
  jra_race_day=any(x in JRA_RACE_IDS for x in race_active)
  # Regional HQ routes expire at their confirmed race-day closing times.
  # Keep the actual meeting IDs separately for programme/venue metadata.
- # MAIN HQ, direct and Coffee are always visible.
+ # MAIN HQ and direct are always visible.
  # EAST/WEST/LOCAL HQ are visible only on verified JRA race dates.
  official_fallback=[]
  regional_active,regional_ends=regional_visibility(now,race_active)
@@ -206,11 +181,10 @@ def main():
     raise SystemExit(f'Local JRA source missing: {filename}')
  for source in active:
   if source=='jra.gch':
-   # MAIN HQ, independent 5002 direct, Coffee catchup.
+   # MAIN HQ and independent 5002 direct.
    rows += [f'#EXTINF:-1 tvg-id="jra.gch.hq" tvg-name="GCH MAIN HQ" tvg-logo="{LOGO}/main_hq.webp" group-title="{GROUP}",GCH MAIN HQ',f'{RAW}/gchmain_master.m3u8','']
    for backup_label, backup_url in GCH_PROVIDER_BACKUPS:
     rows += [f'#EXTINF:-1 tvg-id="jra.gch.hq" tvg-name="{backup_label}" tvg-logo="{GCH_DIRECT_LOGO}" group-title="{GROUP}",{backup_label}',backup_url,'']
-   rows += [f'#EXTINF:-1 tvg-id="{GCH_COFFEE_ID}" tvg-name="{GCH_COFFEE_NAME}" tvg-logo="{GCH_COFFEE_LOGO}" group-title="{GROUP}" {coffee_archive_attrs(coffee_entry("☕Green Channel（coffee）")[0])},{GCH_COFFEE_NAME}',gch_coffee_url(),'']
   name,hq,lq,hqlogo,lqlogo=SOURCES[source]
   outbase='jra.local' if source=='jra.hokkaido' else source
   for q,stream,logo in (() if source=='jra.gch' else (('hq',hq,hqlogo),)):
@@ -219,12 +193,9 @@ def main():
    rows += [f'#EXTINF:-1 tvg-id="{cid}" tvg-name="{label}" tvg-logo="{logo_url}" group-title="{GROUP}",{label}',f'{RAW}/{stream}','']
    exposed.append(cid)
 
- for coffee_name in COFFEE_EXTRA_NAMES:
-  inf,url=coffee_entry(coffee_name)
-  rows += [re.sub(r'group-title="[^"]*"', 'group-title="Coffee"', inf, count=1),url,'']
  managed=START+'\n## 本日の開催場（JRA / ajiousama HQ）\n'+'\n'.join(rows).rstrip()+('\n' if rows else '')+END
  text=base.rstrip()+'\n\n'+managed+'\n'
  FREEWIFI.write_text(text.rstrip()+'\n',encoding='utf-8')
- STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'regional_end_at':{cid:t.isoformat() for cid,t in regional_ends.items()},'gch_reason':('MAIN three routes always visible; regional channels until scheduled race-day close' if jra_race_day else 'MAIN three routes always visible; regional channels hidden'),'channels':{x:{'active':x in active,'source':'ajiousama HQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ STATUS.write_text(json.dumps({'generated_at':now.isoformat(),'active_count':len(active),'active_ids':active,'fixed_visible_ids':sorted(FIXED_VISIBLE_SOURCES),'race_active_ids':race_active,'active_labels':[SOURCES[x][0] for x in active],'exposed_quality_ids':exposed,'gch_special_broadcasts':gch_special,'gch_official_broadcasts':official_fallback,'jra_race_day':jra_race_day,'regional_end_at':{cid:t.isoformat() for cid,t in regional_ends.items()},'gch_reason':('MAIN two routes always visible; regional channels until scheduled race-day close' if jra_race_day else 'MAIN two routes always visible; regional channels hidden'),'channels':{x:{'active':x in active,'source':'ajiousama HQ canonical'} for x in SOURCES}},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print('JRA ajiousama HQ active:',exposed)
 if __name__=='__main__': main()

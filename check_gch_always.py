@@ -3,7 +3,6 @@
 from pathlib import Path
 import re
 import json
-from freewifi_today_jra import GCH_SINORI_LOGO, GCH_COFFEE_NAME, GCH_COFFEE_ID, gch_coffee_url
 
 PLAYLIST = Path("freewifi")
 GROUP = "今日の開催場"
@@ -37,15 +36,11 @@ def main() -> None:
     lines = text.splitlines()
     found = {}
     retired_regional = ["JRA EAST WEB3 LQ", "JRA WEST WEB4 LQ", "JRA LOCAL WEB5 LQ"]
-    names = set(retired_regional) | set(REQUIRED) | set(REGIONAL) | {GCH_COFFEE_NAME, "グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"}
-    coffee_entries = []
+    names = set(retired_regional) | set(REQUIRED) | set(REGIONAL) | {"グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"}
     for index, line in enumerate(lines):
         if not line.startswith("#EXTINF:"):
             continue
         name = line.rsplit(",", 1)[-1].strip()
-        candidate_url = lines[index + 1].strip() if index + 1 < len(lines) else ""
-        if "freewifi-coffee-production.up.railway.app/coffee?" in candidate_url:
-            coffee_entries.append(name)
         if name in retired_regional:
             raise SystemExit(f'JRA LQ route unexpectedly visible: {name}')
         if name not in names:
@@ -59,30 +54,12 @@ def main() -> None:
         if not (start < text.find(line) < end):
             raise SystemExit(f"GCH always-on guard: source escaped TODAY_JRA block: {name}")
 
-    # Coffee duplicates are normalized separately; only the GCH Coffee
-    # archive is required in the JRA-managed group.
-    if coffee_entries.count(GCH_COFFEE_NAME) != 1:
-        raise SystemExit("GCH Coffee archive missing or duplicated")
-    for line in lines:
-        if not line.startswith("#EXTINF:"):
-            continue
-        title = line.rsplit(",", 1)[-1].strip()
-        if title != GCH_COFFEE_NAME:
-            continue
-        if f'group-title="{GROUP}"' not in line:
-            raise SystemExit("GCH Coffee group changed")
-        if not all(re.search(pattern, line) for pattern in (
-            r'\bcatchup="[^"]+"', r'\bcatchup-days="[0-9]+"', r'\bcatchup-source="[^"]+"'
-        )):
-            raise SystemExit("GCH Coffee catchup metadata missing")
-    required = dict(REQUIRED)
-    required[GCH_COFFEE_NAME] = (GCH_COFFEE_ID, gch_coffee_url())
-    for name, (expected_id, expected_url) in required.items():
+    for name, (expected_id, expected_url) in REQUIRED.items():
         expected = (expected_id, expected_url, GROUP)
         actual = found.get(name)
         if actual != expected:
             raise SystemExit(f"GCH always-on guard: {name} missing or changed: {actual!r}")
-    expected_order = ["GCH MAIN HQ","GCH（5002直）","GCH（coffee）",*REGIONAL]
+    expected_order = ["GCH MAIN HQ","GCH（5002直）",*REGIONAL]
     for retired in ("グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"):
         if retired in found:
             raise SystemExit(f"GCH guard: retired visible route: {retired}")
@@ -111,7 +88,7 @@ def main() -> None:
             raise SystemExit(f"GCH guard: local source missing: {filename}")
     if "haruka" in text.lower():
         raise SystemExit("GCH guard: retired HARUKA route returned")
-    print("GCH/JRA guard OK: MAIN HQ, 5002, Coffee always; regional HQ until race-day closing")
+    print("GCH/JRA guard OK: MAIN HQ, 5002 always; regional HQ until race-day closing")
 
 
 if __name__ == "__main__":

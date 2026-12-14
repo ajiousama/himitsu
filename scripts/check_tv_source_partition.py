@@ -95,16 +95,15 @@ def check():
     if 'jra.gch' not in status.get('active_ids', []):
         raise SystemExit('freewifi: MAIN must be active every day')
     expected = 1
-    for name in ("GCH MAIN HQ", "GCH（5002直）", "GCH（coffee）"):
+    for name in ("GCH MAIN HQ", "GCH（5002直）"):
         if names.count(name) != expected:
             raise SystemExit(f"freewifi: required GCH source missing or duplicated: {name}")
     if expected:
-        for name, marker in (("GCH MAIN HQ", "/gchmain_master.m3u8"), ("GCH（5002直）", ":5002/"), ("GCH（coffee）", "https://freewifi-coffee-production.up.railway.app/coffee?ch=bs14")):
+        for name, marker in (("GCH MAIN HQ", "/gchmain_master.m3u8"), ("GCH（5002直）", ":5002/")):
             matches = [url for _, tag, url in free if tag.rsplit(",", 1)[-1].strip() == name]
-            exact_route = name == "GCH（coffee）"
-            if len(matches) != 1 or (matches[0] != marker if exact_route else marker not in matches[0]):
+            if len(matches) != 1 or marker not in matches[0]:
                 raise SystemExit(f"freewifi: incorrect GCH route: {name}")
-    for name in ("グリーンチャンネル MAIN HQ", "グリーンチャンネル (5002直)", "グリーンチャンネル（coffee）", "グリーンチャンネル MAIN LQ", "グリーンチャンネル（sinori）"):
+    for name in ("グリーンチャンネル MAIN HQ", "グリーンチャンネル (5002直)", "グリーンチャンネル（coffee）", "GCH（coffee）", "グリーンチャンネル MAIN LQ", "グリーンチャンネル（sinori）"):
         if name in names:
             raise SystemExit(f"freewifi: retired GCH source returned: {name}")
     if any(cid.startswith("jra.") and cid.endswith(".lq") for cid, _, _ in free):

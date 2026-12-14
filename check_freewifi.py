@@ -75,7 +75,6 @@ def get_limited(url, max_bytes=MAX_BYTES, accept=None):
     host = urlsplit(url).netloc.lower()
     slow_hosts = {
         "freewifi-radio-production.up.railway.app",
-        "freewifi-coffee-production.up.railway.app",
     }
     read_timeout = 16 if host in slow_hosts else READ_TIMEOUT
     with sem:

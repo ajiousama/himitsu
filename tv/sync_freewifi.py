@@ -172,7 +172,7 @@ def remove_jra_owned_gch_duplicate(tv_payload: str, freewifi_text: str) -> str:
     """Exclude GCH sinori from FreeWiFi, regardless of the JRA-managed block.
 
     Its canonical TV source stays untouched; the user-approved FreeWiFi MAIN
-    routes are HQ, 5002-direct and Coffee only.
+    routes are HQ and 5002-direct.
     """
     lines = tv_payload.splitlines()
     result = []
@@ -227,7 +227,7 @@ def entry_spans(text: str):
 def overlay_canonical_tv(current: str, canonical: str) -> str:
     """Preserve hand-edited rows/order and replace only canonical provider rows.
 
-    The old full-section overwrite erased Coffee and other manually arranged
+    The old full-section overwrite erased manually arranged
     channels. TV's 5002/Shinori/TVer rows are matched by (group, tvg-id);
     the other rows and their positions are not owned by the TV source builder.
     """
@@ -319,7 +319,7 @@ def main():
         raise SystemExit("Retired NAORI entry detected in FreeWiFi; refusing publish")
     FREEWIFI.write_text(updated.rstrip() + "\n", encoding="utf-8")
     print(
-        f"TV synced from tv/playlist.m3u; manual TV order/Coffee preserved; "
+        f"TV synced from tv/playlist.m3u; manual TV order preserved; "
         f"reused contrast logos={reused}"
     )
 
