@@ -1,10 +1,10 @@
 FreeWiFi merged EPG coverage
-wanted=130
-matched_real=89
-fallback=41
-unmatched_real=41
-covered_total=130
-output_bytes=7629440
+wanted=140
+matched_real=87
+fallback=53
+unmatched_real=53
+covered_total=140
+output_bytes=7654997
 
 [source errors]
 none
@@ -17,13 +17,13 @@ OK	TBS_jp	TBS	jcom	jcom_2_1048_32739	70 programmes
 OK	tver_tbs	Tver TBS系	tver	tbs	49 programmes
 OK	毎日テレビ_jp	MBS毎日放送	jcom	jcom_2_2064_32722	87 programmes
 OK	テレビ朝日_jp	テレビ朝日	jcom	jcom_2_1064_32741	92 programmes
-OK	tver_ex	Tver テレ朝系	tver	ex	17 programmes
+FALLBACK	tver_ex	Tver テレ朝系	地上波 TVer	12 programmes
 OK	ABCテレビ_jp	ABCテレビ	jcom	jcom_2_2072_32723	107 programmes
 OK	テレ東_jp	テレビ東京	jcom	jcom_2_1072_32742	128 programmes
 OK	tver_tx	Tver テレ東系	tver	tx	59 programmes
 OK	テレビ大阪_jp	テレビ大阪	jcom	jcom_2_41008_32118	122 programmes
 OK	フジテレビ_jp	フジテレビ	jcom	jcom_2_1056_32740	78 programmes
-OK	tver_cx	Tver フジ系	tver	cx	82 programmes
+FALLBACK	tver_cx	Tver フジ系	地上波 TVer	12 programmes
 OK	関西テレビ_jp	関西テレビ	jcom	jcom_2_2080_32724	97 programmes
 OK	日本テレビ_jp	日本テレビ	jcom	jcom_2_1040_32738	90 programmes
 OK	tver_ntv	Tver 日テレ系	tver	ntv	27 programmes
@@ -50,7 +50,7 @@ OK	日本映画専門チャンネル_jp	日本映画専門チャンネル	japant
 OK	アニマックス_jp	アニマックス	japanterebi	Animax.in	161 programmes
 OK	釣りビジョン_jp	釣りビジョン	japanterebi	FishingVision.jp	205 programmes
 OK	ディズニー・チャンネル_jp	ディズニー・チャンネル	japanterebi	DisneyChannel.jp	282 programmes
-OK	TBS-NEWS_jp	ＴＢＳニュースバード（sinori）	japanterebi	TBSNewsCS.jp	33 programmes
+OK	TBS-NEWS_jp	ＴＢＳニュースバード（sinori）	jcom	jcom_120_152_65406	17 programmes
 OK	日テレジータス_jp	日テレジータス（sinori）	japanterebi	NitteleGPlus.jp	152 programmes
 OK	フジテレビNEXT_jp	フジテレビNEXT	japanterebi	FujiTVNEXT.jp	135 programmes
 OK	スカイA_jp	スカイA	japanterebi	SkyA.jp	259 programmes
@@ -121,22 +121,32 @@ FALLBACK	ecatv.ehime_channel	えひめチャンネル	愛媛CATV	12 programmes
 OK	ecatv.bousai	えひめ・防災チャンネル	ecatv	115	1123 programmes
 OK	囲碁・将棋チャンネル_jp	囲碁・将棋チャンネル	japanterebi	IgoShogiChannel.jp	259 programmes
 OK	日経CNBC_jp	日経CNBC	japanterebi	NikkeiCNBC.jp	377 programmes
-OK_BACKUP	rch_30	鉄道・旅	rakuten-official	81 programmes
-OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	120 programmes
+OK_BACKUP	rch_30	鉄道・旅	rakuten-official	84 programmes
+OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	118 programmes
 OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	53 programmes
-OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	211 programmes
-OK_BACKUP	rch_46	釣り	rakuten-official	176 programmes
+OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	213 programmes
+OK_BACKUP	rch_46	釣り	rakuten-official	174 programmes
 OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	63 programmes
-OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	114 programmes
+OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	115 programmes
 OK_BACKUP	rch_41	アイドル・グラビア	rakuten-official	36 programmes
-OK_BACKUP	rch_123	刺激ストロング	rakuten-official	110 programmes
+OK_BACKUP	rch_123	刺激ストロング	rakuten-official	108 programmes
 OK_BACKUP	rch_122	映画（年齢制限あり）	rakuten-official	46 programmes
 FALLBACK	tver.tbs_newsdig	TBS NEWS DIG Powered by JNN	TVerﾘｱﾙﾀｲﾑ	12 programmes
 OK	tver.news24	日テレNEWS24	japanterebi	NTVNEWS24.jp	27 programmes
 FALLBACK	kick.nogizaka	乃木坂	その他	12 programmes
+FALLBACK	keirin.hofu	🌅 防府けいりん	今日の開催場	12 programmes
+FALLBACK	chihou.mizusawa	☀️ 水沢けいば（岩手競馬）	今日の開催場	12 programmes
+FALLBACK	chihou.sonoda	☀️ 園田けいば（園田競馬）	今日の開催場	12 programmes
+FALLBACK	auto.sanyo	☀️ 山陽オート	今日の開催場	12 programmes
+FALLBACK	chihou.kasamatsu	☀️ 笠松けいば（笠松競馬）	今日の開催場	12 programmes
+FALLBACK	keirin.matsusaka	☀️ 松阪けいりん	今日の開催場	12 programmes
+FALLBACK	keirin.odawara	☀️ 小田原けいりん	今日の開催場	12 programmes
+FALLBACK	chihou.kawasaki_keiba	🌙 川崎けいば（南関東競馬）	今日の開催場	12 programmes
+FALLBACK	keirin.kurume	🌙 久留米けいりん	今日の開催場	12 programmes
+FALLBACK	keirin.matsudo	🌙 松戸けいりん	今日の開催場	12 programmes
+FALLBACK	auto.kawaguchi	🌙 川口オート	今日の開催場	12 programmes
 FALLBACK	keirin.kokura	⭐️ 小倉けいりん	今日の開催場	12 programmes
 FALLBACK	keirin.yokkaichi	⭐️ 四日市けいりん	今日の開催場	12 programmes
-FALLBACK	auto.iizuka	⭐️ 飯塚オート	今日の開催場	12 programmes
 FALLBACK	kick.nogizaka.replay.9e7d6815-64f	📼 乃木坂配信中（11/28 01:11）	KICK系VOD	12 programmes
 FALLBACK	kick.nogizaka.replay.bac67287-728	📼 乃木坂配信中（11/24 20:31）	KICK系VOD	12 programmes
 OK	jra.gch.hq	GCH MAIN HQ	japanterebi	GreenChannel.jp	203 programmes
@@ -145,8 +155,8 @@ OK	jra.gch.hq	GCH MAIN HQ	japanterebi	GreenChannel.jp	203 programmes
 Rakuten verified catalogue IDs: {"121": "rch_41", "122": "rch_122", "123": "rch_123", "124": "rch_124", "125": "rch_125", "130": "rch_37", "134": "rch_35", "135": "rch_30", "136": "rch_46", "137": "rch_86"}
 
 [FINAL MERGED EPG AUDIT]
-generated=2026-12-15T21:53:39.399016+09:00
-healthy_current_real=123
+generated=2026-12-16T01:49:05.769373+09:00
+healthy_current_real=133
 fallback_only_current=7
 missing_tvg_id_entries=0
 xml_channel_missing=0
@@ -171,9 +181,9 @@ ecatv.ehime_channel	current=13	group=愛媛CATV	name=えひめチャンネル
 ecatv.info	current=13	group=愛媛CATV	name=お知らせチャンネル
 ecatv.machicam24	current=13	group=愛媛CATV	name=街カメ24
 ecatv.program_promo	current=13	group=愛媛CATV	name=番組宣伝ch
-kick.nogizaka	current=9	group=その他	name=乃木坂(KICK)
-kick.nogizaka.replay.9e7d6815-64f	current=9	group=KICK系VOD	name=📼 乃木坂配信中（11/28 01:11）
-kick.nogizaka.replay.bac67287-728	current=9	group=KICK系VOD	name=📼 乃木坂配信中（11/24 20:31）
+kick.nogizaka	current=12	group=その他	name=乃木坂(KICK)
+kick.nogizaka.replay.9e7d6815-64f	current=12	group=KICK系VOD	name=📼 乃木坂配信中（11/28 01:11）
+kick.nogizaka.replay.bac67287-728	current=12	group=KICK系VOD	name=📼 乃木坂配信中（11/24 20:31）
 
 [FINAL PUBLIC_SPORTS_INVALID]
 none
