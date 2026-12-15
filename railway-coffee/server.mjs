@@ -1,10 +1,11 @@
 import http from 'node:http';
 
 const MASTER = 'https://coffee.linxei.biz.id/stream/master.m3u';
+const CATALOG_MIRROR = 'https://raw.githubusercontent.com/ajiousama/himitsu/main/railway-coffee/catalog.current.json';
 const COFFEE_ORIGIN = 'https://coffee.linxei.biz.id';
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/151 Safari/537.36';
-const VERSION = '2026-12-15-dragon-sync-v1';
+const VERSION = '2026-12-15-actions-mirror-v2';
 // Public Coffee catalog snapshot; only the existing FreeWiFi channels, no media or credentials.
 const PUBLIC_ROUTES = Object.freeze({
 "gd05":[
@@ -538,11 +539,19 @@ async function loadCatalog(force = false) {
   if (!force && catalog && Date.now() < catalogUntil) return catalog;
   if (catalogRequest) return catalogRequest;
   catalogRequest = (async () => {
+    let mirrorError = null;
     try {
-      const response = await fetchText(MASTER, true);
-      const entries = parseMaster(response.text);
-      if (!response.text.startsWith('#EXTM3U') || entries.length < 20) {
-        throw new Error('invalid upstream catalog');
+      const mirror = new URL(CATALOG_MIRROR);
+      mirror.searchParams.set('v', String(Math.floor(Date.now() / 300000)));
+      const response = await fetchText(mirror.href, true);
+      const payload = JSON.parse(response.text);
+      const entries = Array.isArray(payload?.entries) ? payload.entries : [];
+      if (payload?.version !== 1 || entries.length < 80) {
+        throw new Error('invalid mirrored catalog');
+      }
+      const required = ['gd04', 'bs14', 'fuji_tv_one', 'fuji_tv_two', 'nouve_para', 'pigoo_nsfw'];
+      if (required.some((id) => !entries.some((entry) => entry?.tvgId === id))) {
+        throw new Error('mirrored catalog missing required channels');
       }
       const changed = JSON.stringify(entries) !== JSON.stringify(catalog || []);
       catalog = entries;
@@ -550,7 +559,32 @@ async function loadCatalog(force = false) {
       console.log(JSON.stringify({
         event: changed ? 'catalog-updated' : 'catalog-unchanged',
         entries: entries.length,
-        source: MASTER,
+        source: 'github-actions-mirror',
+        sha256: payload.sha256 || '',
+      }));
+      return entries;
+    } catch (error) {
+      mirrorError = error;
+      console.warn(JSON.stringify({
+        event: 'catalog-mirror-failed',
+        status: error?.upstreamStatus || null,
+        name: error?.name || '',
+        error: String(error?.message || error),
+      }));
+    }
+
+    try {
+      const response = await fetchText(MASTER, true);
+      const entries = parseMaster(response.text);
+      if (!response.text.startsWith('#EXTM3U') || entries.length < 80) {
+        throw new Error('invalid upstream catalog');
+      }
+      catalog = entries;
+      catalogUntil = Date.now() + 300000;
+      console.log(JSON.stringify({
+        event: 'catalog-updated',
+        entries: entries.length,
+        source: 'direct-master',
       }));
       return entries;
     } catch (error) {
@@ -559,6 +593,7 @@ async function loadCatalog(force = false) {
         status: error?.upstreamStatus || null,
         name: error?.name || '',
         error: String(error?.message || error),
+        mirrorError: String(mirrorError?.message || mirrorError || ''),
       }));
       if (catalog && catalog.length) {
         catalogUntil = Date.now() + 60000;
@@ -642,7 +677,7 @@ const server = http.createServer(async (req, res) => {
     return sendJson(
       res,
       200,
-      { ok: true, resolver: VERSION, strategy: 'dragon-master-sync+stale-cache+playlist-rewrite', catalogEntries: catalog?.length || 0 },
+      { ok: true, resolver: VERSION, strategy: 'github-actions-mirror+stale-cache+playlist-rewrite', catalogEntries: catalog?.length || 0 },
       head,
     );
   }
