@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T08:15:59.013422+09:00",
+  "generated_at": "2026-12-16T08:16:58.911776+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261216.json",
   "schedule_checked_at": "2026-12-16T08:05:58.908762+09:00",
@@ -21,8 +21,8 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 14,
-  "stream_ready_count": 2,
-  "waiting_count": 12,
+  "stream_ready_count": 3,
+  "waiting_count": 11,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
   "active_count": 2,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 2,
+      "acquired": 3,
       "active": 2,
       "ended": 0,
       "seed_required": 0,
@@ -58,14 +58,8 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 2,
-    "failures": [
-      {
-        "jcd": "10",
-        "name": "三国",
-        "error": "HTTPError: playback check failed"
-      }
-    ],
+    "fetched": 3,
+    "failures": [],
     "deferred": [
       {
         "jcd": "05",
@@ -113,6 +107,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.mikuni": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/dffbd8075f27494f98234d251641368d/45d305753e6e4e73a6b9d570df4f7b78/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzU1MjAwMCwibWlkIjoiZGZmYmQ4MDc1ZjI3NDk0Zjk4MjM0ZDI1MTY0MTM2OGQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTczNzY1NjAsImlvcyI6MTgsImNwIjoiMjE5NTcyMTYwXzIxOTYxNTM1OSIsInBwdyI6IjN1NyJ9.9hloB1VdvU8U51l97eL9JGFirIqVnPo605cH0ujBRkA",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-16T08:17:05.396476+09:00",
+      "checked_at": "2026-12-16T08:17:05.396476+09:00",
+      "first_verified_at": "2026-12-16T08:17:05.396476+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9408885,
+        "last_segment": "/dffbd8075f27494f98234d251641368d/45d305753e6e4e73a6b9d570df4f7b78/manifest_4_9408895.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.naruto": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/97d57b62c95a40409a260e0bf4ad13d0/21619256f72a46c49218f064c8aab860/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzU1MjAwMCwibWlkIjoiOTdkNTdiNjJjOTVhNDA0MDlhMjYwZTBiZjRhZDEzZDAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTczNzU2MDAsImlvcyI6MTgsImNwIjoiMjE5NTcxMjAwXzIxOTYxNDM5OSIsInBwdyI6IjN1NyJ9.9Mb54o9jsxzdqo2i3UCkCfDTLtSdutVVHMBtaZreZLc",
       "source": "automatic acquisition + audio/video decode",
@@ -554,12 +564,12 @@
       "guidance_switch_at": "2026-12-16T15:15:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-16T14:30:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-16T08:17:05.396476+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-16T06:21:00+09:00",
       "races": [
         {
@@ -623,7 +633,9 @@
           "name": "シリーズ選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/dffbd8075f27494f98234d251641368d/45d305753e6e4e73a6b9d570df4f7b78/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzU1MjAwMCwibWlkIjoiZGZmYmQ4MDc1ZjI3NDk0Zjk4MjM0ZDI1MTY0MTM2OGQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTczNzY1NjAsImlvcyI6MTgsImNwIjoiMjE5NTcyMTYwXzIxOTYxNTM1OSIsInBwdyI6IjN1NyJ9.9hloB1VdvU8U51l97eL9JGFirIqVnPo605cH0ujBRkA",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.biwako": {
       "jcd": "11",
