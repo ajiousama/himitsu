@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-15",
-  "generated_at": "2026-12-15T09:43:02.436857+09:00",
+  "generated_at": "2026-12-15T09:44:11.895743+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261215.json",
   "schedule_checked_at": "2026-12-15T09:40:35.166257+09:00",
@@ -59,7 +59,13 @@
   "cloud_acquisition": {
     "requested": 10,
     "fetched": 4,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "08",
+        "name": "常滑",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
       {
         "jcd": "03",
@@ -70,11 +76,6 @@
         "jcd": "06",
         "name": "浜名湖",
         "start": "2026-12-15T09:55:00+09:00"
-      },
-      {
-        "jcd": "08",
-        "name": "常滑",
-        "start": "2026-12-15T09:45:00+09:00"
       },
       {
         "jcd": "09",
@@ -453,8 +454,7 @@
           "name": "予選特選"
         }
       ],
-      "provider_stream_start": "2026-12-15T09:45:00+09:00",
-      "source": "公式BR配信開始待ち 09:45"
+      "source": "automatic cloud SEED pending"
     },
     "boat.tsu": {
       "jcd": "09",
