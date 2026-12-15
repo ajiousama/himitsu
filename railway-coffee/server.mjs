@@ -486,7 +486,11 @@ async function fetchText(url, catalog = false) {
   try {
     const response = await fetch(url, {
       headers: catalog ? {
-        Accept: 'application/vnd.apple.mpegurl,application/x-mpegURL,text/plain,*/*',
+        'User-Agent': USER_AGENT,
+        Accept: '*/*',
+        'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8',
+        'Cache-Control': 'no-cache',
+        Pragma: 'no-cache',
       } : {
         'User-Agent': USER_AGENT,
         Accept: 'application/vnd.apple.mpegurl,application/x-mpegURL,text/plain,*/*',
