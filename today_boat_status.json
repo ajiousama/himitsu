@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-15",
-  "generated_at": "2026-12-15T12:27:02.687225+09:00",
+  "generated_at": "2026-12-15T12:28:22.143556+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261215.json",
   "schedule_checked_at": "2026-12-15T12:18:56.037214+09:00",
@@ -57,10 +57,16 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 10,
+    "requested": 11,
     "fetched": 10,
     "failures": [],
-    "deferred": []
+    "deferred": [
+      {
+        "jcd": "24",
+        "name": "大村",
+        "start": "2026-12-15T14:20:00+09:00"
+      }
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 182,
@@ -256,7 +262,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-15T16:48:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1486,7 +1492,8 @@
           "name": "トライアル1"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-15T14:20:00+09:00",
+      "source": "公式BR配信開始待ち 14:20"
     }
   }
 }
