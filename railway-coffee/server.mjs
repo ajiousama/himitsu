@@ -5,7 +5,7 @@ const CATALOG_MIRROR = 'https://raw.githubusercontent.com/ajiousama/himitsu/main
 const COFFEE_ORIGIN = 'https://coffee.linxei.biz.id';
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/151 Safari/537.36';
-const VERSION = '2026-12-15-actions-mirror-v2';
+const VERSION = '2026-12-15-actions-mirror-v3';
 // Public Coffee catalog snapshot; only the existing FreeWiFi channels, no media or credentials.
 const PUBLIC_ROUTES = Object.freeze({
 "gd05":[
@@ -642,11 +642,10 @@ async function resolvePlaylist(selector, start) {
       if (!entry) throw new Error('channel not found');
       const upstream = start ? catchupUrl(entry.catchup, start) : entry.live;
       if (!upstream) throw new Error(start ? 'catch-up unavailable' : 'live unavailable');
-      const playlist = await fetchText(upstream);
-      if (!playlist.text.startsWith('#EXTM3U')) throw new Error('invalid upstream playlist');
       return {
-        body: absolutePlaylist(playlist.text, playlist.url),
+        target: upstream,
         entry,
+        source: 'catalog',
         mode: start ? 'catchup' : 'live',
       };
     } catch (error) {
@@ -677,7 +676,7 @@ const server = http.createServer(async (req, res) => {
     return sendJson(
       res,
       200,
-      { ok: true, resolver: VERSION, strategy: 'github-actions-mirror+stale-cache+playlist-rewrite', catalogEntries: catalog?.length || 0 },
+      { ok: true, resolver: VERSION, strategy: 'github-actions-mirror+client-redirect+stale-cache', catalogEntries: catalog?.length || 0 },
       head,
     );
   }
@@ -708,7 +707,7 @@ const server = http.createServer(async (req, res) => {
       if (probe) {
         return sendJson(res, 200, {
           ok: true, channel: selector, mode: result.mode,
-          playlist: 'direct-fallback', resolver: VERSION,
+          playlist: result.source === 'catalog' ? 'catalog-redirect' : 'direct-fallback', resolver: VERSION,
         }, head);
       }
       res.statusCode = 302;
