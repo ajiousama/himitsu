@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T08:13:58.910553+09:00",
+  "generated_at": "2026-12-16T08:15:59.013422+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261216.json",
   "schedule_checked_at": "2026-12-16T08:05:58.908762+09:00",
@@ -57,9 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 9,
+    "requested": 10,
     "fetched": 2,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "10",
+        "name": "三国",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
       {
         "jcd": "05",
@@ -77,11 +83,6 @@
         "start": "2026-12-16T09:45:00+09:00"
       },
       {
-        "jcd": "10",
-        "name": "三国",
-        "start": "2026-12-16T08:16:00+09:00"
-      },
-      {
         "jcd": "11",
         "name": "びわこ",
         "start": "2026-12-16T09:50:00+09:00"
@@ -95,6 +96,11 @@
         "jcd": "17",
         "name": "宮島",
         "start": "2026-12-16T09:40:00+09:00"
+      },
+      {
+        "jcd": "22",
+        "name": "福岡",
+        "start": "2026-12-16T10:10:00+09:00"
       }
     ]
   },
@@ -617,8 +623,7 @@
           "name": "シリーズ選抜"
         }
       ],
-      "provider_stream_start": "2026-12-16T08:16:00+09:00",
-      "source": "公式BR配信開始待ち 08:16"
+      "source": "automatic cloud SEED pending"
     },
     "boat.biwako": {
       "jcd": "11",
@@ -1385,7 +1390,8 @@
           "name": "福岡選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-16T10:10:00+09:00",
+      "source": "公式BR配信開始待ち 10:10"
     },
     "boat.omura": {
       "jcd": "24",
