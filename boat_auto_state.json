@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T08:02:58.908320+09:00",
+  "generated_at": "2026-12-16T08:05:58.908762+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261216.json",
-  "schedule_checked_at": "2026-12-16T07:47:58.958944+09:00",
+  "schedule_checked_at": "2026-12-16T08:05:58.908762+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: HTTPError)"
   ],
@@ -25,7 +25,7 @@
   "waiting_count": 13,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 0,
+  "active_count": 1,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -34,7 +34,7 @@
     "morning": {
       "held": 3,
       "acquired": 1,
-      "active": 0,
+      "active": 1,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -111,13 +111,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/97d57b62c95a40409a260e0bf4ad13d0/21619256f72a46c49218f064c8aab860/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzU1MjAwMCwibWlkIjoiOTdkNTdiNjJjOTVhNDA0MDlhMjYwZTBiZjRhZDEzZDAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTczNzU2MDAsImlvcyI6MTgsImNwIjoiMjE5NTcxMjAwXzIxOTYxNDM5OSIsInBwdyI6IjN1NyJ9.9Mb54o9jsxzdqo2i3UCkCfDTLtSdutVVHMBtaZreZLc",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-16T08:01:05.943545+09:00",
-      "checked_at": "2026-12-16T08:01:05.943545+09:00",
+      "checked_at": "2026-12-16T08:06:06.316084+09:00",
       "first_verified_at": "2026-12-16T08:01:05.943545+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9436314,
-        "last_segment": "/97d57b62c95a40409a260e0bf4ad13d0/21619256f72a46c49218f064c8aab860/manifest_1_9436324.ts",
+        "last_segment": "/97d57b62c95a40409a260e0bf4ad13d0/21619256f72a46c49218f064c8aab860/manifest_1_9436374.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -898,7 +898,7 @@
       "playlist_publish_at": "2026-12-16T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -909,7 +909,7 @@
         "race": 1,
         "start": "08:35"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-16T14:58:00+09:00",
       "seed_required": false,
