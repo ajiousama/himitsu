@@ -554,6 +554,12 @@ async function loadCatalog(force = false) {
       }));
       return entries;
     } catch (error) {
+      console.warn(JSON.stringify({
+        event: 'catalog-fetch-failed',
+        status: error?.upstreamStatus || null,
+        name: error?.name || '',
+        error: String(error?.message || error),
+      }));
       if (catalog && catalog.length) {
         catalogUntil = Date.now() + 60000;
         console.warn(JSON.stringify({
