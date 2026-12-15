@@ -1,19 +1,29 @@
-name: Coffee master fetch probe
+name: Sync Coffee master snapshot
 
 on:
   push:
     paths:
       - ".github/workflows/coffee_master_probe.yml"
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: coffee-master-sync
+  cancel-in-progress: false
 
 jobs:
-  probe:
+  sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch and validate Coffee master
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch, validate, and build sanitized snapshot
         shell: bash
         run: |
           set -euo pipefail
@@ -21,9 +31,71 @@ jobs:
           code="$(curl -L --connect-timeout 10 --max-time 30 -sS             -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'             -H 'Accept: */*'             -H 'Accept-Language: ja,en-US;q=0.9,en;q=0.8'             -H 'Cache-Control: no-cache'             -H 'Pragma: no-cache'             -o /tmp/master.m3u -w '%{http_code}' "$url")"
           echo "http_status=$code"
           test "$code" = "200"
-          grep -q '^#EXTM3U' /tmp/master.m3u
-          count="$(grep -c '^#EXTINF:' /tmp/master.m3u)"
-          sha="$(sha256sum /tmp/master.m3u | awk '{print $1}')"
-          echo "extinf_count=$count"
-          echo "sha256=$sha"
-          test "$count" -ge 20
+
+          python3 - <<'PY'
+          import hashlib, json, re
+          from pathlib import Path
+
+          source = "https://coffee.linxei.biz.id/stream/master.m3u"
+          raw = Path("/tmp/master.m3u").read_text(encoding="utf-8")
+          if not raw.startswith("#EXTM3U"):
+              raise SystemExit("invalid master: missing #EXTM3U")
+
+          attr_re = re.compile(r'(?:^|\s)([A-Za-z0-9_-]+)="([^"]*)"')
+          entries = []
+          info = None
+          for raw_line in raw.replace("\r", "").split("\n"):
+              line = raw_line.strip()
+              if line.startswith("#EXTINF:"):
+                  info = line
+                  continue
+              if not info or not line or line.startswith("#"):
+                  continue
+              attrs = dict(attr_re.findall(info))
+              title = info.rsplit(",", 1)[-1].strip() if "," in info else ""
+              if not line.startswith(("https://", "http://")):
+                  info = None
+                  continue
+              entries.append({
+                  "tvgId": attrs.get("tvg-id", ""),
+                  "title": title,
+                  "live": line,
+                  "catchup": attrs.get("catchup-source", ""),
+              })
+              info = None
+
+          required = {"gd04", "bs14", "fuji_tv_one", "fuji_tv_two", "nouve_para", "pigoo_nsfw"}
+          present = {e["tvgId"] for e in entries}
+          missing = sorted(required - present)
+          if len(entries) < 80:
+              raise SystemExit(f"invalid master: only {len(entries)} entries")
+          if missing:
+              raise SystemExit("invalid master: missing required IDs: " + ",".join(missing))
+
+          payload = {
+              "version": 1,
+              "source": source,
+              "sha256": hashlib.sha256(raw.encode()).hexdigest(),
+              "entries": entries,
+          }
+          out = Path("railway-coffee/catalog.current.json")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+          print(f"extinf_count={len(entries)}")
+          print(f"sha256={payload['sha256']}")
+          PY
+
+      - name: Commit snapshot only when changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- railway-coffee/catalog.current.json; then
+            echo "catalog_unchanged=true"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add railway-coffee/catalog.current.json
+          git commit -m "Update Coffee master snapshot [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
