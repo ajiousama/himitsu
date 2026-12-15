@@ -1,0 +1,29 @@
+name: Coffee master fetch probe
+
+on:
+  push:
+    paths:
+      - ".github/workflows/coffee_master_probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and validate Coffee master
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://coffee.linxei.biz.id/stream/master.m3u'
+          code="$(curl -L --connect-timeout 10 --max-time 30 -sS             -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'             -H 'Accept: */*'             -H 'Accept-Language: ja,en-US;q=0.9,en;q=0.8'             -H 'Cache-Control: no-cache'             -H 'Pragma: no-cache'             -o /tmp/master.m3u -w '%{http_code}' "$url")"
+          echo "http_status=$code"
+          test "$code" = "200"
+          grep -q '^#EXTM3U' /tmp/master.m3u
+          count="$(grep -c '^#EXTINF:' /tmp/master.m3u)"
+          sha="$(sha256sum /tmp/master.m3u | awk '{print $1}')"
+          echo "extinf_count=$count"
+          echo "sha256=$sha"
+          test "$count" -ge 20
