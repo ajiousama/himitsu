@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T08:28:58.912296+09:00",
+  "generated_at": "2026-12-16T08:29:58.914008+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261216.json",
   "schedule_checked_at": "2026-12-16T08:20:58.909331+09:00",
@@ -57,10 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 10,
+    "requested": 11,
     "fetched": 3,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "03",
+        "name": "江戸川",
+        "start": "2026-12-16T10:25:00+09:00"
+      },
       {
         "jcd": "05",
         "name": "多摩川",
@@ -250,7 +255,8 @@
           "name": "記者選抜戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-16T10:25:00+09:00",
+      "source": "公式BR配信開始待ち 10:25"
     },
     "boat.tamagawa": {
       "jcd": "05",
