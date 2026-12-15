@@ -1,10 +1,10 @@
 FreeWiFi merged EPG coverage
-wanted=141
+wanted=156
 matched_real=87
-fallback=54
-unmatched_real=54
-covered_total=141
-output_bytes=7490279
+fallback=69
+unmatched_real=69
+covered_total=156
+output_bytes=7977170
 
 [source errors]
 none
@@ -14,7 +14,7 @@ OK	NHK東京・総合_jp	NHK東京・総合	jcom	jcom_2_1024_32736	216 programme
 OK	NHK大阪・総合_jp	NHK大阪・総合	jcom	jcom_2_40960_32112	216 programmes
 OK	NHK東京・教育_jp	NHK教育	jcom	jcom_2_1032_32737	186 programmes
 OK	TBS_jp	TBS	jcom	jcom_2_1048_32739	84 programmes
-OK	tver_tbs	Tver TBS系	tver	tbs	50 programmes
+OK	tver_tbs	Tver TBS系	tver	tbs	49 programmes
 OK	毎日テレビ_jp	MBS毎日放送	jcom	jcom_2_2064_32722	103 programmes
 OK	テレビ朝日_jp	テレビ朝日	jcom	jcom_2_1064_32741	101 programmes
 FALLBACK	tver_ex	Tver テレ朝系	地上波 TVer	12 programmes
@@ -80,6 +80,8 @@ OK	ゴルフネットワーク_jp	ゴルフネットワーク（sinori）	japant
 OK	ヒストリーチャンネル_jp	ヒストリーチャンネル（sinori）	japanterebi	History.jp	175 programmes
 OK	時代劇専門チャンネル_jp	時代劇専門チャンネル（sinori）	japanterebi	JidaigekiSenmonChannel.jp	160 programmes
 OK	ミュージック・ジャパンTV_jp	ミュージック・ジャパンTV（sinori）	japanterebi	MusicJapanTV.jp	222 programmes
+FALLBACK	coffee.bs14	グリーンチャンネル ☕	今日の開催場	12 programmes
+FALLBACK	coffee.fuji_tv_two	フジテレビTWO ☕	CS	12 programmes
 FALLBACK	radiko.JOEU-FM	FM愛媛（ラジオ）	ラジオ	12 programmes
 FALLBACK	radiko.RNB	RNB南海放送（ラジオ）	ラジオ	12 programmes
 FALLBACK	radiko.LFR	ニッポン放送（ラジオ）	ラジオ	12 programmes
@@ -115,31 +117,44 @@ FALLBACK	ecatv.machicam24	街カメ24	愛媛CATV	12 programmes
 FALLBACK	ecatv.ainan_livecam	愛南ライブカメラ	愛媛CATV	12 programmes
 FALLBACK	ecatv.info	お知らせチャンネル	愛媛CATV	12 programmes
 FALLBACK	ecatv.program_promo	番組宣伝ch	愛媛CATV	12 programmes
-OK	ecatv.event_premium	イベントプレミアム	ecatv	52329	1323 programmes
-OK	ecatv.event_selection	イベントセレクション	ecatv	52330	1218 programmes
+OK	ecatv.event_premium	イベントプレミアム	ecatv	52329	3374 programmes
+OK	ecatv.event_selection	イベントセレクション	ecatv	52330	1217 programmes
 FALLBACK	ecatv.ehime_channel	えひめチャンネル	愛媛CATV	12 programmes
 OK	ecatv.bousai	えひめ・防災チャンネル	ecatv	115	1123 programmes
 OK	囲碁・将棋チャンネル_jp	囲碁・将棋チャンネル	japanterebi	IgoShogiChannel.jp	281 programmes
 OK	日経CNBC_jp	日経CNBC	japanterebi	NikkeiCNBC.jp	417 programmes
-OK_BACKUP	rch_30	鉄道・旅	rakuten-official	90 programmes
-OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	122 programmes
-OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	52 programmes
+OK_BACKUP	rch_30	鉄道・旅	rakuten-official	86 programmes
+OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	121 programmes
+OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	53 programmes
 OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	209 programmes
-OK_BACKUP	rch_46	釣り	rakuten-official	181 programmes
-OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	72 programmes
+OK_BACKUP	rch_46	釣り	rakuten-official	178 programmes
+OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	71 programmes
 OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	117 programmes
 OK_BACKUP	rch_41	アイドル・グラビア	rakuten-official	37 programmes
-OK_BACKUP	rch_123	刺激ストロング	rakuten-official	109 programmes
+OK_BACKUP	rch_123	刺激ストロング	rakuten-official	108 programmes
 OK_BACKUP	rch_122	映画（年齢制限あり）	rakuten-official	46 programmes
 FALLBACK	tver.tbs_newsdig	TBS NEWS DIG Powered by JNN	TVerﾘｱﾙﾀｲﾑ	12 programmes
 OK	tver.news24	日テレNEWS24	japanterebi	NTVNEWS24.jp	29 programmes
 FALLBACK	kick.nogizaka	乃木坂	その他	12 programmes
-FALLBACK	keirin.tachikawa	🌅 立川けいりん	今日の開催場	12 programmes
+FALLBACK	boat.naruto	🌅 BOATRACE鳴門	今日の開催場	12 programmes
+FALLBACK	boat.karatsu	🌅 BOATRACE唐津	今日の開催場	12 programmes
+FALLBACK	boat.tokuyama	🌅 BOATRACE徳山	今日の開催場	12 programmes
+FALLBACK	boat.tokoname	☀️ BOATRACE常滑	今日の開催場	12 programmes
+FALLBACK	boat.biwako	☀️ BOATRACEびわこ	今日の開催場	12 programmes
+FALLBACK	boat.hamanako	☀️ BOATRACE浜名湖	今日の開催場	12 programmes
+FALLBACK	boat.tsu	☀️ BOATRACE津	今日の開催場	12 programmes
+FALLBACK	boat.kojima	☀️ BOATRACE児島	今日の開催場	12 programmes
+FALLBACK	boat.fukuoka	☀️ BOATRACE福岡	今日の開催場	12 programmes
+FALLBACK	boat.edogawa	☀️ BOATRACE江戸川	今日の開催場	12 programmes
+FALLBACK	boat.omura	🌙 BOATRACE大村【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.suminoe	🌙 BOATRACE住之江【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.marugame	🌙 BOATRACE丸亀【放送開始待ち】	今日の開催場	12 programmes
 FALLBACK	keirin.hofu	🌅 防府けいりん	今日の開催場	12 programmes
-FALLBACK	chihou.mizusawa	☀️ 水沢けいば（岩手競馬）	今日の開催場	12 programmes
+FALLBACK	keirin.tachikawa	🌅 立川けいりん	今日の開催場	12 programmes
 FALLBACK	chihou.kasamatsu	☀️ 笠松けいば（笠松競馬）	今日の開催場	12 programmes
 FALLBACK	auto.isesaki	☀️ 伊勢崎オート	今日の開催場	12 programmes
 FALLBACK	keirin.matsusaka	☀️ 松阪けいりん	今日の開催場	12 programmes
+FALLBACK	chihou.mizusawa	☀️ 水沢けいば（岩手競馬）	今日の開催場	12 programmes
 FALLBACK	keirin.odawara	☀️ 小田原けいりん	今日の開催場	12 programmes
 FALLBACK	chihou.kanazawa	🌙 金沢けいば（金沢競馬）	今日の開催場	12 programmes
 FALLBACK	chihou.kawasaki_keiba	🌙 川崎けいば（南関東競馬）	今日の開催場	12 programmes
@@ -156,9 +171,9 @@ OK	jra.gch.hq	GCH MAIN HQ	japanterebi	GreenChannel.jp	222 programmes
 Rakuten verified catalogue IDs: {"121": "rch_41", "122": "rch_122", "123": "rch_123", "124": "rch_124", "125": "rch_125", "130": "rch_37", "134": "rch_35", "135": "rch_30", "136": "rch_46", "137": "rch_86"}
 
 [FINAL MERGED EPG AUDIT]
-generated=2026-12-15T08:00:39.453936+09:00
-healthy_current_real=134
-fallback_only_current=7
+generated=2026-12-15T10:39:43.754541+09:00
+healthy_current_real=147
+fallback_only_current=9
 missing_tvg_id_entries=0
 xml_channel_missing=0
 zero_programmes=0
@@ -178,6 +193,8 @@ none
 none
 
 [FINAL FALLBACK_ONLY_CURRENT]
+coffee.bs14	current=11	group=今日の開催場	name=グリーンチャンネル ☕
+coffee.fuji_tv_two	current=11	group=CS	name=フジテレビTWO ☕
 ecatv.ehime_channel	current=13	group=愛媛CATV	name=えひめチャンネル
 ecatv.info	current=13	group=愛媛CATV	name=お知らせチャンネル
 ecatv.machicam24	current=13	group=愛媛CATV	name=街カメ24
