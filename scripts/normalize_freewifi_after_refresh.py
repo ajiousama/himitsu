@@ -13,7 +13,6 @@ JRA_END = "# === TODAY_JRA_END ==="
 GCH_ALLOWED = {"GCH MAIN HQ", "GCH（5002直）"}
 GCH_RETIRED = {"グリーンチャンネル（sinori）", "グリーンチャンネル MAIN LQ"}
 MOVES = {"日本映画専門チャンネル": "CS", "時代劇専門チャンネル": "BS"}
-COFFEE_ALLOWED_IDS = {"coffee.bs14", "coffee.fuji_tv_two"}
 
 def group(line):
     match = re.search(r'group-title="([^"]+)"', line)
@@ -53,16 +52,7 @@ def normalize(text):
             continue
         inf = item["inf"]
         title = name(inf)
-        coffee_row = (
-            "coffee" in title.lower()
-            or "coffee" in group(inf).lower()
-            or re.search(
-                r"^https?://(?:coffee[.]linxei[.]biz[.]id|freewifi-coffee-production[.]up[.]railway[.]app)/",
-                item["url"],
-                re.I,
-            )
-        )
-        if coffee_row and channel_id(inf) not in COFFEE_ALLOWED_IDS:
+        if "coffee" in title.lower() or "coffee" in group(inf).lower() or re.search(r"^https?://(?:coffee[.]linxei[.]biz[.]id|freewifi-coffee-production[.]up[.]railway[.]app)/", item["url"], re.I):
             item["removed"] = True
             continue
         # Channel band migration does not modify the IPTV stream endpoint.
