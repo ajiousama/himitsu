@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T06:21:58.895705+09:00",
+  "generated_at": "2026-12-16T07:00:58.901185+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261216.json",
-  "schedule_checked_at": "2026-12-16T06:21:58.895705+09:00",
+  "schedule_checked_at": "2026-12-16T07:00:58.901185+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: HTTPError)"
   ],
@@ -59,24 +59,24 @@
   "cloud_acquisition": {
     "requested": 3,
     "fetched": 0,
-    "failures": [
+    "failures": [],
+    "deferred": [
       {
         "jcd": "10",
         "name": "三国",
-        "error": "cloud and official acquisition unavailable: HTTPError"
+        "start": "2026-12-16T08:16:00+09:00"
       },
       {
         "jcd": "14",
         "name": "鳴門",
-        "error": "cloud and official acquisition unavailable: HTTPError"
+        "start": "2026-12-16T08:00:00+09:00"
       },
       {
         "jcd": "18",
         "name": "徳山",
-        "error": "cloud and official acquisition unavailable: HTTPError"
+        "start": "2026-12-16T08:08:00+09:00"
       }
-    ],
-    "deferred": []
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 196,
@@ -561,7 +561,8 @@
           "name": "シリーズ選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-16T08:16:00+09:00",
+      "source": "公式BR配信開始待ち 08:16"
     },
     "boat.biwako": {
       "jcd": "11",
@@ -941,7 +942,8 @@
           "name": "特選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-16T08:00:00+09:00",
+      "source": "公式BR配信開始待ち 08:00"
     },
     "boat.marugame": {
       "jcd": "15",
@@ -1226,7 +1228,8 @@
           "name": "準優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-16T08:08:00+09:00",
+      "source": "公式BR配信開始待ち 08:08"
     },
     "boat.fukuoka": {
       "jcd": "22",
