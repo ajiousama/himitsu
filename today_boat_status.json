@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T09:38:58.921981+09:00",
+  "generated_at": "2026-12-16T09:39:59.173201+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261216.json",
-  "schedule_checked_at": "2026-12-16T09:24:58.919838+09:00",
+  "schedule_checked_at": "2026-12-16T09:39:59.173201+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: HTTPError)"
   ],
@@ -59,7 +59,13 @@
   "cloud_acquisition": {
     "requested": 11,
     "fetched": 3,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "17",
+        "name": "宮島",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
       {
         "jcd": "03",
@@ -90,11 +96,6 @@
         "jcd": "13",
         "name": "尼崎",
         "start": "2026-12-16T10:02:00+09:00"
-      },
-      {
-        "jcd": "17",
-        "name": "宮島",
-        "start": "2026-12-16T09:40:00+09:00"
       },
       {
         "jcd": "22",
@@ -947,13 +948,13 @@
       "alert_from": "2026-12-16T08:05:00+09:00",
       "next_race": {
         "race": 4,
-        "start": "09:53"
+        "start": "09:58"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-16T14:58:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -979,7 +980,7 @@
         },
         {
           "race": 4,
-          "start": "09:53",
+          "start": "09:58",
           "name": "予選"
         },
         {
@@ -1215,8 +1216,7 @@
           "name": "宮島ドリーム"
         }
       ],
-      "provider_stream_start": "2026-12-16T09:40:00+09:00",
-      "source": "公式BR配信開始待ち 09:40"
+      "source": "automatic cloud SEED pending"
     },
     "boat.tokuyama": {
       "jcd": "18",
