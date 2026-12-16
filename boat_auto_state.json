@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T08:05:19.234353+09:00",
+  "generated_at": "2026-12-17T08:07:53.615567+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261217.json",
   "schedule_checked_at": "2026-12-17T08:05:19.234353+09:00",
@@ -21,8 +21,8 @@
   "card_count": 13,
   "held_count": 13,
   "visible_count": 13,
-  "stream_ready_count": 1,
-  "waiting_count": 12,
+  "stream_ready_count": 2,
+  "waiting_count": 11,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
   "active_count": 1,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 1,
+      "acquired": 2,
       "active": 1,
       "ended": 0,
       "seed_required": 0,
@@ -58,7 +58,7 @@
   },
   "cloud_acquisition": {
     "requested": 8,
-    "fetched": 1,
+    "fetched": 2,
     "failures": [],
     "deferred": [
       {
@@ -90,11 +90,6 @@
         "jcd": "17",
         "name": "宮島",
         "start": "2026-12-17T09:40:00+09:00"
-      },
-      {
-        "jcd": "18",
-        "name": "徳山",
-        "start": "2026-12-17T08:08:00+09:00"
       }
     ]
   },
@@ -118,6 +113,22 @@
         "ok": true,
         "sequence": 9450714,
         "last_segment": "/8660a63ce63549a09576c78e891a0d15/771292ceb8bd42eba3fb88611fdb8332/manifest_1_9450778.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.tokuyama": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/7a4f7fa887c849ffa2c2466cd39a490d/1b565f5367224b7d8cd951d910f7641e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzYzODQwMCwibWlkIjoiN2E0ZjdmYTg4N2M4NDlmZmEyYzI0NjZjZDM5YTQ5MGQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc0NjI0ODAsImlvcyI6MTgsImNwIjoiMjE5NjU4MDgwXzIxOTcwMTI3OSIsInBwdyI6IjN1NyJ9.dvZqK9ADq_ShO4Ip-bA7V6L9sz-mrryEBnzmmjDKdUI",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-17T08:08:47.808989+09:00",
+      "checked_at": "2026-12-17T08:08:47.808989+09:00",
+      "first_verified_at": "2026-12-17T08:08:47.808989+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9428793,
+        "last_segment": "/7a4f7fa887c849ffa2c2466cd39a490d/1b565f5367224b7d8cd951d910f7641e/manifest_1_9428800.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1107,12 +1118,12 @@
       "guidance_switch_at": "2026-12-17T15:11:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-17T14:26:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-17T08:08:47.808989+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-17T06:13:00+09:00",
       "races": [
         {
@@ -1176,8 +1187,9 @@
           "name": "優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-17T08:08:00+09:00",
-      "source": "公式BR配信開始待ち 08:08"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/7a4f7fa887c849ffa2c2466cd39a490d/1b565f5367224b7d8cd951d910f7641e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzYzODQwMCwibWlkIjoiN2E0ZjdmYTg4N2M4NDlmZmEyYzI0NjZjZDM5YTQ5MGQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc0NjI0ODAsImlvcyI6MTgsImNwIjoiMjE5NjU4MDgwXzIxOTcwMTI3OSIsInBwdyI6IjN1NyJ9.dvZqK9ADq_ShO4Ip-bA7V6L9sz-mrryEBnzmmjDKdUI",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.fukuoka": {
       "jcd": "22",
