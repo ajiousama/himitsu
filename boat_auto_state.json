@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T08:28:52.531999+09:00",
+  "generated_at": "2026-12-18T08:30:00.456899+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261218.json",
   "schedule_checked_at": "2026-12-18T08:20:47.968662+09:00",
@@ -57,10 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 9,
+    "requested": 10,
     "fetched": 3,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "03",
+        "name": "江戸川",
+        "start": "2026-12-18T10:25:00+09:00"
+      },
       {
         "jcd": "05",
         "name": "多摩川",
@@ -245,7 +250,8 @@
           "name": "優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-18T10:25:00+09:00",
+      "source": "公式BR配信開始待ち 10:25"
     },
     "boat.tamagawa": {
       "jcd": "05",
