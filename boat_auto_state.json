@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T09:38:46.139361+09:00",
+  "generated_at": "2026-12-17T09:39:53.472749+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261217.json",
   "schedule_checked_at": "2026-12-17T09:29:17.662009+09:00",
@@ -21,8 +21,8 @@
   "card_count": 13,
   "held_count": 13,
   "visible_count": 13,
-  "stream_ready_count": 3,
-  "waiting_count": 10,
+  "stream_ready_count": 4,
+  "waiting_count": 9,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
   "active_count": 3,
@@ -41,7 +41,7 @@
     },
     "day": {
       "held": 7,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -58,7 +58,7 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 3,
+    "fetched": 4,
     "failures": [],
     "deferred": [
       {
@@ -85,11 +85,6 @@
         "jcd": "13",
         "name": "尼崎",
         "start": "2026-12-17T10:02:00+09:00"
-      },
-      {
-        "jcd": "17",
-        "name": "宮島",
-        "start": "2026-12-17T09:40:00+09:00"
       },
       {
         "jcd": "22",
@@ -134,6 +129,22 @@
         "ok": true,
         "sequence": 9450714,
         "last_segment": "/8660a63ce63549a09576c78e891a0d15/771292ceb8bd42eba3fb88611fdb8332/manifest_1_9451675.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.miyajima": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/750dae55a7854542b66c5e5cda75f605/c18dd240a4514e07a81f5593292faf6d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzY0MjAwMCwibWlkIjoiNzUwZGFlNTVhNzg1NDU0MmI2NmM1ZTVjZGE3NWY2MDUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc0NjgwMDAsImlvcyI6MTgsImNwIjoiMjE5NjYzNjAwXzIxOTcwNjc5OSIsInBwdyI6IjN1NyJ9.xQ2uJMLgl5fJRw4nSxpzrUnR6qVOumILqGfySqeUD1M",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-17T09:40:48.063850+09:00",
+      "checked_at": "2026-12-17T09:40:48.063850+09:00",
+      "first_verified_at": "2026-12-17T09:40:48.063850+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9415633,
+        "last_segment": "/750dae55a7854542b66c5e5cda75f605/c18dd240a4514e07a81f5593292faf6d/manifest_1_9415640.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1045,12 +1056,12 @@
       "guidance_switch_at": "2026-12-17T16:13:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-17T15:28:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-17T09:40:48.063850+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-17T07:47:00+09:00",
       "races": [
         {
@@ -1114,8 +1125,9 @@
           "name": "モンタ特選"
         }
       ],
-      "provider_stream_start": "2026-12-17T09:40:00+09:00",
-      "source": "公式BR配信開始待ち 09:40"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/750dae55a7854542b66c5e5cda75f605/c18dd240a4514e07a81f5593292faf6d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzY0MjAwMCwibWlkIjoiNzUwZGFlNTVhNzg1NDU0MmI2NmM1ZTVjZGE3NWY2MDUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc0NjgwMDAsImlvcyI6MTgsImNwIjoiMjE5NjYzNjAwXzIxOTcwNjc5OSIsInBwdyI6IjN1NyJ9.xQ2uJMLgl5fJRw4nSxpzrUnR6qVOumILqGfySqeUD1M",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.tokuyama": {
       "jcd": "18",
