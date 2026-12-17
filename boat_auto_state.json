@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T12:49:17.061938+09:00",
+  "generated_at": "2026-12-17T12:51:33.971403+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261217.json",
   "schedule_checked_at": "2026-12-17T12:39:14.113943+09:00",
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 12,
+    "requested": 13,
     "fetched": 10,
     "failures": [],
     "deferred": [
@@ -65,6 +65,11 @@
         "jcd": "07",
         "name": "蒲郡",
         "start": "2026-12-17T14:10:00+09:00"
+      },
+      {
+        "jcd": "15",
+        "name": "丸亀",
+        "start": "2026-12-17T13:55:00+09:00"
       },
       {
         "jcd": "24",
@@ -1112,7 +1117,8 @@
           "name": "一般"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-17T13:55:00+09:00",
+      "source": "公式BR配信開始待ち 13:55"
     },
     "boat.miyajima": {
       "jcd": "17",
@@ -1137,7 +1143,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-17T16:13:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
