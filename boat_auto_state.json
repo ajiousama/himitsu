@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T10:24:08.745611+09:00",
+  "generated_at": "2026-12-17T10:25:24.372162+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261217.json",
   "schedule_checked_at": "2026-12-17T10:16:49.061190+09:00",
@@ -21,8 +21,8 @@
   "card_count": 13,
   "held_count": 13,
   "visible_count": 13,
-  "stream_ready_count": 9,
-  "waiting_count": 4,
+  "stream_ready_count": 10,
+  "waiting_count": 3,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
   "active_count": 9,
@@ -41,7 +41,7 @@
     },
     "day": {
       "held": 7,
-      "acquired": 6,
+      "acquired": 7,
       "active": 6,
       "ended": 0,
       "seed_required": 0,
@@ -58,14 +58,8 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 9,
-    "failures": [
-      {
-        "jcd": "03",
-        "name": "江戸川",
-        "error": "HTTPError: playback check failed"
-      }
-    ],
+    "fetched": 10,
+    "failures": [],
     "deferred": []
   },
   "epg_programmes_written": {
@@ -77,6 +71,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.edogawa": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/a3ad45f8eb224e4aa4b20449ca708caa/8d1c82d200184ef497e84d37c62d9598/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzY0NTYwMCwibWlkIjoiYTNhZDQ1ZjhlYjIyNGU0YWE0YjIwNDQ5Y2E3MDhjYWEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc0NzA3MDAsImlvcyI6MTgsImNwIjoiMjE5NjY2MzAwXzIxOTcwOTQ5OSIsInBwdyI6IjN1NyJ9.UagWvzFg1KLkZNgt62Y4xqGvzdAGOGCGP3bKA8nr9E4",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-17T10:26:19.249087+09:00",
+      "checked_at": "2026-12-17T10:26:19.249087+09:00",
+      "first_verified_at": "2026-12-17T10:26:19.249087+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9429851,
+        "last_segment": "/a3ad45f8eb224e4aa4b20449ca708caa/8d1c82d200184ef497e84d37c62d9598/manifest_1_9429864.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.tamagawa": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/9fe48b711a434cf5abc0f2490b858acd/5a613487a61c4ba1a4340c4ed90afc46/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzY0MjAwMCwibWlkIjoiOWZlNDhiNzExYTQzNGNmNWFiYzBmMjQ5MGI4NThhY2QiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc0NjgzNjAsImlvcyI6MTgsImNwIjoiMjE5NjYzOTYwXzIxOTcwNzE1OSIsInBwdyI6IjN1NyJ9.QayUuSO4athEeldprBuhr6YcBuKoskZ8RhfHyfg6yN8",
       "source": "automatic acquisition + audio/video decode",
@@ -247,12 +257,12 @@
       "guidance_switch_at": "2026-12-17T16:48:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-17T16:03:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-17T10:26:19.249087+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-17T08:29:00+09:00",
       "races": [
         {
@@ -316,7 +326,9 @@
           "name": "準優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/a3ad45f8eb224e4aa4b20449ca708caa/8d1c82d200184ef497e84d37c62d9598/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzY0NTYwMCwibWlkIjoiYTNhZDQ1ZjhlYjIyNGU0YWE0YjIwNDQ5Y2E3MDhjYWEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc0NzA3MDAsImlvcyI6MTgsImNwIjoiMjE5NjY2MzAwXzIxOTcwOTQ5OSIsInBwdyI6IjN1NyJ9.UagWvzFg1KLkZNgt62Y4xqGvzdAGOGCGP3bKA8nr9E4",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.tamagawa": {
       "jcd": "05",
