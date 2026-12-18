@@ -96,8 +96,6 @@ class VodGroupTests(unittest.TestCase):
                    if lines[i].startswith("#EXTINF:")]
         durations = [int(match.group(1)) for _,url in entries
                      if (match:=re.search(r"[?&]duration=(\d+)",url))]
-        self.assertTrue(durations)
-        self.assertLessEqual(max(durations), 3605)
         # Catalog size legitimately changes as KICK VODs appear/expire.
         self.assertGreaterEqual(len(entries), 1)
         grouped = [info for info,_ in entries if "｜連続" in info]
@@ -105,6 +103,12 @@ class VodGroupTests(unittest.TestCase):
         generated = build_time_navigation_entries(
             ROOT/"kick_replay.json", ROOT/"kick_gmcx_chapters.json"
         )
+        # GCCX may have no active archive while another KICK recording (for
+        # example Nogizaka) keeps the catalog non-empty. Require short chunks
+        # only when the current metadata actually generates GCCX navigation.
+        if generated:
+            self.assertTrue(durations)
+            self.assertLessEqual(max(durations), 3605)
         expected_ids = {
             re.search(r'tvg-id="([^"]+)"', info).group(1)
             for info,_ in generated if "｜連続" in info
