@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T12:50:45.307766+09:00",
+  "generated_at": "2026-12-18T12:52:19.757913+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261218.json",
   "schedule_checked_at": "2026-12-18T12:50:45.307766+09:00",
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 12,
+    "requested": 13,
     "fetched": 10,
     "failures": [],
     "deferred": [
@@ -65,6 +65,11 @@
         "jcd": "07",
         "name": "蒲郡",
         "start": "2026-12-18T14:10:00+09:00"
+      },
+      {
+        "jcd": "15",
+        "name": "丸亀",
+        "start": "2026-12-18T13:55:00+09:00"
       },
       {
         "jcd": "24",
@@ -744,14 +749,14 @@
       "last_race": "16:10",
       "alert_from": "2026-12-18T10:04:00+09:00",
       "next_race": {
-        "race": 6,
-        "start": "12:52"
+        "race": 7,
+        "start": "13:38"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-18T16:58:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1015,7 +1020,8 @@
           "name": "優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-18T13:55:00+09:00",
+      "source": "公式BR配信開始待ち 13:55"
     },
     "boat.kojima": {
       "jcd": "16",
@@ -1234,7 +1240,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-18T15:09:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
