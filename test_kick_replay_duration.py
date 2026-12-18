@@ -3,7 +3,12 @@ import io
 import unittest
 from unittest.mock import patch
 
-from kick_replay import hls_completed_vod_duration, normalize_vod
+from kick_replay import (
+    extract_candidates,
+    get_vod_page_hls,
+    hls_completed_vod_duration,
+    normalize_vod,
+)
 
 
 class HlsDurationTests(unittest.TestCase):
@@ -44,6 +49,53 @@ class HlsDurationTests(unittest.TestCase):
             self.MASTER:self.HLS_MASTER,self.VARIANT:broken
         })):
             self.assertIsNone(hls_completed_vod_duration(self.MASTER))
+
+    def test_channel_candidate_keeps_parent_duration_and_live_state(self):
+        parent = {
+            "session_title": "Nogizaka stream",
+            "duration": 4_772_000,
+            "is_live": False,
+            "video": {"uuid": "01a28230-7700-7cd6-ad25-743e0a6f5ead"},
+        }
+        candidates = extract_candidates([parent])
+        self.assertEqual(len(candidates), 1)
+        self.assertIs(candidates[0]["raw"], parent)
+
+    def test_official_vod_page_og_video_resolves_hls(self):
+        html = (
+            '<html><head><meta property="og:video" content="'
+            + self.MASTER
+            + '"></head></html>'
+        )
+        with patch(
+            "kick_replay.urllib.request.urlopen",
+            return_value=io.BytesIO(html.encode("utf-8")),
+        ):
+            actual = get_vod_page_hls(
+                "01a28230-7700-7cd6-ad25-743e0a6f5ead",
+                {"slug": "nogi20110821"},
+            )
+        self.assertEqual(actual, self.MASTER)
+
+    def test_current_parent_metadata_and_page_hls_become_publishable(self):
+        listed = {
+            "session_title": "Nogizaka stream",
+            "duration": 4_772_000,
+            "is_live": False,
+            "start_time": "2026-12-17T04:09:00+00:00",
+            "source": "",
+            "video": {"uuid": "01a28230-7700-7cd6-ad25-743e0a6f5ead"},
+        }
+        with patch("kick_replay.get_vod_page_hls", return_value=self.MASTER), \
+             patch("kick_replay.hls_alive", return_value=True):
+            result = normalize_vod(
+                "01a28230-7700-7cd6-ad25-743e0a6f5ead",
+                listed,
+                {"tvg_id": "kick.nogizaka", "slug": "nogi20110821"},
+            )
+        self.assertEqual(result["duration_seconds"], 4772)
+        self.assertEqual(result["source_url"], self.MASTER)
+        self.assertTrue(result["ready_for_publish"])
 
     def test_zero_metadata_of_completed_gccx_becomes_publishable(self):
         detail={"title":"ゲームセンターCX","duration":0,

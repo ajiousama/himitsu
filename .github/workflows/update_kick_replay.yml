@@ -230,6 +230,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          # A temporary KICK discovery outage must not replace a working VOD5
+          # with an empty catalog. Keep the repository's last-known-good files.
+          publishable_count="$(python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path('kick_replay.json').read_text(encoding='utf-8'))
+          print(sum(item.get('ready_for_publish') is True for item in payload.get('vods', [])))
+          PY
+          )"
+          if [ "$publishable_count" -eq 0 ]; then
+            echo "::warning::KICK returned no publishable recordings; preserving the last-known-good replay metadata and VOD5 catalog"
+            exit 0
+          fi
+
           snapshot="$(mktemp -d)"
           cp kick_replay.json "$snapshot/kick_replay.json"
           cp kick_replay.m3u "$snapshot/kick_replay.m3u"

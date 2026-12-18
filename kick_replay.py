@@ -7,6 +7,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
+from html.parser import HTMLParser
 from pathlib import Path
 
 CONFIG = Path("vod5/kick_channels.json")
@@ -28,6 +29,65 @@ def get_json(url: str):
         except Exception as exc:
             print(f"GET failed {url} attempt={attempt + 1}: {exc}")
             if attempt < 2: time.sleep(2 * (attempt + 1))
+    return None
+
+
+class _KickVodMetaParser(HTMLParser):
+    """Read the official VOD HLS URL from KICK's page metadata."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hls_url: str | None = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() != "meta" or self.hls_url:
+            return
+        values = {str(key).lower(): value for key, value in attrs}
+        if str(values.get("property") or "").lower() != "og:video":
+            return
+        content = values.get("content")
+        if (
+            isinstance(content, str)
+            and content.startswith("https://")
+            and ".m3u8" in content
+        ):
+            self.hls_url = content
+
+
+def get_vod_page_hls(vod_id: str, channel: dict) -> str | None:
+    """Resolve a recording from its official page after the v1 API removal."""
+    slug = str(channel.get("slug") or "").strip()
+    if not slug:
+        return None
+    page_url = (
+        "https://kick.com/"
+        + urllib.parse.quote(slug, safe="")
+        + "/videos/"
+        + urllib.parse.quote(vod_id, safe="")
+    )
+    headers = {
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml",
+        "Referer": f"https://kick.com/{urllib.parse.quote(slug, safe='')}",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+    }
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(page_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=25) as response:
+                body = response.read(4 * 1024 * 1024 + 1)
+            if len(body) > 4 * 1024 * 1024:
+                raise RuntimeError("KICK VOD page exceeded 4 MiB")
+            parser = _KickVodMetaParser()
+            parser.feed(body.decode("utf-8", "replace"))
+            if parser.hls_url:
+                return parser.hls_url
+            raise RuntimeError("og:video HLS metadata not found")
+        except Exception as exc:
+            print(f"GET failed {page_url} attempt={attempt + 1}: {exc}")
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
     return None
 
 def hls_alive(url: str | None) -> bool:
@@ -193,6 +253,12 @@ def extract_candidates(payload):
     found, seen = [], set()
     for obj in walk(payload):
         vod_id = first_str(obj, ("uuid", "video_uuid", "videoUuid"))
+        # The current channel endpoint stores the UUID under ``video`` while
+        # title, duration and live state remain on the parent livestream row.
+        # Keep that parent as ``raw`` so normalization does not lose metadata.
+        nested_video = obj.get("video")
+        if not vod_id and isinstance(nested_video, dict):
+            vod_id = first_str(nested_video, ("uuid", "video_uuid", "videoUuid"))
         if not vod_id:
             candidate = obj.get("id")
             if isinstance(candidate, str) and looks_like_vod_id(candidate): vod_id = candidate
@@ -237,13 +303,36 @@ def parse_gmcx_range(title):
 
 
 def normalize_vod(vod_id, listed_obj, channel):
-    detail = get_json(f"https://kick.com/api/v1/video/{urllib.parse.quote(vod_id)}") or listed_obj
+    detail = listed_obj
+    listed_source = find_in_tree(
+        detail,
+        ("source", "playback_url", "playbackUrl", "hls_url", "hlsUrl"),
+    )
+    page_source = None
+    if not (
+        isinstance(listed_source, str)
+        and listed_source.startswith(("http://", "https://"))
+        and ".m3u8" in listed_source
+    ):
+        page_source = get_vod_page_hls(vod_id, channel)
+    if not page_source and not listed_source:
+        # Compatibility fallback for any channel still served by the legacy
+        # endpoint. KICK's current pages are the primary source as of Dec 2026.
+        detail = (
+            get_json(
+                f"https://kick.com/api/v1/video/{urllib.parse.quote(vod_id)}"
+            )
+            or listed_obj
+        )
     title = find_in_tree(detail, ("session_title", "title", "name"))
     created = find_in_tree(detail, ("created_at", "start_time", "started_at", "startTime"))
     end = find_in_tree(detail, ("ended_at", "end_time", "stopped_at", "endTime"))
     duration = find_in_tree(detail, ("duration", "duration_seconds", "length"))
     thumbnail = find_in_tree(detail, ("thumbnail", "thumbnail_url", "thumbnailUrl", "preview", "preview_url"))
-    source = find_in_tree(detail, ("source", "playback_url", "playbackUrl", "hls_url", "hlsUrl"))
+    source = page_source or find_in_tree(
+        detail,
+        ("source", "playback_url", "playbackUrl", "hls_url", "hlsUrl"),
+    )
     is_live = find_in_tree(detail, ("is_live", "isLive"))
 
     created_dt, end_dt = iso_to_dt(created if isinstance(created, str) else None), iso_to_dt(end if isinstance(end, str) else None)
