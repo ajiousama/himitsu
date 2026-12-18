@@ -147,6 +147,96 @@ def m3u(rows: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+
+# Public viewing pages only. Never publish page links as direct media.
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlencode
+from urllib.request import Request, urlopen
+from concurrent.futures import ThreadPoolExecutor
+
+NAR_COURSES = {"urawa":"urawa","mizusawa":"mizusawa","nagoya_keiba":"nagoya",
+               "kochi_keiba":"kouchi","obihiro":"obihiro","saga":"saga",
+               "kasamatsu":"kasamatsu","kawasaki_keiba":"kawasaki","sonoda":"sonoda",
+               "kanazawa":"kanazawa","funabashi":"funabashi","oi":"ooi",
+               "monbetsu":"monbetsu","morioka":"morioka","himeji":"himeji"}
+
+def archive_list_url(row):
+    day = row["date"]
+    if row["sport"] == "nar":
+        course = NAR_COURSES.get(row["channel_id"].split(".")[-1])
+        if course:
+            return "https://keiba.rakuten.co.jp/archivemovie/searchDate?" + urlencode({"course":course,"date":day.replace("-","")})
+        return "https://keiba.rakuten.co.jp/archivemovie"
+    return "https://keirin.kdreams.jp/kaisai/" + day.replace("-", "/") + "/"
+
+class ArchiveLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.links.append(href)
+
+def find_archive_links(page, html, rows):
+    parser = ArchiveLinks()
+    parser.feed(html)
+    found = {}
+    for href in parser.links:
+        url = urljoin(page, href)
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or parsed.username or parsed.password:
+            continue
+        if parsed.hostname == "keiba.rakuten.co.jp" and "course=" in urlsplit(page).query:
+            match = re.fullmatch(r"/archivemovie/RACEID/(\d{18})/?", parsed.path, re.I)
+            if match:
+                ident = match.group(1)
+                for row in rows:
+                    if row["sport"] == "nar" and row["date"].replace("-","") == ident[:8] and row["race"] == int(ident[-2:]):
+                        found[row["id"]] = url
+        elif parsed.hostname == "keirin.kdreams.jp":
+            match = re.fullmatch(r"/([a-z0-9_-]+)/racedetail/(\d{16})/?", parsed.path, re.I)
+            if match and parsed.query == "pageType=showResult":
+                slug, ident = match.groups()
+                try:
+                    meeting = datetime.strptime(ident[2:10], "%Y%m%d").date()
+                    race_day = (meeting + timedelta(days=int(ident[10:12])-1)).isoformat()
+                except ValueError:
+                    continue
+                for row in rows:
+                    if row["sport"] == "keirin" and row["channel_id"].split(".")[-1] == slug and row["date"] == race_day and row["race"] == int(ident[-2:]):
+                        found[row["id"]] = url
+    return found
+
+def refresh_archive_pages(rows, previous, now):
+    old = {r["id"]:r.get("archive_page_url") for r in previous if r.get("archive_page_url")}
+    groups = {}
+    for row in rows:
+        page = archive_list_url(row)
+        row["archive_search_url"] = page
+        row["archive_page_url"] = old.get(row["id"])
+        if row["date"] >= (now.date()-timedelta(days=1)).isoformat() and row["race_status"] != "scheduled":
+            groups.setdefault(page, []).append(row)
+    def fetch(item):
+        page, requested = item
+        try:
+            with urlopen(Request(page), timeout=8) as response:
+                html = response.read(2500000).decode("utf-8", "replace")
+            return find_archive_links(page, html, requested)
+        except Exception as exc:
+            print("Archive page unavailable:", page, type(exc).__name__)
+            return {}
+    found = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for result in pool.map(fetch, groups.items()):
+            found.update(result)
+    for row in rows:
+        if row["id"] in found:
+            row["archive_page_url"] = found[row["id"]]
+    print("Official archive page links:", sum(bool(r.get("archive_page_url")) for r in rows))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--epg", type=Path, default=ROOT / "public_sports_epg_local.xml")
@@ -159,6 +249,7 @@ def main() -> None:
     previous = read_json(args.catalog, {"races": []}).get("races", [])
     sources = read_json(args.sources, {})
     rows = assemble(extract(args.epg), previous, sources, now)
+    refresh_archive_pages(rows, previous, now.astimezone(JST))
     args.catalog.parent.mkdir(parents=True, exist_ok=True)
     payload = {"schema_version": 1, "sources": ["TIPSTAR", "楽天競馬"], "races": rows,
                "warning": "No video is playable until its direct URL has been independently verified."}
