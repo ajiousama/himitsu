@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-19",
-  "generated_at": "2026-12-19T08:00:05.419968+09:00",
+  "generated_at": "2026-12-19T08:05:50.564469+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261219.json",
-  "schedule_checked_at": "2026-12-19T07:49:08.711469+09:00",
+  "schedule_checked_at": "2026-12-19T08:05:50.564469+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -25,7 +25,7 @@
   "waiting_count": 11,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 0,
+  "active_count": 1,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -34,7 +34,7 @@
     "morning": {
       "held": 3,
       "acquired": 1,
-      "active": 0,
+      "active": 1,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 6,
+    "requested": 7,
     "fetched": 1,
     "failures": [],
     "deferred": [
@@ -75,6 +75,11 @@
         "jcd": "10",
         "name": "三国",
         "start": "2026-12-19T08:16:00+09:00"
+      },
+      {
+        "jcd": "13",
+        "name": "尼崎",
+        "start": "2026-12-19T10:02:00+09:00"
       },
       {
         "jcd": "17",
@@ -101,13 +106,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0770337323b2427891416b8fe6602349/2b72cb4b4c28412fa8524f16d3f3be02/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzgxMTIwMCwibWlkIjoiMDc3MDMzNzMyM2IyNDI3ODkxNDE2YjhmZTY2MDIzNDkiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc2MzQ4MDAsImlvcyI6MTgsImNwIjoiMjE5ODMwNDAwXzIxOTg3MzU5OSIsInBwdyI6IjN1NyJ9.rWUI5NxaVgyrrYgA31DAAHCDafu2Knc6p6E4SYvDJvY",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-19T08:00:59.950258+09:00",
-      "checked_at": "2026-12-19T08:00:59.950258+09:00",
+      "checked_at": "2026-12-19T08:07:02.058653+09:00",
       "first_verified_at": "2026-12-19T08:00:59.950258+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9479514,
-        "last_segment": "/0770337323b2427891416b8fe6602349/2b72cb4b4c28412fa8524f16d3f3be02/manifest_1_9479523.ts",
+        "last_segment": "/0770337323b2427891416b8fe6602349/2b72cb4b4c28412fa8524f16d3f3be02/manifest_1_9479583.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -686,7 +691,8 @@
           "name": "予選特選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-19T10:02:00+09:00",
+      "source": "公式BR配信開始待ち 10:02"
     },
     "boat.naruto": {
       "jcd": "14",
@@ -696,7 +702,7 @@
       "playlist_publish_at": "2026-12-19T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -707,7 +713,7 @@
         "race": 1,
         "start": "08:35"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-19T15:03:00+09:00",
       "seed_required": false,
