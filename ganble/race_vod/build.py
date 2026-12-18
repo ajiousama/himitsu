@@ -292,7 +292,11 @@ def main() -> None:
     now = datetime.fromisoformat(args.now) if args.now else datetime.now(JST)
     previous = read_json(args.catalog, {"races": []}).get("races", [])
     sources = read_json(args.sources, {})
-    rows = assemble(extract(args.epg), previous, sources, now)
+    epg_rows = extract(args.epg)
+    current_ids = {r["id"] for r in epg_rows}
+    supplements = read_json(OUT / "schedule_supplement.json", [])
+    epg_rows += [r for r in supplements if r.get("id") not in current_ids]
+    rows = assemble(epg_rows, previous, sources, now)
     refresh_archive_pages(rows, previous, now.astimezone(JST))
     args.catalog.parent.mkdir(parents=True, exist_ok=True)
     payload = {"schema_version": 1, "sources": ["TIPSTAR", "楽天競馬"], "races": rows,
