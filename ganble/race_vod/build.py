@@ -193,7 +193,7 @@ def find_archive_links(page, html, rows):
             if match:
                 ident = match.group(1)
                 for row in rows:
-                    if row["sport"] == "nar" and row["date"].replace("-","") == ident[:8] and row["race"] == int(ident[-2:]):
+                    if row["sport"] == "nar" and row["date"].replace("-","") == ident[:8] and NAR_CODES.get(row["channel_id"].split(".")[-1]) == ident[8:10] and row["race"] == int(ident[-2:]):
                         found[row["id"]] = url
         elif parsed.hostname == "keirin.kdreams.jp":
             match = re.fullmatch(r"/([a-z0-9_-]+)/racedetail/(\d{16})/?", parsed.path, re.I)
@@ -209,21 +209,65 @@ def find_archive_links(page, html, rows):
                         found[row["id"]] = url
     return found
 
+
+NAR_CODES = {"obihiro":"03","monbetsu":"06","morioka":"10","mizusawa":"11",
+             "urawa":"18","funabashi":"19","oi":"20","kawasaki_keiba":"21",
+             "kanazawa":"22","kasamatsu":"23","nagoya_keiba":"24","sonoda":"27",
+             "himeji":"28","kochi_keiba":"31","saga":"32"}
+
+def meeting_links(page, html, rows):
+    """Use public meeting identifiers, not predicted video filenames."""
+    parser = ArchiveLinks()
+    parser.feed(html)
+    found = {}
+    for href in parser.links:
+        u = urlsplit(urljoin(page, href))
+        if u.scheme != "https" or u.username or u.password:
+            continue
+        if u.hostname == "keiba.rakuten.co.jp":
+            m = re.fullmatch(r"/(?:race_card/list|race_dividend/list|archivemovie)/RACEID/(\d{18})/?", u.path, re.I)
+            if not m:
+                continue
+            ident = m.group(1)
+            # Zero-filled meeting metadata is not an actual archive identifier.
+            if ident[10:16] == "000000":
+                continue
+            for row in rows:
+                if row["sport"] == "nar" and row["date"].replace("-","") == ident[:8] and NAR_CODES.get(row["channel_id"].split(".")[-1]) == ident[8:10]:
+                    found[row["id"]] = "https://keiba.rakuten.co.jp/archivemovie/RACEID/" + ident[:16] + f'{row["race"]:02d}'
+        elif u.hostname == "keirin.kdreams.jp":
+            m = re.fullmatch(r"/([a-z0-9_-]+)/(?:raceresult|racedetail|racelist)/(\d{14}(?:\d{2})?)/?", u.path, re.I)
+            if not m:
+                continue
+            slug, ident = m.groups()
+            try:
+                day = (datetime.strptime(ident[2:10], "%Y%m%d").date() + timedelta(days=int(ident[10:12])-1)).isoformat()
+            except ValueError:
+                continue
+            for row in rows:
+                if row["sport"] == "keirin" and row["channel_id"].split(".")[-1] == slug and row["date"] == day:
+                    found[row["id"]] = f'https://keirin.kdreams.jp/{slug}/racedetail/{ident[:14]}{row["race"]:02d}/?pageType=showResult'
+    return found
+
+
 def refresh_archive_pages(rows, previous, now):
     old = {r["id"]:r.get("archive_page_url") for r in previous if r.get("archive_page_url")}
     groups = {}
+    seeded = read_json(OUT / "official_links.json", {})
     for row in rows:
         page = archive_list_url(row)
         row["archive_search_url"] = page
-        row["archive_page_url"] = old.get(row["id"])
-        if row["date"] >= (now.date()-timedelta(days=1)).isoformat() and row["race_status"] != "scheduled":
+        row["archive_page_url"] = old.get(row["id"]) or seeded.get(row["id"])
+        if (now.date()-timedelta(days=1)).isoformat() <= row["date"] <= now.date().isoformat():
             groups.setdefault(page, []).append(row)
+            if row["sport"] == "nar" and row["date"] == now.date().isoformat():
+                groups.setdefault("https://keiba.rakuten.co.jp/race_card/list/", []).append(row)
     def fetch(item):
         page, requested = item
         try:
             with urlopen(Request(page), timeout=8) as response:
                 html = response.read(2500000).decode("utf-8", "replace")
-            return find_archive_links(page, html, requested)
+            return {**meeting_links(page, html, requested), **find_archive_links(page, html, requested)}
         except Exception as exc:
             print("Archive page unavailable:", page, type(exc).__name__)
             return {}
