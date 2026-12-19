@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-20",
-  "generated_at": "2026-12-20T08:06:47.414807+09:00",
+  "generated_at": "2026-12-20T08:07:50.773272+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261220.json",
   "schedule_checked_at": "2026-12-20T08:04:18.429699+09:00",
@@ -21,8 +21,8 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 14,
-  "stream_ready_count": 1,
-  "waiting_count": 13,
+  "stream_ready_count": 2,
+  "waiting_count": 12,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
   "active_count": 1,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 1,
+      "acquired": 2,
       "active": 1,
       "ended": 0,
       "seed_required": 0,
@@ -58,7 +58,7 @@
   },
   "cloud_acquisition": {
     "requested": 9,
-    "fetched": 1,
+    "fetched": 2,
     "failures": [],
     "deferred": [
       {
@@ -95,11 +95,6 @@
         "jcd": "21",
         "name": "芦屋",
         "start": "2026-12-20T08:16:00+09:00"
-      },
-      {
-        "jcd": "23",
-        "name": "唐津",
-        "start": "2026-12-20T08:08:00+09:00"
       }
     ]
   },
@@ -123,6 +118,22 @@
         "ok": true,
         "sequence": 9493914,
         "last_segment": "/6f29afc85fc04611969d920d36ee9b55/fa925e19655c4ab18ff4073093e27e96/manifest_1_9493978.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.karatsu": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/c08cad5f878e41b1b733f9af478aad05/1a1c8190a1014cccac4a2ad9ce5295ba/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Nzg5NzYwMCwibWlkIjoiYzA4Y2FkNWY4NzhlNDFiMWI3MzNmOWFmNDc4YWFkMDUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc3MjE2ODAsImlvcyI6MTgsImNwIjoiMjE5OTE3MjgwXzIxOTk2MDQ3OSIsInBwdyI6IjN1NyJ9.ss5e4spALLzRjijGyAL6YZ9v32jrA6Nvi97_JvFCdfY",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-20T08:08:44.941233+09:00",
+      "checked_at": "2026-12-20T08:08:44.941233+09:00",
+      "first_verified_at": "2026-12-20T08:08:44.941233+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9474241,
+        "last_segment": "/c08cad5f878e41b1b733f9af478aad05/1a1c8190a1014cccac4a2ad9ce5295ba/manifest_4_9474248.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1303,12 +1314,12 @@
       "guidance_switch_at": "2026-12-20T15:08:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-20T14:23:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-20T08:08:44.941233+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-20T06:13:00+09:00",
       "races": [
         {
@@ -1372,8 +1383,9 @@
           "name": "ドリーム"
         }
       ],
-      "provider_stream_start": "2026-12-20T08:08:00+09:00",
-      "source": "公式BR配信開始待ち 08:08"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/c08cad5f878e41b1b733f9af478aad05/1a1c8190a1014cccac4a2ad9ce5295ba/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5Nzg5NzYwMCwibWlkIjoiYzA4Y2FkNWY4NzhlNDFiMWI3MzNmOWFmNDc4YWFkMDUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc3MjE2ODAsImlvcyI6MTgsImNwIjoiMjE5OTE3MjgwXzIxOTk2MDQ3OSIsInBwdyI6IjN1NyJ9.ss5e4spALLzRjijGyAL6YZ9v32jrA6Nvi97_JvFCdfY",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.omura": {
       "jcd": "24",
