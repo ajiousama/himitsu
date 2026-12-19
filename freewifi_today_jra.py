@@ -24,7 +24,7 @@ GCH_SINORI_LOGO=LOGO+'/sinori.webp'
 GCH_DIRECT_LOGO=LOGO+'/direct.webp'
 # Additional viewing routes; programme EPG remains tied to jra.gch.hq.
 GCH_PROVIDER_BACKUPS=(
- ('GCH（5002直）', 'http://67.215.237.218:5002/bs14.m3u8?gid=bs14&token=guoziyun&channel=zhongying&uin=159413&ts=0&sign=&playseek=0'),
+ ('GCH（5002直）', 'http://cdns.jp-primehome.com:8000/zhongying/live/playlist.m3u8?cid=bs14&isp=5-15'),
 )
 LEGACY_FREE_IDS={'jra.official','jra.gch.free'}
 JRA_RACE_IDS={'jra.east','jra.west','jra.hokkaido'}
