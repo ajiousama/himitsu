@@ -16,7 +16,7 @@ PLAYBACK_RESOLVER = "https://himitsu-six.vercel.app/api/tver-special"
 OUT = Path("tver/playlist.m3u")
 STATUS = Path("tver/live_status.json")
 TIMEOUT = 12
-CATALOG_SOURCE = "tver_public_sports_listing_v1"
+CATALOG_SOURCE = "tver_public_special_live_listing_v2"
 
 LOGOS = {
     "news24": "https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver.news24_ecf50e0e.png",
@@ -151,18 +151,18 @@ def timestamp(value) -> int:
         return 0
 
 
-def sports_row(item: dict) -> dict | None:
+def special_row(item: dict) -> dict:
     live_id = item["id"]
     doc = public_json("/v2/live_episodes/" + live_id)
     detail = doc["live_episode"]
     if detail.get("id") != live_id:
         raise ValueError("TVer detail does not match listed programme")
-    if not any(g.get("id") == "sports" for g in detail.get("genres", [])):
-        return None
+    # The listing already restricts candidates to official special_live items.
+    # Variety, politics and other genres can have special live broadcasts too.
     start, end = timestamp(detail.get("start_at")), timestamp(detail.get("end_at"))
     title = clean_title(detail.get("title") or item.get("title"))
     if not (0 < start < end and useful_title(title)):
-        raise ValueError("Missing official sports broadcast window or title")
+        raise ValueError("Missing official special live broadcast window or title")
     series = doc.get("series") or {}
     return {
         "id": live_id, "title": title,
@@ -173,7 +173,7 @@ def sports_row(item: dict) -> dict | None:
 
 
 def fetch_catalog() -> dict:
-    """Discover sports via TVer's public metadata; leave news and playback untouched."""
+    """Discover all official special live genres; leave playback untouched."""
     try:
         data = cached_catalog()
     except (FileNotFoundError, RuntimeError):
@@ -184,7 +184,7 @@ def fetch_catalog() -> dict:
 
         def fetch(item):
             try:
-                return sports_row(item), None
+                return special_row(item), None
             except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as exc:
                 return None, f"{item['id']}: {exc}"
 
@@ -223,10 +223,10 @@ def normalize(items: list[dict]) -> list[dict]:
         rows.append({
             "id": live_id,
             "title": title,
-            "series_title": clean_title(item.get("seriesTitle")),
-            "broadcaster": clean_title(item.get("broadcasterName")),
+            "series_title": clean_title(item.get("seriesTitle") or item.get("series_title")),
+            "broadcaster": clean_title(item.get("broadcasterName") or item.get("broadcaster")),
             "tvg_id": tvg_id_for(title, live_id),
-            "logo": logo_for(title, clean_title(item.get("seriesTitle"))),
+            "logo": logo_for(title, clean_title(item.get("seriesTitle") or item.get("series_title"))),
             "url": PLAYBACK_RESOLVER + "?special=" + quote(live_id, safe=""),
             "start_at": item.get("startAt") if item.get("startAt") is not None else item.get("start_at"),
             "end_at": item.get("endAt") if item.get("endAt") is not None else item.get("end_at"),

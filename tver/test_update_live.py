@@ -45,29 +45,51 @@ class TVerPublicCatalogTests(unittest.TestCase):
             self.assertEqual(set(update_live.list_specials("scheduled")), {"levalid123", "levalid456"})
             self.assertEqual(get.call_args.args[1], {"type": "scheduled", "cursor": "page2"})
 
-    def test_uses_official_end_not_dvr_close_and_filters_non_sports(self):
+    def test_uses_official_end_not_dvr_close_for_all_genres(self):
         item = {"id": "levalid123", "title": "Test"}
         detail = {"id": item["id"], "genres": [{"id": "sports"}],
                   "start_at": "2026-12-13T06:00:00Z", "end_at": "2026-12-13T08:30:00Z",
                   "close_at": "2026-12-14T00:00:00Z"}
         with patch.object(update_live, "public_json", return_value={"live_episode": detail}):
-            row = update_live.sports_row(item)
+            row = update_live.special_row(item)
             self.assertEqual(row["endAt"] - row["startAt"], 9000)
-            detail["genres"] = [{"id": "news_documentary"}]
-            self.assertIsNone(update_live.sports_row(item))
+            for genre in ("variety", "news_documentary", "music"):
+                detail["genres"] = [{"id": genre}]
+                self.assertEqual(update_live.special_row(item), row)
+            detail["genres"] = []
+            self.assertEqual(update_live.special_row(item), row)
+            detail["end_at"] = "2026-12-13T06:00:00Z"
+            with self.assertRaises(ValueError):
+                update_live.special_row(item)
 
-    def test_adds_new_sports_without_changing_news_on_partial_result(self):
+    def test_adds_new_special_without_changing_news_on_partial_result(self):
         news = {"id": "le7gtytdy0", "title": "日テレNEWS24", "start_at": 10, "end_at": 99}
         item = {"id": "levalid123"}
         item2 = {"id": "levalid456"}
-        fresh = {"id": item["id"], "title": "Sports", "startAt": 100, "endAt": 200}
+        fresh = {"id": item["id"], "title": "M-1グランプリ2026 決勝戦", "startAt": 100, "endAt": 200}
         with patch.object(update_live, "cached_catalog", return_value={"special": [news], "schedule": [news]}), \
              patch.object(update_live, "list_specials", return_value={item["id"]: item, item2["id"]: item2}), \
-             patch.object(update_live, "sports_row", side_effect=lambda row: fresh if row == item else {}["bad"]):
+             patch.object(update_live, "special_row", side_effect=lambda row: fresh if row == item else {}["bad"]):
             data = update_live.fetch_catalog()
             self.assertEqual(data["schedule"], [news, fresh])
             self.assertEqual(data["special"], [news])
             self.assertIn(item2["id"], data["discovery_error"])
+
+    def test_m1_variety_live_and_upcoming_are_separated_by_official_windows(self):
+        m1 = {"id": "letestm1abc", "title": "M-1グランプリ2026 決勝戦", "startAt": 100, "endAt": 200}
+        later = {"id": "letestm1xyz", "title": "M-1打ち上げ", "startAt": 200, "endAt": 300}
+        live, upcoming = normalize([m1, later])
+        self.assertTrue(is_on_air(live, 150))
+        self.assertFalse(is_on_air(upcoming, 150))
+        self.assertTrue(is_not_finished(upcoming, 150))
+        self.assertFalse(is_on_air(live, 200))
+        self.assertTrue(is_on_air(upcoming, 200))
+
+    def test_cached_catalog_preserves_series_title_and_broadcaster(self):
+        row = normalize([{"id": "levalid123", "title": "決勝", "series_title": "全国高校サッカー", "broadcaster": "ntvsp"}])[0]
+        self.assertEqual(row["series_title"], "全国高校サッカー")
+        self.assertEqual(row["broadcaster"], "ntvsp")
+        self.assertEqual(row["logo"], update_live.LOGOS["sports"])
 
 
 if __name__ == "__main__":
