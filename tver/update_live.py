@@ -17,6 +17,8 @@ OUT = Path("tver/playlist.m3u")
 STATUS = Path("tver/live_status.json")
 TIMEOUT = 12
 CATALOG_SOURCE = "tver_public_special_live_listing_v2"
+TERRESTRIAL_GROUP = "地上波 TVer"
+REALTIME_GROUP = "TVerﾘｱﾙﾀｲﾑ"
 
 LOGOS = {
     "news24": "https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/tver.news24_ecf50e0e.png",
@@ -108,6 +110,17 @@ def tvg_id_for(title: str, live_id: str) -> str:
     return "tver.special." + safe_id(live_id)
 
 
+def group_for(tvg_id: str, genre_ids: list[str]) -> str:
+    """Route non-sports special broadcasts to the existing terrestrial group.
+
+    Continuous news, sports and unclassified cached rows keep their old group.
+    All entries remain in the managed live block so expiry still applies.
+    """
+    if tvg_id.startswith("tver.special.") and genre_ids and "sports" not in genre_ids:
+        return TERRESTRIAL_GROUP
+    return REALTIME_GROUP
+
+
 def public_json(path: str, params: dict | None = None) -> dict:
     r = requests.get(
         CONTENTS_API + path, params=params,
@@ -169,6 +182,8 @@ def special_row(item: dict) -> dict:
         "seriesTitle": clean_title(series.get("title")),
         "broadcasterName": detail.get("broadcast_provider_id"),
         "startAt": start, "endAt": end,
+        "genre_ids": sorted({g["id"] for g in detail.get("genres", []) or []
+                             if isinstance(g, dict) and isinstance(g.get("id"), str) and g["id"]}),
     }
 
 
@@ -220,12 +235,16 @@ def normalize(items: list[dict]) -> list[dict]:
             continue
         seen.add(live_id)
 
+        tvg_id = tvg_id_for(title, live_id)
+        genre_ids = sorted({g for g in item.get("genre_ids", []) or [] if isinstance(g, str) and g})
         rows.append({
             "id": live_id,
             "title": title,
             "series_title": clean_title(item.get("seriesTitle") or item.get("series_title")),
             "broadcaster": clean_title(item.get("broadcasterName") or item.get("broadcaster")),
-            "tvg_id": tvg_id_for(title, live_id),
+            "tvg_id": tvg_id,
+            "genre_ids": genre_ids,
+            "group_title": group_for(tvg_id, genre_ids),
             "logo": logo_for(title, clean_title(item.get("seriesTitle") or item.get("series_title"))),
             "url": PLAYBACK_RESOLVER + "?special=" + quote(live_id, safe=""),
             "start_at": item.get("startAt") if item.get("startAt") is not None else item.get("start_at"),
@@ -269,7 +288,7 @@ def build() -> None:
         attrs = [
             f'tvg-id="{row["tvg_id"]}"',
             f'tvg-name="{row["title"]}"',
-            'group-title="TVerﾘｱﾙﾀｲﾑ"',
+            f'group-title="{row["group_title"]}"',
         ]
         if row["logo"]:
             attrs.insert(2, f'tvg-logo="{row["logo"]}"')

@@ -1,5 +1,7 @@
 """Deadline regression tests for ephemeral TVer real-time programmes."""
 import unittest
+import tempfile
+from pathlib import Path
 from tver import update_live
 from unittest.mock import patch
 from tver.update_live import is_on_air, is_not_finished, normalize
@@ -55,9 +57,9 @@ class TVerPublicCatalogTests(unittest.TestCase):
             self.assertEqual(row["endAt"] - row["startAt"], 9000)
             for genre in ("variety", "news_documentary", "music"):
                 detail["genres"] = [{"id": genre}]
-                self.assertEqual(update_live.special_row(item), row)
+                self.assertEqual(update_live.special_row(item), {**row, "genre_ids": [genre]})
             detail["genres"] = []
-            self.assertEqual(update_live.special_row(item), row)
+            self.assertEqual(update_live.special_row(item), {**row, "genre_ids": []})
             detail["end_at"] = "2026-12-13T06:00:00Z"
             with self.assertRaises(ValueError):
                 update_live.special_row(item)
@@ -90,6 +92,40 @@ class TVerPublicCatalogTests(unittest.TestCase):
         self.assertEqual(row["series_title"], "全国高校サッカー")
         self.assertEqual(row["broadcaster"], "ntvsp")
         self.assertEqual(row["logo"], update_live.LOGOS["sports"])
+
+
+    def test_non_sports_specials_use_terrestrial_group_and_cache_round_trip(self):
+        for genre in ("variety", "music", "news_documentary"):
+            row = normalize([{"id": "levalid123", "title": "特別番組", "genre_ids": [genre]}])[0]
+            self.assertEqual(row["group_title"], "地上波 TVer")
+            self.assertEqual(normalize([row])[0]["group_title"], "地上波 TVer")
+
+    def test_sports_unknown_and_continuous_news_stay_in_realtime_group(self):
+        for genres in (["sports"], ["sports", "variety"], []):
+            row = normalize([{"id": "levalid123", "title": "ライブ", "genre_ids": genres}])[0]
+            self.assertEqual(row["group_title"], "TVerﾘｱﾙﾀｲﾑ")
+        for title in ("日テレNEWS24", "TBS NEWS DIG"):
+            row = normalize([{"id": "levalid123", "title": title, "genre_ids": ["news_documentary"]}])[0]
+            self.assertEqual(row["group_title"], "TVerﾘｱﾙﾀｲﾑ")
+
+    def test_generated_m3u_routes_live_variety_only_and_preserves_expiry(self):
+        rows = [
+            {"id": "levariety1", "title": "M-1グランプリ", "genre_ids": ["variety"], "startAt": 100, "endAt": 200},
+            {"id": "lesports12", "title": "スポーツ", "genre_ids": ["sports"], "startAt": 100, "endAt": 200},
+            {"id": "lefuture12", "title": "打ち上げ", "genre_ids": ["variety"], "startAt": 200, "endAt": 300},
+            {"id": "leexpired1", "title": "終了済み", "genre_ids": ["variety"], "startAt": 50, "endAt": 150},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "playlist.m3u"
+            status = Path(tmp) / "live_status.json"
+            with patch.object(update_live, "OUT", out), patch.object(update_live, "STATUS", status), \
+                 patch.object(update_live, "fetch_catalog", return_value={"special": [], "schedule": rows}), \
+                 patch.object(update_live.time, "time", return_value=150):
+                update_live.build()
+            tags = [line for line in out.read_text(encoding="utf-8").splitlines() if line.startswith("#EXTINF:")]
+            self.assertEqual(len(tags), 2)
+            self.assertTrue(any('group-title="地上波 TVer",M-1グランプリ' in tag for tag in tags))
+            self.assertTrue(any('group-title="TVerﾘｱﾙﾀｲﾑ",スポーツ' in tag for tag in tags))
 
 
 if __name__ == "__main__":
