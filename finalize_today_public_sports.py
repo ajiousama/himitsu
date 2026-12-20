@@ -216,8 +216,11 @@ def expire_only(now=None):
     expired = set()
     for entry in entries:
         cid = entry['id']
-        if not cid.startswith(LIVE_ONLY_PREFIXES) or cid not in channels:
+        if not cid.startswith(LIVE_ONLY_PREFIXES):
             continue
+        # A stale managed playlist entry may be missing from the status JSON.
+        # Only a confirmed ended card from the snapshot's meeting day can
+        # prove expiry; absence from status is neither proof nor protection.
         s = state.get(cid)
         if s and s.get('last_stop') and not s.get('next_race') and now >= s['last_stop'] + timedelta(minutes=LIVE_ONLY_END_GRACE_MINUTES):
             expired.add(cid)

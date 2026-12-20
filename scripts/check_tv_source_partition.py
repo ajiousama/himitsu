@@ -3,12 +3,14 @@
 from pathlib import Path
 import re
 import json
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_SHINORI = {"freewifi": 65, "tv": 66}
 RETIRED_FREEWIFI_SHINORI_IDS = {"グリーンチャンネル_jp"}
 REQUIRED_FREEWIFI_YOITV = 0
 REQUIRED_YOVI_YOITV = 75
+PROTECTED_TV_GROUPS = {"地上波 5002直": 15, "BS 5002直": 19, "CS 5002直": 14}
 
 
 def entries(path):
@@ -24,6 +26,32 @@ def entries(path):
         m = re.search(r'tvg-id="([^"]+)"', line)
         result.append((m.group(1) if m else "",line,uri))
     return result
+
+
+def check_protected_tv_routes(free, tv):
+    """Protect the approved TV partition, not an obsolete transport port.
+
+    The canonical TV playlist owns the URLs; FreeWiFi must preserve every
+    protected channel/group and its exact current route. Never print URLs.
+    """
+    partitions = {}
+    for label, rows in (("freewifi", free), ("tv", tv)):
+        protected = {}
+        counts = dict.fromkeys(PROTECTED_TV_GROUPS, 0)
+        for cid, tag, url in rows:
+            match = re.search(r'group-title="([^"]+)"', tag)
+            if not match or match[1] not in counts:
+                continue
+            group = match[1]
+            counts[group] += 1
+            if not cid or cid in protected or not re.match(r"https?://[^/\s]+/", url):
+                raise SystemExit(f"{label}: invalid or duplicate protected TV channel")
+            protected[cid] = (group, url)
+        if counts != PROTECTED_TV_GROUPS or len({url for _, url in protected.values()}) != len(protected):
+            raise SystemExit(f"{label}: protected TV groups missing or duplicate routes: {counts}")
+        partitions[label] = protected
+    if partitions["freewifi"] != partitions["tv"]:
+        raise SystemExit("freewifi: protected TV routes differ from canonical TV playlist")
 
 
 def check():
@@ -86,10 +114,10 @@ def check():
             raise SystemExit(f"{label}: retired YoiTV sources reappeared: {len(yoitv_rows)}")
     if sum("/tv/yoitv.php" in url for _,_,url in yovi) < REQUIRED_YOVI_YOITV:
         raise SystemExit("yovi: YoiTV minimum 75 violated")
-    for label, rows,minimum in (("freewifi",free,49),("tv",tv,48),("yovi",yovi,18)):
-        urls = [url for _,_,url in rows if ":5002/" in url]
-        if len(set(urls)) < minimum:
-            raise SystemExit(f"{label}: protected 5002 URLs missing")
+    check_protected_tv_routes(free, tv)
+    # Yovi was not migrated; keep its original independent 5002 protection.
+    if len({url for _, _, url in yovi if ":5002/" in url}) < 18:
+        raise SystemExit("yovi: protected 5002 URLs missing")
     names = [tag.rsplit(",", 1)[-1].strip() for _, tag, _ in free]
     status = json.loads((ROOT / "today_jra_status.json").read_text(encoding="utf-8-sig"))
     if 'jra.gch' not in status.get('active_ids', []):
@@ -99,16 +127,23 @@ def check():
         if names.count(name) != expected:
             raise SystemExit(f"freewifi: required GCH source missing or duplicated: {name}")
     if expected:
-        for name, marker in (("GCH MAIN HQ", "/gchmain_master.m3u8"), ("GCH（5002直）", ":5002/")):
-            matches = [url for _, tag, url in free if tag.rsplit(",", 1)[-1].strip() == name]
-            if len(matches) != 1 or marker not in matches[0]:
-                raise SystemExit(f"freewifi: incorrect GCH route: {name}")
+        # The GCH generator owns the approved direct route; compare the exact
+        # configured URL without assuming its transport port or logging it.
+        sys.path.insert(0, str(ROOT))
+        from freewifi_today_jra import GCH_PROVIDER_BACKUPS
+        configured = dict(GCH_PROVIDER_BACKUPS).get("GCH（5002直）")
+        main = [url for _, tag, url in free if tag.rsplit(",", 1)[-1].strip() == "GCH MAIN HQ"]
+        direct = [url for _, tag, url in free if tag.rsplit(",", 1)[-1].strip() == "GCH（5002直）"]
+        if len(main) != 1 or "/gchmain_master.m3u8" not in main[0]:
+            raise SystemExit("freewifi: incorrect GCH MAIN HQ route")
+        if not configured or direct != [configured] or configured == main[0]:
+            raise SystemExit("freewifi: incorrect configured GCH direct route")
     for name in ("グリーンチャンネル MAIN HQ", "グリーンチャンネル (5002直)", "グリーンチャンネル（coffee）", "GCH（coffee）", "グリーンチャンネル MAIN LQ", "グリーンチャンネル（sinori）"):
         if name in names:
             raise SystemExit(f"freewifi: retired GCH source returned: {name}")
     if any(cid.startswith("jra.") and cid.endswith(".lq") for cid, _, _ in free):
         raise SystemExit("freewifi: retired JRA LQ route returned")
-    print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; 5002 and sinori preserved; yovi unchanged")
+    print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; canonical TV, GCH and sinori preserved; yovi unchanged")
 
 
 if __name__ == "__main__":

@@ -120,5 +120,26 @@ class MeetingIconTest(unittest.TestCase):
         self.assertEqual(normalize_root(root)[0], 0)
         validate_root(root, "emoji titles")
 
+class SourcePartitionTest(unittest.TestCase):
+    def test_canonical_tv_migration_preserves_all_routes(self):
+        from scripts.check_tv_source_partition import check_protected_tv_routes, PROTECTED_TV_GROUPS
+        rows = []
+        for group, count in PROTECTED_TV_GROUPS.items():
+            for index in range(count):
+                cid = f"channel-{len(rows)}"
+                rows.append((cid, f'#EXTINF:-1 tvg-id="{cid}" group-title="{group}",TV',
+                             f"https://example.invalid:8000/{cid}"))
+        check_protected_tv_routes(rows, list(reversed(rows)))
+        with self.assertRaisesRegex(SystemExit, "missing or duplicate"):
+            check_protected_tv_routes(rows[:-1], rows)
+        altered = list(rows)
+        cid, tag, _ = altered[0]
+        altered[0] = (cid, tag, "https://example.invalid/changed")
+        with self.assertRaisesRegex(SystemExit, "differ from canonical"):
+            check_protected_tv_routes(altered, rows)
+        altered[0] = (cid, tag, rows[1][2])
+        with self.assertRaisesRegex(SystemExit, "missing or duplicate"):
+            check_protected_tv_routes(altered, rows)
+
 if __name__=="__main__":
     unittest.main()

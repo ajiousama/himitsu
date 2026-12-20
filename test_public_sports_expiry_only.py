@@ -99,5 +99,30 @@ class ExpiryOnlyTests(unittest.TestCase):
             self.assertEqual(playlist.read_text(encoding='utf-8'), original)
 
 
+    def test_orphaned_confirmed_ended_venue_expires_without_status_entry(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            playlist, status, epg = (root / name for name in ('freewifi', 'status.json', 'epg.xml'))
+            ids = ('auto.sanyo', 'keirin.no_matching_epg', 'auto.after_midnight', 'boat.keep')
+            def row(cid):
+                return f'#EXTINF:-1 tvg-id="{cid}",{cid}\nhttps://example.invalid/{cid}\n'
+            original = '#EXTM3U\n' + f.START + '\n' + ''.join(map(row, ids)) + f.END + '\n'
+            playlist.write_text(original, encoding='utf-8')
+            generated = '2026-12-19T10:10:00+09:00'
+            status.write_text(json.dumps({'generated_at': generated, 'channels': {}}), encoding='utf-8')
+            epg.write_text('<tv>'
+                '<programme channel="auto.sanyo" stop="20261219164300 +0900"><title>【12R】 16:40発走</title></programme>'
+                '<programme channel="auto.after_midnight" stop="20261220002300 +0900"><title>【9R】 24:20発走</title></programme>'
+                '<programme channel="boat.keep" stop="20261219164300 +0900"><title>【12R】 16:40締切</title></programme>'
+                '</tv>', encoding='utf-8')
+            with patch.multiple(f, FREEWIFI=playlist, STATUS_JSON=status, LOCAL_EPG=epg):
+                f.expire_only(datetime.fromisoformat('2026-12-20T00:00:00+09:00'))
+            self.assertEqual(playlist.read_text(encoding='utf-8'), original.replace(row('auto.sanyo'), ''))
+            result = json.loads(status.read_text(encoding='utf-8'))
+            self.assertEqual(result['generated_at'], generated)
+            self.assertEqual(result['end_check_removed'], ['auto.sanyo'])
+            self.assertEqual(result['channels'], {})
+
+
 if __name__ == '__main__':
     unittest.main()
