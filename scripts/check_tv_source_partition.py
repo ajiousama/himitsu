@@ -10,8 +10,7 @@ REQUIRED_SHINORI = {"freewifi": 65, "tv": 66}
 RETIRED_FREEWIFI_SHINORI_IDS = {"グリーンチャンネル_jp"}
 REQUIRED_FREEWIFI_YOITV = 0
 REQUIRED_YOVI_YOITV = 75
-PROTECTED_TV_GROUPS = {"地上波 5002直": 15, "BS 5002直": 18, "CS 5002直": 27,
-                       "BS PH 8000": 2, "CS PH 8000": 2}
+PROTECTED_TV_GROUPS = {"地上波 5002直": 15, "BS 5002直": 20, "CS 5002直": 29}
 
 
 def entries(path):
