@@ -45,10 +45,6 @@ def check_protected_tv_routes(free, tv):
                 continue
             group = match[1]
             counts[group] += 1
-            if group.endswith("5002直"):
-                host = "149" if group.startswith("地上波") else "132"
-                if not url.startswith(f"http://203.156.125.{host}:5002/"):
-                    raise SystemExit(f"{label}: unexpected 5002 source for {cid}")
             if not cid or cid in protected or not re.match(r"https?://[^/\s]+/", url):
                 raise SystemExit(f"{label}: invalid or duplicate protected TV channel")
             protected[cid] = (group, url)
@@ -120,6 +116,13 @@ def check():
     if sum("/tv/yoitv.php" in url for _,_,url in yovi) < REQUIRED_YOVI_YOITV:
         raise SystemExit("yovi: YoiTV minimum 75 violated")
     check_protected_tv_routes(free, tv)
+    # Validate deployed hosts separately from the transport-independent overlay.
+    for cid, tag, url in free:
+        if "5002直" not in tag:
+            continue
+        host = "149" if 'group-title="地上波 5002直"' in tag else "132"
+        if not url.startswith(f"http://203.156.125.{host}:5002/"):
+            raise SystemExit(f"freewifi: unexpected 5002 source for {cid}")
     backup_ids = {f"hdgd{i:02d}" for i in range(1, 9)} | {"cs11", "cs13", "cs18"}
     backups = [url.split("/")[-1].split(".")[0] for _, _, url in yovi
                if url.startswith("http://203.156.125.135:5002/")]
