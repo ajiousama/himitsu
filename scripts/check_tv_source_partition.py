@@ -10,7 +10,8 @@ REQUIRED_SHINORI = {"freewifi": 65, "tv": 66}
 RETIRED_FREEWIFI_SHINORI_IDS = {"グリーンチャンネル_jp"}
 REQUIRED_FREEWIFI_YOITV = 0
 REQUIRED_YOVI_YOITV = 75
-PROTECTED_TV_GROUPS = {"地上波 5002直": 15, "BS 5002直": 19, "CS 5002直": 14}
+PROTECTED_TV_GROUPS = {"地上波 5002直": 15, "BS 5002直": 18, "CS 5002直": 27,
+                       "BS PH 8000": 2, "CS PH 8000": 2}
 
 
 def entries(path):
@@ -29,7 +30,7 @@ def entries(path):
 
 
 def check_protected_tv_routes(free, tv):
-    """Protect the approved TV partition, not an obsolete transport port.
+    """Protect the approved direct routes and retained PH channels.
 
     The canonical TV playlist owns the URLs; FreeWiFi must preserve every
     protected channel/group and its exact current route. Never print URLs.
@@ -44,6 +45,10 @@ def check_protected_tv_routes(free, tv):
                 continue
             group = match[1]
             counts[group] += 1
+            if group.endswith("5002直"):
+                host = "149" if group.startswith("地上波") else "132"
+                if not url.startswith(f"http://203.156.125.{host}:5002/"):
+                    raise SystemExit(f"{label}: unexpected 5002 source for {cid}")
             if not cid or cid in protected or not re.match(r"https?://[^/\s]+/", url):
                 raise SystemExit(f"{label}: invalid or duplicate protected TV channel")
             protected[cid] = (group, url)
@@ -115,8 +120,13 @@ def check():
     if sum("/tv/yoitv.php" in url for _,_,url in yovi) < REQUIRED_YOVI_YOITV:
         raise SystemExit("yovi: YoiTV minimum 75 violated")
     check_protected_tv_routes(free, tv)
-    # Yovi was not migrated; keep its original independent 5002 protection.
-    if len({url for _, _, url in yovi if ":5002/" in url}) < 18:
+    backup_ids = {f"hdgd{i:02d}" for i in range(1, 9)} | {"cs11", "cs13", "cs18"}
+    backups = [url.split("/")[-1].split(".")[0] for _, _, url in yovi
+               if url.startswith("http://203.156.125.135:5002/")]
+    if len(backups) != len(backup_ids) or set(backups) != backup_ids:
+        raise SystemExit("yovi: missing or duplicate 135 backups")
+    # Preserve the original independent 5002 protection.
+    if len({url for _, _, url in yovi if ":5002/" in url and "203.156.125.135:" not in url}) < 18:
         raise SystemExit("yovi: protected 5002 URLs missing")
     names = [tag.rsplit(",", 1)[-1].strip() for _, tag, _ in free]
     status = json.loads((ROOT / "today_jra_status.json").read_text(encoding="utf-8-sig"))
@@ -143,7 +153,7 @@ def check():
             raise SystemExit(f"freewifi: retired GCH source returned: {name}")
     if any(cid.startswith("jra.") and cid.endswith(".lq") for cid, _, _ in free):
         raise SystemExit("freewifi: retired JRA LQ route returned")
-    print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; canonical TV, GCH and sinori preserved; yovi unchanged")
+    print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; canonical TV, GCH and sinori preserved; yovi backups preserved")
 
 
 if __name__ == "__main__":
