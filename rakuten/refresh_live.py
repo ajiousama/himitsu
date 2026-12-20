@@ -3,12 +3,13 @@ import argparse
 import datetime as dt
 import json
 import re
-import time
-import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urljoin, urlsplit
 
-import requests
+from http.cookiejar import CookieJar
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, HTTPCookieProcessor, build_opener
 
 FRONT = "https://channel.rakuten.co.jp"
 API = "https://backendapi.channel.rakuten.co.jp/platform/content/channels"
@@ -25,6 +26,11 @@ HEADERS = {
 }
 
 TARGETS = {
+    135: {"tvg_id": "rch_30",  "title": "鉄道・旅"},
+    134: {"tvg_id": "rch_35",  "title": "パチンコ・パチスロ"},
+    130: {"tvg_id": "rch_37",  "title": "エンタメ～テレDEEP"},
+    137: {"tvg_id": "rch_86",  "title": "ワンニャンチャンネル"},
+    136: {"tvg_id": "rch_46",  "title": "釣り"},
     125: {"tvg_id": "rch_125", "title": "セクシーエンタメチャンネル"},
     124: {"tvg_id": "rch_124", "title": "おとなの歓楽街 by MEN’S NECO"},
     121: {"tvg_id": "rch_41",  "title": "アイドル・グラビア"},
@@ -32,11 +38,30 @@ TARGETS = {
     122: {"tvg_id": "rch_122", "title": "映画（年齢制限あり）"},
 }
 
-def add_query(url, extra):
-    p = urlsplit(url)
-    q = dict(parse_qsl(p.query, keep_blank_values=True))
-    q.update(extra)
-    return urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), p.fragment))
+GENERAL_TARGETS = {135, 134, 130, 137, 136}
+PUBLIC_QUERY_KEYS = {
+    "ads.country", "ads.custom_device_type", "ads.language",
+    "ads.rtv_channel_name", "ads.rtv_content_id", "ads.stream_type",
+    "channel_id", "publishing_platform_id", "tenant_identifier",
+}
+
+
+def public_catalog_manifest(url):
+    """Accept only the public master from the official catalogue.
+    Do not persist a player session, signed URL, child playlist or token.
+    """
+    try:
+        p = urlsplit(url)
+        keys = [k for k, _ in parse_qsl(p.query, keep_blank_values=True)]
+        return (p.scheme == "https" and p.hostname is not None
+                and p.hostname.endswith(".fast.rakuten.tv")
+                and p.port in (None, 443) and p.username is None and p.password is None
+                and p.path.endswith("/master.m3u8") and "session" not in p.path.lower()
+                and not p.fragment and len(keys) == len(set(keys))
+                and set(keys) <= PUBLIC_QUERY_KEYS)
+    except (TypeError, ValueError):
+        return False
+
 
 def first_media_uri(text):
     lines = [x.strip() for x in text.splitlines() if x.strip()]
@@ -50,69 +75,66 @@ def first_media_uri(text):
             return line, "segment"
     return None, None
 
-def get(session, url, max_bytes=131072):
-    with session.get(url, headers=HEADERS, timeout=(5, 10), allow_redirects=True, stream=True) as r:
-        data = b""
-        for chunk in r.iter_content(8192):
-            if chunk:
-                data += chunk
-                if len(data) >= max_bytes:
-                    break
-        return r.status_code, r.url, data, dict(r.headers)
+def new_session():
+    return build_opener(HTTPCookieProcessor(CookieJar()))
 
-def probe_hls(session, url):
+
+def get(session, url, max_bytes=131072):
+    try:
+        with session.open(Request(url, headers=HEADERS), timeout=20) as r:
+            return r.status, r.geturl(), r.read(max_bytes), dict(r.headers)
+    except HTTPError as e:
+        return e.code, e.geturl(), b"", dict(e.headers)
+
+
+def probe_hls(session, url, *, check_segment):
+    """Require master + playable child manifest, and media for general channels.
+    Age-rated channels are checked at the metadata level only.
+    """
     try:
         code, final, data, _ = get(session, url)
         if code != 200:
-            return False, f"http_{code}", final
+            return False, f"master_http_{code}"
         text = data.decode("utf-8", "ignore")
-        if "#EXTM3U" not in text:
-            return False, "non_hls", final
+        if not text.lstrip().startswith("#EXTM3U"):
+            return False, "non_hls"
         media, kind = first_media_uri(text)
         if not media:
-            return True, "manifest_only", final
-        media_url = urljoin(final, media)
-        code2, final2, data2, _ = get(session, media_url, 65536)
-        if code2 != 200:
-            return False, f"{kind}_http_{code2}", final2
+            return False, "manifest_without_media"
         if kind == "child":
-            child = data2.decode("utf-8", "ignore")
-            if "#EXTM3U" not in child:
-                return False, "child_non_hls", final2
-            seg, _ = first_media_uri(child)
-            if not seg:
-                return True, "child_manifest_only", final2
-            seg_url = urljoin(final2, seg)
-            code3, final3, data3, _ = get(session, seg_url, 32768)
-            if code3 == 200 and data3:
-                return True, "segment", final3
-            return False, f"segment_http_{code3}", final3
-        return bool(data2), "segment" if data2 else "empty_segment", final2
-    except requests.RequestException as e:
-        return False, type(e).__name__, None
+            code, child_url, data, _ = get(session, urljoin(final, media))
+            if code != 200:
+                return False, f"child_http_{code}"
+            child = data.decode("utf-8", "ignore")
+            if not child.lstrip().startswith("#EXTM3U"):
+                return False, "child_non_hls"
+            media, kind = first_media_uri(child)
+            if not media or kind != "segment" or "#EXTINF:" not in child:
+                return False, "child_without_segments"
+            final = child_url
+        elif "#EXTINF:" not in text:
+            return False, "media_without_segments"
+        if not check_segment:
+            return True, "live_playlist_metadata"
+        code, _, data, _ = get(session, urljoin(final, media), 32768)
+        if code != 200 or not data:
+            return False, f"segment_http_{code}" if code != 200 else "empty_segment"
+        return True, "segment"
+    except (URLError, TimeoutError) as e:
+        return False, type(e).__name__
     except Exception as e:
-        return False, "error_" + type(e).__name__, None
+        return False, "error_" + type(e).__name__
+
 
 def fetch_channels(session):
-    session.get(FRONT + "/", headers=HEADERS, timeout=20)
-    r = session.get(API, headers=HEADERS, params={"platform": "WEB"}, timeout=20)
-    r.raise_for_status()
-    payload = r.json()
+    code, _, data, _ = get(session, API + "?platform=WEB", 2 * 1024 * 1024)
+    if code != 200:
+        raise RuntimeError(f"R Channel API returned HTTP {code}")
+    payload = json.loads(data)
     if payload.get("status") not in (None, 200) or not isinstance(payload.get("data"), list):
         raise RuntimeError("R Channel API returned no channel data")
     return {int(x["id"]): x for x in payload["data"] if isinstance(x, dict) and str(x.get("id", "")).isdigit()}
 
-def load_browser_urls(path):
-    if not path:
-        return {}
-    p = Path(path)
-    if not p.exists():
-        return {}
-    try:
-        obj = json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-    return obj.get("channels", obj) if isinstance(obj, dict) else {}
 
 def current_url_by_tvg_id(text, tvg_id):
     lines = text.splitlines()
@@ -141,121 +163,66 @@ def replace_url_by_tvg_id(text, tvg_id, new_url):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--browser-json", default="")
+    # Legacy CLI flags are accepted for existing workflows, but no player
+    # sessions are captured, replayed or published.
+    ap.add_argument("--browser-json", default="", help=argparse.SUPPRESS)
     ap.add_argument("--api-only", action="store_true")
     args = ap.parse_args()
 
     now = dt.datetime.now(dt.timezone.utc)
-    session = requests.Session()
-    channels = fetch_channels(session)
-    browser = load_browser_urls(args.browser_json)
+    channels = fetch_channels(new_session())
     original = PLAYLIST.read_text(encoding="utf-8-sig")
     updated = original
-    session_uuid = str(uuid.uuid4())
-
     report = {
         "checked_at_utc": now.isoformat(),
         "source": API + "?platform=WEB",
-        "session_uuid": session_uuid,
         "channels": {},
         "all_resolved": True,
     }
 
-    for channel_id, meta in TARGETS.items():
-        item = channels.get(channel_id)
-        if not item:
-            report["channels"][str(channel_id)] = {"ok": False, "reason": "missing_from_api", **meta}
-            report["all_resolved"] = False
-            continue
-        base = str(item.get("manifestUrl") or "").strip()
-        if not base:
-            report["channels"][str(channel_id)] = {"ok": False, "reason": "missing_manifest", **meta}
-            report["all_resolved"] = False
-            continue
-
-        candidates = []
-        # Retain a working, manually supplied manifest before trying alternatives.
-        current = current_url_by_tvg_id(updated, meta["tvg_id"])
-        if current:
-            candidates.append(("current", current))
-        b = browser.get(str(channel_id)) or browser.get(meta["title"]) or browser.get(meta["tvg_id"])
-        if isinstance(b, str) and b.startswith("http"):
-            candidates.append(("browser", b))
-
-        candidates.append(("api", base))
-        candidates.append(("api_rchweb", add_query(base, {
-            "ads.device_make": "rchweb",
-            "ads.url": "channel.rakuten.co.jp",
-            "ads.refid": "0",
-        })))
-        candidates.append(("api_session", add_query(base, {
-            "ads.device_make": "rchweb",
-            "ads.url": "channel.rakuten.co.jp",
-            "ads.uuid": session_uuid,
-            "ads.uid_rch": session_uuid,
-            "ads.refid": "0",
-            "ads.rch_hid": "",
-        })))
-
-        seen = set()
-        chosen = None
-        attempts = []
-        for label, cand in candidates:
-            if cand in seen:
-                continue
-            seen.add(cand)
-            ok, reason, final = probe_hls(session, cand)
-            attempts.append({"source": label, "ok": ok, "reason": reason})
-            if ok:
-                chosen = (label, cand)
-                break
-
-        current = current_url_by_tvg_id(updated, meta["tvg_id"])
+    def check_item(pair):
+        channel_id, meta = pair
+        item = channels.get(channel_id) or {}
         entry = {
             **meta,
             "api_id": channel_id,
             "api_title": item.get("title"),
-            "platform": item.get("platform"),
             "rating": item.get("rating"),
             "genre": item.get("genreName"),
-            "attempts": attempts,
-            "selected_source": chosen[0] if chosen else None,
             "changed": False,
         }
-        if chosen:
-            updated, changed = replace_url_by_tvg_id(updated, meta["tvg_id"], chosen[1])
-            entry["changed"] = changed
-            entry["ok"] = True
+        base = str(item.get("manifestUrl") or "").strip()
+        if not item:
+            ok, reason = False, "missing_from_api"
+        elif not public_catalog_manifest(base):
+            ok, reason = False, "not_public_catalog_master"
         else:
-            entry["ok"] = False
-            entry["reason"] = "no_playable_candidate"
+            ok, reason = probe_hls(new_session(), base, check_segment=channel_id in GENERAL_TARGETS)
+        entry.update(ok=ok, reason=reason, selected_source="official_catalog" if ok else None,
+                     attempts=[{"source": "official_catalog", "ok": ok, "reason": reason}])
+        return channel_id, entry, base if ok else None
+
+    with ThreadPoolExecutor(max_workers=5) as workers:
+        results = list(workers.map(check_item, TARGETS.items()))
+    for channel_id, entry, base in results:
+        current = current_url_by_tvg_id(updated, entry["tvg_id"])
+        if not current:
+            entry.update(ok=False, reason="missing_playlist_entry", selected_source=None)
+        if entry["ok"]:
+            updated, entry["changed"] = replace_url_by_tvg_id(updated, entry["tvg_id"], base)
+        else:
             entry["kept_previous"] = bool(current)
             report["all_resolved"] = False
         report["channels"][str(channel_id)] = entry
 
     STATUS.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if report["all_resolved"]:
-        NEEDS_BROWSER.unlink(missing_ok=True)
-    else:
-        NEEDS_BROWSER.write_text("browser refresh required\n", encoding="utf-8")
-
+    # Prevent the old browser-capture fallback from storing temporary sessions.
+    NEEDS_BROWSER.unlink(missing_ok=True)
     if updated != original:
         PLAYLIST.write_text(updated, encoding="utf-8", newline="\n")
-
-    print(json.dumps({
-        "all_resolved": report["all_resolved"],
-        "channels": {
-            k: {
-                "title": v.get("title"),
-                "ok": v.get("ok"),
-                "selected_source": v.get("selected_source"),
-                "changed": v.get("changed"),
-                "attempts": v.get("attempts", []),
-            }
-            for k, v in report["channels"].items()
-        },
-    }, ensure_ascii=False, indent=2))
+    print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

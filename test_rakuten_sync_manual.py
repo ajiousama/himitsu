@@ -54,5 +54,34 @@ class RchManualPreservationTests(unittest.TestCase):
         self.assertEqual(retained.count('#EXTINF:'), manual_count)
 
 
+class RchRefreshTests(unittest.TestCase):
+    def test_only_public_catalog_master_is_allowed(self):
+        from rakuten.refresh_live import TARGETS, public_catalog_manifest
+        self.assertEqual(len(TARGETS), 10)
+        base = 'https://station.fast.rakuten.tv/live/master.m3u8?ads.country=JP&channel_id=42'
+        self.assertTrue(public_catalog_manifest(base))
+        self.assertFalse(public_catalog_manifest(base + '&sessionId=invalid'))
+        self.assertFalse(public_catalog_manifest(base + '&token=secret'))
+        self.assertFalse(public_catalog_manifest(base.replace('/live/', '/session/')))
+        self.assertFalse(public_catalog_manifest(base.replace('fast.rakuten.tv', 'example.invalid')))
+        self.assertFalse(public_catalog_manifest(base.replace('master.m3u8', 'video.m3u8')))
+
+    def test_probe_requires_media_and_never_downloads_age_rated_segments(self):
+        from rakuten import refresh_live as live
+        master = b'#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=2000000\nchild.m3u8\n'
+        child = b'#EXTM3U\n#EXTINF:4.0,\nsegment.ts\n'
+        url = 'https://station.fast.rakuten.tv/master.m3u8'
+        replies = [(200, url, master, {}), (200, url, child, {})]
+        with patch.object(live, 'get', side_effect=replies) as get:
+            self.assertEqual(live.probe_hls(None, url, check_segment=False),
+                             (True, 'live_playlist_metadata'))
+            self.assertEqual(get.call_count, 2)
+        with patch.object(live, 'get', side_effect=replies + [(200, url, b'media', {})]) as get:
+            self.assertEqual(live.probe_hls(None, url, check_segment=True), (True, 'segment'))
+            self.assertEqual(get.call_count, 3)
+        with patch.object(live, 'get', side_effect=[replies[0], (200, url, b'#EXTM3U\n', {})]):
+            self.assertFalse(live.probe_hls(None, url, check_segment=True)[0])
+
+
 if __name__ == '__main__':
     unittest.main()
