@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-20",
-  "generated_at": "2026-12-20T09:49:12.189823+09:00",
+  "generated_at": "2026-12-20T09:50:24.544059+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261220.json",
   "schedule_checked_at": "2026-12-20T09:43:13.683368+09:00",
@@ -21,11 +21,11 @@
   "card_count": 14,
   "held_count": 14,
   "visible_count": 14,
-  "stream_ready_count": 6,
-  "waiting_count": 8,
+  "stream_ready_count": 7,
+  "waiting_count": 7,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 4,
+  "active_count": 5,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -41,8 +41,8 @@
     },
     "day": {
       "held": 8,
-      "acquired": 3,
-      "active": 1,
+      "acquired": 4,
+      "active": 2,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -58,14 +58,8 @@
   },
   "cloud_acquisition": {
     "requested": 11,
-    "fetched": 6,
-    "failures": [
-      {
-        "jcd": "11",
-        "name": "びわこ",
-        "error": "HTTPError: playback check failed"
-      }
-    ],
+    "fetched": 7,
+    "failures": [],
     "deferred": [
       {
         "jcd": "02",
@@ -109,6 +103,22 @@
         "ok": true,
         "sequence": 9495460,
         "last_segment": "/84008c34f2dc4e67ba10d1f0f3363e32/e94f0f4ea691497c907c6b8856f9683e/manifest_1_9495467.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.biwako": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/297d43ca403641fda69152297c1ec7fb/becc5c9a23764778952583cbe96a72e0/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzkwMTIwMCwibWlkIjoiMjk3ZDQzY2E0MDM2NDFmZGE2OTE1MjI5N2MxZWM3ZmIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc3Mjc4MDAsImlvcyI6MTgsImNwIjoiMjE5OTIzNDAwXzIxOTk2NjU5OSIsInBwdyI6IjN1NyJ9.JxaBVpwDmOn59RZM9S0Gk5D3wi5E5V1GzzbsvFFjIbY",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-20T09:51:18.876194+09:00",
+      "checked_at": "2026-12-20T09:51:18.876194+09:00",
+      "first_verified_at": "2026-12-20T09:51:18.876194+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9482634,
+        "last_segment": "/297d43ca403641fda69152297c1ec7fb/becc5c9a23764778952583cbe96a72e0/manifest_4_9482646.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -300,7 +310,7 @@
       "playlist_publish_at": "2026-12-20T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -311,7 +321,7 @@
         "race": 1,
         "start": "10:20"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-20T16:36:00+09:00",
       "seed_required": false,
@@ -700,12 +710,12 @@
       "guidance_switch_at": "2026-12-20T16:32:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
-      "waiting": true,
+      "playback_verified": true,
+      "stream_ready": true,
+      "waiting": false,
       "remove_at": "2026-12-20T15:47:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-20T09:51:18.876194+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-20T07:56:00+09:00",
       "races": [
         {
@@ -769,7 +779,9 @@
           "name": "サンスポDR"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/297d43ca403641fda69152297c1ec7fb/becc5c9a23764778952583cbe96a72e0/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5NzkwMTIwMCwibWlkIjoiMjk3ZDQzY2E0MDM2NDFmZGE2OTE1MjI5N2MxZWM3ZmIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc3Mjc4MDAsImlvcyI6MTgsImNwIjoiMjE5OTIzNDAwXzIxOTk2NjU5OSIsInBwdyI6IjN1NyJ9.JxaBVpwDmOn59RZM9S0Gk5D3wi5E5V1GzzbsvFFjIbY",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.amagasaki": {
       "jcd": "13",
