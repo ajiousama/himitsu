@@ -48,7 +48,7 @@ jobs:
           "$BT/aapt2" compile --dir res -o "$D/res.zip"
           "$BT/aapt2" link -A assets -I "$ANDROID_JAR" --manifest AndroidManifest.xml -o "$D/app.apk" "$D/res.zip"
           mkdir -p "$D/classes" "$D/dex"
-          javac -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$D/classes" src/Main.java
+          javac -source 8 -target 8 -classpath "$ANDROID_JAR" -d "$D/classes" src/Main.java
           "$BT/d8" --lib "$ANDROID_JAR" --min-api 23 --output "$D/dex" $(find "$D/classes" -name '*.class')
           zip -qj "$D/app.apk" "$D/dex/classes.dex"
           "$BT/zipalign" -f 4 "$D/app.apk" "$D/aligned.apk"
