@@ -2,12 +2,13 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T08:45:30.980114+09:00",
-  "last_update_ok": true,
+  "generated_at": "2026-12-22T08:47:30.982266+09:00",
+  "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261222.json",
-  "schedule_checked_at": "2026-12-22T08:32:30.976997+09:00",
+  "schedule_checked_at": "2026-12-22T08:47:30.982266+09:00",
   "schedule_warnings": [
-    "official_cards: RuntimeError (venue index: TimeoutError)"
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "開催表から場が消失したため当日確認済みの開催表を保持"
   ],
   "cancelled_jcd": [],
   "cancelled_venues": [],
@@ -29,7 +30,10 @@
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
-  "system_errors": [],
+  "system_errors": [
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "開催表から場が消失したため当日確認済みの開催表を保持"
+  ],
   "phase_counts": {
     "morning": {
       "held": 2,
@@ -98,21 +102,21 @@
     "guides.xml": 168
   },
   "alert": {
-    "active": false,
-    "kind": "healthy"
+    "active": true,
+    "kind": "system_error"
   },
   "streams": {
     "boat.ashiya": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/459fa7032de04ffda06bac4d3fb0cffe/d2bd1ddb08394a728d56a980f11ddbb9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODA3MDQwMCwibWlkIjoiNDU5ZmE3MDMyZGUwNGZmZGEwNmJhYzRkM2ZiMGNmZmUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc4OTQ3MjAsImlvcyI6MTgsImNwIjoiMjIwMDkwMzIwXzIyMDEzMzUxOSIsInBwdyI6IjN1NyJ9.e7jdR_whJDLUgBf1dAYo5ved_0UVyY5tecclp_l9okw",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-22T08:12:58.195813+09:00",
-      "checked_at": "2026-12-22T08:42:58.246270+09:00",
+      "checked_at": "2026-12-22T08:48:15.181029+09:00",
       "first_verified_at": "2026-12-22T08:12:58.195813+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9515522,
-        "last_segment": "/459fa7032de04ffda06bac4d3fb0cffe/d2bd1ddb08394a728d56a980f11ddbb9/manifest_1_9515830.ts",
+        "last_segment": "/459fa7032de04ffda06bac4d3fb0cffe/d2bd1ddb08394a728d56a980f11ddbb9/manifest_1_9515883.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -122,13 +126,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/9ae7d95a340b4f22aefe7145f7466b3c/55f868f7d9784c958627b179e22a3369/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODA3MDQwMCwibWlkIjoiOWFlN2Q5NWEzNDBiNGYyMmFlZmU3MTQ1Zjc0NjZiM2MiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTc4OTQwMDAsImlvcyI6MTgsImNwIjoiMjIwMDg5NjAwXzIyMDEzMjc5OSIsInBwdyI6IjN1NyJ9.Js6Yieo8LlHDLyVQDrSAqE4E6sH2BosOtPIf_MhOzZM",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-22T08:01:09.225156+09:00",
-      "checked_at": "2026-12-22T08:42:58.246681+09:00",
+      "checked_at": "2026-12-22T08:48:15.181505+09:00",
       "first_verified_at": "2026-12-22T08:01:09.225156+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9502961,
-        "last_segment": "/9ae7d95a340b4f22aefe7145f7466b3c/55f868f7d9784c958627b179e22a3369/manifest_4_9503390.ts",
+        "last_segment": "/9ae7d95a340b4f22aefe7145f7466b3c/55f868f7d9784c958627b179e22a3369/manifest_4_9503443.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1104,29 +1108,29 @@
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
-      "first_race": "08:57",
+      "first_race": "09:07",
       "last_race": "14:28",
-      "alert_from": "2026-12-22T08:27:00+09:00",
+      "alert_from": "2026-12-22T08:37:00+09:00",
       "next_race": {
         "race": 1,
-        "start": "08:57"
+        "start": "09:07"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-22T15:16:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-22T14:31:00+09:00",
       "first_verified_at": "2026-12-22T08:12:58.195813+09:00",
       "ready_before_first_race": true,
-      "acquire_from": "2026-12-22T06:27:00+09:00",
+      "acquire_from": "2026-12-22T06:37:00+09:00",
       "races": [
         {
           "race": 1,
-          "start": "08:57",
+          "start": "09:07",
           "name": "サンライズV戦"
         },
         {

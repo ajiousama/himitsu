@@ -1,13 +1,16 @@
 {
   "system": "boat-auto-v3",
   "date": "2026-12-22",
-  "checked_at": "2026-12-22T08:45:30.980114+09:00",
-  "active": false,
-  "kind": "healthy",
-  "title": "BOAT自動更新 正常",
-  "message": "朝・デイ・ナイターを自動取得中です。",
+  "checked_at": "2026-12-22T08:47:30.982266+09:00",
+  "active": true,
+  "kind": "system_error",
+  "title": "BOAT自動更新エラー",
+  "message": "official_cards: RuntimeError (venue index: TimeoutError) / 開催表から場が消失したため当日確認済みの開催表を保持",
   "seed_required_venues": [],
-  "system_errors": [],
+  "system_errors": [
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "開催表から場が消失したため当日確認済みの開催表を保持"
+  ],
   "cloud_failures": [],
   "recovery": "automatic retry; no manual SEED dependency"
 }
