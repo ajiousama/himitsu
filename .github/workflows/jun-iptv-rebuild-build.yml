@@ -64,31 +64,61 @@ jobs:
 
       - name: Publish latest APK as j.apk on main
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euxo pipefail
-          cp jun-iptv-rebuild/app/build/outputs/apk/debug/app-debug.apk /tmp/j.apk
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -euo pipefail
+          APK=jun-iptv-rebuild/app/build/outputs/apk/debug/app-debug.apk
+
+          python3 - "$APK" > /tmp/japk.b64 <<'PY'
+          import base64, sys
+          with open(sys.argv[1], "rb") as f:
+              print(base64.b64encode(f.read()).decode("ascii"))
+          PY
 
           for attempt in 1 2 3 4 5 6 7 8; do
-            echo "j.apk publish attempt ${attempt}/8"
-            git fetch origin main
-            git checkout -B jun-audiofix-publish origin/main
-            cp /tmp/j.apk j.apk
-            git add j.apk
+            echo "j.apk contents-api publish attempt ${attempt}/8"
 
-            if git diff --cached --quiet; then
-              echo "j.apk already current"
+            META_CODE=$(curl -sS -o /tmp/meta.json -w "%{http_code}"               -H "Accept: application/vnd.github+json"               -H "Authorization: Bearer $GH_TOKEN"               -H "X-GitHub-Api-Version: 2022-11-28"               "https://api.github.com/repos/ajiousama/himitsu/contents/j.apk?ref=main")
+
+            SHA=""
+            if [ "$META_CODE" = "200" ]; then
+              SHA=$(python3 - <<'PY'
+          import json
+          with open("/tmp/meta.json", encoding="utf-8") as f:
+              print(json.load(f)["sha"])
+          PY
+              )
+            elif [ "$META_CODE" != "404" ]; then
+              cat /tmp/meta.json
+              sleep 2
+              continue
+            fi
+
+            python3 - "$SHA" > /tmp/payload.json <<'PY'
+          import json, sys
+          sha = sys.argv[1]
+          with open("/tmp/japk.b64", encoding="ascii") as f:
+              content = f.read().strip()
+          payload = {
+              "message": "Publish Jun IPTV AudioFix1 [skip ci]",
+              "content": content,
+              "branch": "main",
+          }
+          if sha:
+              payload["sha"] = sha
+          print(json.dumps(payload))
+          PY
+
+            CODE=$(curl -sS -o /tmp/publish.json -w "%{http_code}"               -X PUT               -H "Accept: application/vnd.github+json"               -H "Authorization: Bearer $GH_TOKEN"               -H "X-GitHub-Api-Version: 2022-11-28"               "https://api.github.com/repos/ajiousama/himitsu/contents/j.apk"               --data-binary @/tmp/payload.json)
+
+            if [ "$CODE" = "200" ] || [ "$CODE" = "201" ]; then
+              echo "j.apk published via Contents API"
               exit 0
             fi
 
-            git commit -m "Publish Jun IPTV AudioFix1 [skip ci]"
-            if git push origin HEAD:main; then
-              echo "j.apk published"
-              exit 0
-            fi
-
-            sleep 5
+            cat /tmp/publish.json
+            sleep 2
           done
 
           echo "Could not publish j.apk after retries" >&2
