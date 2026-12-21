@@ -26,11 +26,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK 36
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Install required Android SDK packages
+        shell: bash
+        run: |
+          set -euxo pipefail
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle 9.6
         uses: gradle/actions/setup-gradle@v4
@@ -40,6 +43,15 @@ jobs:
       - name: Build AudioFix1 debug APK
         working-directory: jun-iptv-rebuild
         run: gradle :app:assembleDebug --stacktrace
+
+      - name: Verify AudioFix1 APK identity
+        shell: bash
+        run: |
+          set -euxo pipefail
+          AAPT=/usr/local/lib/android/sdk/build-tools/36.0.0/aapt
+          "$AAPT" dump badging jun-iptv-rebuild/app/build/outputs/apk/debug/app-debug.apk | head -35
+          "$AAPT" dump badging jun-iptv-rebuild/app/build/outputs/apk/debug/app-debug.apk | grep "package: name='jp.jun.iptv.audiofix1'"
+          "$AAPT" dump badging jun-iptv-rebuild/app/build/outputs/apk/debug/app-debug.apk | grep "application-label:'Jun IPTV AudioFix'"
 
       - name: Upload AudioFix1 APK artifact
         uses: actions/upload-artifact@v4
