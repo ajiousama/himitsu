@@ -7,11 +7,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "jp.jun.iptv"
+        applicationId = "jp.jun.iptv.audiofix1"
         minSdk = 23
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.3.0-rebuild-alpha1"
+        versionCode = 6
+        versionName = "0.3.1-audiofix1"
     }
 
     compileOptions {
@@ -21,7 +21,7 @@ android {
 }
 
 dependencies {
-    implementation("androidx.media3:media3-exoplayer:1.11.0")
-    implementation("androidx.media3:media3-exoplayer-hls:1.11.0")
-    implementation("androidx.media3:media3-ui:1.11.0")
+    implementation("androidx.media3:media3-exoplayer:1.11.1")
+    implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
+    implementation("androidx.media3:media3-ui:1.11.1")
 }
