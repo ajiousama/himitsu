@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T08:13:30.974559+09:00",
+  "generated_at": "2026-12-22T08:15:30.974145+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261222.json",
-  "schedule_checked_at": "2026-12-22T08:00:25.207587+09:00",
+  "schedule_checked_at": "2026-12-22T08:15:30.974145+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -57,10 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 7,
+    "requested": 8,
     "fetched": 2,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "02",
+        "name": "戸田",
+        "start": "2026-12-22T10:09:00+09:00"
+      },
       {
         "jcd": "06",
         "name": "浜名湖",
@@ -319,7 +324,8 @@
           "name": "記者選抜戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-22T10:09:00+09:00",
+      "source": "公式BR配信開始待ち 10:09"
     },
     "boat.hamanako": {
       "jcd": "06",
@@ -1195,12 +1201,12 @@
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
-      "first_race": "08:35",
+      "first_race": "08:45",
       "last_race": "14:15",
-      "alert_from": "2026-12-22T08:05:00+09:00",
+      "alert_from": "2026-12-22T08:15:00+09:00",
       "next_race": {
         "race": 1,
-        "start": "08:35"
+        "start": "08:45"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -1213,11 +1219,11 @@
       "remove_at": "2026-12-22T14:18:00+09:00",
       "first_verified_at": "2026-12-22T08:01:09.225156+09:00",
       "ready_before_first_race": true,
-      "acquire_from": "2026-12-22T06:05:00+09:00",
+      "acquire_from": "2026-12-22T06:15:00+09:00",
       "races": [
         {
           "race": 1,
-          "start": "08:35",
+          "start": "08:45",
           "name": "朝1戦"
         },
         {
