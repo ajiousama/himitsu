@@ -1,0 +1,97 @@
+name: Build and publish Jun Zeni H96
+
+on:
+  push:
+    branches:
+      - jun-h96-temp
+    paths:
+      - '.h96-build-trigger'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout H96 source
+        uses: actions/checkout@v4
+        with:
+          ref: jun-h96-temp
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android 34 build tools
+        shell: bash
+        run: |
+          set -euxo pipefail
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -path '*/bin/sdkmanager' | head -1)"
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Build and sign H96 APK
+        shell: bash
+        run: |
+          set -euxo pipefail
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
+          D="$(mktemp -d)"
+          cd h96-src
+          "$BT/aapt2" compile --dir res -o "$D/res.zip"
+          "$BT/aapt2" link -A assets -I "$ANDROID_JAR" --manifest AndroidManifest.xml -o "$D/app.apk" "$D/res.zip"
+          mkdir -p "$D/classes" "$D/dex"
+          javac -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$D/classes" src/Main.java
+          "$BT/d8" --lib "$ANDROID_JAR" --min-api 23 --output "$D/dex" $(find "$D/classes" -name '*.class')
+          zip -qj "$D/app.apk" "$D/dex/classes.dex"
+          "$BT/zipalign" -f 4 "$D/app.apk" "$D/aligned.apk"
+          PASS="$(openssl rand -hex 16)"
+          keytool -genkeypair -keystore "$D/jun.p12" -storetype PKCS12 -storepass "$PASS" -keypass "$PASS" -alias jun -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Jun H96 Temporary"
+          "$BT/apksigner" sign --ks "$D/jun.p12" --ks-pass "pass:$PASS" --key-pass "pass:$PASS" --out ../h96.apk "$D/aligned.apk"
+          "$BT/apksigner" verify --verbose ../h96.apk
+          "$BT/aapt" dump badging ../h96.apk | grep -E "package: name='jp.jun.zenih96'|application-label:'Jun 銭 H96'"
+          sha256sum ../h96.apk
+
+      - name: Publish temporary h96.apk to main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euxo pipefail
+          base64 -w0 h96.apk > /tmp/h96.b64
+          for attempt in 1 2 3 4 5 6 7 8; do
+            CODE="$(curl -sS -o /tmp/meta.json -w "%{http_code}"               -H "Accept: application/vnd.github+json"               -H "Authorization: Bearer $GH_TOKEN"               -H "X-GitHub-Api-Version: 2022-11-28"               "https://api.github.com/repos/ajiousama/himitsu/contents/h96.apk?ref=main")"
+            SHA=""
+            if [ "$CODE" = "200" ]; then
+              SHA="$(python3 -c 'import json;print(json.load(open("/tmp/meta.json"))["sha"])')"
+            elif [ "$CODE" != "404" ]; then
+              cat /tmp/meta.json
+              sleep 2
+              continue
+            fi
+
+            python3 - "$SHA" > /tmp/payload.json <<'PY'
+          import json, sys
+          sha=sys.argv[1]
+          content=open("/tmp/h96.b64").read().strip()
+          p={"message":"Temporarily publish JunZeniH96 1.0.0 [skip ci] [skip render]","content":content,"branch":"main"}
+          if sha: p["sha"]=sha
+          print(json.dumps(p))
+          PY
+
+            PCODE="$(curl -sS -o /tmp/publish.json -w "%{http_code}"               -X PUT               -H "Accept: application/vnd.github+json"               -H "Authorization: Bearer $GH_TOKEN"               -H "X-GitHub-Api-Version: 2022-11-28"               "https://api.github.com/repos/ajiousama/himitsu/contents/h96.apk"               --data-binary @/tmp/payload.json)"
+            if [ "$PCODE" = "200" ] || [ "$PCODE" = "201" ]; then
+              cat /tmp/publish.json
+              exit 0
+            fi
+            cat /tmp/publish.json
+            sleep 2
+          done
+          exit 1
