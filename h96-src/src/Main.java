@@ -23,7 +23,7 @@ public final class Main extends Activity {
   if(isFinishing()||isDestroyed()||id!=generation)return;
   web.evaluateJavascript(script+"('"+action+"')",raw->{
    if(isFinishing()||isDestroyed()||id!=generation)return;
-   String r=raw==null?"":raw.replace(""","");
+   String r=raw==null?"":raw.replace("\"","");
    if(r.equals("panel")||r.equals("wait")||r.equals("retry")){
     String next=r.equals("panel")?"tab":"list";
     root.postDelayed(()->runGuide(next,id,0),180);return;
@@ -150,7 +150,7 @@ public final class Main extends Activity {
   if(ticket!=autoTicket||wide||mouse||guide||loadingList||full!=null||isDestroyed()||isFinishing())return;
   web.evaluateJavascript(videoJs+"('playing')",raw->{
    if(ticket!=autoTicket||wide||mouse||guide||loadingList||full!=null||isDestroyed()||isFinishing())return;
-   if(""ready"".equals(raw))wideScreen(true);
+   if("\"ready\"".equals(raw))wideScreen(true);
    else if(attempt<80)root.postDelayed(()->awaitVideo(ticket,attempt+1),500);else waiting=false;
   });
  }
@@ -160,7 +160,7 @@ public final class Main extends Activity {
  void wideScreen(boolean enable){waiting=false;restoreWide=false;int ticket=++autoTicket;
   leaveFull();hide.run();wide=enable;
   web.evaluateJavascript(videoJs+(enable?"('wide')":"('exit')"),raw->{
-   if(ticket==autoTicket&&enable&&!""on"".equals(raw)){
+   if(ticket==autoTicket&&enable&&!"\"on\"".equals(raw)){
     wide=false;notifyUser("先に局を選択してください");
    }else if(ticket==autoTicket&&enable&&showHelp){showHelp=false;replayHelp();
    }
@@ -176,11 +176,11 @@ public final class Main extends Activity {
   if(token!=generation||isDestroyed()||isFinishing())return;
   web.evaluateJavascript(channelsJs+(attempt==0?"('open')":"('read')"),raw->{
    if(token!=generation||isDestroyed()||isFinishing())return;
-   if(""wait"".equals(raw)&&attempt<10){
+   if("\"wait\"".equals(raw)&&attempt<10){
     root.postDelayed(()->readChannels(token,step,attempt+1),220);return;
    }
    loadingList=false;
-   if(""start"".equals(raw)){autoWide();notifyUser("接続中　局が表示されたら決定で選局");return;}
+   if("\"start\"".equals(raw)){autoWide();notifyUser("接続中　局が表示されたら決定で選局");return;}
    try{
     org.json.JSONObject obj=new org.json.JSONObject(raw==null?"":raw);
     org.json.JSONArray rows=obj.getJSONArray("labels");
@@ -255,7 +255,7 @@ public final class Main extends Activity {
   showHelp=false;final int id=++mediaId;
   web.evaluateJavascript(mediaJs+"('"+action+"')",raw->{
    if(id!=mediaId||isDestroyed()||isFinishing())return;
-   String r=raw==null?"":raw.replace(""","");
+   String r=raw==null?"":raw.replace("\"","");
    if(r.equals("resume")){root.postDelayed(()->{if(id==mediaId&&!isDestroyed()&&!isFinishing())media("status");},600);return;}
    if(!r.startsWith("seek "))stopHold();
    if(r.startsWith("seek ")){
