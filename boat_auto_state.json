@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T09:53:19.952771+09:00",
+  "generated_at": "2026-12-22T09:54:20.052598+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261222.json",
-  "schedule_checked_at": "2026-12-22T09:39:20.001835+09:00",
+  "schedule_checked_at": "2026-12-22T09:54:20.052598+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "開催表から場が消失したため当日確認済みの開催表を保持"
@@ -63,22 +63,23 @@
   "cloud_acquisition": {
     "requested": 8,
     "fetched": 5,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "06",
+        "name": "浜名湖",
+        "error": "HTTPError: playback check failed"
+      },
+      {
+        "jcd": "09",
+        "name": "津",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
       {
         "jcd": "02",
         "name": "戸田",
         "start": "2026-12-22T10:09:00+09:00"
-      },
-      {
-        "jcd": "06",
-        "name": "浜名湖",
-        "start": "2026-12-22T09:55:00+09:00"
-      },
-      {
-        "jcd": "09",
-        "name": "津",
-        "start": "2026-12-22T09:55:00+09:00"
       }
     ]
   },
@@ -457,8 +458,7 @@
           "name": "予選特選"
         }
       ],
-      "provider_stream_start": "2026-12-22T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "source": "automatic cloud SEED pending"
     },
     "boat.gamagori": {
       "jcd": "07",
@@ -745,8 +745,7 @@
           "name": "ツッキー選抜戦"
         }
       ],
-      "provider_stream_start": "2026-12-22T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "source": "automatic cloud SEED pending"
     },
     "boat.biwako": {
       "jcd": "11",

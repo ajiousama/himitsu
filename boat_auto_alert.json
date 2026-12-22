@@ -1,7 +1,7 @@
 {
   "system": "boat-auto-v3",
   "date": "2026-12-22",
-  "checked_at": "2026-12-22T09:53:19.952771+09:00",
+  "checked_at": "2026-12-22T09:54:20.052598+09:00",
   "active": true,
   "kind": "system_error",
   "title": "BOAT自動更新エラー",
@@ -11,6 +11,17 @@
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "開催表から場が消失したため当日確認済みの開催表を保持"
   ],
-  "cloud_failures": [],
+  "cloud_failures": [
+    {
+      "jcd": "06",
+      "name": "浜名湖",
+      "error": "HTTPError: playback check failed"
+    },
+    {
+      "jcd": "09",
+      "name": "津",
+      "error": "HTTPError: playback check failed"
+    }
+  ],
   "recovery": "automatic retry; no manual SEED dependency"
 }
