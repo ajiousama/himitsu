@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T08:02:05.367368+09:00",
+  "generated_at": "2026-12-25T08:05:33.989644+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261225.json",
-  "schedule_checked_at": "2026-12-25T07:48:48.189042+09:00",
+  "schedule_checked_at": "2026-12-25T08:05:33.989644+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -25,7 +25,7 @@
   "waiting_count": 14,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 0,
+  "active_count": 1,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -34,7 +34,7 @@
     "morning": {
       "held": 3,
       "acquired": 1,
-      "active": 0,
+      "active": 1,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
+    "requested": 9,
     "fetched": 1,
     "failures": [],
     "deferred": [
@@ -85,6 +85,11 @@
         "jcd": "11",
         "name": "びわこ",
         "start": "2026-12-25T09:50:00+09:00"
+      },
+      {
+        "jcd": "13",
+        "name": "尼崎",
+        "start": "2026-12-25T10:02:00+09:00"
       },
       {
         "jcd": "17",
@@ -888,7 +893,8 @@
           "name": "予選特選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-25T10:02:00+09:00",
+      "source": "公式BR配信開始待ち 10:02"
     },
     "boat.marugame": {
       "jcd": "15",
@@ -1375,7 +1381,7 @@
       "playlist_publish_at": "2026-12-25T08:00:00+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1386,7 +1392,7 @@
         "race": 1,
         "start": "08:35"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-25T14:58:00+09:00",
       "seed_required": false,
