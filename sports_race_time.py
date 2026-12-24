@@ -8,6 +8,11 @@ END_GRACE_MINUTES = 45
 NORMALIZE = str.maketrans('０１２３４５６７８９：Ｒ', '0123456789:R')
 
 
+def keirin_emergency_cancelled(cid, day):
+    """One-day JKA nationwide cancellation (2026-12-24 JST)."""
+    return cid.startswith('keirin.') and day.isoformat() == '2026-12-24'
+
+
 def race_time(programme):
     raw_title = (programme.findtext('title') or '').strip()
     # Boat grids use the official closing clock, not the actual race start.

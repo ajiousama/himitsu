@@ -4,7 +4,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 import urllib.request
-from sports_race_time import race_time
+from sports_race_time import race_time, keirin_emergency_cancelled
 
 FREEWIFI = Path('freewifi')
 STATUS_JSON = Path('today_public_sports_status.json')
@@ -321,7 +321,7 @@ def epg_state():
     for p in root.findall('programme'):
         try:
             cid = p.get('channel') or ''
-            if not cid or cid.startswith('boat.'):
+            if not cid or cid.startswith('boat.') or keirin_emergency_cancelled(cid, today):
                 continue
             start = parse_xmltv_time(p.get('start'))
             if not start:

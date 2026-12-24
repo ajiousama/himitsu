@@ -3,7 +3,7 @@ from datetime import datetime, timezone, timedelta
 import json
 import re
 import xml.etree.ElementTree as ET
-from sports_race_time import race_time, END_GRACE_MINUTES
+from sports_race_time import race_time, END_GRACE_MINUTES, keirin_emergency_cancelled
 
 FREEWIFI = Path('freewifi')
 STATUS_JSON = Path('today_public_sports_status.json')
@@ -124,6 +124,9 @@ def main():
     channels = {}
     for entry in entries:
         cid = entry['id']
+        if keirin_emergency_cancelled(cid, now.date()):
+            removed.append((cid, entry['name'], '中止'))
+            continue
         s = state.get(cid)
         # Live-only channels leave at the final race programme boundary.
         # Preserve the existing grace for unrelated entries in this block.
@@ -221,6 +224,9 @@ def expire_only(now=None):
         # A stale managed playlist entry may be missing from the status JSON.
         # Only a confirmed ended card from the snapshot's meeting day can
         # prove expiry; absence from status is neither proof nor protection.
+        if keirin_emergency_cancelled(cid, source_day):
+            expired.add(cid)
+            continue
         s = state.get(cid)
         if s and s.get('last_stop') and not s.get('next_race') and now >= s['last_stop'] + timedelta(minutes=LIVE_ONLY_END_GRACE_MINUTES):
             expired.add(cid)

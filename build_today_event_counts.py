@@ -1,6 +1,7 @@
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 import json
+from sports_race_time import keirin_emergency_cancelled
 
 JST = timezone(timedelta(hours=9))
 PUBLIC = Path('today_public_sports_status.json')
@@ -33,7 +34,9 @@ def main():
     counts = {v: 0 for v in mapping.values()}
     venues = {v: [] for v in mapping.values()}
 
-    for info in channels.values():
+    for cid, info in channels.items():
+        if keirin_emergency_cancelled(cid, datetime.now(JST).date()):
+            continue
         section = info.get('section')
         key = mapping.get(section)
         if not key:

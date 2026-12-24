@@ -11,7 +11,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from normalize_race_epg_switch import normalize_root, validate_root, is_target, fmt, parse_xmltv, strip_mode_emoji
-from sports_race_time import JST, race_time
+from sports_race_time import JST, race_time, keirin_emergency_cancelled
 
 LOCAL = Path("public_sports_epg_local.xml")
 GUIDES = Path("guides.xml")
@@ -86,6 +86,23 @@ def merge_fresh(old, fresh, day):
 def load_status():
     return json.loads(VERIFIED.read_text(encoding="utf-8-sig"))
 
+def apply_keirin_emergency_cancellation(root, day):
+    """Replace today's known KEIRIN race grid with a factual cancellation notice."""
+    start = datetime.combine(day, time(0), JST)
+    stop = start + timedelta(days=1)
+    cancelled = set()
+    for row in list(root.findall("programme")):
+        cid = cid_of(row)
+        if keirin_emergency_cancelled(cid, day) and group_day(row) == day:
+            root.remove(row)
+            cancelled.add(cid)
+    for cid in sorted(cancelled):
+        row = ET.SubElement(root, "programme", channel=cid, start=fmt(start), stop=fmt(stop))
+        ET.SubElement(row, "title", lang="ja").text = "本日の競輪開催は中止"
+        ET.SubElement(row, "desc", lang="ja").text = "2026年12月24日の全場開催中止（JKA発表）。"
+    return root
+
+
 def merge_files(fresh_path, verified_path):
     now = datetime.now(JST)
     new_status = json.loads(verified_path.read_text(encoding="utf-8-sig"))
@@ -118,6 +135,10 @@ def merge_files(fresh_path, verified_path):
         for cid in old_status.get("jra_active_ids", []):
             if race_keys(by_cid.get(cid, [])) and cid not in new_status.setdefault("jra_active_ids", []):
                 new_status["jra_active_ids"].append(cid)
+    if keirin_emergency_cancelled("keirin.all", now.date()):
+        apply_keirin_emergency_cancellation(fresh, now.date())
+        new_status.setdefault("public_sports", {})["競輪"] = []
+        new_status.setdefault("public_sports_modes", {})["競輪"] = {}
     write(fresh, LOCAL)
     VERIFIED.write_text(json.dumps(new_status, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 
@@ -125,6 +146,7 @@ def prepare(root, day):
     """Turn confirmed provisional schedules into honest all-day waiting guides."""
     start = datetime.combine(day, time(0), JST)
     end = start + timedelta(days=1)
+    apply_keirin_emergency_cancellation(root, day)
     by_cid = groups(root, day)
     for cid, rows in by_cid.items():
         if not cid.startswith(VENUES):
