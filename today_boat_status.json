@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T08:20:48.831913+09:00",
+  "generated_at": "2026-12-26T08:23:05.965486+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261226.json",
   "schedule_checked_at": "2026-12-26T08:18:10.150691+09:00",
@@ -61,7 +61,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 7,
+    "requested": 8,
     "fetched": 1,
     "failures": [
       {
@@ -71,6 +71,11 @@
       }
     ],
     "deferred": [
+      {
+        "jcd": "04",
+        "name": "平和島",
+        "start": "2026-12-26T10:00:00+09:00"
+      },
       {
         "jcd": "05",
         "name": "多摩川",
@@ -313,7 +318,8 @@
           "name": "平和島選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-26T10:00:00+09:00",
+      "source": "公式BR配信開始待ち 10:00"
     },
     "boat.tamagawa": {
       "jcd": "05",
