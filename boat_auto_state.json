@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T12:46:23.292685+09:00",
+  "generated_at": "2026-12-25T12:47:24.177441+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261225.json",
   "schedule_checked_at": "2026-12-25T12:36:26.113291+09:00",
@@ -57,10 +57,16 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 11,
+    "requested": 12,
     "fetched": 11,
     "failures": [],
-    "deferred": []
+    "deferred": [
+      {
+        "jcd": "24",
+        "name": "大村",
+        "start": "2026-12-25T14:45:00+09:00"
+      }
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 210,
@@ -1694,7 +1700,8 @@
           "name": "予選特選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-25T14:45:00+09:00",
+      "source": "公式BR配信開始待ち 14:45"
     }
   }
 }
