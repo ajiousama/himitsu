@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T12:51:46.874363+09:00",
+  "generated_at": "2026-12-25T12:53:07.072969+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261225.json",
   "schedule_checked_at": "2026-12-25T12:51:46.874363+09:00",
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 14,
+    "requested": 15,
     "fetched": 11,
     "failures": [],
     "deferred": [
@@ -70,6 +70,11 @@
         "jcd": "15",
         "name": "丸亀",
         "start": "2026-12-25T13:55:00+09:00"
+      },
+      {
+        "jcd": "19",
+        "name": "下関",
+        "start": "2026-12-25T14:45:00+09:00"
       },
       {
         "jcd": "24",
@@ -959,14 +964,14 @@
       "last_race": "16:06",
       "alert_from": "2026-12-25T10:05:00+09:00",
       "next_race": {
-        "race": 6,
-        "start": "12:53"
+        "race": 7,
+        "start": "13:28"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-25T16:54:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1256,7 +1261,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-25T15:07:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1423,7 +1428,8 @@
           "name": "優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-25T14:45:00+09:00",
+      "source": "公式BR配信開始待ち 14:45"
     },
     "boat.fukuoka": {
       "jcd": "22",
