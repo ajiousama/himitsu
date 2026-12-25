@@ -31,7 +31,7 @@ class BoatAutoSystemTests(unittest.TestCase):
         self.assertTrue(boat.schedule_not_published_error(RuntimeError("HTTPError: HTTP Error 404: Not Found")))
         self.assertFalse(boat.schedule_not_published_error(RuntimeError("HTTP Error 500: Server Error")))
 
-    def test_all_confirmed_venues_publish_at_0800_jst(self):
+    def test_only_verified_venues_publish_as_soon_as_ready(self):
         day = date(2026, 9, 8)
         cards = {"10": card(day, 8, 30), "02": card(day, 10), "24": card(day, 15)}
         ready_url = fake_stream(day)
@@ -39,19 +39,33 @@ class BoatAutoSystemTests(unittest.TestCase):
         from unittest.mock import patch
         with patch.object(boat, "token_expired", return_value=False):
             prev, early_rows, _ = boat.build_venue_state(
-                cards, streams, datetime(2026, 9, 8, 7, 59, 59, tzinfo=boat.JST))
+                cards, {}, datetime(2026, 9, 8, 7, 55, tzinfo=boat.JST))
             venues, rows, phases = boat.build_venue_state(
-                cards, streams, datetime(2026, 9, 8, 8, tzinfo=boat.JST))
+                cards, streams, datetime(2026, 9, 8, 7, 59, tzinfo=boat.JST))
+            later, later_rows, _ = boat.build_venue_state(
+                cards, streams, datetime(2026, 9, 8, 14, tzinfo=boat.JST))
         self.assertEqual(early_rows, [])
         self.assertTrue(prev["boat.mikuni"]["retain_stream_cache"])
         self.assertTrue(all(not venue["visible"] for venue in prev.values()))
-        self.assertTrue(all(venue["visible"] for venue in venues.values()))
-        self.assertEqual([row["name"] for row in rows], ["三国", "戸田", "大村"])
+        self.assertTrue(venues["boat.mikuni"]["visible"])
+        self.assertFalse(venues["boat.toda"]["visible"])
+        self.assertFalse(venues["boat.omura"]["visible"])
+        self.assertFalse(later["boat.omura"]["visible"])
+        self.assertEqual([row["name"] for row in rows], ["三国"])
         self.assertEqual(rows[0]["block"][1], ready_url)
         self.assertEqual(phases["morning"]["acquired"], 1)
-        for row, code in zip(rows[1:], ("02", "24")):
-            self.assertIn("放送開始待ち", row["block"][0])
-            self.assertEqual(row["block"][1], boat.waiting_url(code))
+        self.assertNotIn("放送開始待ち", str(later_rows))
+
+    def test_started_venue_can_stay_visible_during_recovery(self):
+        day = date(2026, 9, 8)
+        now = datetime(2026, 9, 8, 10, tzinfo=boat.JST)
+        stream = {"url": fake_stream(day), "playback_verified": False,
+                  "first_verified_at": "2026-09-08T07:55:00+09:00"}
+        venues, rows, _ = boat.build_venue_state({"10": card(day, 8, 30)},
+            {"boat.mikuni": stream}, now)
+        self.assertTrue(venues["boat.mikuni"]["visible"])
+        self.assertTrue(venues["boat.mikuni"]["waiting"])
+        self.assertIn("配信復旧待ち", rows[0]["block"][0])
 
     def test_verified_stream_replaces_waiting_without_changing_id(self):
         from unittest.mock import patch
@@ -74,8 +88,8 @@ class BoatAutoSystemTests(unittest.TestCase):
         url = fake_stream(day - timedelta(days=1))
         venues, rows, _ = boat.build_venue_state({"10":card(day,8)},
             {"boat.mikuni":{"url":url,"playback_verified":True}},now)
-        self.assertTrue(venues["boat.mikuni"]["waiting"])
-        self.assertEqual(rows[0]["block"][1],boat.waiting_url("10"))
+        self.assertFalse(venues["boat.mikuni"]["waiting"])
+        self.assertEqual(rows, [])
 
     def test_playlist_hides_at_final_epg_stop_with_no_grace(self):
         day = date(2026, 9, 8)
@@ -85,7 +99,7 @@ class BoatAutoSystemTests(unittest.TestCase):
             for offset in (-1, 0, 1, 2700):
                 with self.subTest(start_hour=start_hour, offset=offset):
                     now = finish + timedelta(seconds=offset)
-                    venues, rows, _ = boat.build_venue_state({"10": races}, {}, now)
+                    venues, rows, _ = boat.build_venue_state({"10": races}, {"boat.mikuni": {"url": fake_stream(day), "first_verified_at": f"{day}T07:55:00+09:00"}}, now)
                     item = venues["boat.mikuni"]
                     self.assertEqual(item["remove_at"], finish.isoformat())
                     self.assertEqual(item["visible"], offset < 0)
@@ -121,7 +135,7 @@ class BoatAutoSystemTests(unittest.TestCase):
         url = fake_stream(day)
         venues, rows, phases = boat.build_venue_state(
             {"02": races},
-            {"boat.toda": {"url": url, "source": "test", "playback_verified": True}},
+            {"boat.toda": {"url": url, "source": "test", "playback_verified": True, "first_verified_at": f"{day}T08:00:00+09:00"}},
             now,
             {"02"},
         )
