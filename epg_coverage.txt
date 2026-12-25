@@ -1,10 +1,10 @@
 FreeWiFi merged EPG coverage
-wanted=147
+wanted=138
 matched_real=83
-fallback=64
-unmatched_real=64
-covered_total=147
-output_bytes=5000613
+fallback=55
+unmatched_real=55
+covered_total=138
+output_bytes=4964574
 
 [source errors]
 ecatv/52344: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
@@ -14,7 +14,7 @@ ecatv/52345: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 ecatv/115: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 
 [coverage]
-OK	NHK東京・総合_jp	NHK東京・総合	jcom	jcom_2_1024_32736	229 programmes
+OK	NHK東京・総合_jp	NHK東京・総合	jcom	jcom_2_1024_32736	226 programmes
 OK	NHK大阪・総合_jp	NHK大阪・総合	jcom	jcom_2_40960_32112	233 programmes
 OK	NHK東京・教育_jp	NHK教育	jcom	jcom_2_1032_32737	203 programmes
 OK	TBS_jp	TBS	jcom	jcom_2_1048_32739	78 programmes
@@ -125,49 +125,40 @@ FALLBACK	ecatv.ehime_channel	えひめチャンネル	愛媛CATV	12 programmes
 FALLBACK	ecatv.bousai	えひめ・防災チャンネル	愛媛CATV	12 programmes
 OK	囲碁・将棋チャンネル_jp	囲碁・将棋チャンネル	japanterebi	IgoShogiChannel.jp	271 programmes
 OK	日経CNBC_jp	日経CNBC	japanterebi	NikkeiCNBC.jp	429 programmes
-OK_BACKUP	rch_30	鉄道・旅	rakuten-official	76 programmes
-OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	122 programmes
-OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	55 programmes
+OK_BACKUP	rch_30	鉄道・旅	rakuten-official	75 programmes
+OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	123 programmes
+OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	57 programmes
 OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	207 programmes
-OK_BACKUP	rch_46	釣り	rakuten-official	185 programmes
+OK_BACKUP	rch_46	釣り	rakuten-official	186 programmes
 OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	70 programmes
-OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	133 programmes
+OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	134 programmes
 OK_BACKUP	rch_41	アイドル・グラビア	rakuten-official	35 programmes
-OK_BACKUP	rch_123	刺激ストロング	rakuten-official	115 programmes
-OK_BACKUP	rch_122	映画（年齢制限あり）	rakuten-official	47 programmes
+OK_BACKUP	rch_123	刺激ストロング	rakuten-official	114 programmes
+OK_BACKUP	rch_122	映画（年齢制限あり）	rakuten-official	46 programmes
 FALLBACK	tver.tbs_newsdig	TBS NEWS DIG Powered by JNN	TVerﾘｱﾙﾀｲﾑ	12 programmes
 OK	tver.news24	日テレNEWS24	japanterebi	NTVNEWS24.jp	29 programmes
 FALLBACK	kick.nogizaka	乃木坂	その他	12 programmes
-FALLBACK	boat.miyajima	☀️ BOATRACE宮島	今日の開催場	12 programmes
-FALLBACK	boat.tokoname	☀️ BOATRACE常滑	今日の開催場	12 programmes
-FALLBACK	boat.biwako	☀️ BOATRACEびわこ	今日の開催場	12 programmes
-FALLBACK	boat.hamanako	☀️ BOATRACE浜名湖	今日の開催場	12 programmes
-FALLBACK	boat.tsu	☀️ BOATRACE津	今日の開催場	12 programmes
-FALLBACK	boat.amagasaki	☀️ BOATRACE尼崎	今日の開催場	12 programmes
-FALLBACK	boat.fukuoka	☀️ BOATRACE福岡	今日の開催場	12 programmes
-FALLBACK	boat.edogawa	☀️ BOATRACE江戸川	今日の開催場	12 programmes
 FALLBACK	boat.omura	🌙 BOATRACE大村	今日の開催場	12 programmes
 FALLBACK	boat.gamagori	🌙 BOATRACE蒲郡	今日の開催場	12 programmes
 FALLBACK	boat.marugame	🌙 BOATRACE丸亀	今日の開催場	12 programmes
 FALLBACK	boat.shimonoseki	🌙 BOATRACE下関	今日の開催場	12 programmes
 FALLBACK	chihou.urawa	☀️ 浦和けいば（南関東競馬）	今日の開催場	12 programmes
-FALLBACK	auto.isesaki	☀️ 伊勢崎オート	今日の開催場	12 programmes
 FALLBACK	chihou.nagoya_keiba	☀️ 名古屋けいば（名古屋競馬）	今日の開催場	12 programmes
 FALLBACK	chihou.kanazawa	☀️ 金沢けいば（金沢競馬）	今日の開催場	12 programmes
 FALLBACK	chihou.oi	🌙 大井けいば（南関東競馬）	今日の開催場	12 programmes
 FALLBACK	auto.sanyo	⭐️ 山陽オート	今日の開催場	12 programmes
-OK	jra.gch.hq	GCH MAIN HQ	japanterebi	GreenChannel.jp	180 programmes
 FALLBACK	kick.nogizaka.replay.01a2a5f2-5d7	📼 乃木坂配信中（12/24 11:47）	KICK系VOD	12 programmes
 FALLBACK	kick.nogizaka.replay.01a2a383-b31	📼 乃木坂配信中（12/24 00:27）	KICK系VOD	12 programmes
 FALLBACK	kick.nogizaka.replay.01a29b9b-dd8	📼 乃木坂配信中（12/22 11:36）	KICK系VOD	12 programmes
 FALLBACK	kick.nogizaka.replay.01a28cd1-4a4	📼 乃木坂配信中（12/19 14:40）	KICK系VOD	12 programmes
+OK	jra.gch.hq	GCH MAIN HQ	japanterebi	GreenChannel.jp	180 programmes
 
 [Rakuten official backup diagnostics]
 Rakuten verified catalogue IDs: {"121": "rch_41", "122": "rch_122", "123": "rch_123", "124": "rch_124", "125": "rch_125", "130": "rch_37", "134": "rch_35", "135": "rch_30", "136": "rch_46", "137": "rch_86"}
 
 [FINAL MERGED EPG AUDIT]
-generated=2026-12-25T14:49:49.669570+09:00
-healthy_current_real=137
+generated=2026-12-25T16:43:13.658406+09:00
+healthy_current_real=128
 fallback_only_current=10
 missing_tvg_id_entries=0
 xml_channel_missing=0
