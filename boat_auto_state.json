@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T18:55:50.445595+09:00",
+  "generated_at": "2026-12-25T18:56:53.932215+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261225.json",
-  "schedule_checked_at": "2026-12-25T18:41:39.277243+09:00",
+  "schedule_checked_at": "2026-12-25T18:56:53.932215+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -25,7 +25,7 @@
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 4,
+  "active_count": 3,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -50,22 +50,16 @@
     "night": {
       "held": 4,
       "acquired": 3,
-      "active": 4,
+      "active": 3,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
+    "requested": 3,
     "fetched": 3,
-    "failures": [
-      {
-        "jcd": "24",
-        "name": "大村",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      }
-    ],
+    "failures": [],
     "deferred": []
   },
   "epg_programmes_written": {
@@ -901,13 +895,13 @@
       "alert_from": "2026-12-25T14:51:00+09:00",
       "next_race": {
         "race": 9,
-        "start": "19:09"
+        "start": "19:14"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-25T21:28:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -958,7 +952,7 @@
         },
         {
           "race": 9,
-          "start": "19:09",
+          "start": "19:14",
           "name": "まるがめ特賞"
         },
         {
@@ -1454,7 +1448,7 @@
       "playlist_publish_at": "2026-12-25T14:46:00.478702+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -1462,11 +1456,16 @@
       "last_race": "20:45",
       "alert_from": "2026-12-25T14:47:00+09:00",
       "next_race": {
-        "race": 9,
-        "start": "19:16"
+        "race": 10,
+        "start": "19:48"
       },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
+      "stream_window": "intermission",
+      "intermission": {
+        "after_race": 9,
+        "next_race": 10,
+        "from": "2026-12-25T18:35:00+09:00",
+        "until": "2026-12-25T19:18:00+09:00"
+      },
       "guidance_switch_at": "2026-12-25T21:33:00+09:00",
       "seed_required": false,
       "reverify_due": false,
@@ -1515,12 +1514,12 @@
         },
         {
           "race": 8,
-          "start": "18:31",
+          "start": "18:26",
           "name": "予選"
         },
         {
           "race": 9,
-          "start": "19:16",
+          "start": "18:32",
           "name": "予選特賞"
         },
         {
