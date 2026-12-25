@@ -2,8 +2,8 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T20:18:42.327364+09:00",
-  "last_update_ok": false,
+  "generated_at": "2026-12-25T20:20:50.527130+09:00",
+  "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261225.json",
   "schedule_checked_at": "2026-12-25T20:14:55.428211+09:00",
   "schedule_warnings": [
@@ -20,20 +20,16 @@
   "alert_lead_minutes": 30,
   "card_count": 15,
   "held_count": 15,
-  "visible_count": 4,
+  "visible_count": 3,
   "stream_ready_count": 2,
-  "waiting_count": 2,
+  "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 4,
+  "active_count": 3,
   "ended_kept": [],
-  "seed_required": true,
-  "seed_required_venues": [
-    "丸亀"
-  ],
-  "system_errors": [
-    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
-  ],
+  "seed_required": false,
+  "seed_required_venues": [],
+  "system_errors": [],
   "phase_counts": {
     "morning": {
       "held": 3,
@@ -54,21 +50,16 @@
     "night": {
       "held": 4,
       "acquired": 2,
-      "active": 4,
-      "ended": 0,
-      "seed_required": 1,
+      "active": 3,
+      "ended": 1,
+      "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
+    "requested": 3,
     "fetched": 2,
     "failures": [
-      {
-        "jcd": "15",
-        "name": "丸亀",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      },
       {
         "jcd": "24",
         "name": "大村",
@@ -82,8 +73,8 @@
     "guides.xml": 210
   },
   "alert": {
-    "active": true,
-    "kind": "system_error"
+    "active": false,
+    "kind": "healthy"
   },
   "streams": {
     "boat.gamagori": {
@@ -101,22 +92,6 @@
         "audio_decoded": true
       },
       "consecutive_failures": 0
-    },
-    "boat.marugame": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4dd2fdd061ff40f3ad67927d8f825f42/bd90773c54204613be81bdc85bb80f8d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODM0NzYwMCwibWlkIjoiNGRkMmZkZDA2MWZmNDBmM2FkNjc5MjdkOGY4MjVmNDIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgxNzQ1MDAsImlvcyI6MTgsImNwIjoiMjIwMzcwMTAwXzIyMDQxMzI5OSIsInBwdyI6IjN1NyJ9.650n93agcBIQ_O6guU1L-45o8IO2SA4SCe6oqPyVICk",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-25T13:56:12.512622+09:00",
-      "checked_at": "2026-12-25T20:19:36.549092+09:00",
-      "first_verified_at": "2026-12-25T13:56:12.512622+09:00",
-      "playback_verified": false,
-      "probe": {
-        "ok": true,
-        "sequence": 9569503,
-        "last_segment": "/4dd2fdd061ff40f3ad67927d8f825f42/bd90773c54204613be81bdc85bb80f8d/manifest_4_9573039.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 22
     },
     "boat.shimonoseki": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/497cdd46ac5b455db9aa9680a88fea6d/e0aa36fcc5794da89c34c0ce2cbdc226/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODM1MTIwMCwibWlkIjoiNDk3Y2RkNDZhYzViNDU1ZGI5YWE5NjgwYTg4ZmVhNmQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgxNzc1MDAsImlvcyI6MTgsImNwIjoiMjIwMzczMTAwXzIyMDQxMzU5OSIsInBwdyI6IjN1NyJ9.obLpygPvyWGYD1C79yRA5TOgWMbV8euONWMoIOE4f9E",
@@ -138,7 +113,7 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/407e797bc0584ef080fa915d8df4a962/fb0a20132ce24b1995cec0b832fd42e5/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODM1MTIwMCwibWlkIjoiNDA3ZTc5N2JjMDU4NGVmMDgwZmE5MTVkOGRmNGE5NjIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgxNzc1MDAsImlvcyI6MTgsImNwIjoiMjIwMzczMTAwXzIyMDQxMzU5OSIsInBwdyI6IjN1NyJ9.VcXKgxf8a1tlwVnojPkFjwwFnjwcLp8CKXYNszp63oo",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-25T14:46:00.478702+09:00",
-      "checked_at": "2026-12-25T20:19:36.549506+09:00",
+      "checked_at": "2026-12-25T20:21:44.803168+09:00",
       "first_verified_at": "2026-12-25T14:46:00.478702+09:00",
       "playback_verified": false,
       "probe": {
@@ -148,7 +123,7 @@
         "video_decoded": true,
         "audio_decoded": true
       },
-      "consecutive_failures": 62
+      "consecutive_failures": 63
     }
   },
   "venues": {
@@ -897,11 +872,11 @@
       "jcd": "15",
       "name": "丸亀",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2026-12-25T13:56:12.512622+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -909,14 +884,14 @@
       "last_race": "20:17",
       "alert_from": "2026-12-25T14:51:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-25T21:05:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": true,
+      "waiting": false,
       "remove_at": "2026-12-25T20:20:00+09:00",
       "first_verified_at": "2026-12-25T13:56:12.512622+09:00",
       "ready_before_first_race": true,
@@ -983,7 +958,7 @@
           "name": "一般選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "source": "本日の開催は終了しました"
     },
     "boat.miyajima": {
       "jcd": "17",
