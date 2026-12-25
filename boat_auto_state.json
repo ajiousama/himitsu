@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T14:07:51.217294+09:00",
+  "generated_at": "2026-12-25T14:09:07.126555+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261225.json",
   "schedule_checked_at": "2026-12-25T13:55:01.375988+09:00",
@@ -59,13 +59,14 @@
   "cloud_acquisition": {
     "requested": 15,
     "fetched": 12,
-    "failures": [],
-    "deferred": [
+    "failures": [
       {
         "jcd": "07",
         "name": "蒲郡",
-        "start": "2026-12-25T14:10:00+09:00"
-      },
+        "error": "HTTPError: playback check failed"
+      }
+    ],
+    "deferred": [
       {
         "jcd": "19",
         "name": "下関",
@@ -568,8 +569,7 @@
           "name": "ドリーム戦"
         }
       ],
-      "provider_stream_start": "2026-12-25T14:10:00+09:00",
-      "source": "公式BR配信開始待ち 14:10"
+      "source": "automatic cloud SEED pending"
     },
     "boat.tokoname": {
       "jcd": "08",
@@ -691,7 +691,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-25T16:58:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
