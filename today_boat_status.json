@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T10:22:00.814014+09:00",
+  "generated_at": "2026-12-25T10:24:08.680872+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261225.json",
   "schedule_checked_at": "2026-12-25T10:14:57.620020+09:00",
@@ -59,14 +59,14 @@
   "cloud_acquisition": {
     "requested": 11,
     "fetched": 10,
-    "failures": [],
-    "deferred": [
+    "failures": [
       {
         "jcd": "03",
         "name": "江戸川",
-        "start": "2026-12-25T10:25:00+09:00"
+        "error": "HTTPError: playback check failed"
       }
-    ]
+    ],
+    "deferred": []
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 210,
@@ -81,13 +81,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/9f1b59383e3b4fb7baa28d5927af4768/210f93a3c8b647a6a1b4548f60b5e347/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODMzMzIwMCwibWlkIjoiOWYxYjU5MzgzZTNiNGZiN2JhYTI4ZDU5MjdhZjQ3NjgiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgxNjAxMDAsImlvcyI6MTgsImNwIjoiMjIwMzU1NzAwXzIyMDM5ODg5OSIsInBwdyI6IjN1NyJ9.5NHlSUbMeCbBIsHTecxEt9fhkUwA37LN8a_PtF1flNY",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-25T09:55:13.023391+09:00",
-      "checked_at": "2026-12-25T10:19:29.102913+09:00",
+      "checked_at": "2026-12-25T10:25:03.128445+09:00",
       "first_verified_at": "2026-12-25T09:55:13.023391+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9567509,
-        "last_segment": "/9f1b59383e3b4fb7baa28d5927af4768/210f93a3c8b647a6a1b4548f60b5e347/manifest_1_9567753.ts",
+        "last_segment": "/9f1b59383e3b4fb7baa28d5927af4768/210f93a3c8b647a6a1b4548f60b5e347/manifest_1_9567809.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -113,13 +113,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/312d97a6827144c79d95ca0bd4d3ad05/3b40aa1cb53945c5835dde5650a55da9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODMzMzIwMCwibWlkIjoiMzEyZDk3YTY4MjcxNDRjNzlkOTVjYTBiZDRkM2FkMDUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgxNjAxMDAsImlvcyI6MTgsImNwIjoiMjIwMzU1NzAwXzIyMDM5ODg5OSIsInBwdyI6IjN1NyJ9.ncQDZXRZlZk2TEYFhrmvvMwjMn20e7ztAHEwMUGnspg",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-25T09:55:13.023925+09:00",
-      "checked_at": "2026-12-25T10:19:29.103625+09:00",
+      "checked_at": "2026-12-25T10:25:03.129112+09:00",
       "first_verified_at": "2026-12-25T09:55:13.023925+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9567213,
-        "last_segment": "/312d97a6827144c79d95ca0bd4d3ad05/3b40aa1cb53945c5835dde5650a55da9/manifest_4_9567457.ts",
+        "last_segment": "/312d97a6827144c79d95ca0bd4d3ad05/3b40aa1cb53945c5835dde5650a55da9/manifest_4_9567512.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -332,8 +332,7 @@
           "name": "江戸川選抜"
         }
       ],
-      "provider_stream_start": "2026-12-25T10:25:00+09:00",
-      "source": "公式BR配信開始待ち 10:25"
+      "source": "automatic cloud SEED pending"
     },
     "boat.hamanako": {
       "jcd": "06",
