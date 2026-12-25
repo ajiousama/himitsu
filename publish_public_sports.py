@@ -103,6 +103,50 @@ def apply_keirin_emergency_cancellation(root, day):
     return root
 
 
+# Temporary same-day fallback: 12/25 only. Both meetings announced and
+# confirmed on sale by the licensed services; published race cards supply clocks.
+# Do not extrapolate to tomorrow or add any of the canceled venues.
+def apply_keirin_reopening(root, day):
+    if day.isoformat() != "2026-12-25":
+        return {}
+    cards = {
+        "keirin.seibuen": ("西武園", ("20:41","21:05","21:29","21:53","22:18","22:45","23:12")),
+        "keirin.beppu": ("別府", ("20:57","21:21","21:45","22:09","22:36","23:03","23:30")),
+    }
+    verified = {}
+    by_cid = groups(root, day)
+    for cid, (name, times) in cards.items():
+        rows = by_cid.get(cid, [])
+        # Keep newer explicit cancellation or a complete real card.
+        if any(any(x in title(p) for x in CANCEL) for p in rows):
+            continue
+        if len(race_keys(rows)) == len(times):
+            verified[name] = "midnight"
+            continue
+        for p in rows:
+            root.remove(p)
+        if not any(cid_of(c) == cid for c in root.findall("channel")):
+            c = ET.Element("channel", id=cid)
+            ET.SubElement(c, "display-name").text = name + "けいりん"
+            root.insert(0, c)
+        clocks = [datetime.combine(day, time(*map(int, t.split(":"))), JST) for t in times]
+        start = datetime.combine(day, time(0), JST)
+        first = clocks[0] - timedelta(minutes=30)
+        def add(a, b, name_text, desc):
+            p = ET.SubElement(root, "programme", channel=cid, start=fmt(a), stop=fmt(b))
+            ET.SubElement(p, "title", lang="ja").text = name_text
+            ET.SubElement(p, "desc", lang="ja").text = desc
+        add(start, first, f"本日{name}開催　1R{times[0]}発走　ミッドナイト",
+            "12月25日開催再開確認済み・FⅡ初日。ミッドナイト。")
+        for i, dt in enumerate(clocks):
+            a = first if i == 0 else clocks[i-1] + timedelta(minutes=3)
+            b = dt + timedelta(minutes=3)
+            kind = "チャレンジ予選" if cid == "keirin.seibuen" else ("A級初日特選" if i == 6 else "A級予選")
+            add(a, b, f"【{i+1}R】 {times[i]}発走　{kind}",
+                f"{name} FⅡ 初日・ミッドナイト。12月25日確認済み発走予定。")
+        verified[name] = "midnight"
+    return verified
+
 def merge_files(fresh_path, verified_path):
     now = datetime.now(JST)
     new_status = json.loads(verified_path.read_text(encoding="utf-8-sig"))
@@ -139,6 +183,13 @@ def merge_files(fresh_path, verified_path):
         apply_keirin_emergency_cancellation(fresh, now.date())
         new_status.setdefault("public_sports", {})["競輪"] = []
         new_status.setdefault("public_sports_modes", {})["競輪"] = {}
+    reopened = apply_keirin_reopening(fresh, now.date())
+    if reopened:
+        names = new_status.setdefault("public_sports", {}).setdefault("競輪", [])
+        for name in reopened:
+            if name not in names:
+                names.append(name)
+        new_status.setdefault("public_sports_modes", {}).setdefault("競輪", {}).update(reopened)
     write(fresh, LOCAL)
     VERIFIED.write_text(json.dumps(new_status, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 
@@ -147,6 +198,7 @@ def prepare(root, day):
     start = datetime.combine(day, time(0), JST)
     end = start + timedelta(days=1)
     apply_keirin_emergency_cancellation(root, day)
+    apply_keirin_reopening(root, day)
     by_cid = groups(root, day)
     for cid, rows in by_cid.items():
         if not cid.startswith(VENUES):
