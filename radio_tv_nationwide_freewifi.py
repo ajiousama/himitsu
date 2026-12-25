@@ -76,28 +76,28 @@ def compact_block() -> str:
     parts: list[str] = ["## ラジオ\n\n"]
 
     stations = [
-        ("radiko.JOEU-FM", "JOEU-FM", "FM愛媛（ラジオ）"),
-        ("radiko.RNB", "RNB", "RNB南海放送（ラジオ）"),
-        ("radiko.LFR", "LFR", "ニッポン放送（ラジオ）"),
-        ("radiko.QRR", "QRR", "文化放送（ラジオ）"),
-        ("radiko.TBS", "TBS", "TBSラジオ（ラジオ）"),
-        ("radiko.FMT", "FMT", "TOKYO FM（ラジオ）"),
-        ("radiko.ABC", "ABC", "ABCラジオ（ラジオ）"),
-        ("radiko.CCL", "CCL", "FM COCOLO（ラジオ）"),
-        ("radiko.802", "802", "FM802（ラジオ）"),
-        ("radiko.FMO", "FMO", "FM大阪（ラジオ）"),
-        ("radiko.MBS", "MBS", "MBSラジオ（ラジオ）"),
-        ("radiko.OBC", "OBC", "OBCラジオ大阪（ラジオ）"),
-        ("radiko.KBS", "KBS", "KBS京都ラジオ（ラジオ）"),
-        ("radiko.ALPHA-STATION", "ALPHA-STATION", "α-STATION FM KYOTO（ラジオ）"),
-        ("radiko.E-RADIO", "E-RADIO", "e-radio FM滋賀（ラジオ）"),
-        ("radiko.CRK", "CRK", "ラジオ関西（ラジオ）"),
-        ("radiko.HBC", "HBC", "HBCラジオ（ラジオ）"),
-        ("radiko.TBC", "TBC", "tbcラジオ（ラジオ）"),
-        ("radiko.CBC", "CBC", "CBCラジオ（ラジオ）"),
-        ("radiko.RCC", "RCC", "RCCラジオ（ラジオ）"),
-        ("radiko.RKB", "RKB", "RKBラジオ（ラジオ）"),
-        ("radiko.KBC", "KBC", "KBCラジオ（ラジオ）"),
+        ("radiko.JOEU-FM", "JOEU-FM", "FM愛媛【愛媛】"),
+        ("radiko.RNB", "RNB", "RNB南海放送【愛媛】"),
+        ("radiko.LFR", "LFR", "ニッポン放送【東京】"),
+        ("radiko.QRR", "QRR", "文化放送【東京】"),
+        ("radiko.TBS", "TBS", "TBSラジオ【東京】"),
+        ("radiko.FMT", "FMT", "TOKYO FM【東京】"),
+        ("radiko.ABC", "ABC", "ABCラジオ【大阪】"),
+        ("radiko.CCL", "CCL", "FM COCOLO【大阪】"),
+        ("radiko.802", "802", "FM802【大阪】"),
+        ("radiko.FMO", "FMO", "FM大阪【大阪】"),
+        ("radiko.MBS", "MBS", "MBSラジオ【大阪】"),
+        ("radiko.OBC", "OBC", "OBCラジオ大阪【大阪】"),
+        ("radiko.KBS", "KBS", "KBS京都ラジオ【京都】"),
+        ("radiko.ALPHA-STATION", "ALPHA-STATION", "α-STATION FM KYOTO【京都】"),
+        ("radiko.E-RADIO", "E-RADIO", "e-radio FM滋賀【滋賀】"),
+        ("radiko.CRK", "CRK", "ラジオ関西【兵庫】"),
+        ("radiko.HBC", "HBC", "HBCラジオ【北海道】"),
+        ("radiko.TBC", "TBC", "tbcラジオ【宮城】"),
+        ("radiko.CBC", "CBC", "CBCラジオ【愛知】"),
+        ("radiko.RCC", "RCC", "RCCラジオ【広島】"),
+        ("radiko.RKB", "RKB", "RKBラジオ【福岡】"),
+        ("radiko.KBC", "KBC", "KBCラジオ【福岡】"),
     ]
     parts.extend(radiko_entry(tvgid, sid, name) for tvgid, sid, name in stations)
 
@@ -105,7 +105,7 @@ def compact_block() -> str:
         radio_entry(
             "nhk_r1_matsuyama",
             "nhk_r1_matsuyama",
-            "NHKラジオ第1（松山）",
+            "NHKラジオ第1【松山】",
             "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/NHK_Radio_1_2024.svg/500px-NHK_Radio_1_2024.svg.png",
         )
     )
@@ -114,7 +114,7 @@ def compact_block() -> str:
         radio_entry(
             "nhk_fm_matsuyama",
             "nhk_fm_matsuyama",
-            "NHK-FM（松山）",
+            "NHK-FM【松山】",
             "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/NHK_FM_2024.svg/500px-NHK_FM_2024.svg.png",
         )
     )
@@ -125,7 +125,7 @@ def compact_block() -> str:
         radio_entry(
             "community.FMOTOKUNI",
             "FMOTOKUNI",
-            "FMおとくに（ラジオ）",
+            "FMおとくに【京都】",
             contrast_logo_from_source("community.FMOTOKUNI", "https://www.simulradio.info/data/161.jpg"),
         )
     )
@@ -133,7 +133,7 @@ def compact_block() -> str:
         radio_entry(
             "community.FM845",
             "FM845",
-            "FM845（ラジオ）",
+            "FM845【京都】",
             "https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/community.FM845_ce4a3561.png",
         )
     )
@@ -141,7 +141,7 @@ def compact_block() -> str:
         radio_entry(
             "community.BARIBARI",
             "BARIBARI",
-            "FMラヂオバリバリ（ラジオ）",
+            "FMラヂオバリバリ【愛媛】",
             "https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/community.BARIBARI_c65da997.png",
         )
     )
@@ -149,7 +149,7 @@ def compact_block() -> str:
         radio_entry(
             "community.NIIHAMA",
             "NIIHAMA",
-            "Hello! NEW 新居浜 FM78.0（ラジオ）",
+            "Hello! NEW 新居浜 FM78.0【愛媛】",
             "https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/community.NIIHAMA_d9a30115.png",
         )
     )
@@ -157,7 +157,7 @@ def compact_block() -> str:
         radio_entry(
             "community.FMGAIYA",
             "FMGAIYA",
-            "FMがいや 76.9MHz（ラジオ）",
+            "FMがいや 76.9MHz【愛媛】",
             "https://raw.githubusercontent.com/ajiousama/himitsu/main/logos/contrast/community.FMGAIYA_fb1724db.png",
         )
     )
