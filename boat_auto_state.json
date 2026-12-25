@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T08:06:02.977865+09:00",
+  "generated_at": "2026-12-26T08:11:45.757641+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261226.json",
   "schedule_checked_at": "2026-12-26T07:59:59.668151+09:00",
@@ -59,7 +59,13 @@
   "cloud_acquisition": {
     "requested": 5,
     "fetched": 1,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "10",
+        "name": "三国",
+        "error": "ValueError: ended VOD playlist is not a live stream"
+      }
+    ],
     "deferred": [
       {
         "jcd": "05",
@@ -70,11 +76,6 @@
         "jcd": "08",
         "name": "常滑",
         "start": "2026-12-26T09:45:00+09:00"
-      },
-      {
-        "jcd": "10",
-        "name": "三国",
-        "start": "2026-12-26T08:12:00+09:00"
       },
       {
         "jcd": "17",
@@ -96,13 +97,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxNjAwMCwibWlkIjoiZjYzMzRmMjFlZDk1NDE5YjkzOTQ0YmZlZjdhNmMyZjIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyMzk2MDAsImlvcyI6MTgsImNwIjoiMjIwNDM1MjAwXzIyMDQ3ODM5OSIsInBwdyI6IjN1NyJ9.AftnER1qY_b47jvwmhTSgYHfNofAqSjgi8Mrkdc3gNw",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T08:01:11.559366+09:00",
-      "checked_at": "2026-12-26T08:06:57.737562+09:00",
+      "checked_at": "2026-12-26T08:12:40.626087+09:00",
       "first_verified_at": "2026-12-26T08:01:11.559366+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9558313,
-        "last_segment": "/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/manifest_1_9558382.ts",
+        "last_segment": "/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/manifest_1_9558439.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -680,8 +681,7 @@
           "name": "カニ坊選抜"
         }
       ],
-      "provider_stream_start": "2026-12-26T08:12:00+09:00",
-      "source": "公式BR配信開始待ち 08:12"
+      "source": "automatic cloud SEED pending"
     },
     "boat.suminoe": {
       "jcd": "12",
