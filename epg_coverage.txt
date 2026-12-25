@@ -1,47 +1,45 @@
 FreeWiFi merged EPG coverage
-wanted=135
+wanted=150
 matched_real=82
-fallback=53
-unmatched_real=53
-covered_total=135
-output_bytes=4795427
+fallback=68
+unmatched_real=68
+covered_total=150
+output_bytes=5000369
 
 [source errors]
-ecatv/52344: HTTPError: HTTP Error 503: Service Unavailable
-ecatv/52330: HTTPError: HTTP Error 503: Service Unavailable
-ecatv/52329: HTTPError: HTTP Error 503: Service Unavailable
-ecatv/52345: HTTPError: HTTP Error 503: Service Unavailable
-ecatv/115: HTTPError: HTTP Error 503: Service Unavailable
-jcom: HTTPError: HTTP Error 503: Backend.max_conn reached
-abema: HTTPError: HTTP Error 503: Backend.max_conn reached
+ecatv/52344: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+ecatv/52330: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+ecatv/52329: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+ecatv/52345: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+ecatv/115: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 
 [coverage]
-OK	NHK東京・総合_jp	NHK東京・総合	karenda	NHK東京・総合_jp	227 programmes
-OK	NHK大阪・総合_jp	NHK大阪・総合	karenda	NHK大阪・総合_jp	232 programmes
-OK	NHK東京・教育_jp	NHK教育	karenda	NHK東京・教育_jp	170 programmes
-OK	TBS_jp	TBS	tver	tbs	37 programmes
+OK	NHK東京・総合_jp	NHK東京・総合	jcom	jcom_2_1024_32736	217 programmes
+OK	NHK大阪・総合_jp	NHK大阪・総合	jcom	jcom_2_40960_32112	218 programmes
+OK	NHK東京・教育_jp	NHK教育	jcom	jcom_2_1032_32737	236 programmes
+OK	TBS_jp	TBS	jcom	jcom_2_1048_32739	75 programmes
 OK	tver_tbs	Tver TBS系	tver	tbs	37 programmes
-OK	毎日テレビ_jp	MBS毎日放送	karenda	毎日テレビ_jp	93 programmes
-OK	テレビ朝日_jp	テレビ朝日	karenda	テレビ朝日_jp	80 programmes
+OK	毎日テレビ_jp	MBS毎日放送	jcom	jcom_2_2064_32722	90 programmes
+OK	テレビ朝日_jp	テレビ朝日	jcom	jcom_2_1064_32741	71 programmes
 FALLBACK	tver_ex	Tver テレ朝系	地上波 TVer	12 programmes
-OK	ABCテレビ_jp	ABCテレビ	karenda	ABCテレビ_jp	104 programmes
-OK	テレ東_jp	テレビ東京	karenda	テレ東_jp	118 programmes
+OK	ABCテレビ_jp	ABCテレビ	jcom	jcom_2_2072_32723	108 programmes
+OK	テレ東_jp	テレビ東京	jcom	jcom_2_1072_32742	123 programmes
 OK	tver_tx	Tver テレ東系	tver	tx	47 programmes
-OK	テレビ大阪_jp	テレビ大阪	karenda	テレビ大阪_jp	123 programmes
-OK	フジテレビ_jp	フジテレビ	karenda	フジテレビ_jp	83 programmes
+OK	テレビ大阪_jp	テレビ大阪	jcom	jcom_2_41008_32118	125 programmes
+OK	フジテレビ_jp	フジテレビ	jcom	jcom_2_1056_32740	75 programmes
 FALLBACK	tver_cx	Tver フジ系	地上波 TVer	12 programmes
-OK	関西テレビ_jp	関西テレビ	karenda	関西テレビ_jp	99 programmes
-OK	日本テレビ_jp	日本テレビ	karenda	日本テレビ_jp	103 programmes
+OK	関西テレビ_jp	関西テレビ	jcom	jcom_2_2080_32724	95 programmes
+OK	日本テレビ_jp	日本テレビ	jcom	jcom_2_1040_32738	96 programmes
 OK	tver_ntv	Tver 日テレ系	tver	ntv	31 programmes
-OK	読売テレビ_jp	読売テレビ	karenda	読売テレビ_jp	102 programmes
+OK	読売テレビ_jp	読売テレビ	jcom	jcom_2_2088_32725	97 programmes
 OK	TOKYO・MX_jp	TOKYO MX1	japanterebi	TokyoMX1.jp	115 programmes
-OK	サンテレビ_jp	サンテレビ	karenda	サンテレビ_jp	147 programmes
+OK	サンテレビ_jp	サンテレビ	jcom	jcom_2_43056_32086	152 programmes
 OK	BS日テレ_jp	BS日テレ	japanterebi	BSNipponTV4K.jp	85 programmes
 OK	BSテレ東_jp	BSテレ東	japanterebi	BSTVTokyo.jp	77 programmes
 OK	NHK・BS_jp	NHK BS	japanterebi	NHKBS.jp	72 programmes
 OK	BS-TBS_jp	BS-TBS	japanterebi	BSTBS.jp	73 programmes
-OK	BS10プレミアム_jp	BS10プレミアム	sky	BS201	105 programmes
-OK	J-COM-BS_jp	J:COM BS	karenda	J-COM-BS_jp	99 programmes
+OK	BS10プレミアム_jp	BS10プレミアム	jcom	jcom_3_201_4	37 programmes
+OK	J-COM-BS_jp	J:COM BS	jcom	jcom_3_260_4	96 programmes
 OK	NHK・BSP_jp	NHK BSP4K	japanterebi	NHKBSP4K.jp	104 programmes
 OK	BS朝日_jp	BS朝日	japanterebi	BSAsahi4K.jp	76 programmes
 OK	BSフジ_jp	BSフジ	japanterebi	BSFuji4K.jp	74 programmes
@@ -127,19 +125,34 @@ FALLBACK	ecatv.ehime_channel	えひめチャンネル	愛媛CATV	12 programmes
 FALLBACK	ecatv.bousai	えひめ・防災チャンネル	愛媛CATV	12 programmes
 OK	囲碁・将棋チャンネル_jp	囲碁・将棋チャンネル	japanterebi	IgoShogiChannel.jp	275 programmes
 OK	日経CNBC_jp	日経CNBC	japanterebi	NikkeiCNBC.jp	403 programmes
-OK_BACKUP	rch_30	鉄道・旅	rakuten-official	72 programmes
+OK_BACKUP	rch_30	鉄道・旅	rakuten-official	73 programmes
 OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	123 programmes
 OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	55 programmes
 OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	210 programmes
 OK_BACKUP	rch_46	釣り	rakuten-official	185 programmes
-OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	67 programmes
-OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	133 programmes
-OK_BACKUP	rch_41	アイドル・グラビア	rakuten-official	35 programmes
-OK_BACKUP	rch_123	刺激ストロング	rakuten-official	117 programmes
-OK_BACKUP	rch_122	映画（年齢制限あり）	rakuten-official	46 programmes
+OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	70 programmes
+OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	131 programmes
+OK_BACKUP	rch_41	アイドル・グラビア	rakuten-official	36 programmes
+OK_BACKUP	rch_123	刺激ストロング	rakuten-official	116 programmes
+OK_BACKUP	rch_122	映画（年齢制限あり）	rakuten-official	47 programmes
 FALLBACK	tver.tbs_newsdig	TBS NEWS DIG Powered by JNN	TVerﾘｱﾙﾀｲﾑ	12 programmes
 OK	tver.news24	日テレNEWS24	japanterebi	NTVNEWS24.jp	29 programmes
 FALLBACK	kick.nogizaka	乃木坂	その他	12 programmes
+FALLBACK	boat.karatsu	🌅 BOATRACE唐津	今日の開催場	12 programmes
+FALLBACK	boat.tokuyama	🌅 BOATRACE徳山	今日の開催場	12 programmes
+FALLBACK	boat.mikuni	🌅 BOATRACE三国	今日の開催場	12 programmes
+FALLBACK	boat.miyajima	☀️ BOATRACE宮島【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.tokoname	☀️ BOATRACE常滑【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.biwako	☀️ BOATRACEびわこ【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.hamanako	☀️ BOATRACE浜名湖【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.tsu	☀️ BOATRACE津【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.amagasaki	☀️ BOATRACE尼崎【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.fukuoka	☀️ BOATRACE福岡【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.edogawa	☀️ BOATRACE江戸川【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.omura	🌙 BOATRACE大村【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.gamagori	🌙 BOATRACE蒲郡【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.marugame	🌙 BOATRACE丸亀【放送開始待ち】	今日の開催場	12 programmes
+FALLBACK	boat.shimonoseki	🌙 BOATRACE下関【放送開始待ち】	今日の開催場	12 programmes
 FALLBACK	auto.isesaki	☀️ 伊勢崎オート	今日の開催場	12 programmes
 FALLBACK	chihou.kanazawa	☀️ 金沢けいば（金沢競馬）	今日の開催場	12 programmes
 FALLBACK	chihou.urawa	☀️ 浦和けいば（南関東競馬）	今日の開催場	12 programmes
@@ -156,8 +169,8 @@ OK	jra.gch.hq	GCH MAIN HQ	japanterebi	GreenChannel.jp	198 programmes
 Rakuten verified catalogue IDs: {"121": "rch_41", "122": "rch_122", "123": "rch_123", "124": "rch_124", "125": "rch_125", "130": "rch_37", "134": "rch_35", "135": "rch_30", "136": "rch_46", "137": "rch_86"}
 
 [FINAL MERGED EPG AUDIT]
-generated=2026-12-25T07:49:10.839933+09:00
-healthy_current_real=125
+generated=2026-12-25T09:26:45.007655+09:00
+healthy_current_real=140
 fallback_only_current=10
 missing_tvg_id_entries=0
 xml_channel_missing=0
@@ -178,16 +191,16 @@ none
 none
 
 [FINAL FALLBACK_ONLY_CURRENT]
-community.FMGAIYA	current=12	group=ラジオ	name=FMがいや 76.9MHz（ラジオ）
-ecatv.ehime_channel	current=14	group=愛媛CATV	name=えひめチャンネル
-ecatv.info	current=14	group=愛媛CATV	name=お知らせチャンネル
-ecatv.machicam24	current=14	group=愛媛CATV	name=街カメ24
-ecatv.program_promo	current=14	group=愛媛CATV	name=番組宣伝ch
-kick.nogizaka	current=12	group=その他	name=乃木坂(KICK)
-kick.nogizaka.replay.01a28cd1-4a4	current=12	group=KICK系VOD	name=📼 乃木坂配信中（12/19 14:40）
-kick.nogizaka.replay.01a29b9b-dd8	current=12	group=KICK系VOD	name=📼 乃木坂配信中（12/22 11:36）
-kick.nogizaka.replay.01a2a383-b31	current=12	group=KICK系VOD	name=📼 乃木坂配信中（12/24 00:27）
-kick.nogizaka.replay.01a2a5f2-5d7	current=12	group=KICK系VOD	name=📼 乃木坂配信中（12/24 11:47）
+community.FMGAIYA	current=11	group=ラジオ	name=FMがいや 76.9MHz（ラジオ）
+ecatv.ehime_channel	current=13	group=愛媛CATV	name=えひめチャンネル
+ecatv.info	current=13	group=愛媛CATV	name=お知らせチャンネル
+ecatv.machicam24	current=13	group=愛媛CATV	name=街カメ24
+ecatv.program_promo	current=13	group=愛媛CATV	name=番組宣伝ch
+kick.nogizaka	current=11	group=その他	name=乃木坂(KICK)
+kick.nogizaka.replay.01a28cd1-4a4	current=11	group=KICK系VOD	name=📼 乃木坂配信中（12/19 14:40）
+kick.nogizaka.replay.01a29b9b-dd8	current=11	group=KICK系VOD	name=📼 乃木坂配信中（12/22 11:36）
+kick.nogizaka.replay.01a2a383-b31	current=11	group=KICK系VOD	name=📼 乃木坂配信中（12/24 00:27）
+kick.nogizaka.replay.01a2a5f2-5d7	current=11	group=KICK系VOD	name=📼 乃木坂配信中（12/24 11:47）
 
 [FINAL PUBLIC_SPORTS_INVALID]
 none
