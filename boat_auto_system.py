@@ -43,8 +43,7 @@ ACQUIRE_LEAD_MINUTES = 150
 ALERT_LEAD_MINUTES = 30
 CANCELLATION_LEAD_MINUTES = 180
 RACE_SWITCH_MINUTES = 3
-PLAYLIST_PUBLISH_TIME = time(8, 0)
-PLAYLIST_RETENTION_POLICY = "当日の開催確定場は08:00 JST以降の最初の更新で一覧に表示し、再生未確認は放送開始待ち。最終R締切3分後（最終EPG枠終了）に一覧から非表示。前日URLは使用しない。"
+PLAYLIST_RETENTION_POLICY = "当日の映像・音声の初回再生確認後に一覧へ追加。開始前は非表示、開始済みの一時不調は復旧待ち。最終R締切3分後（最終EPG枠終了）に一覧から非表示。前日URLは使用しない。"
 INTERMISSION_MIN_GAP_MINUTES = 60
 REVERIFY_ALERT_LEAD_MINUTES = 15
 SCHEDULE_API = "https://boatraceopenapi.github.io/api/v1/{year}/{ymd}.json"
@@ -631,7 +630,6 @@ def build_venue_state(
     provider_deferred = dict(provider_deferred or {})
     venues = {}
     rows = []
-    publish_at = datetime.combine(now.astimezone(JST).date(), PLAYLIST_PUBLISH_TIME, JST)
     phase_counts = {
         mode: {"held": 0, "acquired": 0, "active": 0, "ended": 0, "seed_required": 0, "cancelled": 0}
         for mode in MODE_ORDER
@@ -653,14 +651,14 @@ def build_venue_state(
         current_url = current_day_stream(url, now.date())
         expired = token_expired(url) if current_url else False
         source_ready = bool(current_url and not expired and stream.get('playback_verified'))
-        # Schedule visibility is independent of stream readiness. Never reuse
-        # yesterday's stream or advertise an unverified source as live.
-        # Cancelled venues without an existing same-day stream stay hidden.
+        # A venue is first published only after today's audio/video verification.
+        # Preserve already-started venues during recovery without advertising
+        # a pre-broadcast placeholder. Never use yesterday's stream.
         eligible = bool(now < finish and (not is_cancelled or current_url))
-        visible = now >= publish_at and eligible
+        ever_verified = bool(current_url and stream.get('first_verified_at'))
+        visible = bool(eligible and (source_ready or ever_verified))
         playable = bool(visible and not ended and source_ready)
         upcoming = next((race for race in races if race["start"] >= now), None)
-        ever_verified = bool(stream.get('first_verified_at'))
         if ever_verified and upcoming is not None:
             # After a venue has already been decoded successfully today, a
             # temporary between-race stop is not immediately an incident.
@@ -679,7 +677,7 @@ def build_venue_state(
             "name": name,
             "held": True,
             "visible": visible,
-            "playlist_publish_at": publish_at.isoformat(),
+            "playlist_publish_at": stream.get("first_verified_at") or (stream.get("checked_at") if source_ready else None),
             "retain_stream_cache": eligible,
             "ended": ended,
             "active": active,
@@ -725,7 +723,7 @@ def build_venue_state(
         if visible:
             label = "" if playable else ("本日終了" if ended else
                       "開催予定変更" if is_cancelled else
-                      "配信復旧待ち" if active and ever_verified else "放送開始待ち")
+                      "配信復旧待ち")
             rows.append({
                 "name": name,
                 "mode": mode,
