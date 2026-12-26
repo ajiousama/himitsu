@@ -43,7 +43,9 @@ def read_logo_map() -> dict[str, str]:
                 f"::warning::Conflicting tvg-logos for {channel_id}; "
                 "keeping the first FreeWiFi logo"
             )
-    if entries < 150 or len(mapping) < 100:
+    # Shinori moved to yovi (65 rows removed from FreeWiFi). Keep the
+    # distinct-ID guard and allow the smaller catalogue outside race hours.
+    if entries < 120 or len(mapping) < 100:
         raise SystemExit(
             f"FreeWiFi catalogue unexpectedly small: entries={entries}, ids={len(mapping)}"
         )
