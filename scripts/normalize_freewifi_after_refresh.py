@@ -44,6 +44,9 @@ def read_entries(text):
         i += 1
     return entries
 
+def is_moved_sinori(inf, url):
+    return "sinori" in inf.casefold() or "ri.shinori.my.id/" in url.casefold()
+
 def normalize(text):
     items = read_entries(text)
     seen_gch = set()
@@ -52,6 +55,9 @@ def normalize(text):
             continue
         inf = item["inf"]
         title = name(inf)
+        if is_moved_sinori(inf, item["url"]):
+            item["removed"] = True
+            continue
         if "coffee" in title.lower() or "coffee" in group(inf).lower() or re.search(r"^https?://(?:coffee[.]linxei[.]biz[.]id|freewifi-coffee-production[.]up[.]railway[.]app)/", item["url"], re.I):
             item["removed"] = True
             continue

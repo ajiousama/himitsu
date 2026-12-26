@@ -54,11 +54,12 @@ def is_haru_blog(inf: str, url: str = "") -> bool:
 
 
 def without_retired_naori(entries):
-    """Remove retired NAORI and HARUKA sources from channel playlists."""
+    """Remove retired sources and Shinori, which now belongs exclusively to yovi."""
     return [(inf, url, seq) for inf, url, seq in entries
             if "naori" not in inf.lower() and "naori" not in url.lower()
             and "haruka" not in inf.lower() and ":9394/stream/" not in url.lower()
-            and "yoitv" not in inf.casefold() and "/tv/yoitv.php" not in url.casefold()]
+            and "yoitv" not in inf.casefold() and "/tv/yoitv.php" not in url.casefold()
+            and "sinori" not in inf.casefold() and "ri.shinori.my.id/" not in url.casefold()]
 
 
 def source_rank(inf: str) -> int:

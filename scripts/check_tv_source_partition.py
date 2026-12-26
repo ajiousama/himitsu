@@ -6,8 +6,7 @@ import json
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED_SHINORI = {"freewifi": 65, "tv": 66}
-RETIRED_FREEWIFI_SHINORI_IDS = {"グリーンチャンネル_jp"}
+REQUIRED_YOVI_SHINORI = 66
 REQUIRED_FREEWIFI_YOITV = 0
 REQUIRED_YOVI_YOITV = 75
 PROTECTED_TV_GROUPS = {"地上波 5002直": 15, "BS 5002直": 20, "CS 5002直": 29}
@@ -99,15 +98,21 @@ def check():
         raise SystemExit("yovi: stale HARU EPG playlist header returned")
     if "# === NEWBLOG_VOD_START ===" in yovi_text or "# === NEWBLOG_VOD_END ===" in yovi_text:
         raise SystemExit("yovi: retired newblog VOD markers returned")
-    if any("ri.shinori.my.id/" in url for _,_,url in yovi):
-        raise SystemExit("yovi: Shinori backup moved back")
+    def is_shinori(tag, url):
+        return "sinori" in tag.casefold() or "ri.shinori.my.id/" in url.casefold()
+
+    shinori = [(cid, tag, url) for cid, tag, url in yovi if is_shinori(tag, url)]
+    if (len(shinori) != REQUIRED_YOVI_SHINORI
+            or len({cid for cid, _, _ in shinori}) != REQUIRED_YOVI_SHINORI
+            or len({url for _, _, url in shinori}) != REQUIRED_YOVI_SHINORI):
+        raise SystemExit("yovi: 66 unique moved Shinori sources required")
+    expected_groups = {"地上波 sinori": 15, "BS sinori": 20, "CS sinori": 31}
+    for group, count in expected_groups.items():
+        if sum(f'group-title="{group}"' in tag for _, tag, _ in shinori) != count:
+            raise SystemExit(f"yovi: incorrect Shinori group count: {group}")
     for label,rows in (("freewifi",free),("tv",tv)):
-        ids = [cid for cid,_,url in rows if "ri.shinori.my.id/" in url]
-        if len(ids) != REQUIRED_SHINORI[label] or len(ids) != len(set(ids)):
-            raise SystemExit(f"{label}: Shinori {REQUIRED_SHINORI[label]} unique sources required")
-        tv_ids = {cid for cid, _, url in tv if "ri.shinori.my.id/" in url}
-        if label == "freewifi" and set(ids) != tv_ids - RETIRED_FREEWIFI_SHINORI_IDS:
-            raise SystemExit("freewifi: Shinori IDs differ from the approved TV partition")
+        if any(is_shinori(tag, url) for _,tag,url in rows):
+            raise SystemExit(f"{label}: Shinori moved to yovi; refusing reintroduction")
         yoitv_rows = [(cid, tag, url) for cid,tag,url in rows
                       if "/tv/yoitv.php" in url.casefold() or "yoitv" in tag.casefold()]
         if len(yoitv_rows) != REQUIRED_FREEWIFI_YOITV:
@@ -155,7 +160,7 @@ def check():
             raise SystemExit(f"freewifi: retired GCH source returned: {name}")
     if any(cid.startswith("jra.") and cid.endswith(".lq") for cid, _, _ in free):
         raise SystemExit("freewifi: retired JRA LQ route returned")
-    print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; canonical TV, GCH and sinori preserved; yovi backups preserved")
+    print("Source partition OK: retired HARU/newblog/YoiTV absent from FreeWiFi; canonical TV and GCH preserved; Shinori and other yovi backups preserved")
 
 
 if __name__ == "__main__":

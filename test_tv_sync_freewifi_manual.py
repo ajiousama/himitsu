@@ -61,6 +61,20 @@ class ManualTVPreservationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'Duplicate canonical'):
             overlay_canonical_tv('## CS\n', source)
 
+    def test_moved_sinori_cannot_reappear_after_refresh(self):
+        from scripts.normalize_freewifi_after_refresh import normalize
+        from group_freewifi_sources import without_retired_naori, parse_entries
+        old = row('s', '地上波 sinori', 'Old sinori', 'https://example.invalid/shinori')
+        disguised = row('x', 'BS', 'Old backup', 'https://ri.shinori.my.id/example')
+        keep = row('k', '地上波 5002直', 'Keep', 'https://example.invalid/keep')
+        combined = old + disguised + keep
+        cleaned = normalize(combined)
+        self.assertNotIn('Old sinori', cleaned)
+        self.assertNotIn('Old backup', cleaned)
+        self.assertIn(keep, cleaned)
+        self.assertEqual(normalize(cleaned), cleaned)
+        self.assertEqual(len(without_retired_naori(parse_entries(combined))), 1)
+
     def test_current_manual_layout_survives_full_canonical_overlay(self):
         live = Path('freewifi').read_text(encoding='utf-8-sig')
         start, end = live.index('## 地上波'), live.index('## ラジオ')
