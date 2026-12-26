@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T10:00:36.073958+09:00",
+  "generated_at": "2026-12-26T10:02:06.515858+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261226.json",
   "schedule_checked_at": "2026-12-26T10:00:36.073958+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 13,
   "held_count": 13,
-  "visible_count": 5,
-  "stream_ready_count": 5,
+  "visible_count": 6,
+  "stream_ready_count": 6,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -45,7 +45,7 @@
     },
     "day": {
       "held": 8,
-      "acquired": 4,
+      "acquired": 5,
       "active": 3,
       "ended": 0,
       "seed_required": 0,
@@ -62,7 +62,7 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 5,
+    "fetched": 6,
     "failures": [
       {
         "jcd": "10",
@@ -80,11 +80,6 @@
         "jcd": "12",
         "name": "住之江",
         "start": "2026-12-26T10:10:00+09:00"
-      },
-      {
-        "jcd": "13",
-        "name": "尼崎",
-        "start": "2026-12-26T10:02:00+09:00"
       },
       {
         "jcd": "22",
@@ -145,6 +140,22 @@
         "ok": true,
         "sequence": 9558661,
         "last_segment": "/daadcd5ebef44b718d94e98a0f0e19e7/ae20bfa0a2d34bd8a0f02b0125e3f244/manifest_4_9558813.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.amagasaki": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d30520d07274450bb3175bf273c93d74/b7337291d0f4424995d7092c8a215c86/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiZDMwNTIwZDA3Mjc0NDUwYmIzMTc1YmYyNzNjOTNkNzQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY5MjAsImlvcyI6MTgsImNwIjoiMjIwNDQyNTIwXzIyMDQ4NTcxOSIsInBwdyI6IjN1NyJ9.OYAet3c3SqpSeBUmqBvWXfnFt8gGxMW3wX1pc6BeqEw",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-26T10:03:01.023541+09:00",
+      "checked_at": "2026-12-26T10:03:01.023541+09:00",
+      "first_verified_at": "2026-12-26T10:03:01.023541+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9579924,
+        "last_segment": "/d30520d07274450bb3175bf273c93d74/b7337291d0f4424995d7092c8a215c86/manifest_4_9579934.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -592,7 +603,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-26T16:39:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -861,8 +872,8 @@
       "jcd": "13",
       "name": "尼崎",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-26T10:03:01.023541+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -881,12 +892,12 @@
       "guidance_switch_at": "2026-12-26T16:53:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-26T16:08:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-26T10:03:01.023541+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-26T08:12:00+09:00",
       "races": [
         {
@@ -950,8 +961,9 @@
           "name": "準優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-26T10:02:00+09:00",
-      "source": "公式BR配信開始待ち 10:02"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d30520d07274450bb3175bf273c93d74/b7337291d0f4424995d7092c8a215c86/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiZDMwNTIwZDA3Mjc0NDUwYmIzMTc1YmYyNzNjOTNkNzQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY5MjAsImlvcyI6MTgsImNwIjoiMjIwNDQyNTIwXzIyMDQ4NTcxOSIsInBwdyI6IjN1NyJ9.OYAet3c3SqpSeBUmqBvWXfnFt8gGxMW3wX1pc6BeqEw",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.marugame": {
       "jcd": "15",
