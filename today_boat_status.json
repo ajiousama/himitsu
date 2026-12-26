@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T09:53:29.164789+09:00",
+  "generated_at": "2026-12-26T09:55:52.879037+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261226.json",
   "schedule_checked_at": "2026-12-26T09:44:54.782273+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 13,
   "held_count": 13,
-  "visible_count": 3,
-  "stream_ready_count": 3,
+  "visible_count": 4,
+  "stream_ready_count": 4,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -45,7 +45,7 @@
     },
     "day": {
       "held": 8,
-      "acquired": 2,
+      "acquired": 3,
       "active": 2,
       "ended": 0,
       "seed_required": 0,
@@ -62,7 +62,7 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 3,
+    "fetched": 4,
     "failures": [
       {
         "jcd": "10",
@@ -80,11 +80,6 @@
         "jcd": "04",
         "name": "平和島",
         "start": "2026-12-26T10:00:00+09:00"
-      },
-      {
-        "jcd": "05",
-        "name": "多摩川",
-        "start": "2026-12-26T09:56:00+09:00"
       },
       {
         "jcd": "12",
@@ -112,6 +107,22 @@
     "kind": "system_error"
   },
   "streams": {
+    "boat.tamagawa": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d86e29aa703245879f96120cf14fca88/7546ae8cf4ba4909a99c66fba81097b7/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiZDg2ZTI5YWE3MDMyNDU4NzlmOTYxMjBjZjE0ZmNhODgiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY1NjAsImlvcyI6MTgsImNwIjoiMjIwNDQyMTYwXzIyMDQ4NTM1OSIsInBwdyI6IjN1NyJ9.2VKKDiroZxpRGySji5WFnkMjH0tqM4U3B4IXtRFabWQ",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-26T09:56:47.558516+09:00",
+      "checked_at": "2026-12-26T09:56:47.558516+09:00",
+      "first_verified_at": "2026-12-26T09:56:47.558516+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9581960,
+        "last_segment": "/d86e29aa703245879f96120cf14fca88/7546ae8cf4ba4909a99c66fba81097b7/manifest_1_9581967.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.tokoname": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/daadcd5ebef44b718d94e98a0f0e19e7/ae20bfa0a2d34bd8a0f02b0125e3f244/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiZGFhZGNkNWViZWY0NGI3MThkOTRlOThhMGYwZTE5ZTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDU5MDAsImlvcyI6MTgsImNwIjoiMjIwNDQxNTAwXzIyMDQ4NDY5OSIsInBwdyI6IjN1NyJ9.tRa96KmkrBF16YHP_nuFUxrRSz6OQYrgVGpfKG93n10",
       "source": "automatic acquisition + audio/video decode",
@@ -358,8 +369,8 @@
       "jcd": "05",
       "name": "多摩川",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-26T09:56:47.558516+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -378,12 +389,12 @@
       "guidance_switch_at": "2026-12-26T16:33:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-26T15:48:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-26T09:56:47.558516+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-26T08:00:00+09:00",
       "races": [
         {
@@ -447,8 +458,9 @@
           "name": "ドリーム戦"
         }
       ],
-      "provider_stream_start": "2026-12-26T09:56:00+09:00",
-      "source": "公式BR配信開始待ち 09:56"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d86e29aa703245879f96120cf14fca88/7546ae8cf4ba4909a99c66fba81097b7/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiZDg2ZTI5YWE3MDMyNDU4NzlmOTYxMjBjZjE0ZmNhODgiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY1NjAsImlvcyI6MTgsImNwIjoiMjIwNDQyMTYwXzIyMDQ4NTM1OSIsInBwdyI6IjN1NyJ9.2VKKDiroZxpRGySji5WFnkMjH0tqM4U3B4IXtRFabWQ",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.gamagori": {
       "jcd": "07",
