@@ -190,6 +190,52 @@ def apply_keirin_dec26(root, day):
     return verified
 
 
+# 12/27 day-of cards: K-Dreams and Odds Park published schedule, post times
+# cross-checked with netkeirin / K-Dreams race details. Never extend to 12/28.
+def apply_keirin_dec27(root, day):
+    if day.isoformat() != "2026-12-27":
+        return {}
+    cards = {
+        "keirin.sasebo": ("佐世保", "morning", ("08:50", "09:10", "09:31", "09:52", "10:13", "10:34", "10:55")),
+        "keirin.toride": ("取手", "day", ("11:05", "11:30", "11:56", "12:22", "12:48", "13:14", "13:40", "14:06", "14:33", "15:01", "15:30", "16:00")),
+        "keirin.hiratsuka": ("平塚", "night", ("15:53", "16:19", "16:43", "17:07", "17:31", "17:55", "18:19", "18:43", "19:08", "19:34", "20:01", "20:30")),
+        "keirin.maebashi": ("前橋", "night", ("16:07", "16:31", "16:55", "17:19", "17:43", "18:07", "18:31", "18:55", "19:21", "19:47", "20:15")),
+        "keirin.seibuen": ("西武園", "midnight", ("20:35", "20:55", "21:15", "21:35", "21:55", "22:15", "22:35")),
+        "keirin.gifu": ("岐阜", "midnight", ("20:40", "21:00", "21:20", "21:40", "22:00", "22:20", "22:40", "23:00", "23:20")),
+        "keirin.matsusaka": ("松阪", "midnight", ("20:43", "21:03", "21:23", "21:43", "22:03", "22:23", "22:43")),
+        "keirin.beppu": ("別府", "midnight", ("20:46", "21:06", "21:26", "21:46", "22:06", "22:26", "22:46")),
+        "keirin.matsudo": ("松戸", "midnight", ("20:50", "21:10", "21:30", "21:50", "22:10", "22:30", "22:50", "23:10", "23:30")),
+    }
+    verified = {}
+    by_cid = groups(root, day)
+    for cid, (name, mode, times) in cards.items():
+        rows = by_cid.get(cid, [])
+        if any(any(x in title(p) for x in CANCEL) for p in rows):
+            continue
+        if len(race_keys(rows)) == len(times):
+            verified[name] = mode
+            continue
+        for p in rows:
+            root.remove(p)
+        if not any(cid_of(c) == cid for c in root.findall("channel")):
+            c = ET.Element("channel", id=cid)
+            ET.SubElement(c, "display-name").text = name + "けいりん"
+            root.insert(0, c)
+        clocks = [datetime.combine(day, time(*map(int, t.split(":"))), JST) for t in times]
+        first = clocks[0] - timedelta(minutes=30)
+        label = MODES[mode]
+        def add(a, b, name_text):
+            p = ET.SubElement(root, "programme", channel=cid, start=fmt(a), stop=fmt(b))
+            ET.SubElement(p, "title", lang="ja").text = name_text
+            ET.SubElement(p, "desc", lang="ja").text = f"{name}・{label}。12月27日確認済み発走予定。配信可否は未確認。"
+        add(datetime.combine(day, time(0), JST), first, f"本日{name}開催　1R{times[0]}発走　{label}")
+        for i, dt in enumerate(clocks):
+            add(first if i == 0 else clocks[i-1] + timedelta(minutes=3),
+                dt + timedelta(minutes=3), f"【{i+1}R】 {times[i]}発走")
+        verified[name] = mode
+    return verified
+
+
 def merge_files(fresh_path, verified_path):
     now = datetime.now(JST)
     new_status = json.loads(verified_path.read_text(encoding="utf-8-sig"))
@@ -228,6 +274,7 @@ def merge_files(fresh_path, verified_path):
         new_status.setdefault("public_sports_modes", {})["競輪"] = {}
     reopened = apply_keirin_reopening(fresh, now.date())
     reopened.update(apply_keirin_dec26(fresh, now.date()))
+    reopened.update(apply_keirin_dec27(fresh, now.date()))
     if reopened:
         names = new_status.setdefault("public_sports", {}).setdefault("競輪", [])
         for name in reopened:
@@ -244,6 +291,7 @@ def prepare(root, day):
     apply_keirin_emergency_cancellation(root, day)
     apply_keirin_reopening(root, day)
     apply_keirin_dec26(root, day)
+    apply_keirin_dec27(root, day)
     by_cid = groups(root, day)
     for cid, rows in by_cid.items():
         if not cid.startswith(VENUES):
