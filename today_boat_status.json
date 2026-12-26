@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T14:09:11.557748+09:00",
+  "generated_at": "2026-12-26T14:10:15.721981+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261226.json",
   "schedule_checked_at": "2026-12-26T13:57:41.687698+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 13,
   "held_count": 13,
-  "visible_count": 10,
-  "stream_ready_count": 10,
+  "visible_count": 11,
+  "stream_ready_count": 11,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -53,7 +53,7 @@
     },
     "night": {
       "held": 3,
-      "acquired": 1,
+      "acquired": 2,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -62,13 +62,8 @@
   },
   "cloud_acquisition": {
     "requested": 13,
-    "fetched": 10,
+    "fetched": 11,
     "failures": [
-      {
-        "jcd": "07",
-        "name": "蒲郡",
-        "error": "HTTPError: playback check failed"
-      },
       {
         "jcd": "10",
         "name": "三国",
@@ -135,6 +130,22 @@
         "ok": true,
         "sequence": 9581960,
         "last_segment": "/d86e29aa703245879f96120cf14fca88/7546ae8cf4ba4909a99c66fba81097b7/manifest_1_9584467.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.gamagori": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/80f553676c1644dcb0cefd17f75943ad/7bfda6878b19483bbf3c0e22460c319d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQzNzYwMCwibWlkIjoiODBmNTUzNjc2YzE2NDRkY2IwY2VmZDE3Zjc1OTQzYWQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNjE4MDAsImlvcyI6MTgsImNwIjoiMjIwNDU3NDAwXzIyMDQ5OTk5OSIsInBwdyI6IjN1NyJ9.Ud5n2LG0KtTKduaicn4GyTdJ689FWpX0Qw3wq5rh5Wc",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-26T14:11:10.113944+09:00",
+      "checked_at": "2026-12-26T14:11:10.113944+09:00",
+      "first_verified_at": "2026-12-26T14:11:10.113944+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9560306,
+        "last_segment": "/80f553676c1644dcb0cefd17f75943ad/7bfda6878b19483bbf3c0e22460c319d/manifest_4_9560317.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -549,8 +560,8 @@
       "jcd": "07",
       "name": "蒲郡",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-26T14:11:10.113944+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -569,12 +580,12 @@
       "guidance_switch_at": "2026-12-26T21:18:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-26T20:33:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-26T14:11:10.113944+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-26T12:49:00+09:00",
       "races": [
         {
@@ -638,7 +649,9 @@
           "name": "予選記者特選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/80f553676c1644dcb0cefd17f75943ad/7bfda6878b19483bbf3c0e22460c319d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQzNzYwMCwibWlkIjoiODBmNTUzNjc2YzE2NDRkY2IwY2VmZDE3Zjc1OTQzYWQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNjE4MDAsImlvcyI6MTgsImNwIjoiMjIwNDU3NDAwXzIyMDQ5OTk5OSIsInBwdyI6IjN1NyJ9.Ud5n2LG0KtTKduaicn4GyTdJ689FWpX0Qw3wq5rh5Wc",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.tokoname": {
       "jcd": "08",
