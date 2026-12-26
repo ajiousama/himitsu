@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T09:55:52.879037+09:00",
+  "generated_at": "2026-12-26T09:59:22.520843+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261226.json",
   "schedule_checked_at": "2026-12-26T09:44:54.782273+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 13,
   "held_count": 13,
-  "visible_count": 4,
-  "stream_ready_count": 4,
+  "visible_count": 5,
+  "stream_ready_count": 5,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -45,7 +45,7 @@
     },
     "day": {
       "held": 8,
-      "acquired": 3,
+      "acquired": 4,
       "active": 2,
       "ended": 0,
       "seed_required": 0,
@@ -62,7 +62,7 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 4,
+    "fetched": 5,
     "failures": [
       {
         "jcd": "10",
@@ -75,11 +75,6 @@
         "jcd": "03",
         "name": "江戸川",
         "start": "2026-12-26T10:25:00+09:00"
-      },
-      {
-        "jcd": "04",
-        "name": "平和島",
-        "start": "2026-12-26T10:00:00+09:00"
       },
       {
         "jcd": "12",
@@ -107,6 +102,22 @@
     "kind": "system_error"
   },
   "streams": {
+    "boat.heiwajima": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/5c135ae38ccd426d950d7b84276c3d44/74ecbc64f2f9443f8cc92cc5ed02d2d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiNWMxMzVhZTM4Y2NkNDI2ZDk1MGQ3Yjg0Mjc2YzNkNDQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY4MDAsImlvcyI6MTgsImNwIjoiMjIwNDQyNDAwXzIyMDQ4NTU5OSIsInBwdyI6IjN1NyJ9.2s8MlKk0tJiGNX5OgkMZ12pbkj1ZJXQbwlsKfuo50n4",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-26T10:00:17.027122+09:00",
+      "checked_at": "2026-12-26T10:00:17.027122+09:00",
+      "first_verified_at": "2026-12-26T10:00:17.027122+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9556923,
+        "last_segment": "/5c135ae38ccd426d950d7b84276c3d44/74ecbc64f2f9443f8cc92cc5ed02d2d2/manifest_1_9556926.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.tamagawa": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d86e29aa703245879f96120cf14fca88/7546ae8cf4ba4909a99c66fba81097b7/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiZDg2ZTI5YWE3MDMyNDU4NzlmOTYxMjBjZjE0ZmNhODgiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY1NjAsImlvcyI6MTgsImNwIjoiMjIwNDQyMTYwXzIyMDQ4NTM1OSIsInBwdyI6IjN1NyJ9.2VKKDiroZxpRGySji5WFnkMjH0tqM4U3B4IXtRFabWQ",
       "source": "automatic acquisition + audio/video decode",
@@ -127,13 +138,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/daadcd5ebef44b718d94e98a0f0e19e7/ae20bfa0a2d34bd8a0f02b0125e3f244/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiZGFhZGNkNWViZWY0NGI3MThkOTRlOThhMGYwZTE5ZTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDU5MDAsImlvcyI6MTgsImNwIjoiMjIwNDQxNTAwXzIyMDQ4NDY5OSIsInBwdyI6IjN1NyJ9.tRa96KmkrBF16YHP_nuFUxrRSz6OQYrgVGpfKG93n10",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T09:46:06.531852+09:00",
-      "checked_at": "2026-12-26T09:54:23.903077+09:00",
+      "checked_at": "2026-12-26T10:00:17.027696+09:00",
       "first_verified_at": "2026-12-26T09:46:06.531852+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9558661,
-        "last_segment": "/daadcd5ebef44b718d94e98a0f0e19e7/ae20bfa0a2d34bd8a0f02b0125e3f244/manifest_4_9558754.ts",
+        "last_segment": "/daadcd5ebef44b718d94e98a0f0e19e7/ae20bfa0a2d34bd8a0f02b0125e3f244/manifest_4_9558813.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -143,13 +154,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/43380bf3de114b7489e0b97102eab1b0/dc2d1f21ba584e52920ff7f91d8f4056/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiNDMzODBiZjNkZTExNGI3NDg5ZTBiOTcxMDJlYWIxYjAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDU2MDAsImlvcyI6MTgsImNwIjoiMjIwNDQxMjAwXzIyMDQ4NDM5OSIsInBwdyI6IjN1NyJ9.-00u3A4sLHZHngZlro0skKBvMi_hCQjNLJR0FXuzr-c",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T09:40:48.398981+09:00",
-      "checked_at": "2026-12-26T09:54:23.904380+09:00",
+      "checked_at": "2026-12-26T10:00:17.028861+09:00",
       "first_verified_at": "2026-12-26T09:40:48.398981+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9545233,
-        "last_segment": "/43380bf3de114b7489e0b97102eab1b0/dc2d1f21ba584e52920ff7f91d8f4056/manifest_1_9545376.ts",
+        "last_segment": "/43380bf3de114b7489e0b97102eab1b0/dc2d1f21ba584e52920ff7f91d8f4056/manifest_1_9545435.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -159,13 +170,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxNjAwMCwibWlkIjoiZjYzMzRmMjFlZDk1NDE5YjkzOTQ0YmZlZjdhNmMyZjIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyMzk2MDAsImlvcyI6MTgsImNwIjoiMjIwNDM1MjAwXzIyMDQ3ODM5OSIsInBwdyI6IjN1NyJ9.AftnER1qY_b47jvwmhTSgYHfNofAqSjgi8Mrkdc3gNw",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T08:01:11.559366+09:00",
-      "checked_at": "2026-12-26T09:54:23.904679+09:00",
+      "checked_at": "2026-12-26T10:00:17.029181+09:00",
       "first_verified_at": "2026-12-26T08:01:11.559366+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9558313,
-        "last_segment": "/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/manifest_1_9559456.ts",
+        "last_segment": "/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/manifest_1_9559515.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -273,8 +284,8 @@
       "jcd": "04",
       "name": "平和島",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-26T10:00:17.027122+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -293,12 +304,12 @@
       "guidance_switch_at": "2026-12-26T16:54:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-26T16:09:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-26T10:00:17.027122+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-26T08:22:00+09:00",
       "races": [
         {
@@ -362,8 +373,9 @@
           "name": "平和島選抜"
         }
       ],
-      "provider_stream_start": "2026-12-26T10:00:00+09:00",
-      "source": "公式BR配信開始待ち 10:00"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/5c135ae38ccd426d950d7b84276c3d44/74ecbc64f2f9443f8cc92cc5ed02d2d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiNWMxMzVhZTM4Y2NkNDI2ZDk1MGQ3Yjg0Mjc2YzNkNDQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY4MDAsImlvcyI6MTgsImNwIjoiMjIwNDQyNDAwXzIyMDQ4NTU5OSIsInBwdyI6IjN1NyJ9.2s8MlKk0tJiGNX5OgkMZ12pbkj1ZJXQbwlsKfuo50n4",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.tamagawa": {
       "jcd": "05",
@@ -1059,7 +1071,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-26T16:13:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
