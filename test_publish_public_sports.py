@@ -141,5 +141,36 @@ class SourcePartitionTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "missing or duplicate"):
             check_protected_tv_routes(altered, rows)
 
+class KeirinAlternateTest(unittest.TestCase):
+    def test_dated_program_only_and_cutoff_never_used_as_start(self):
+        from epg import keirin_alternate as a
+        day=date(2026,12,27)
+        cols=''.join(f'<th>{n}R</th>' for n in range(1,8))
+        clocks=''.join(f'<td><dt>締切時間</dt><dd>20:{n:02d}</dd><dt>発走時間</dt><dd>21:{n:02d}</dd></td>' for n in range(1,8))
+        source=f'<h4 class="program_table_header">初日（2026年12月27日）</h4><table>{cols}{clocks}</table>'
+        card=a.parse_programme(source,day)
+        self.assertEqual(len(card['races']),7)
+        self.assertEqual(card['races'][0]['time'],'21:01')
+        self.assertIsNone(a.parse_programme(source,date(2026,12,28)))
+        self.assertIsNone(a.parse_programme(source.replace('発走時間','締切時間'),day))
+        self.assertIsNone(a.parse_programme(source.replace('</table>','中止</table>'),day))
+        self.assertIsNone(a.parse_programme(source.replace('<th>7R</th>',''),day))
+
+    def test_alternate_activates_on_primary_failure_only(self):
+        from unittest.mock import patch
+        import public_sports_epg_local as b
+        races=[{'race':n,'time':f'21:{n:02d}','name':'競走'} for n in range(1,8)]
+        card={'grade':'F2','races':races}
+        with patch('epg.keirin_alternate.fetch_cards',return_value={'松戸':card}) as fetch:
+            schedule,out=b.with_keirin_alternate(date(2026,12,27),{}, {})
+            self.assertEqual(len(out['松戸']),7)
+            self.assertEqual(schedule['松戸']['mode'],'midnight')
+            self.assertTrue(out['松戸'][0]['source'].startswith('K-Dreams'))
+            fetch.assert_called_once()
+        with patch('epg.keirin_alternate.fetch_cards') as fetch:
+            schedule,out=b.with_keirin_alternate(date(2026,12,27),{'松戸':{}},{'松戸':races})
+            self.assertEqual(out['松戸'],races)
+            fetch.assert_not_called()
+
 if __name__=="__main__":
     unittest.main()

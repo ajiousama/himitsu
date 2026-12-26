@@ -43,6 +43,8 @@ def build_keirin_fast(root, target_days, verified):
                 print(f'KEIRIN FAST {venue}: {e}')
                 today_races[venue] = []
 
+    today_schedule, today_races = b.with_keirin_alternate(today, today_schedule, today_races)
+    months[(today.year, today.month)][today.strftime('%Y%m%d')] = today_schedule
     for day in target_days:
         schedule = months[(day.year, day.month)].get(day.strftime('%Y%m%d'), {})
         for venue, meta in schedule.items():

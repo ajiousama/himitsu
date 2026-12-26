@@ -223,6 +223,8 @@ def add_race_grid(root, cid, name, day, races, icon, mode_label, category, switc
         timing = '締切' if cid.startswith('boat.') else '発走'
         title = f'【{rn}Ｒ】 {race["time"]}{timing}  {icon}【{rname} {icon}】'
         desc = f'{category} {name}\n開催区分: {mode_label}\n{timing}予定: {race["time"]}\n{rname}'
+        if race.get('source'):
+            desc += '\n取得元: ' + race['source']
         add_programme(root, cid, start, min(stop, end_limit), title, desc)
     finish = dts[-1][1] + timedelta(minutes=switch_after)
     if finish < end_limit:
@@ -332,11 +334,38 @@ def keirin_month(year, month):
     return out
 
 
+def with_keirin_alternate(today, schedule, today_races):
+    """If the primary calendar or race cards are missing, use the public dated programme.
+    Keep a complete primary card when available; never promote stale or canceled cards.
+    """
+    from epg import keirin_alternate as alt
+    if today.isoformat() == '2026-12-24':
+        return schedule, today_races
+    if schedule and all(alt.complete(today_races.get(name, [])) for name in schedule):
+        return schedule, today_races
+    schedule, today_races = dict(schedule), dict(today_races)
+    for name, card in alt.fetch_cards(today, fetch_text, keirin_direct.VENUE_CODE).items():
+        previous = today_races.get(name, [])
+        if alt.complete(previous) and len(previous) >= len(card['races']):
+            continue
+        races = [dict(x, source='K-Dreams当日プログラム（発走予定）') for x in card['races']]
+        mode, label = mode_from_times(races)
+        schedule[name] = {'grade': card['grade'], 'mode': mode, 'label': label}
+        today_races[name] = races
+    return schedule, today_races
+
+
 def build_keirin(root, target_days, verified):
     months = {}
     for day in target_days:
         months.setdefault((day.year, day.month), keirin_month(day.year, day.month))
     today = target_days[0]
+    day_key = today.strftime('%Y%m%d')
+    month_key = (today.year, today.month)
+    today_schedule = months[month_key].get(day_key, {})
+    today_races = {v: keirin_direct.fetch_venue(v, day_key) for v in today_schedule}
+    today_schedule, today_races = with_keirin_alternate(today, today_schedule, today_races)
+    months[month_key][day_key] = today_schedule
     for day in target_days:
         schedule = months[(day.year, day.month)].get(day.strftime('%Y%m%d'), {})
         for venue, meta in schedule.items():
@@ -345,7 +374,7 @@ def build_keirin(root, target_days, verified):
                 continue
             ensure_channel(root, cid, venue)
             if day == today:
-                races = keirin_direct.fetch_venue(venue, day.strftime('%Y%m%d'))
+                races = today_races.get(venue, [])
                 if races:
                     mode, label = mode_from_times(races)
                     add_race_grid(root, cid, venue, day, races, '🚲', label, '競輪', switch_after=3)
