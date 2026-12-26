@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T14:10:15.721981+09:00",
-  "last_update_ok": false,
+  "generated_at": "2026-12-26T14:13:48.331889+09:00",
+  "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261226.json",
-  "schedule_checked_at": "2026-12-26T13:57:41.687698+09:00",
+  "schedule_checked_at": "2026-12-26T14:13:48.331889+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -25,22 +25,18 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 10,
+  "active_count": 9,
   "ended_kept": [],
-  "seed_required": true,
-  "seed_required_venues": [
-    "三国"
-  ],
-  "system_errors": [
-    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
-  ],
+  "seed_required": false,
+  "seed_required_venues": [],
+  "system_errors": [],
   "phase_counts": {
     "morning": {
       "held": 2,
       "acquired": 1,
-      "active": 2,
-      "ended": 0,
-      "seed_required": 1,
+      "active": 1,
+      "ended": 1,
+      "seed_required": 0,
       "cancelled": 0
     },
     "day": {
@@ -61,15 +57,9 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 13,
+    "requested": 12,
     "fetched": 11,
-    "failures": [
-      {
-        "jcd": "10",
-        "name": "三国",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      }
-    ],
+    "failures": [],
     "deferred": [
       {
         "jcd": "24",
@@ -83,21 +73,21 @@
     "guides.xml": 182
   },
   "alert": {
-    "active": true,
-    "kind": "system_error"
+    "active": false,
+    "kind": "healthy"
   },
   "streams": {
     "boat.edogawa": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/64813b14e0c249e7b1aee94af52fae06/c0632f27f9314639bf82c06ea0a1fc77/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiNjQ4MTNiMTRlMGMyNDllN2IxYWVlOTRhZjUyZmFlMDYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDgzMDAsImlvcyI6MTgsImNwIjoiMjIwNDQzOTAwXzIyMDQ4NzA5OSIsInBwdyI6IjN1NyJ9.i2crd3wobtfxjTyCV-sbqRjentaniKbZk_Sf96jgSH4",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T10:25:36.976040+09:00",
-      "checked_at": "2026-12-26T14:06:46.015795+09:00",
+      "checked_at": "2026-12-26T14:14:59.530180+09:00",
       "first_verified_at": "2026-12-26T10:25:36.976040+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9559451,
-        "last_segment": "/64813b14e0c249e7b1aee94af52fae06/c0632f27f9314639bf82c06ea0a1fc77/manifest_1_9561668.ts",
+        "last_segment": "/64813b14e0c249e7b1aee94af52fae06/c0632f27f9314639bf82c06ea0a1fc77/manifest_1_9561750.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -107,13 +97,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/5c135ae38ccd426d950d7b84276c3d44/74ecbc64f2f9443f8cc92cc5ed02d2d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiNWMxMzVhZTM4Y2NkNDI2ZDk1MGQ3Yjg0Mjc2YzNkNDQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY4MDAsImlvcyI6MTgsImNwIjoiMjIwNDQyNDAwXzIyMDQ4NTU5OSIsInBwdyI6IjN1NyJ9.2s8MlKk0tJiGNX5OgkMZ12pbkj1ZJXQbwlsKfuo50n4",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T10:00:17.027122+09:00",
-      "checked_at": "2026-12-26T14:06:46.016204+09:00",
+      "checked_at": "2026-12-26T14:14:59.530596+09:00",
       "first_verified_at": "2026-12-26T10:00:17.027122+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9556923,
-        "last_segment": "/5c135ae38ccd426d950d7b84276c3d44/74ecbc64f2f9443f8cc92cc5ed02d2d2/manifest_1_9559390.ts",
+        "last_segment": "/5c135ae38ccd426d950d7b84276c3d44/74ecbc64f2f9443f8cc92cc5ed02d2d2/manifest_1_9559472.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -123,13 +113,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d86e29aa703245879f96120cf14fca88/7546ae8cf4ba4909a99c66fba81097b7/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiZDg2ZTI5YWE3MDMyNDU4NzlmOTYxMjBjZjE0ZmNhODgiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY1NjAsImlvcyI6MTgsImNwIjoiMjIwNDQyMTYwXzIyMDQ4NTM1OSIsInBwdyI6IjN1NyJ9.2VKKDiroZxpRGySji5WFnkMjH0tqM4U3B4IXtRFabWQ",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T09:56:47.558516+09:00",
-      "checked_at": "2026-12-26T14:06:46.016431+09:00",
+      "checked_at": "2026-12-26T14:14:59.530869+09:00",
       "first_verified_at": "2026-12-26T09:56:47.558516+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9581960,
-        "last_segment": "/d86e29aa703245879f96120cf14fca88/7546ae8cf4ba4909a99c66fba81097b7/manifest_1_9584467.ts",
+        "last_segment": "/d86e29aa703245879f96120cf14fca88/7546ae8cf4ba4909a99c66fba81097b7/manifest_1_9584549.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -155,13 +145,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/daadcd5ebef44b718d94e98a0f0e19e7/ae20bfa0a2d34bd8a0f02b0125e3f244/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiZGFhZGNkNWViZWY0NGI3MThkOTRlOThhMGYwZTE5ZTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDU5MDAsImlvcyI6MTgsImNwIjoiMjIwNDQxNTAwXzIyMDQ4NDY5OSIsInBwdyI6IjN1NyJ9.tRa96KmkrBF16YHP_nuFUxrRSz6OQYrgVGpfKG93n10",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T09:46:06.531852+09:00",
-      "checked_at": "2026-12-26T14:06:46.016962+09:00",
+      "checked_at": "2026-12-26T14:14:59.531281+09:00",
       "first_verified_at": "2026-12-26T09:46:06.531852+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9558661,
-        "last_segment": "/daadcd5ebef44b718d94e98a0f0e19e7/ae20bfa0a2d34bd8a0f02b0125e3f244/manifest_4_9561278.ts",
+        "last_segment": "/daadcd5ebef44b718d94e98a0f0e19e7/ae20bfa0a2d34bd8a0f02b0125e3f244/manifest_4_9561360.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -171,13 +161,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/2e6672acd56c4cad95ad4bbedfd99eeb/816607096a8044349030f92fe2696532/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiMmU2NjcyYWNkNTZjNGNhZDk1YWQ0YmJlZGZkOTllZWIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDc0MDAsImlvcyI6MTgsImNwIjoiMjIwNDQzMDAwXzIyMDQ4NjE5OSIsInBwdyI6IjN1NyJ9.V_Di1UyrQb7AqyPyUPVgDs9VJhMoVoxmBtIpPdejHTI",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T10:10:14.947366+09:00",
-      "checked_at": "2026-12-26T14:06:46.017619+09:00",
+      "checked_at": "2026-12-26T14:14:59.531295+09:00",
       "first_verified_at": "2026-12-26T10:10:14.947366+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9557526,
-        "last_segment": "/2e6672acd56c4cad95ad4bbedfd99eeb/816607096a8044349030f92fe2696532/manifest_4_9559893.ts",
+        "last_segment": "/2e6672acd56c4cad95ad4bbedfd99eeb/816607096a8044349030f92fe2696532/manifest_4_9559975.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -187,13 +177,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d30520d07274450bb3175bf273c93d74/b7337291d0f4424995d7092c8a215c86/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiZDMwNTIwZDA3Mjc0NDUwYmIzMTc1YmYyNzNjOTNkNzQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDY5MjAsImlvcyI6MTgsImNwIjoiMjIwNDQyNTIwXzIyMDQ4NTcxOSIsInBwdyI6IjN1NyJ9.OYAet3c3SqpSeBUmqBvWXfnFt8gGxMW3wX1pc6BeqEw",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T10:03:01.023541+09:00",
-      "checked_at": "2026-12-26T14:06:46.017812+09:00",
+      "checked_at": "2026-12-26T14:14:59.531896+09:00",
       "first_verified_at": "2026-12-26T10:03:01.023541+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9579924,
-        "last_segment": "/d30520d07274450bb3175bf273c93d74/b7337291d0f4424995d7092c8a215c86/manifest_4_9582371.ts",
+        "last_segment": "/d30520d07274450bb3175bf273c93d74/b7337291d0f4424995d7092c8a215c86/manifest_4_9582453.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -203,13 +193,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/47daec4334194226a34d27505c5d6949/82bb5a15e2b44ff9933589415c2f6ef0/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQzNDAwMCwibWlkIjoiNDdkYWVjNDMzNDE5NDIyNmEzNGQyNzUwNWM1ZDY5NDkiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNjA5MDAsImlvcyI6MTgsImNwIjoiMjIwNDU2NTAwXzIyMDQ5OTY5OSIsInBwdyI6IjN1NyJ9.d9WoaJqv-S0WARxifmd4I7bH6QXSeM02izVKDiud3Io",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T13:55:13.887078+09:00",
-      "checked_at": "2026-12-26T14:06:46.017993+09:00",
+      "checked_at": "2026-12-26T14:14:59.532107+09:00",
       "first_verified_at": "2026-12-26T13:55:13.887078+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9583903,
-        "last_segment": "/47daec4334194226a34d27505c5d6949/82bb5a15e2b44ff9933589415c2f6ef0/manifest_4_9584020.ts",
+        "last_segment": "/47daec4334194226a34d27505c5d6949/82bb5a15e2b44ff9933589415c2f6ef0/manifest_4_9584102.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -219,13 +209,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/43380bf3de114b7489e0b97102eab1b0/dc2d1f21ba584e52920ff7f91d8f4056/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxOTYwMCwibWlkIjoiNDMzODBiZjNkZTExNGI3NDg5ZTBiOTcxMDJlYWIxYjAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDU2MDAsImlvcyI6MTgsImNwIjoiMjIwNDQxMjAwXzIyMDQ4NDM5OSIsInBwdyI6IjN1NyJ9.-00u3A4sLHZHngZlro0skKBvMi_hCQjNLJR0FXuzr-c",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T09:40:48.398981+09:00",
-      "checked_at": "2026-12-26T14:06:46.018002+09:00",
+      "checked_at": "2026-12-26T14:14:59.532314+09:00",
       "first_verified_at": "2026-12-26T09:40:48.398981+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9545233,
-        "last_segment": "/43380bf3de114b7489e0b97102eab1b0/dc2d1f21ba584e52920ff7f91d8f4056/manifest_1_9547900.ts",
+        "last_segment": "/43380bf3de114b7489e0b97102eab1b0/dc2d1f21ba584e52920ff7f91d8f4056/manifest_1_9547982.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -235,13 +225,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQxNjAwMCwibWlkIjoiZjYzMzRmMjFlZDk1NDE5YjkzOTQ0YmZlZjdhNmMyZjIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyMzk2MDAsImlvcyI6MTgsImNwIjoiMjIwNDM1MjAwXzIyMDQ3ODM5OSIsInBwdyI6IjN1NyJ9.AftnER1qY_b47jvwmhTSgYHfNofAqSjgi8Mrkdc3gNw",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T08:01:11.559366+09:00",
-      "checked_at": "2026-12-26T14:06:46.018007+09:00",
+      "checked_at": "2026-12-26T14:14:59.532532+09:00",
       "first_verified_at": "2026-12-26T08:01:11.559366+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9558313,
-        "last_segment": "/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/manifest_1_9561980.ts",
+        "last_segment": "/f6334f21ed95419b93944bfef7a6c2f2/4051b98d6ae247eeb84bb73fd6f77d2e/manifest_1_9562062.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -251,13 +241,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/31244d00240a480798fea7801d70751b/e799c7580a364d34af0bf1f2a432b3a3/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODQyMzIwMCwibWlkIjoiMzEyNDRkMDAyNDBhNDgwNzk4ZmVhNzgwMWQ3MDc1MWIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgyNDc0MDAsImlvcyI6MTgsImNwIjoiMjIwNDQzMDAwXzIyMDQ4NjE5OSIsInBwdyI6IjN1NyJ9.wlBuKA8b448zymjQBNgdM2GdM6Z0m6wsbzAax-mPU7Y",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-26T10:10:14.948255+09:00",
-      "checked_at": "2026-12-26T14:06:46.018013+09:00",
+      "checked_at": "2026-12-26T14:14:59.532542+09:00",
       "first_verified_at": "2026-12-26T10:10:14.948255+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9580590,
-        "last_segment": "/31244d00240a480798fea7801d70751b/e799c7580a364d34af0bf1f2a432b3a3/manifest_1_9582957.ts",
+        "last_segment": "/31244d00240a480798fea7801d70751b/e799c7580a364d34af0bf1f2a432b3a3/manifest_1_9583039.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -670,7 +660,7 @@
       "alert_from": "2026-12-26T09:47:00+09:00",
       "next_race": {
         "race": 10,
-        "start": "14:36"
+        "start": "14:39"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -727,12 +717,12 @@
         },
         {
           "race": 9,
-          "start": "14:08",
+          "start": "14:11",
           "name": "一般"
         },
         {
           "race": 10,
-          "start": "14:36",
+          "start": "14:39",
           "name": "準優勝戦"
         },
         {
@@ -756,28 +746,25 @@
       "held": true,
       "visible": false,
       "playlist_publish_at": null,
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
       "first_race": "09:47",
-      "last_race": "14:27",
+      "last_race": "10:44",
       "alert_from": "2026-12-26T09:17:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "14:27"
-      },
-      "stream_window": "live_or_prestart",
+      "next_race": null,
+      "stream_window": "ended_hidden",
       "intermission": null,
-      "guidance_switch_at": "2026-12-26T15:15:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "guidance_switch_at": "2026-12-26T11:32:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
-      "remove_at": "2026-12-26T14:30:00+09:00",
+      "remove_at": "2026-12-26T10:47:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
       "acquire_from": "2026-12-26T07:17:00+09:00",
@@ -839,11 +826,11 @@
         },
         {
           "race": 12,
-          "start": "14:27",
+          "start": "10:44",
           "name": "カニ坊選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "source": "本日の開催は終了しました"
     },
     "boat.suminoe": {
       "jcd": "12",
@@ -1153,13 +1140,13 @@
       "alert_from": "2026-12-26T09:44:00+09:00",
       "next_race": {
         "race": 10,
-        "start": "14:22"
+        "start": "14:31"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-26T16:13:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1215,7 +1202,7 @@
         },
         {
           "race": 10,
-          "start": "14:22",
+          "start": "14:31",
           "name": "予選特賞"
         },
         {
@@ -1248,10 +1235,7 @@
       "first_race": "08:35",
       "last_race": "14:13",
       "alert_from": "2026-12-26T08:05:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "14:13"
-      },
+      "next_race": null,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-26T15:01:00+09:00",
