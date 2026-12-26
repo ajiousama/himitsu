@@ -2,8 +2,8 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T13:16:46.862214+09:00",
-  "last_update_ok": true,
+  "generated_at": "2026-12-26T13:19:01.298035+09:00",
+  "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261226.json",
   "schedule_checked_at": "2026-12-26T13:10:48.434602+09:00",
   "schedule_warnings": [
@@ -25,18 +25,22 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 9,
+  "active_count": 10,
   "ended_kept": [],
-  "seed_required": false,
-  "seed_required_venues": [],
-  "system_errors": [],
+  "seed_required": true,
+  "seed_required_venues": [
+    "三国"
+  ],
+  "system_errors": [
+    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
+  ],
   "phase_counts": {
     "morning": {
       "held": 2,
       "acquired": 1,
-      "active": 1,
+      "active": 2,
       "ended": 0,
-      "seed_required": 0,
+      "seed_required": 1,
       "cancelled": 0
     },
     "day": {
@@ -57,9 +61,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 12,
+    "requested": 13,
     "fetched": 9,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "10",
+        "name": "三国",
+        "error": "ValueError: ended VOD playlist is not a live stream"
+      }
+    ],
     "deferred": [
       {
         "jcd": "07",
@@ -83,8 +93,8 @@
     "guides.xml": 182
   },
   "alert": {
-    "active": false,
-    "kind": "healthy"
+    "active": true,
+    "kind": "system_error"
   },
   "streams": {
     "boat.edogawa": {
@@ -725,7 +735,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -736,16 +746,11 @@
         "race": 11,
         "start": "13:49"
       },
-      "stream_window": "intermission",
-      "intermission": {
-        "after_race": 10,
-        "next_race": 11,
-        "from": "2026-12-26T10:30:00+09:00",
-        "until": "2026-12-26T13:19:00+09:00"
-      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
       "guidance_switch_at": "2026-12-26T15:15:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
+      "seed_required": true,
+      "reverify_due": true,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
@@ -937,7 +942,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-26T16:53:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
