@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T10:23:18.586884+09:00",
+  "generated_at": "2026-12-27T10:24:24.219778+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261227.json",
   "schedule_checked_at": "2026-12-27T10:15:58.444804+09:00",
@@ -20,12 +20,12 @@
   "alert_lead_minutes": 30,
   "card_count": 16,
   "held_count": 16,
-  "visible_count": 10,
-  "stream_ready_count": 10,
+  "visible_count": 11,
+  "stream_ready_count": 11,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 8,
+  "active_count": 9,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -41,8 +41,8 @@
     },
     "day": {
       "held": 9,
-      "acquired": 8,
-      "active": 6,
+      "acquired": 9,
+      "active": 7,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -58,15 +58,9 @@
   },
   "cloud_acquisition": {
     "requested": 11,
-    "fetched": 10,
+    "fetched": 11,
     "failures": [],
-    "deferred": [
-      {
-        "jcd": "03",
-        "name": "江戸川",
-        "start": "2026-12-27T10:25:00+09:00"
-      }
-    ]
+    "deferred": []
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 224,
@@ -88,6 +82,22 @@
         "ok": true,
         "sequence": 9573903,
         "last_segment": "/2b23c284ddc349a8b22becca0c70f1b7/487e47cb12e84d77a75a53755a3f39ea/manifest_4_9574041.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.edogawa": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/83ffe1f1c6384687a220692fd8a21590/2e62655fae634e15a7118c6dee40dbc5/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODUwOTYwMCwibWlkIjoiODNmZmUxZjFjNjM4NDY4N2EyMjA2OTJmZDhhMjE1OTAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgzMzQ3MDAsImlvcyI6MTgsImNwIjoiMjIwNTMwMzAwXzIyMDU3MzQ5OSIsInBwdyI6IjN1NyJ9.vknIo_Tbxc1sXW7sYQ4KLZZ552HNUclziirWtJ7_gXw",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-27T10:25:18.894304+09:00",
+      "checked_at": "2026-12-27T10:25:18.894304+09:00",
+      "first_verified_at": "2026-12-27T10:25:18.894304+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9573851,
+        "last_segment": "/83ffe1f1c6384687a220692fd8a21590/2e62655fae634e15a7118c6dee40dbc5/manifest_1_9573854.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -435,8 +445,8 @@
       "jcd": "03",
       "name": "江戸川",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-27T10:25:18.894304+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -455,12 +465,12 @@
       "guidance_switch_at": "2026-12-27T16:48:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-27T16:03:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-27T10:25:18.894304+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-27T08:29:00+09:00",
       "races": [
         {
@@ -524,8 +534,9 @@
           "name": "記者選抜戦"
         }
       ],
-      "provider_stream_start": "2026-12-27T10:25:00+09:00",
-      "source": "公式BR配信開始待ち 10:25"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/83ffe1f1c6384687a220692fd8a21590/2e62655fae634e15a7118c6dee40dbc5/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODUwOTYwMCwibWlkIjoiODNmZmUxZjFjNjM4NDY4N2EyMjA2OTJmZDhhMjE1OTAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTgzMzQ3MDAsImlvcyI6MTgsImNwIjoiMjIwNTMwMzAwXzIyMDU3MzQ5OSIsInBwdyI6IjN1NyJ9.vknIo_Tbxc1sXW7sYQ4KLZZ552HNUclziirWtJ7_gXw",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.heiwajima": {
       "jcd": "04",
@@ -1596,7 +1607,7 @@
       "playlist_publish_at": "2026-12-27T10:10:50.186521+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "day",
       "mode_label": "デイ",
@@ -1607,7 +1618,7 @@
         "race": 1,
         "start": "10:54"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-27T17:10:00+09:00",
       "seed_required": false,
