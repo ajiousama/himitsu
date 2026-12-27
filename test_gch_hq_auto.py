@@ -1,11 +1,13 @@
 import tempfile
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from gch_hq_auto import (
     active_regions, candidate_key, candidates, choose, init_reference,
-    initialization_only, refresh_region, get_video, REGIONS,
+    initialization_only, refresh_region, get_video, REGIONS, probe_transport_video,
 )
 
 BASE = "https://variants.streaks.jp/example/channel/manifest_{}.m3u8?vt=SYNTHETIC&_HLS_skip=YES"
@@ -68,6 +70,18 @@ class HQTests(unittest.TestCase):
             init_reference(body.replace("init.mp4","https://untrusted.example/media"),BASE.format(6))
         with self.assertRaises(ValueError):
             init_reference(body+"#EXT-X-ENDLIST\n",BASE.format(6))
+
+    def test_transport_video_metadata_only(self):
+        playlist = "#EXTM3U\n#EXTINF:2,\nmedia.ts\n"
+        result = SimpleNamespace(returncode=0, stdout='{"streams":[{"codec_type":"video","codec_name":"h264","width":1920,"height":1080}]}')
+        with patch("gch_hq_auto.subprocess.run", return_value=result) as run:
+            self.assertEqual(probe_transport_video(BASE.format(6),playlist),(1920,1080))
+            args=run.call_args.args[0]
+            self.assertEqual(args[args.index("-select_streams")+1],"v:0")
+            self.assertNotIn("ffmpeg",args)
+            self.assertIsNone(probe_transport_video(BASE.format(6),playlist+"#EXT-X-KEY:METHOD=AES-128\n"))
+            self.assertIsNone(probe_transport_video(BASE.format(6),playlist.replace("media.ts","https://untrusted.example/media.ts")))
+            self.assertEqual(run.call_count,1)
 
     def test_race_day_gate(self):
         now = datetime(2026,12,27,10,30,tzinfo=ZoneInfo("Asia/Tokyo"))

@@ -32,7 +32,7 @@ jobs:
         run: |
           git fetch origin main
           git reset --hard origin/main
-      - name: Ensure ffprobe for local initialization metadata
+      - name: Ensure ffprobe for video metadata
         run: |
           if ! command -v ffprobe >/dev/null 2>&1; then
             sudo apt-get update -qq
@@ -40,7 +40,7 @@ jobs:
           fi
       - name: Test race-date and safe source selection
         run: python3 -m unittest -v test_gch_hq_auto.py
-      - name: Verify today regional HQ without retrieving media segments
+      - name: Verify today regional HQ (video dimensions only)
         run: python3 gch_hq_auto.py | tee /tmp/gch-hq-summary.txt
       - name: Publish only verified HQ video changes
         shell: bash

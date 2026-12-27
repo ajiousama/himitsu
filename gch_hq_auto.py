@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Refresh the three regional HQ wrappers using HLS initialization metadata only.
+"""Refresh the three regional HQ wrappers using HLS and video dimensions.
 
 Candidate slots 3–8 are the existing regional diagnostic's same-channel quality
 slots. Never change authentication parameters, channel IDs, audio URLs, MAIN,
-5002, LQ, or the FreeWiFi catalogue. Never download audio or timed media.
+5002, LQ, or the FreeWiFi catalogue. Only inspect video dimensions; never sample or output audio/media.
 """
 import json
 import re
@@ -161,6 +161,39 @@ def probe_init(data):
         return (int(v.get("width") or 0), int(v.get("height") or 0))
 
 
+def probe_transport_video(url, manifest):
+    """Inspect video dimensions on the existing regional sports video variant.
+    No audio stream is selected, decoded, sampled, saved, or output."""
+    if not manifest.startswith("#EXTM3U") or "#EXT-X-ENDLIST" in manifest:
+        return None
+    if "#EXT-X-KEY:" in manifest:  # Do not attempt encrypted streams.
+        return None
+    if not re.search(r"(?m)^#EXTINF:", manifest):
+        return None
+    segments = [line.strip() for line in manifest.splitlines()
+                if line.strip() and not line.startswith("#")]
+    if not segments:
+        return None
+    # Only provider-owned video CDN origins, never arbitrary third-party hosts.
+    for line in segments:
+        parsed = urlparse(urljoin(url, line))
+        if (parsed.scheme != "https" or not parsed.hostname or
+            not parsed.hostname.endswith(".streaks.jp") or parsed.username or parsed.password):
+            return None
+    result = subprocess.run(
+        ["ffprobe", "-v", "error", "-rw_timeout", "6000000",
+         "-analyzeduration", "1500000", "-probesize", "524288",
+         "-select_streams", "v:0", "-show_entries", "stream=codec_type,codec_name,width,height",
+         "-of", "json", url], capture_output=True, text=True, timeout=15)
+    if result.returncode:
+        return None
+    streams = json.loads(result.stdout).get("streams") or []
+    video = [s for s in streams if s.get("codec_type") == "video" and s.get("codec_name") == "h264"]
+    if len(video) != 1:
+        return None
+    return (int(video[0].get("width") or 0), int(video[0].get("height") or 0))
+
+
 def measure(url):
     slot = SLOT.search(url)
     slot_label = slot.group(1) if slot else "configured"
@@ -168,8 +201,10 @@ def measure(url):
     try:
         manifest = fetch(url, MAX_MANIFEST, manifest=True).decode("utf-8-sig")
         if "#EXT-X-MAP:" not in manifest:
-            print(f"GCH HQ metadata: slot={slot_label} no initialization map", flush=True)
-            return None
+            stage = "video dimensions"
+            value = probe_transport_video(url, manifest)
+            print(f"GCH HQ metadata: slot={slot_label} transport video dimensions={value}", flush=True)
+            return value
         stage = "initialization reference"
         uri, span = init_reference(manifest, url)
         stage = "initialization metadata"
@@ -236,7 +271,16 @@ def refresh_region(label, root=Path("."), measure_fn=measure):
             additional.append(get_video((root / fname).read_text(encoding="utf-8")))
         except (OSError, ValueError):
             pass
-    value, resolution, reason = choose(current, candidates(current, additional), measure_fn)
+    choices = candidates(current, additional)
+    # The separate existing audio slot is never a video quality candidate.
+    audio_line = next(line for line in text.splitlines() if line.startswith("#EXT-X-MEDIA:") and "TYPE=AUDIO" in line)
+    audio_uri = re.search(r'URI="([^"]+)"', audio_line)
+    audio_slot = SLOT.search(audio_uri.group(1)) if audio_uri else None
+    if audio_slot:
+        choices = [u for u in choices if SLOT.search(u).group(1) != audio_slot.group(1)]
+    if current not in choices:
+        raise ValueError("configured video collides with separate audio slot")
+    value, resolution, reason = choose(current, choices, measure_fn)
     if value != current:
         # Replace only the exact video line. Keep the original audio and every other byte.
         lines = text.splitlines(keepends=True)
