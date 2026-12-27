@@ -154,10 +154,13 @@ def regional_visibility(now,reported):
    if cid in JRA_RACE_IDS and stop.date()==now.date() and cid not in ends: ends[cid]=stop
  except (OSError,ValueError,TypeError): pass
  if not reported: return set(),ends
- for cid in JRA_RACE_IDS-set(reported):
+ # LOCAL is only listed for a verified third-region meeting, never inferred from EAST/WEST.
+ eligible=JRA_RACE_IDS if 'jra.hokkaido' in reported else JRA_RACE_IDS-{'jra.hokkaido'}
+ if 'jra.hokkaido' not in eligible: ends.pop('jra.hokkaido',None)
+ for cid in eligible-set(reported):
   if cid not in ends and set(reported)<=set(ends):
    ends[cid]=max(ends[x] for x in reported)
- return {cid for cid in JRA_RACE_IDS if cid not in ends or now<ends[cid]},ends
+ return {cid for cid in eligible if cid not in ends or now<ends[cid]},ends
 
 def main():
  now=datetime.now(JST); reported=[]; gch_special=gch_special_broadcasts_today(now)
