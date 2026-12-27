@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T07:42:22.109626+09:00",
+  "generated_at": "2026-12-28T07:59:18.802642+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261228.json",
-  "schedule_checked_at": "2026-12-28T07:42:22.109626+09:00",
+  "schedule_checked_at": "2026-12-28T07:59:18.802642+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 15,
   "held_count": 15,
-  "visible_count": 0,
-  "stream_ready_count": 0,
+  "visible_count": 1,
+  "stream_ready_count": 1,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -58,18 +58,13 @@
   },
   "cloud_acquisition": {
     "requested": 4,
-    "fetched": 0,
+    "fetched": 1,
     "failures": [],
     "deferred": [
       {
         "jcd": "10",
         "name": "三国",
         "start": "2026-12-28T08:16:00+09:00"
-      },
-      {
-        "jcd": "14",
-        "name": "鳴門",
-        "start": "2026-12-28T08:00:00+09:00"
       },
       {
         "jcd": "17",
@@ -91,7 +86,24 @@
     "active": false,
     "kind": "healthy"
   },
-  "streams": {},
+  "streams": {
+    "boat.naruto": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/f5a78540b77b41b4bf7ec9ffd8ad96fa/146f070ec3934b7dbdb7c3871817b52a/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODU4ODgwMCwibWlkIjoiZjVhNzg1NDBiNzdiNDFiNGJmN2VjOWZmZDhhZDk2ZmEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0MTI0MDAsImlvcyI6MTgsImNwIjoiMjIwNjA4MDAwXzIyMDY1MTE5OSIsInBwdyI6IjN1NyJ9._TUXR4Q2j43QBpRoqXEsdux5V1mRSHwuVxzTVL_nZnE",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-28T08:00:30.001521+09:00",
+      "checked_at": "2026-12-28T08:00:30.001521+09:00",
+      "first_verified_at": "2026-12-28T08:00:30.001521+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9609114,
+        "last_segment": "/f5a78540b77b41b4bf7ec9ffd8ad96fa/146f070ec3934b7dbdb7c3871817b52a/manifest_1_9609118.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    }
+  },
   "venues": {
     "boat.kiryu": {
       "jcd": "01",
@@ -858,8 +870,8 @@
       "jcd": "14",
       "name": "鳴門",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-28T08:00:30.001521+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -878,12 +890,12 @@
       "guidance_switch_at": "2026-12-28T14:56:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-28T14:11:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-28T08:00:30.001521+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-28T06:05:00+09:00",
       "races": [
         {
@@ -947,8 +959,9 @@
           "name": "ドリーム戦"
         }
       ],
-      "provider_stream_start": "2026-12-28T08:00:00+09:00",
-      "source": "公式BR配信開始待ち 08:00"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/f5a78540b77b41b4bf7ec9ffd8ad96fa/146f070ec3934b7dbdb7c3871817b52a/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODU4ODgwMCwibWlkIjoiZjVhNzg1NDBiNzdiNDFiNGJmN2VjOWZmZDhhZDk2ZmEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0MTI0MDAsImlvcyI6MTgsImNwIjoiMjIwNjA4MDAwXzIyMDY1MTE5OSIsInBwdyI6IjN1NyJ9._TUXR4Q2j43QBpRoqXEsdux5V1mRSHwuVxzTVL_nZnE",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.kojima": {
       "jcd": "16",
