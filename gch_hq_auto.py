@@ -165,20 +165,25 @@ def probe_transport_video(url, manifest):
     """Inspect video dimensions on the existing regional sports video variant.
     No audio stream is selected, decoded, sampled, saved, or output."""
     if not manifest.startswith("#EXTM3U") or "#EXT-X-ENDLIST" in manifest:
+        print("GCH HQ transport: not current live media playlist", flush=True)
         return None
-    if "#EXT-X-KEY:" in manifest:  # Do not attempt encrypted streams.
+    if any(not re.search(r"METHOD=NONE(?:,|$)",line) for line in manifest.splitlines() if line.startswith("#EXT-X-KEY:")):
+        print("GCH HQ transport: encrypted media not probed", flush=True)
         return None
     if not re.search(r"(?m)^#EXTINF:", manifest):
+        print("GCH HQ transport: no media segment entries", flush=True)
         return None
     segments = [line.strip() for line in manifest.splitlines()
                 if line.strip() and not line.startswith("#")]
     if not segments:
+        print("GCH HQ transport: no media URI", flush=True)
         return None
     # Only provider-owned video CDN origins, never arbitrary third-party hosts.
     for line in segments:
         parsed = urlparse(urljoin(url, line))
         if (parsed.scheme != "https" or not parsed.hostname or
             not parsed.hostname.endswith(".streaks.jp") or parsed.username or parsed.password):
+            print("GCH HQ transport: external media CDN metadata:", parsed.hostname if parsed.hostname and re.fullmatch(r"[a-zA-Z0-9.-]+",parsed.hostname) else "invalid", flush=True)
             return None
     result = subprocess.run(
         ["ffprobe", "-v", "error", "-rw_timeout", "6000000",
@@ -186,10 +191,12 @@ def probe_transport_video(url, manifest):
          "-select_streams", "v:0", "-show_entries", "stream=codec_type,codec_name,width,height",
          "-of", "json", url], capture_output=True, text=True, timeout=15)
     if result.returncode:
+        print("GCH HQ transport: video metadata probe returned nonzero", flush=True)
         return None
     streams = json.loads(result.stdout).get("streams") or []
     video = [s for s in streams if s.get("codec_type") == "video" and s.get("codec_name") == "h264"]
     if len(video) != 1:
+        print("GCH HQ transport: no validated H264 video track", flush=True)
         return None
     return (int(video[0].get("width") or 0), int(video[0].get("height") or 0))
 
