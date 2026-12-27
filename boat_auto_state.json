@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T08:20:13.678344+09:00",
+  "generated_at": "2026-12-28T08:21:19.012081+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261228.json",
   "schedule_checked_at": "2026-12-28T08:15:21.750617+09:00",
@@ -25,7 +25,7 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 2,
+  "active_count": 3,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -34,7 +34,7 @@
     "morning": {
       "held": 3,
       "acquired": 3,
-      "active": 2,
+      "active": 3,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
+    "requested": 9,
     "fetched": 3,
     "failures": [],
     "deferred": [
@@ -65,6 +65,11 @@
         "jcd": "02",
         "name": "戸田",
         "start": "2026-12-28T10:09:00+09:00"
+      },
+      {
+        "jcd": "04",
+        "name": "平和島",
+        "start": "2026-12-28T10:00:00+09:00"
       },
       {
         "jcd": "05",
@@ -101,13 +106,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4e60a98885084adbb3679fb2f4ad246a/0a3a2a02f9064ea2b34c5e8dcc17abd3/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODU4ODgwMCwibWlkIjoiNGU2MGE5ODg4NTA4NGFkYmIzNjc5ZmIyZjRhZDI0NmEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0MTMzNjAsImlvcyI6MTgsImNwIjoiMjIwNjA4OTYwXzIyMDY1MjE1OSIsInBwdyI6IjN1NyJ9.nDnWcdKf5fJbsSdYeSMnN7Mky2L3eMUDC_zGiFILnek",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-28T08:16:34.286012+09:00",
-      "checked_at": "2026-12-28T08:16:34.286012+09:00",
+      "checked_at": "2026-12-28T08:22:13.612322+09:00",
       "first_verified_at": "2026-12-28T08:16:34.286012+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9581685,
-        "last_segment": "/4e60a98885084adbb3679fb2f4ad246a/0a3a2a02f9064ea2b34c5e8dcc17abd3/manifest_4_9581690.ts",
+        "last_segment": "/4e60a98885084adbb3679fb2f4ad246a/0a3a2a02f9064ea2b34c5e8dcc17abd3/manifest_4_9581746.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -526,7 +531,8 @@
           "name": "記者選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-28T10:00:00+09:00",
+      "source": "公式BR配信開始待ち 10:00"
     },
     "boat.tamagawa": {
       "jcd": "05",
@@ -727,7 +733,7 @@
       "playlist_publish_at": "2026-12-28T08:16:34.286012+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -738,7 +744,7 @@
         "race": 1,
         "start": "08:51"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-28T15:16:00+09:00",
       "seed_required": false,
