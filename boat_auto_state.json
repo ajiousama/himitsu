@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T08:13:05.902395+09:00",
+  "generated_at": "2026-12-28T08:15:21.750617+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261228.json",
-  "schedule_checked_at": "2026-12-28T07:59:18.802642+09:00",
+  "schedule_checked_at": "2026-12-28T08:15:21.750617+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 15,
   "held_count": 15,
-  "visible_count": 2,
-  "stream_ready_count": 2,
+  "visible_count": 3,
+  "stream_ready_count": 3,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 3,
-      "acquired": 2,
+      "acquired": 3,
       "active": 2,
       "ended": 0,
       "seed_required": 0,
@@ -57,19 +57,19 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 6,
-    "fetched": 2,
+    "requested": 7,
+    "fetched": 3,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "02",
+        "name": "戸田",
+        "start": "2026-12-28T10:09:00+09:00"
+      },
       {
         "jcd": "05",
         "name": "多摩川",
         "start": "2026-12-28T09:56:00+09:00"
-      },
-      {
-        "jcd": "10",
-        "name": "三国",
-        "start": "2026-12-28T08:16:00+09:00"
       },
       {
         "jcd": "16",
@@ -92,6 +92,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.mikuni": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4e60a98885084adbb3679fb2f4ad246a/0a3a2a02f9064ea2b34c5e8dcc17abd3/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODU4ODgwMCwibWlkIjoiNGU2MGE5ODg4NTA4NGFkYmIzNjc5ZmIyZjRhZDI0NmEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0MTMzNjAsImlvcyI6MTgsImNwIjoiMjIwNjA4OTYwXzIyMDY1MjE1OSIsInBwdyI6IjN1NyJ9.nDnWcdKf5fJbsSdYeSMnN7Mky2L3eMUDC_zGiFILnek",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-28T08:16:34.286012+09:00",
+      "checked_at": "2026-12-28T08:16:34.286012+09:00",
+      "first_verified_at": "2026-12-28T08:16:34.286012+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9581685,
+        "last_segment": "/4e60a98885084adbb3679fb2f4ad246a/0a3a2a02f9064ea2b34c5e8dcc17abd3/manifest_4_9581690.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.naruto": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/f5a78540b77b41b4bf7ec9ffd8ad96fa/146f070ec3934b7dbdb7c3871817b52a/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODU4ODgwMCwibWlkIjoiZjVhNzg1NDBiNzdiNDFiNGJmN2VjOWZmZDhhZDk2ZmEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0MTI0MDAsImlvcyI6MTgsImNwIjoiMjIwNjA4MDAwXzIyMDY1MTE5OSIsInBwdyI6IjN1NyJ9._TUXR4Q2j43QBpRoqXEsdux5V1mRSHwuVxzTVL_nZnE",
       "source": "automatic acquisition + audio/video decode",
@@ -314,7 +330,8 @@
           "name": "記者選抜戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-28T10:09:00+09:00",
+      "source": "公式BR配信開始待ち 10:09"
     },
     "boat.edogawa": {
       "jcd": "03",
@@ -701,8 +718,8 @@
       "jcd": "10",
       "name": "三国",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-28T08:16:34.286012+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -721,12 +738,12 @@
       "guidance_switch_at": "2026-12-28T15:16:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-28T14:31:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-28T08:16:34.286012+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-28T06:21:00+09:00",
       "races": [
         {
@@ -790,8 +807,9 @@
           "name": "準優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-28T08:16:00+09:00",
-      "source": "公式BR配信開始待ち 08:16"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4e60a98885084adbb3679fb2f4ad246a/0a3a2a02f9064ea2b34c5e8dcc17abd3/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODU4ODgwMCwibWlkIjoiNGU2MGE5ODg4NTA4NGFkYmIzNjc5ZmIyZjRhZDI0NmEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0MTMzNjAsImlvcyI6MTgsImNwIjoiMjIwNjA4OTYwXzIyMDY1MjE1OSIsInBwdyI6IjN1NyJ9.nDnWcdKf5fJbsSdYeSMnN7Mky2L3eMUDC_zGiFILnek",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.suminoe": {
       "jcd": "12",
