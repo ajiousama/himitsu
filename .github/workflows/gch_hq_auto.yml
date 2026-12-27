@@ -1,0 +1,72 @@
+name: GCH regional HQ auto verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - gch_hq_auto.py
+      - test_gch_hq_auto.py
+      - .github/workflows/gch_hq_auto.yml
+  schedule:
+    # 09:10–16:40 JST; the script additionally requires today's active JRA card.
+    - cron: '10,40 0-7 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regional-gch-hq-auto
+  cancel-in-progress: false
+
+jobs:
+  verify-hq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Synchronize current main
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+      - name: Ensure ffprobe for local initialization metadata
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+      - name: Test race-date and safe source selection
+        run: python3 -m unittest -v test_gch_hq_auto.py
+      - name: Verify today regional HQ without retrieving media segments
+        run: python3 gch_hq_auto.py | tee /tmp/gch-hq-summary.txt
+      - name: Publish only verified HQ video changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat /tmp/gch-hq-summary.txt >> "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet; then
+            echo 'No verified source changes required.'
+            exit 0
+          fi
+          while IFS= read -r file; do
+            case "$file" in
+              gch_east_master.m3u8|gch_west_master.m3u8|gch_hokkaido_master.m3u8) ;;
+              *) echo "Unexpected path changed"; exit 1 ;;
+            esac
+          done < <(git diff --name-only)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- gch_east_master.m3u8 gch_west_master.m3u8 gch_hokkaido_master.m3u8
+          git commit -m "GCH regional HQ: verified 1080p routes [skip render]"
+          # Never force-push; on a conflicting source update fail safely.
+          for try in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            sleep 2
+          done
+          exit 1
+
