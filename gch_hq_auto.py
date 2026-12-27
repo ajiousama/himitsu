@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse, urljoin
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from zoneinfo import ZoneInfo
 
@@ -161,13 +162,30 @@ def probe_init(data):
 
 
 def measure(url):
+    slot = SLOT.search(url)
+    slot_label = slot.group(1) if slot else "configured"
+    stage = "manifest"
     try:
         manifest = fetch(url, MAX_MANIFEST, manifest=True).decode("utf-8-sig")
+        if "#EXT-X-MAP:" not in manifest:
+            print(f"GCH HQ metadata: slot={slot_label} no initialization map", flush=True)
+            return None
+        stage = "initialization reference"
         uri, span = init_reference(manifest, url)
+        stage = "initialization metadata"
         data = fetch(uri, MAX_INIT, byte_range=span)
-        return probe_init(data)
-    except Exception:
-        return None  # no URLs, credentials or media bytes in logs
+        stage = "video dimensions"
+        value = probe_init(data)
+        if value is None:
+            print(f"GCH HQ metadata: slot={slot_label} no verified separate H264 dimensions", flush=True)
+        return value
+    except HTTPError as error:
+        print(f"GCH HQ metadata: slot={slot_label} {stage} HTTP {error.code}", flush=True)
+    except URLError:
+        print(f"GCH HQ metadata: slot={slot_label} {stage} network error", flush=True)
+    except Exception as error:
+        print(f"GCH HQ metadata: slot={slot_label} {stage} {type(error).__name__}", flush=True)
+    return None  # no URLs, credentials or media bytes in logs
 
 
 def choose(current, choices, measure_fn=measure):
