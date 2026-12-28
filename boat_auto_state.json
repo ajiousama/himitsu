@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T14:08:18.536546+09:00",
+  "generated_at": "2026-12-28T14:09:23.515940+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261228.json",
   "schedule_checked_at": "2026-12-28T13:58:46.386446+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 15,
   "held_count": 15,
-  "visible_count": 11,
-  "stream_ready_count": 11,
+  "visible_count": 12,
+  "stream_ready_count": 12,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -49,7 +49,7 @@
     },
     "night": {
       "held": 4,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -58,18 +58,13 @@
   },
   "cloud_acquisition": {
     "requested": 15,
-    "fetched": 11,
+    "fetched": 12,
     "failures": [],
     "deferred": [
       {
         "jcd": "01",
         "name": "桐生",
         "start": "2026-12-28T14:45:00+09:00"
-      },
-      {
-        "jcd": "07",
-        "name": "蒲郡",
-        "start": "2026-12-28T14:10:00+09:00"
       },
       {
         "jcd": "20",
@@ -151,6 +146,22 @@
         "ok": true,
         "sequence": 9610760,
         "last_segment": "/4db619f4f09f4530a041c1229015b24d/efd1a460febb4a65b01b99615ce232c1/manifest_1_9613278.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.gamagori": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/24db0f5593ca473cb2af6a3fe370ed55/04eabf7d9a7948de9c0d1c4664d2dc30/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODYxMDQwMCwibWlkIjoiMjRkYjBmNTU5M2NhNDczY2IyYWY2YTNmZTM3MGVkNTUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0MzQ2MDAsImlvcyI6MTgsImNwIjoiMjIwNjMwMjAwXzIyMDY3Mjc5OSIsInBwdyI6IjN1NyJ9.DVmI20m0fS7mjo69HHv5La6Bb3RR7wv_LUQb6FiQ06Y",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-28T14:10:17.733845+09:00",
+      "checked_at": "2026-12-28T14:10:17.733845+09:00",
+      "first_verified_at": "2026-12-28T14:10:17.733845+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9589106,
+        "last_segment": "/24db0f5593ca473cb2af6a3fe370ed55/04eabf7d9a7948de9c0d1c4664d2dc30/manifest_4_9589109.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -758,8 +769,8 @@
       "jcd": "07",
       "name": "蒲郡",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-28T14:10:17.733845+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -778,12 +789,12 @@
       "guidance_switch_at": "2026-12-28T21:18:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-28T20:33:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-28T14:10:17.733845+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-28T12:48:00+09:00",
       "races": [
         {
@@ -847,8 +858,9 @@
           "name": "一般戦"
         }
       ],
-      "provider_stream_start": "2026-12-28T14:10:00+09:00",
-      "source": "公式BR配信開始待ち 14:10"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/24db0f5593ca473cb2af6a3fe370ed55/04eabf7d9a7948de9c0d1c4664d2dc30/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODYxMDQwMCwibWlkIjoiMjRkYjBmNTU5M2NhNDczY2IyYWY2YTNmZTM3MGVkNTUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0MzQ2MDAsImlvcyI6MTgsImNwIjoiMjIwNjMwMjAwXzIyMDY3Mjc5OSIsInBwdyI6IjN1NyJ9.DVmI20m0fS7mjo69HHv5La6Bb3RR7wv_LUQb6FiQ06Y",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.mikuni": {
       "jcd": "10",
