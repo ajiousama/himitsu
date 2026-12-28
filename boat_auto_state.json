@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T08:15:48.447010+09:00",
+  "generated_at": "2026-12-29T08:18:20.315743+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261229.json",
   "schedule_checked_at": "2026-12-29T08:15:48.447010+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 18,
   "held_count": 18,
-  "visible_count": 3,
-  "stream_ready_count": 3,
+  "visible_count": 4,
+  "stream_ready_count": 4,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 4,
-      "acquired": 3,
+      "acquired": 4,
       "active": 2,
       "ended": 0,
       "seed_required": 0,
@@ -57,8 +57,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 9,
-    "fetched": 3,
+    "requested": 10,
+    "fetched": 4,
     "failures": [],
     "deferred": [
       {
@@ -82,14 +82,14 @@
         "start": "2026-12-29T09:55:00+09:00"
       },
       {
-        "jcd": "10",
-        "name": "三国",
-        "start": "2026-12-29T08:19:00+09:00"
-      },
-      {
         "jcd": "16",
         "name": "児島",
         "start": "2026-12-29T09:40:00+09:00"
+      },
+      {
+        "jcd": "22",
+        "name": "福岡",
+        "start": "2026-12-29T10:10:00+09:00"
       }
     ]
   },
@@ -102,6 +102,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.mikuni": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/02b75c6c63a54e768970996f4180e111/9a9e088dc72d486dbf1b5d2de04bfafa/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY3NTIwMCwibWlkIjoiMDJiNzVjNmM2M2E1NGU3Njg5NzA5OTZmNDE4MGUxMTEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0OTk5NDAsImlvcyI6MTgsImNwIjoiMjIwNjk1NTQwXzIyMDczODczOSIsInBwdyI6IjN1NyJ9.q1sXEel7JzcA6vxfikQJ7AmDC4R-nJggaDmHRZ-70yc",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-29T08:19:14.704019+09:00",
+      "checked_at": "2026-12-29T08:19:14.704019+09:00",
+      "first_verified_at": "2026-12-29T08:19:14.704019+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9596115,
+        "last_segment": "/02b75c6c63a54e768970996f4180e111/9a9e088dc72d486dbf1b5d2de04bfafa/manifest_4_9596117.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.naruto": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/8a9d0f026aa3485884a4c40c2e46ed65/78eae2809f824e0fb3221600daecfd86/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY3NTIwMCwibWlkIjoiOGE5ZDBmMDI2YWEzNDg1ODg0YTRjNDBjMmU0NmVkNjUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0OTg4MDAsImlvcyI6MTgsImNwIjoiMjIwNjk0NDAwXzIyMDczNzU5OSIsInBwdyI6IjN1NyJ9.yeVhZ3Bjzt84JlxJH5kx5trGWM5wekoQtNIIGbcyAwo",
       "source": "automatic acquisition + audio/video decode",
@@ -920,8 +936,8 @@
       "jcd": "10",
       "name": "三国",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-29T08:19:14.704019+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -940,12 +956,12 @@
       "guidance_switch_at": "2026-12-29T15:19:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-29T14:34:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-29T08:19:14.704019+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-29T06:24:00+09:00",
       "races": [
         {
@@ -1009,8 +1025,9 @@
           "name": "優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-29T08:19:00+09:00",
-      "source": "公式BR配信開始待ち 08:19"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/02b75c6c63a54e768970996f4180e111/9a9e088dc72d486dbf1b5d2de04bfafa/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY3NTIwMCwibWlkIjoiMDJiNzVjNmM2M2E1NGU3Njg5NzA5OTZmNDE4MGUxMTEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0OTk5NDAsImlvcyI6MTgsImNwIjoiMjIwNjk1NTQwXzIyMDczODczOSIsInBwdyI6IjN1NyJ9.q1sXEel7JzcA6vxfikQJ7AmDC4R-nJggaDmHRZ-70yc",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.suminoe": {
       "jcd": "12",
@@ -1680,7 +1697,8 @@
           "name": "準優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-29T10:10:00+09:00",
+      "source": "公式BR配信開始待ち 10:10"
     },
     "boat.karatsu": {
       "jcd": "23",
