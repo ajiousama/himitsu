@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T12:46:33.644332+09:00",
+  "generated_at": "2026-12-28T12:47:38.080562+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261228.json",
   "schedule_checked_at": "2026-12-28T12:39:37.780311+09:00",
@@ -57,10 +57,16 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 11,
+    "requested": 12,
     "fetched": 11,
     "failures": [],
-    "deferred": []
+    "deferred": [
+      {
+        "jcd": "24",
+        "name": "大村",
+        "start": "2026-12-28T14:45:00+09:00"
+      }
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 210,
@@ -457,14 +463,14 @@
       "last_race": "16:00",
       "alert_from": "2026-12-28T10:29:00+09:00",
       "next_race": {
-        "race": 5,
-        "start": "12:47"
+        "race": 6,
+        "start": "13:09"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-28T16:48:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1694,7 +1700,8 @@
           "name": "一般"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-28T14:45:00+09:00",
+      "source": "公式BR配信開始待ち 14:45"
     }
   }
 }
