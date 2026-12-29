@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T08:20:46.281914+09:00",
+  "generated_at": "2026-12-30T08:21:53.146896+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261230.json",
   "schedule_checked_at": "2026-12-30T08:15:42.994973+09:00",
@@ -25,7 +25,7 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 2,
+  "active_count": 3,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -34,7 +34,7 @@
     "morning": {
       "held": 3,
       "acquired": 3,
-      "active": 2,
+      "active": 3,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -57,7 +57,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 9,
+    "requested": 10,
     "fetched": 3,
     "failures": [],
     "deferred": [
@@ -65,6 +65,11 @@
         "jcd": "02",
         "name": "戸田",
         "start": "2026-12-30T10:09:00+09:00"
+      },
+      {
+        "jcd": "04",
+        "name": "平和島",
+        "start": "2026-12-30T10:00:00+09:00"
       },
       {
         "jcd": "05",
@@ -122,13 +127,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/9e48697c4604446db293a483d40e17c5/61569504a92d4238aaf1f38f7707b5a3/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODc2MTYwMCwibWlkIjoiOWU0ODY5N2M0NjA0NDQ2ZGIyOTNhNDgzZDQwZTE3YzUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg1ODYxNjAsImlvcyI6MTgsImNwIjoiMjIwNzgxNzYwXzIyMDgyNDk1OSIsInBwdyI6IjN1NyJ9.xPKpjx7VDsXcDOrtAjiSgJNE0Vjc-VnvA_h1qd7D3xk",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-30T08:16:54.035964+09:00",
-      "checked_at": "2026-12-30T08:16:54.035964+09:00",
+      "checked_at": "2026-12-30T08:22:47.296941+09:00",
       "first_verified_at": "2026-12-30T08:16:54.035964+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9630762,
-        "last_segment": "/9e48697c4604446db293a483d40e17c5/61569504a92d4238aaf1f38f7707b5a3/manifest_1_9630770.ts",
+        "last_segment": "/9e48697c4604446db293a483d40e17c5/61569504a92d4238aaf1f38f7707b5a3/manifest_1_9630829.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -531,7 +536,8 @@
           "name": "準優勝戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-30T10:00:00+09:00",
+      "source": "公式BR配信開始待ち 10:00"
     },
     "boat.tamagawa": {
       "jcd": "05",
@@ -1402,7 +1408,7 @@
       "playlist_publish_at": "2026-12-30T08:16:54.035964+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1413,7 +1419,7 @@
         "race": 1,
         "start": "08:51"
       },
-      "stream_window": "scheduled",
+      "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-30T15:16:00+09:00",
       "seed_required": false,
