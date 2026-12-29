@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T09:52:47.112793+09:00",
+  "generated_at": "2026-12-29T09:54:13.831859+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261229.json",
   "schedule_checked_at": "2026-12-29T09:52:47.112793+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 18,
   "held_count": 18,
-  "visible_count": 5,
-  "stream_ready_count": 5,
+  "visible_count": 6,
+  "stream_ready_count": 6,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -41,7 +41,7 @@
     },
     "day": {
       "held": 9,
-      "acquired": 1,
+      "acquired": 2,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -58,8 +58,14 @@
   },
   "cloud_acquisition": {
     "requested": 13,
-    "fetched": 5,
-    "failures": [],
+    "fetched": 6,
+    "failures": [
+      {
+        "jcd": "09",
+        "name": "津",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
       {
         "jcd": "02",
@@ -82,16 +88,6 @@
         "start": "2026-12-29T09:56:00+09:00"
       },
       {
-        "jcd": "06",
-        "name": "浜名湖",
-        "start": "2026-12-29T09:55:00+09:00"
-      },
-      {
-        "jcd": "09",
-        "name": "津",
-        "start": "2026-12-29T09:55:00+09:00"
-      },
-      {
         "jcd": "12",
         "name": "住之江",
         "start": "2026-12-29T10:10:00+09:00"
@@ -112,6 +108,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.hamanako": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/247af746e218426bbbdd6e8f061aceb4/7372a8d0088241ddaf78bed326100afd/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY3ODgwMCwibWlkIjoiMjQ3YWY3NDZlMjE4NDI2YmJiZGQ2ZThmMDYxYWNlYjQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg1MDU3MDAsImlvcyI6MTgsImNwIjoiMjIwNzAxMzAwXzIyMDc0NDQ5OSIsInBwdyI6IjN1NyJ9.uVNG6mrEqRROrv2xTHm5qtwHS6bChk_0mmY4qzKl3Iw",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-29T09:55:08.296301+09:00",
+      "checked_at": "2026-12-29T09:55:08.296301+09:00",
+      "first_verified_at": "2026-12-29T09:55:08.296301+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9625109,
+        "last_segment": "/247af746e218426bbbdd6e8f061aceb4/7372a8d0088241ddaf78bed326100afd/manifest_1_9625110.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.mikuni": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/02b75c6c63a54e768970996f4180e111/9a9e088dc72d486dbf1b5d2de04bfafa/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY3NTIwMCwibWlkIjoiMDJiNzVjNmM2M2E1NGU3Njg5NzA5OTZmNDE4MGUxMTEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg0OTk5NDAsImlvcyI6MTgsImNwIjoiMjIwNjk1NTQwXzIyMDczODczOSIsInBwdyI6IjN1NyJ9.q1sXEel7JzcA6vxfikQJ7AmDC4R-nJggaDmHRZ-70yc",
       "source": "automatic acquisition + audio/video decode",
@@ -677,8 +689,8 @@
       "jcd": "06",
       "name": "浜名湖",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-29T09:55:08.296301+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -697,12 +709,12 @@
       "guidance_switch_at": "2026-12-29T16:52:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-29T16:07:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-29T09:55:08.296301+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-29T08:05:00+09:00",
       "races": [
         {
@@ -766,8 +778,9 @@
           "name": "静岡新聞社DR"
         }
       ],
-      "provider_stream_start": "2026-12-29T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/247af746e218426bbbdd6e8f061aceb4/7372a8d0088241ddaf78bed326100afd/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY3ODgwMCwibWlkIjoiMjQ3YWY3NDZlMjE4NDI2YmJiZGQ2ZThmMDYxYWNlYjQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg1MDU3MDAsImlvcyI6MTgsImNwIjoiMjIwNzAxMzAwXzIyMDc0NDQ5OSIsInBwdyI6IjN1NyJ9.uVNG6mrEqRROrv2xTHm5qtwHS6bChk_0mmY4qzKl3Iw",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.gamagori": {
       "jcd": "07",
@@ -957,8 +970,7 @@
           "name": "三重選抜DR戦"
         }
       ],
-      "provider_stream_start": "2026-12-29T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "source": "automatic cloud SEED pending"
     },
     "boat.mikuni": {
       "jcd": "10",
@@ -1169,14 +1181,14 @@
       "last_race": "14:08",
       "alert_from": "2026-12-29T08:05:00+09:00",
       "next_race": {
-        "race": 4,
-        "start": "09:53"
+        "race": 5,
+        "start": "10:23"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-29T14:56:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1560,7 +1572,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-29T15:16:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
