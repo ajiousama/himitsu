@@ -29,7 +29,8 @@ concurrency:
 
 jobs:
   recover:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Recover sports publishing after a failed run, too; the cooldown below prevents retry loops.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.name == 'Update Public Sports Fast'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -172,6 +173,15 @@ jobs:
             if [[ "$run_status" =~ ^(in_progress|queued|pending|waiting|requested)$ ]]; then
               echo "::warning::Public sports status stale but fast updater is running"
               return 0
+            fi
+            local latest_started latest_epoch
+            latest_started="$(printf '%s' "$latest" | jq -r '.created_at // empty')"
+            if [ -n "$latest_started" ]; then
+              latest_epoch="$(date -u -d "$latest_started" +%s 2>/dev/null || echo 0)"
+              if [ $(( (now - latest_epoch) / 60 )) -lt 10 ]; then
+                echo "Public sports recovery cooldown"
+                return 0
+              fi
             fi
 
             echo "::warning::Public sports status stale (${age}m); dispatching fast recovery"

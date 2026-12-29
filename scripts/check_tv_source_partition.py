@@ -124,8 +124,8 @@ def check():
     for cid, tag, url in free:
         if "5002直" not in tag:
             continue
-        host = "149" if 'group-title="地上波 5002直"' in tag else "132"
-        if not url.startswith(f"http://203.156.125.{host}:5002/"):
+        host = "103.197.59.101" if 'group-title="地上波 5002直"' in tag else "203.156.125.132"
+        if not url.startswith(f"http://{host}:5002/"):
             raise SystemExit(f"freewifi: unexpected 5002 source for {cid}")
     backup_ids = {f"hdgd{i:02d}" for i in range(1, 9)} | {"cs11", "cs13", "cs18"}
     backups = [url.split("/")[-1].split(".")[0] for _, _, url in yovi

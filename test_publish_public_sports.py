@@ -172,5 +172,29 @@ class KeirinAlternateTest(unittest.TestCase):
             self.assertEqual(out['松戸'],races)
             fetch.assert_not_called()
 
+
+    def test_dated_racecard_fallback_validates_all_headers(self):
+        from epg import keirin_alternate as a
+        day=date(2026,12,29)
+        index='<h2 class="raceinfo_contents-title">2026年12月29日 開催一覧</h2>' \
+            'https://keirin.kdreams.jp/iwakitaira/racecard/13202612280100/ ' \
+            'https://keirin.kdreams.jp/iwakitaira/racecard/13202612280200/'
+        links=a.racecard_links(index,day,{"いわき平":"13"})
+        self.assertEqual(links,{"いわき平":"https://keirin.kdreams.jp/iwakitaira/racecard/13202612280200/"})
+        self.assertEqual(a.racecard_links(index,date(2026,12,30),{"いわき平":"13"}),{})
+        rows=''.join(f'<span class="num">{n}R</span><span class="name">競走</span></a>'
+                     f'<div class="header"><div class="status cf"><dl><dt>発走</dt><dd>16:{n:02d}</dd>'
+                     f'<dt>締切</dt><dd>15:{n:02d}</dd></dl></div>' for n in range(1,8))
+        page='<h2 class="kaisai-detail_contents-header">2026年12月29日 出走表一覧</h2>'+rows
+        self.assertEqual(len(a.parse_racecard(page,day)['races']),7)
+        self.assertEqual(a.parse_racecard(page,day)['races'][-1]['time'],'16:07')
+        self.assertIsNone(a.parse_racecard(page,date(2026,12,30)))
+        self.assertIsNone(a.parse_racecard(page.replace('<dd>16:07</dd>','<dd></dd>'),day))
+        self.assertIsNone(a.parse_racecard(page.replace('競走','中止',1),day))
+        self.assertIsNone(a.parse_racecard(page.replace('16:07','25:07'),day))
+        def fetch(url,label,timeout=8):
+            return index if 'kaisai/' in url else page
+        self.assertEqual(len(a.fetch_cards(day,fetch,{"いわき平":"13"})["いわき平"]["races"]),7)
+
 if __name__=="__main__":
     unittest.main()
