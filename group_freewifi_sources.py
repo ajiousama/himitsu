@@ -68,6 +68,8 @@ def source_rank(inf: str) -> int:
     # HARUKA and NAORI sources are retired.
     if "(5002直)" in lower:
         return 0
+    if "(5002予備 135)" in lower:
+        return 1
     if "(naori" in lower or 'group-title="naori bs"' in lower or 'group-title="naori cs"' in lower:
         return 2
     if "(primehomehd)" in lower:
@@ -104,7 +106,7 @@ def terrestrial_group_title(inf: str, url: str) -> str:
         return "地上波 naori"
     if "(primehomehd)" in lower:
         return "地上波 primehomeHD"
-    if "(5002直)" in lower:
+    if "(5002直)" in lower or "(5002予備 135)" in lower:
         return "地上波 5002直"
     if "(primehome)" in lower:
         return "地上波 primehome"

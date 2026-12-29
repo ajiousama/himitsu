@@ -27,6 +27,11 @@ def entries(path):
     return result
 
 
+def is_135_backup(tag, url):
+    return (tag.endswith(" (5002予備 135)")
+            and url.startswith("http://203.156.125.135:5002/"))
+
+
 def check_protected_tv_routes(free, tv):
     """Protect the approved direct routes and retained PH channels.
 
@@ -39,7 +44,7 @@ def check_protected_tv_routes(free, tv):
         counts = dict.fromkeys(PROTECTED_TV_GROUPS, 0)
         for cid, tag, url in rows:
             match = re.search(r'group-title="([^"]+)"', tag)
-            if not match or match[1] not in counts:
+            if not match or match[1] not in counts or is_135_backup(tag, url):
                 continue
             group = match[1]
             counts[group] += 1
@@ -122,16 +127,34 @@ def check():
     check_protected_tv_routes(free, tv)
     # Validate deployed hosts separately from the transport-independent overlay.
     for cid, tag, url in free:
-        if "5002直" not in tag:
+        if "5002直" not in tag or is_135_backup(tag, url):
             continue
         host = "103.197.59.101" if 'group-title="地上波 5002直"' in tag else "203.156.125.132"
         if not url.startswith(f"http://{host}:5002/"):
             raise SystemExit(f"freewifi: unexpected 5002 source for {cid}")
     backup_ids = {f"hdgd{i:02d}" for i in range(1, 9)} | {"cs11", "cs13", "cs18"}
-    backups = [url.split("/")[-1].split(".")[0] for _, _, url in yovi
-               if url.startswith("http://203.156.125.135:5002/")]
-    if len(backups) != len(backup_ids) or set(backups) != backup_ids:
-        raise SystemExit("yovi: missing or duplicate 135 backups")
+    backup_partitions = {}
+    for label, rows in (("freewifi", free), ("tv", tv)):
+        backups = []
+        for index, (cid, tag, url) in enumerate(rows):
+            if not url.startswith("http://203.156.125.135:5002/"):
+                continue
+            if not is_135_backup(tag, url) or not index:
+                raise SystemExit(f"{label}: invalid 135 backup label")
+            parent_cid, parent_tag, parent_url = rows[index - 1]
+            if cid != parent_cid or not parent_tag.endswith(" (5002直)") or is_135_backup(parent_tag, parent_url):
+                raise SystemExit(f"{label}: 135 backup not adjacent to primary: {cid}")
+            if re.search(r'group-title="([^"]+)"', tag).group(1) != re.search(r'group-title="([^"]+)"', parent_tag).group(1):
+                raise SystemExit(f"{label}: 135 backup not in primary group: {cid}")
+            backups.append((cid, tag, url))
+        ids = [url.split("/")[-1].split(".")[0] for _, _, url in backups]
+        if len(ids) != len(backup_ids) or set(ids) != backup_ids:
+            raise SystemExit(f"{label}: missing or duplicate 135 backups")
+        backup_partitions[label] = backups
+    if backup_partitions["freewifi"] != backup_partitions["tv"]:
+        raise SystemExit("freewifi: 135 backup routes differ from canonical TV playlist")
+    if any(url.startswith("http://203.156.125.135:5002/") for _, _, url in yovi):
+        raise SystemExit("yovi: moved 135 backups returned")
     # Preserve the original independent 5002 protection.
     if len({url for _, _, url in yovi if ":5002/" in url and "203.156.125.135:" not in url}) < 18:
         raise SystemExit("yovi: protected 5002 URLs missing")
