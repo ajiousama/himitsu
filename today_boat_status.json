@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T14:07:06.054517+09:00",
+  "generated_at": "2026-12-29T14:08:52.318945+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261229.json",
-  "schedule_checked_at": "2026-12-29T13:52:12.513526+09:00",
+  "schedule_checked_at": "2026-12-29T14:08:52.318945+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 18,
   "held_count": 18,
-  "visible_count": 13,
-  "stream_ready_count": 13,
+  "visible_count": 14,
+  "stream_ready_count": 14,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -49,7 +49,7 @@
     },
     "night": {
       "held": 5,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -58,18 +58,13 @@
   },
   "cloud_acquisition": {
     "requested": 18,
-    "fetched": 13,
+    "fetched": 14,
     "failures": [],
     "deferred": [
       {
         "jcd": "01",
         "name": "桐生",
         "start": "2026-12-29T14:45:00+09:00"
-      },
-      {
-        "jcd": "07",
-        "name": "蒲郡",
-        "start": "2026-12-29T14:10:00+09:00"
       },
       {
         "jcd": "19",
@@ -172,6 +167,22 @@
         "ok": true,
         "sequence": 9625109,
         "last_segment": "/247af746e218426bbbdd6e8f061aceb4/7372a8d0088241ddaf78bed326100afd/manifest_1_9627643.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.gamagori": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/537f353a72214c2b89ab3fbfd9cc8fa5/c6ddeb4dba02441eaa058440dd8e3b30/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY5NjgwMCwibWlkIjoiNTM3ZjM1M2E3MjIxNGMyYjg5YWIzZmJmZDljYzhmYTUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg1MjEwMDAsImlvcyI6MTgsImNwIjoiMjIwNzE2NjAwXzIyMDc1OTE5OSIsInBwdyI6IjN1NyJ9.a1Z4vvjgSOV8KZReqfs_fuVHBMxn__PLQV0F5hAaovw",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-29T14:10:30.497253+09:00",
+      "checked_at": "2026-12-29T14:10:30.497253+09:00",
+      "first_verified_at": "2026-12-29T14:10:30.497253+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9603506,
+        "last_segment": "/537f353a72214c2b89ab3fbfd9cc8fa5/c6ddeb4dba02441eaa058440dd8e3b30/manifest_4_9603511.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -426,7 +437,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-29T16:43:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -892,8 +903,8 @@
       "jcd": "07",
       "name": "蒲郡",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-29T14:10:30.497253+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -912,12 +923,12 @@
       "guidance_switch_at": "2026-12-29T21:18:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-29T20:33:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-29T14:10:30.497253+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-29T12:49:00+09:00",
       "races": [
         {
@@ -981,8 +992,9 @@
           "name": "優勝戦"
         }
       ],
-      "provider_stream_start": "2026-12-29T14:10:00+09:00",
-      "source": "公式BR配信開始待ち 14:10"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/537f353a72214c2b89ab3fbfd9cc8fa5/c6ddeb4dba02441eaa058440dd8e3b30/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY5NjgwMCwibWlkIjoiNTM3ZjM1M2E3MjIxNGMyYjg5YWIzZmJmZDljYzhmYTUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg1MjEwMDAsImlvcyI6MTgsImNwIjoiMjIwNzE2NjAwXzIyMDc1OTE5OSIsInBwdyI6IjN1NyJ9.a1Z4vvjgSOV8KZReqfs_fuVHBMxn__PLQV0F5hAaovw",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.tsu": {
       "jcd": "09",
@@ -1201,7 +1213,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-29T18:28:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1290,10 +1302,7 @@
       "first_race": "08:35",
       "last_race": "14:08",
       "alert_from": "2026-12-29T08:05:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "14:08"
-      },
+      "next_race": null,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-29T14:56:00+09:00",
