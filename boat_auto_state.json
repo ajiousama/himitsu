@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T20:45:35.935081+09:00",
+  "generated_at": "2026-12-29T20:48:37.855720+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261229.json",
   "schedule_checked_at": "2026-12-29T20:42:12.302289+09:00",
@@ -20,12 +20,12 @@
   "alert_lead_minutes": 30,
   "card_count": 18,
   "held_count": 18,
-  "visible_count": 1,
-  "stream_ready_count": 1,
+  "visible_count": 0,
+  "stream_ready_count": 0,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 1,
+  "active_count": 0,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -49,18 +49,20 @@
     },
     "night": {
       "held": 5,
-      "acquired": 1,
-      "active": 1,
-      "ended": 4,
+      "acquired": 0,
+      "active": 0,
+      "ended": 5,
       "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 1,
-    "fetched": 1,
+    "requested": 0,
+    "fetched": 0,
     "failures": [],
-    "deferred": []
+    "deferred": [],
+    "deferred_count": 18,
+    "reason": "stream acquisition waits until each venue 1R prefetch window"
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 252,
@@ -70,24 +72,7 @@
     "active": false,
     "kind": "healthy"
   },
-  "streams": {
-    "boat.wakamatsu": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/fd963d1166d84af3bc0b43d3de058880/77b339488c374e159c08d13985b3aa7e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY5NjgwMCwibWlkIjoiZmQ5NjNkMTE2NmQ4NGFmM2JjMGI0M2QzZGUwNTg4ODAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg1MjMxMDAsImlvcyI6MTgsImNwIjoiMjIwNzE4NzAwXzIyMDc1OTE5OSIsInBwdyI6IjN1NyJ9.8VzKbF01Dbn_PtURwEIM9OIr6lBWeplFYRFFie_Rz1s",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2026-12-29T14:45:56.704523+09:00",
-      "checked_at": "2026-12-29T20:43:50.987535+09:00",
-      "first_verified_at": "2026-12-29T14:45:56.704523+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9606573,
-        "last_segment": "/fd963d1166d84af3bc0b43d3de058880/77b339488c374e159c08d13985b3aa7e/manifest_4_9610161.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    }
-  },
+  "streams": {},
   "venues": {
     "boat.kiryu": {
       "jcd": "01",
@@ -1289,11 +1274,11 @@
       "jcd": "20",
       "name": "若松",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2026-12-29T14:45:56.704523+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -1301,13 +1286,13 @@
       "last_race": "20:45",
       "alert_from": "2026-12-29T14:45:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2026-12-29T21:33:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-29T20:48:00+09:00",
       "first_verified_at": "2026-12-29T14:45:56.704523+09:00",
@@ -1375,9 +1360,7 @@
           "name": "予選特選"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/fd963d1166d84af3bc0b43d3de058880/77b339488c374e159c08d13985b3aa7e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODY5NjgwMCwibWlkIjoiZmQ5NjNkMTE2NmQ4NGFmM2JjMGI0M2QzZGUwNTg4ODAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg1MjMxMDAsImlvcyI6MTgsImNwIjoiMjIwNzE4NzAwXzIyMDc1OTE5OSIsInBwdyI6IjN1NyJ9.8VzKbF01Dbn_PtURwEIM9OIr6lBWeplFYRFFie_Rz1s",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.ashiya": {
       "jcd": "21",
@@ -1660,7 +1643,7 @@
       "name": "大村",
       "held": true,
       "visible": false,
-      "playlist_publish_at": "2026-12-29T14:45:56.704989+09:00",
+      "playlist_publish_at": null,
       "retain_stream_cache": false,
       "ended": true,
       "active": false,
@@ -1676,12 +1659,12 @@
       "guidance_switch_at": "2026-12-29T21:30:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": true,
+      "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
       "remove_at": "2026-12-29T20:45:00+09:00",
-      "first_verified_at": "2026-12-29T14:45:56.704989+09:00",
-      "ready_before_first_race": true,
+      "first_verified_at": null,
+      "ready_before_first_race": false,
       "acquire_from": "2026-12-29T12:47:00+09:00",
       "races": [
         {
