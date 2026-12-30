@@ -1,34 +1,1788 @@
 {
   "system": "boat-auto-v3",
+  "architecture_version": 4,
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T00:00:09.602943+09:00",
+  "generated_at": "2026-12-31T00:23:09.761932+09:00",
   "last_update_ok": true,
-  "schedule_pending": true,
+  "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261231.json",
+  "schedule_checked_at": "2026-12-31T00:23:09.761932+09:00",
+  "schedule_warnings": [
+    "official_cards: RuntimeError (venue index: TimeoutError)"
+  ],
+  "cancelled_jcd": [],
+  "cancelled_venues": [],
+  "stream_source": "cloud + official Playback API; audio/video decoded before acceptance",
+  "stream_acquisition_policy": "1R150分前から監視。公式BR配信開始前は待機扱い、開始後は毎分取得。再生確認済みURLは保持し5分ごとに異常のみ確認。失敗場だけ自動復旧。",
   "retention_policy": "当日の映像・音声の初回再生確認後に一覧へ追加。開始前は非表示、開始済みの一時不調は復旧待ち。最終R締切3分後（最終EPG枠終了）に一覧から非表示。前日URLは使用しない。",
   "end_grace_minutes": 0,
   "epg_finished_title": "本日の開催は終了しました",
-  "card_count": 0,
-  "held_count": 0,
+  "acquire_lead_minutes": 150,
+  "alert_lead_minutes": 30,
+  "card_count": 18,
+  "held_count": 18,
   "visible_count": 0,
+  "stream_ready_count": 0,
+  "waiting_count": 0,
+  "finished_guidance_count": 0,
+  "epg_end_guidance_minutes": 45,
   "active_count": 0,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
   "system_errors": [],
-  "phase_counts": {},
+  "phase_counts": {
+    "morning": {
+      "held": 4,
+      "acquired": 0,
+      "active": 0,
+      "ended": 0,
+      "seed_required": 0,
+      "cancelled": 0
+    },
+    "day": {
+      "held": 9,
+      "acquired": 0,
+      "active": 0,
+      "ended": 0,
+      "seed_required": 0,
+      "cancelled": 0
+    },
+    "night": {
+      "held": 5,
+      "acquired": 0,
+      "active": 0,
+      "ended": 0,
+      "seed_required": 0,
+      "cancelled": 0
+    }
+  },
   "cloud_acquisition": {
     "requested": 0,
     "fetched": 0,
-    "failures": []
+    "failures": [],
+    "deferred": [],
+    "deferred_count": 18,
+    "reason": "stream acquisition waits until each venue 1R prefetch window"
   },
   "epg_programmes_written": {
-    "public_sports_epg_local.xml": 0,
-    "guides.xml": 0
+    "public_sports_epg_local.xml": 252,
+    "guides.xml": 252
   },
   "alert": {
     "active": false,
     "kind": "healthy"
   },
   "streams": {},
-  "venues": {}
+  "venues": {
+    "boat.kiryu": {
+      "jcd": "01",
+      "name": "桐生",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "night",
+      "mode_label": "ナイター",
+      "first_race": "15:25",
+      "last_race": "20:41",
+      "alert_from": "2026-12-31T14:55:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "15:25"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T21:29:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T20:44:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T12:55:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "15:25",
+          "name": "一般"
+        },
+        {
+          "race": 2,
+          "start": "15:48",
+          "name": "一般"
+        },
+        {
+          "race": 3,
+          "start": "16:15",
+          "name": "一般"
+        },
+        {
+          "race": 4,
+          "start": "16:45",
+          "name": "一般"
+        },
+        {
+          "race": 5,
+          "start": "17:11",
+          "name": "一般"
+        },
+        {
+          "race": 6,
+          "start": "17:36",
+          "name": "ドラドキ目玉"
+        },
+        {
+          "race": 7,
+          "start": "18:03",
+          "name": "ドラドキ3"
+        },
+        {
+          "race": 8,
+          "start": "18:40",
+          "name": "ドラドキ5"
+        },
+        {
+          "race": 9,
+          "start": "19:11",
+          "name": "DK特選"
+        },
+        {
+          "race": 10,
+          "start": "19:42",
+          "name": "選抜戦"
+        },
+        {
+          "race": 11,
+          "start": "20:13",
+          "name": "選抜戦"
+        },
+        {
+          "race": 12,
+          "start": "20:41",
+          "name": "優勝戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.toda": {
+      "jcd": "02",
+      "name": "戸田",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:45",
+      "last_race": "15:55",
+      "alert_from": "2026-12-31T10:15:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "10:45"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T16:43:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T15:58:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T08:15:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:45",
+          "name": "一般戦"
+        },
+        {
+          "race": 2,
+          "start": "11:12",
+          "name": "一般戦"
+        },
+        {
+          "race": 3,
+          "start": "11:39",
+          "name": "一般戦"
+        },
+        {
+          "race": 4,
+          "start": "12:06",
+          "name": "一般戦"
+        },
+        {
+          "race": 5,
+          "start": "12:33",
+          "name": "ウインウイン5"
+        },
+        {
+          "race": 6,
+          "start": "13:00",
+          "name": "一般戦"
+        },
+        {
+          "race": 7,
+          "start": "13:27",
+          "name": "ウインウイン7"
+        },
+        {
+          "race": 8,
+          "start": "13:55",
+          "name": "一般戦"
+        },
+        {
+          "race": 9,
+          "start": "14:23",
+          "name": "戸田特選"
+        },
+        {
+          "race": 10,
+          "start": "14:52",
+          "name": "選抜戦"
+        },
+        {
+          "race": 11,
+          "start": "15:23",
+          "name": "選抜戦"
+        },
+        {
+          "race": 12,
+          "start": "15:55",
+          "name": "優勝戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.heiwajima": {
+      "jcd": "04",
+      "name": "平和島",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:51",
+      "last_race": "16:07",
+      "alert_from": "2026-12-31T10:21:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "10:51"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T16:55:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T16:10:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T08:21:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:51",
+          "name": "一般"
+        },
+        {
+          "race": 2,
+          "start": "11:18",
+          "name": "一般"
+        },
+        {
+          "race": 3,
+          "start": "11:45",
+          "name": "一般"
+        },
+        {
+          "race": 4,
+          "start": "12:12",
+          "name": "一般"
+        },
+        {
+          "race": 5,
+          "start": "12:40",
+          "name": "一般"
+        },
+        {
+          "race": 6,
+          "start": "13:08",
+          "name": "一般"
+        },
+        {
+          "race": 7,
+          "start": "13:36",
+          "name": "一般"
+        },
+        {
+          "race": 8,
+          "start": "14:03",
+          "name": "一般"
+        },
+        {
+          "race": 9,
+          "start": "14:33",
+          "name": "一般特選"
+        },
+        {
+          "race": 10,
+          "start": "15:03",
+          "name": "選抜"
+        },
+        {
+          "race": 11,
+          "start": "15:34",
+          "name": "選抜"
+        },
+        {
+          "race": 12,
+          "start": "16:07",
+          "name": "優勝戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.tamagawa": {
+      "jcd": "05",
+      "name": "多摩川",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:30",
+      "last_race": "15:45",
+      "alert_from": "2026-12-31T10:00:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "10:30"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T16:33:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T15:48:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T08:00:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:30",
+          "name": "一般"
+        },
+        {
+          "race": 2,
+          "start": "10:57",
+          "name": "一般"
+        },
+        {
+          "race": 3,
+          "start": "11:25",
+          "name": "一般"
+        },
+        {
+          "race": 4,
+          "start": "11:52",
+          "name": "一般"
+        },
+        {
+          "race": 5,
+          "start": "12:19",
+          "name": "一般"
+        },
+        {
+          "race": 6,
+          "start": "12:46",
+          "name": "一般"
+        },
+        {
+          "race": 7,
+          "start": "13:13",
+          "name": "一般"
+        },
+        {
+          "race": 8,
+          "start": "13:43",
+          "name": "一般"
+        },
+        {
+          "race": 9,
+          "start": "14:13",
+          "name": "静波まつり選抜"
+        },
+        {
+          "race": 10,
+          "start": "14:42",
+          "name": "選抜戦"
+        },
+        {
+          "race": 11,
+          "start": "15:12",
+          "name": "選抜戦"
+        },
+        {
+          "race": 12,
+          "start": "15:45",
+          "name": "優勝戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.hamanako": {
+      "jcd": "06",
+      "name": "浜名湖",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:31",
+      "last_race": "16:04",
+      "alert_from": "2026-12-31T10:01:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "10:31"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T16:52:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T16:07:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T08:01:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:31",
+          "name": "予選"
+        },
+        {
+          "race": 2,
+          "start": "10:58",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "11:23",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "11:50",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "12:22",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "13:03",
+          "name": "ランチタイム戦"
+        },
+        {
+          "race": 7,
+          "start": "13:33",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "14:00",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "14:37",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "15:07",
+          "name": "ブレイクタイム"
+        },
+        {
+          "race": 11,
+          "start": "15:37",
+          "name": "静岡放送特選"
+        },
+        {
+          "race": 12,
+          "start": "16:04",
+          "name": "大晦日特選"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.tokoname": {
+      "jcd": "08",
+      "name": "常滑",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:17",
+      "last_race": "15:40",
+      "alert_from": "2026-12-31T09:47:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "10:17"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T16:28:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T15:43:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T07:47:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:17",
+          "name": "朝トコ小判R"
+        },
+        {
+          "race": 2,
+          "start": "10:43",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "11:10",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "11:37",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "12:03",
+          "name": "三A傑戦"
+        },
+        {
+          "race": 6,
+          "start": "12:31",
+          "name": "昼トコ小判R"
+        },
+        {
+          "race": 7,
+          "start": "12:59",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "13:29",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "13:58",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "14:28",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "15:00",
+          "name": "予選"
+        },
+        {
+          "race": 12,
+          "start": "15:40",
+          "name": "予選ドリーム戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.tsu": {
+      "jcd": "09",
+      "name": "津",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:34",
+      "last_race": "16:03",
+      "alert_from": "2026-12-31T10:04:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "10:34"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T16:51:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T16:06:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T08:04:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:34",
+          "name": "ツッキーレース"
+        },
+        {
+          "race": 2,
+          "start": "11:04",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "11:31",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "11:57",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "12:24",
+          "name": "5ールドレース"
+        },
+        {
+          "race": 6,
+          "start": "12:54",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "13:21",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "13:48",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "14:17",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "14:48",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "15:27",
+          "name": "新春特選"
+        },
+        {
+          "race": 12,
+          "start": "16:03",
+          "name": "ツッキー選抜戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.suminoe": {
+      "jcd": "12",
+      "name": "住之江",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "12:01",
+      "last_race": "17:40",
+      "alert_from": "2026-12-31T11:31:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "12:01"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T18:28:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T17:43:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T09:31:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "12:01",
+          "name": "S戦一般戦"
+        },
+        {
+          "race": 2,
+          "start": "12:28",
+          "name": "S戦一般戦"
+        },
+        {
+          "race": 3,
+          "start": "12:56",
+          "name": "S戦一般戦"
+        },
+        {
+          "race": 4,
+          "start": "13:25",
+          "name": "S戦一般戦"
+        },
+        {
+          "race": 5,
+          "start": "13:54",
+          "name": "S戦一般戦"
+        },
+        {
+          "race": 6,
+          "start": "14:23",
+          "name": "S戦一般戦"
+        },
+        {
+          "race": 7,
+          "start": "14:52",
+          "name": "S戦一般戦"
+        },
+        {
+          "race": 8,
+          "start": "15:22",
+          "name": "S戦特別選抜戦"
+        },
+        {
+          "race": 9,
+          "start": "15:52",
+          "name": "S戦特別選抜戦"
+        },
+        {
+          "race": 10,
+          "start": "16:24",
+          "name": "順位決定戦"
+        },
+        {
+          "race": 11,
+          "start": "16:59",
+          "name": "S戦優勝戦"
+        },
+        {
+          "race": 12,
+          "start": "17:40",
+          "name": "賞金女王決定戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.naruto": {
+      "jcd": "14",
+      "name": "鳴門",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "morning",
+      "mode_label": "モーニング",
+      "first_race": "08:35",
+      "last_race": "14:07",
+      "alert_from": "2026-12-31T08:05:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "08:35"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T14:55:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T14:10:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T06:05:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "08:35",
+          "name": "とるならなると"
+        },
+        {
+          "race": 2,
+          "start": "09:01",
+          "name": "どーなるなると"
+        },
+        {
+          "race": 3,
+          "start": "09:27",
+          "name": "どきどきなると"
+        },
+        {
+          "race": 4,
+          "start": "09:53",
+          "name": "とにかくなると"
+        },
+        {
+          "race": 5,
+          "start": "10:23",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "10:54",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "11:21",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "11:48",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "12:16",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "12:52",
+          "name": "なるちゃん特賞"
+        },
+        {
+          "race": 11,
+          "start": "13:31",
+          "name": "特選"
+        },
+        {
+          "race": 12,
+          "start": "14:07",
+          "name": "特選"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.marugame": {
+      "jcd": "15",
+      "name": "丸亀",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "night",
+      "mode_label": "ナイター",
+      "first_race": "15:19",
+      "last_race": "20:36",
+      "alert_from": "2026-12-31T14:49:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "15:19"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T21:24:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T20:39:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T12:49:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "15:19",
+          "name": "予選"
+        },
+        {
+          "race": 2,
+          "start": "15:43",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "16:11",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "16:40",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "17:06",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "17:31",
+          "name": "かけうどん6"
+        },
+        {
+          "race": 7,
+          "start": "17:58",
+          "name": "ざるうどん7"
+        },
+        {
+          "race": 8,
+          "start": "18:28",
+          "name": "釜揚げ8"
+        },
+        {
+          "race": 9,
+          "start": "18:58",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "19:36",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "20:08",
+          "name": "予選選抜"
+        },
+        {
+          "race": 12,
+          "start": "20:36",
+          "name": "ドリーム"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.kojima": {
+      "jcd": "16",
+      "name": "児島",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:48",
+      "last_race": "16:22",
+      "alert_from": "2026-12-31T10:18:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "10:48"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T17:10:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T16:25:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T08:18:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:48",
+          "name": "予選"
+        },
+        {
+          "race": 2,
+          "start": "11:16",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "11:44",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "12:14",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "12:50",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "13:19",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "13:46",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "14:15",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "14:46",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "15:18",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "15:50",
+          "name": "鷲羽選抜"
+        },
+        {
+          "race": 12,
+          "start": "16:22",
+          "name": "くらしき選抜"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.miyajima": {
+      "jcd": "17",
+      "name": "宮島",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "day",
+      "mode_label": "デイ",
+      "first_race": "10:21",
+      "last_race": "15:30",
+      "alert_from": "2026-12-31T09:51:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "10:21"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T16:18:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T15:33:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T07:51:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "10:21",
+          "name": "ファーストB"
+        },
+        {
+          "race": 2,
+          "start": "10:52",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "11:27",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "11:54",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "12:18",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "12:42",
+          "name": "ランチタイム"
+        },
+        {
+          "race": 7,
+          "start": "13:15",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "13:41",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "14:05",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "14:31",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "14:59",
+          "name": "予選特選"
+        },
+        {
+          "race": 12,
+          "start": "15:30",
+          "name": "ニッカンDR"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.tokuyama": {
+      "jcd": "18",
+      "name": "徳山",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "morning",
+      "mode_label": "モーニング",
+      "first_race": "08:47",
+      "last_race": "14:21",
+      "alert_from": "2026-12-31T08:17:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "08:47"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T15:09:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T14:24:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T06:17:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "08:47",
+          "name": "朝トク予選"
+        },
+        {
+          "race": 2,
+          "start": "09:13",
+          "name": "すなっち特選"
+        },
+        {
+          "race": 3,
+          "start": "09:39",
+          "name": "決めトク予選"
+        },
+        {
+          "race": 4,
+          "start": "10:05",
+          "name": "ガチトク予選"
+        },
+        {
+          "race": 5,
+          "start": "10:33",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "11:02",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "11:34",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "12:07",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "12:39",
+          "name": "推しトク予選"
+        },
+        {
+          "race": 10,
+          "start": "13:11",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "13:44",
+          "name": "予選"
+        },
+        {
+          "race": 12,
+          "start": "14:21",
+          "name": "ドリーム戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.shimonoseki": {
+      "jcd": "19",
+      "name": "下関",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "night",
+      "mode_label": "ナイター",
+      "first_race": "15:17",
+      "last_race": "20:31",
+      "alert_from": "2026-12-31T14:47:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "15:17"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T21:19:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T20:34:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T12:47:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "15:17",
+          "name": "予選"
+        },
+        {
+          "race": 2,
+          "start": "15:41",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "16:06",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "16:35",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "17:01",
+          "name": "巌流インカド戦"
+        },
+        {
+          "race": 6,
+          "start": "17:25",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "17:52",
+          "name": "ふく〜る戦"
+        },
+        {
+          "race": 8,
+          "start": "18:22",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "18:52",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "19:24",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "20:02",
+          "name": "予選特選"
+        },
+        {
+          "race": 12,
+          "start": "20:31",
+          "name": "お正月特選"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.wakamatsu": {
+      "jcd": "20",
+      "name": "若松",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "night",
+      "mode_label": "ナイター",
+      "first_race": "15:15",
+      "last_race": "20:45",
+      "alert_from": "2026-12-31T14:45:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "15:15"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T21:33:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T20:48:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T12:45:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "15:15",
+          "name": "一般戦"
+        },
+        {
+          "race": 2,
+          "start": "15:59",
+          "name": "一般戦"
+        },
+        {
+          "race": 3,
+          "start": "16:29",
+          "name": "一般戦"
+        },
+        {
+          "race": 4,
+          "start": "16:53",
+          "name": "一般戦"
+        },
+        {
+          "race": 5,
+          "start": "17:19",
+          "name": "進入固定戦隊"
+        },
+        {
+          "race": 6,
+          "start": "17:47",
+          "name": "一般戦"
+        },
+        {
+          "race": 7,
+          "start": "18:15",
+          "name": "一般戦"
+        },
+        {
+          "race": 8,
+          "start": "18:46",
+          "name": "エイトビート"
+        },
+        {
+          "race": 9,
+          "start": "19:18",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 10,
+          "start": "19:49",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 11,
+          "start": "20:18",
+          "name": "準優勝戦"
+        },
+        {
+          "race": 12,
+          "start": "20:45",
+          "name": "一般戦"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.ashiya": {
+      "jcd": "21",
+      "name": "芦屋",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "morning",
+      "mode_label": "モーニング",
+      "first_race": "08:53",
+      "last_race": "14:26",
+      "alert_from": "2026-12-31T08:23:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "08:53"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T15:14:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T14:29:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T06:23:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "08:53",
+          "name": "サンライズV戦"
+        },
+        {
+          "race": 2,
+          "start": "09:19",
+          "name": "サンライズW戦"
+        },
+        {
+          "race": 3,
+          "start": "09:45",
+          "name": "サンライズX戦"
+        },
+        {
+          "race": 4,
+          "start": "10:11",
+          "name": "サンライズY戦"
+        },
+        {
+          "race": 5,
+          "start": "10:39",
+          "name": "サンライズZ戦"
+        },
+        {
+          "race": 6,
+          "start": "11:07",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "11:36",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "12:09",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "12:44",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "13:17",
+          "name": "予選"
+        },
+        {
+          "race": 11,
+          "start": "13:51",
+          "name": "予選特選"
+        },
+        {
+          "race": 12,
+          "start": "14:26",
+          "name": "あしや特選"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.karatsu": {
+      "jcd": "23",
+      "name": "唐津",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "morning",
+      "mode_label": "モーニング",
+      "first_race": "08:41",
+      "last_race": "14:10",
+      "alert_from": "2026-12-31T08:11:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "08:41"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T14:58:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T14:13:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T06:11:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "08:41",
+          "name": "朝1戦"
+        },
+        {
+          "race": 2,
+          "start": "09:07",
+          "name": "モー2ング戦"
+        },
+        {
+          "race": 3,
+          "start": "09:33",
+          "name": "3ライズ戦"
+        },
+        {
+          "race": 4,
+          "start": "09:59",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "10:28",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "11:00",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "11:29",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "11:59",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "12:36",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "13:05",
+          "name": "予選特賞"
+        },
+        {
+          "race": 11,
+          "start": "13:39",
+          "name": "宝当特選"
+        },
+        {
+          "race": 12,
+          "start": "14:10",
+          "name": "からっキー選抜"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    },
+    "boat.omura": {
+      "jcd": "24",
+      "name": "大村",
+      "held": true,
+      "visible": false,
+      "playlist_publish_at": null,
+      "retain_stream_cache": true,
+      "ended": false,
+      "active": false,
+      "cancelled": false,
+      "mode": "night",
+      "mode_label": "ナイター",
+      "first_race": "17:41",
+      "last_race": "22:25",
+      "alert_from": "2026-12-31T17:11:00+09:00",
+      "next_race": {
+        "race": 1,
+        "start": "17:41"
+      },
+      "stream_window": "scheduled",
+      "intermission": null,
+      "guidance_switch_at": "2026-12-31T23:13:00+09:00",
+      "seed_required": false,
+      "reverify_due": false,
+      "playback_verified": false,
+      "stream_ready": false,
+      "waiting": false,
+      "remove_at": "2026-12-31T22:28:00+09:00",
+      "first_verified_at": null,
+      "ready_before_first_race": false,
+      "acquire_from": "2026-12-31T15:11:00+09:00",
+      "races": [
+        {
+          "race": 1,
+          "start": "17:41",
+          "name": "予選"
+        },
+        {
+          "race": 2,
+          "start": "18:08",
+          "name": "予選"
+        },
+        {
+          "race": 3,
+          "start": "18:34",
+          "name": "予選"
+        },
+        {
+          "race": 4,
+          "start": "19:03",
+          "name": "予選"
+        },
+        {
+          "race": 5,
+          "start": "19:30",
+          "name": "予選"
+        },
+        {
+          "race": 6,
+          "start": "19:56",
+          "name": "予選"
+        },
+        {
+          "race": 7,
+          "start": "20:25",
+          "name": "予選"
+        },
+        {
+          "race": 8,
+          "start": "20:53",
+          "name": "予選"
+        },
+        {
+          "race": 9,
+          "start": "21:16",
+          "name": "予選"
+        },
+        {
+          "race": 10,
+          "start": "21:39",
+          "name": "予選特選"
+        },
+        {
+          "race": 11,
+          "start": "22:02",
+          "name": "発祥地選抜"
+        },
+        {
+          "race": 12,
+          "start": "22:25",
+          "name": "予選"
+        }
+      ],
+      "source": "automatic cloud SEED pending"
+    }
+  }
 }
