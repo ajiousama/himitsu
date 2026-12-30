@@ -120,6 +120,8 @@ def main():
     started = time.monotonic()
     successor = False
     cycles = 0
+    next_tver_check = 0.0
+    tver_check = None
     while True:
         tick = time.monotonic()
         try:
@@ -140,6 +142,15 @@ def main():
                 raise
         if args.once:
             break
+        # A metadata-only TVer check shares the existing continuous runner's
+        # GitHub token. Launch separately so it never delays BOAT acquisition.
+        if os.environ.get('GITHUB_ACTIONS') == 'true' and time.monotonic() >= next_tver_check:
+            next_tver_check = time.monotonic() + 300
+            if tver_check is None or tver_check.poll() is not None:
+                try:
+                    tver_check = subprocess.Popen(['python', '-u', 'tver/watchdog_tick.py'])
+                except OSError:
+                    print('::warning::TVer heartbeat launch failed', flush=True)
         elapsed = time.monotonic() - started
         if elapsed >= args.duration - 1800 and not successor:
             try:

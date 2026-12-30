@@ -2,6 +2,11 @@ name: Public Sports Update Watchdog
 
 on:
   workflow_dispatch:
+    inputs:
+      tver_only:
+        description: "Recover TVer only (from the continuous BOAT heartbeat)"
+        type: boolean
+        default: false
   workflow_run:
     # Other successful independent updates also trigger the watchdog when cron is delayed.
     workflows: ["Update FreeWiFi ALL（ajiousama単独 / 自動EPG）", "Update Public Sports Fast", "Update IPTVM3U merged EPG"]
@@ -38,6 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          TVER_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.tver_only }}
         shell: bash
         run: |
           set -euo pipefail
@@ -141,6 +147,67 @@ jobs:
 
           # BOAT health is judged from the actual published status timestamp,
           # not merely from whether a workflow run happens to be queued.
+          recover_tver_status() {
+            local id status_json generated now epoch age runs latest run_status active state count created created_epoch
+            id="$(find_id "^Update TVer live streams$")"
+            if [ -z "$id" ]; then
+              echo "::warning::TVer live workflow not found"
+              return 0
+            fi
+            if ! status_json="$(gh api "repos/$REPO/contents/tver/live_status.json?ref=main" --jq '.content' | tr -d '\n' | base64 -d)"; then
+              echo "::warning::TVer state unavailable; no dispatch"
+              return 0
+            fi
+            generated="$(printf '%s' "$status_json" | jq -r '.generated_at // empty' 2>/dev/null || true)"
+            if [ -z "$generated" ] || ! epoch="$(date -u -d "$generated" +%s 2>/dev/null)"; then
+              echo "::warning::TVer state timestamp invalid; no dispatch"
+              return 0
+            fi
+            now="$(date -u +%s)"
+            age=$(( (now - epoch) / 60 ))
+            echo "TVer live catalogue age=${age}m"
+            [ "$age" -ge 15 ] || return 0
+            # Shared watchdog concurrency serializes cron and continuous heartbeat requests.
+            for state in in_progress queued pending waiting requested; do
+              if ! active="$(gh api "repos/$REPO/actions/workflows/$id/runs?branch=main&status=$state&per_page=1")"; then
+                echo "::warning::TVer run status unavailable; no dispatch"
+                return 0
+              fi
+              if ! count="$(printf '%s' "$active" | jq -er '.total_count | numbers')"; then
+                echo "::warning::TVer run count invalid; no dispatch"
+                return 0
+              fi
+              if [ "$count" -gt 0 ]; then
+                echo "TVer updater is active ($state); no dispatch"
+                return 0
+              fi
+            done
+            if ! runs="$(gh api "repos/$REPO/actions/workflows/$id/runs?branch=main&per_page=1")"; then
+              return 0
+            fi
+            latest="$(printf '%s' "$runs" | jq -c '.workflow_runs[0] // empty')"
+            if [ -n "$latest" ]; then
+              run_status="$(printf '%s' "$latest" | jq -r '.status // ""')"
+              [ "$run_status" = completed ] || return 0
+              created="$(printf '%s' "$latest" | jq -r '.created_at // empty')"
+              if ! created_epoch="$(date -u -d "$created" +%s 2>/dev/null)"; then
+                return 0
+              fi
+              if [ $(( (now - created_epoch) / 60 )) -lt 10 ]; then
+                echo "TVer recovery cooldown"
+                return 0
+              fi
+            fi
+            echo "::warning::TVer catalogue stale; dispatching recovery"
+            gh api -X POST "repos/$REPO/actions/workflows/$id/dispatches" -f ref=main
+          }
+
+          # Continuous worker requests this narrow path. Do not run other recoveries.
+          if [ "${TVER_ONLY:-false}" = true ]; then
+            recover_tver_status
+            exit 0
+          fi
+
           recover_boat_status
           recover_public_sports_status() {
             local id status_json generated now epoch age runs latest run_status
@@ -192,28 +259,6 @@ jobs:
 
           # TVer special broadcasts must appear at startAt and disappear at endAt.
           # A stale successful workflow is not sufficient; check published catalogue age.
-          recover_tver_status() {
-            local id status_json generated now epoch age runs latest run_status
-            id="$(find_id "^Update TVer live streams$")"
-            if [ -z "$id" ]; then
-              echo "::warning::TVer live workflow not found"
-              return 0
-            fi
-            status_json="$(gh api "repos/$REPO/contents/tver/live_status.json?ref=main" --jq '.content' | tr -d '\n' | base64 -d 2>/dev/null || true)"
-            generated="$(printf '%s' "$status_json" | jq -r '.generated_at // empty' 2>/dev/null || true)"
-            now="$(date -u +%s)"
-            epoch="$(date -u -d "$generated" +%s 2>/dev/null || echo 0)"
-            [ -n "$generated" ] || epoch=0
-            age=$(( (now - epoch) / 60 ))
-            echo "TVer live catalogue age=${age}m"
-            [ "$age" -ge 15 ] || return 0
-            runs="$(gh api "repos/$REPO/actions/workflows/$id/runs?per_page=3")"
-            latest="$(printf '%s' "$runs" | jq -c '.workflow_runs[0] // empty')"
-            run_status="$(printf '%s' "$latest" | jq -r '.status // ""')"
-            case "$run_status" in in_progress|queued|pending|waiting|requested) return 0 ;; esac
-            echo "::warning::TVer catalogue stale; dispatching recovery"
-            gh api -X POST "repos/$REPO/actions/workflows/$id/dispatches" -f ref=main
-          }
           recover_tver_status
 
           # Main FreeWiFi/EPG and GCH fallback are hourly jobs.
