@@ -1,10 +1,10 @@
 FreeWiFi merged EPG coverage
-wanted=144
-matched_real=86
-fallback=58
-unmatched_real=58
-covered_total=144
-output_bytes=8170423
+wanted=138
+matched_real=88
+fallback=50
+unmatched_real=50
+covered_total=138
+output_bytes=8153271
 
 [source errors]
 none
@@ -17,13 +17,13 @@ OK	TBS_jp	TBS	jcom	jcom_2_1048_32739	44 programmes
 OK	tver_tbs	Tver TBS系	tver	tbs	38 programmes
 OK	毎日テレビ_jp	MBS毎日放送	jcom	jcom_2_2064_32722	45 programmes
 OK	テレビ朝日_jp	テレビ朝日	jcom	jcom_2_1064_32741	42 programmes
-FALLBACK	tver_ex	Tver テレ朝系	地上波 TVer	12 programmes
+OK	tver_ex	Tver テレ朝系	tver	ex	11 programmes
 OK	ABCテレビ_jp	ABCテレビ	jcom	jcom_2_2072_32723	65 programmes
 OK	テレ東_jp	テレビ東京	jcom	jcom_2_1072_32742	44 programmes
 OK	tver_tx	Tver テレ東系	tver	tx	40 programmes
 OK	テレビ大阪_jp	テレビ大阪	jcom	jcom_2_41008_32118	47 programmes
 OK	フジテレビ_jp	フジテレビ	jcom	jcom_2_1056_32740	65 programmes
-FALLBACK	tver_cx	Tver フジ系	地上波 TVer	12 programmes
+OK	tver_cx	Tver フジ系	tver	cx	51 programmes
 OK	関西テレビ_jp	関西テレビ	jcom	jcom_2_2080_32724	63 programmes
 OK	日本テレビ_jp	日本テレビ	jcom	jcom_2_1040_32738	83 programmes
 OK	tver_ntv	Tver 日テレ系	tver	ntv	29 programmes
@@ -122,29 +122,23 @@ OK	囲碁・将棋チャンネル_jp	囲碁・将棋チャンネル	japanterebi	
 OK	日経CNBC_jp	日経CNBC	japanterebi	NikkeiCNBC.jp	400 programmes
 OK_BACKUP	rch_30	鉄道・旅	rakuten-official	88 programmes
 OK_BACKUP	rch_35	パチンコ・パチスロ	rakuten-official	122 programmes
-OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	53 programmes
-OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	210 programmes
-OK_BACKUP	rch_46	釣り	rakuten-official	173 programmes
-OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	70 programmes
-OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	108 programmes
+OK_BACKUP	rch_37	エンタメ～テレDEEP	rakuten-official	54 programmes
+OK_BACKUP	rch_86	ワンニャンチャンネル	rakuten-official	212 programmes
+OK_BACKUP	rch_46	釣り	rakuten-official	170 programmes
+OK_BACKUP	rch_125	セクシーエンタメチャンネル	rakuten-official	69 programmes
+OK_BACKUP	rch_124	おとなの歓楽街 by MEN'S NECO	rakuten-official	109 programmes
 OK_BACKUP	rch_41	アイドル・グラビア	rakuten-official	36 programmes
-OK_BACKUP	rch_123	刺激ストロング	rakuten-official	106 programmes
+OK_BACKUP	rch_123	刺激ストロング	rakuten-official	109 programmes
 OK_BACKUP	rch_122	映画（年齢制限あり）	rakuten-official	47 programmes
 FALLBACK	tver.tbs_newsdig	TBS NEWS DIG Powered by JNN	TVerﾘｱﾙﾀｲﾑ	12 programmes
 OK	tver.news24	日テレNEWS24	japanterebi	NTVNEWS24.jp	28 programmes
-FALLBACK	tver.special.leneli7zq1	最強決定戦！KEIRINグランプリ2026	TVerﾘｱﾙﾀｲﾑ	12 programmes
 FALLBACK	kick.nogizaka	乃木坂	その他	12 programmes
-FALLBACK	boat.suminoe	☀️ BOATRACE住之江	今日の開催場	12 programmes
 FALLBACK	boat.wakamatsu	🌙 BOATRACE若松	今日の開催場	12 programmes
 FALLBACK	boat.shimonoseki	🌙 BOATRACE下関	今日の開催場	12 programmes
 FALLBACK	boat.marugame	🌙 BOATRACE丸亀	今日の開催場	12 programmes
 FALLBACK	boat.kiryu	🌙 BOATRACE桐生	今日の開催場	12 programmes
-FALLBACK	chihou.sonoda	☀️ 園田けいば（園田競馬）	今日の開催場	12 programmes
-FALLBACK	auto.kawaguchi	☀️ 川口オート	今日の開催場	12 programmes
-FALLBACK	chihou.mizusawa	☀️ 水沢けいば（岩手競馬）	今日の開催場	12 programmes
-FALLBACK	chihou.oi	☀️ 大井けいば（南関東競馬）	今日の開催場	12 programmes
-FALLBACK	keirin.takeo	🌙 武雄けいりん	今日の開催場	12 programmes
 FALLBACK	keirin.nagoya	🌙 なごやけいりん	今日の開催場	12 programmes
+FALLBACK	keirin.takeo	🌙 武雄けいりん	今日の開催場	12 programmes
 FALLBACK	chihou.obihiro	🌙 帯広けいば（ばんえい競馬）	今日の開催場	12 programmes
 FALLBACK	keirin.hiratsuka	⭐️ 平塚けいりん	今日の開催場	12 programmes
 FALLBACK	keirin.tamano	⭐️ 玉野けいりん	今日の開催場	12 programmes
@@ -159,8 +153,8 @@ OK	jra.gch.hq	GCH MAIN HQ	japanterebi	GreenChannel.jp	197 programmes
 Rakuten verified catalogue IDs: {"121": "rch_41", "122": "rch_122", "123": "rch_123", "124": "rch_124", "125": "rch_125", "130": "rch_37", "134": "rch_35", "135": "rch_30", "136": "rch_46", "137": "rch_86"}
 
 [FINAL MERGED EPG AUDIT]
-generated=2026-12-30T16:40:48.186434+09:00
-healthy_current_real=134
+generated=2026-12-30T18:36:56.408574+09:00
+healthy_current_real=128
 fallback_only_current=10
 missing_tvg_id_entries=0
 xml_channel_missing=0
@@ -182,10 +176,10 @@ none
 
 [FINAL FALLBACK_ONLY_CURRENT]
 community.FMGAIYA	current=10	group=ラジオ	name=FMがいや 76.9MHz【愛媛】
-ecatv.ehime_channel	current=13	group=愛媛CATV	name=えひめチャンネル
-ecatv.info	current=13	group=愛媛CATV	name=お知らせチャンネル
-ecatv.machicam24	current=13	group=愛媛CATV	name=街カメ24
-ecatv.program_promo	current=13	group=愛媛CATV	name=番組宣伝ch
+ecatv.ehime_channel	current=14	group=愛媛CATV	name=えひめチャンネル
+ecatv.info	current=14	group=愛媛CATV	name=お知らせチャンネル
+ecatv.machicam24	current=14	group=愛媛CATV	name=街カメ24
+ecatv.program_promo	current=14	group=愛媛CATV	name=番組宣伝ch
 kick.nogizaka	current=10	group=その他	name=乃木坂(KICK)
 kick.nogizaka.replay.01a2a383-b31	current=10	group=KICK系VOD	name=📼 乃木坂配信中（12/24 00:27）
 kick.nogizaka.replay.01a2a5f2-5d7	current=10	group=KICK系VOD	name=📼 乃木坂配信中（12/24 11:47）
