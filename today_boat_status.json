@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T12:48:11.732578+09:00",
+  "generated_at": "2026-12-30T12:49:18.175378+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261230.json",
   "schedule_checked_at": "2026-12-30T12:41:09.322795+09:00",
@@ -57,10 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 14,
+    "requested": 15,
     "fetched": 12,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "15",
+        "name": "丸亀",
+        "start": "2026-12-30T13:45:00+09:00"
+      },
       {
         "jcd": "19",
         "name": "下関",
@@ -678,14 +683,14 @@
       "last_race": "15:46",
       "alert_from": "2026-12-30T10:00:00+09:00",
       "next_race": {
-        "race": 6,
-        "start": "12:49"
+        "race": 7,
+        "start": "13:16"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-30T16:34:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1240,7 +1245,8 @@
           "name": "ドリーム"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-30T13:45:00+09:00",
+      "source": "公式BR配信開始待ち 13:45"
     },
     "boat.kojima": {
       "jcd": "16",
