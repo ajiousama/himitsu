@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T08:01:09.401014+09:00",
+  "generated_at": "2026-12-31T08:04:48.550514+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261231.json",
-  "schedule_checked_at": "2026-12-31T07:48:15.824361+09:00",
+  "schedule_checked_at": "2026-12-31T08:04:48.550514+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -57,9 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
+    "requested": 9,
     "fetched": 1,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "23",
+        "name": "唐津",
+        "error": "HTTPError: playback check failed"
+      }
+    ],
     "deferred": [
       {
         "jcd": "05",
@@ -77,6 +83,11 @@
         "start": "2026-12-31T09:45:00+09:00"
       },
       {
+        "jcd": "09",
+        "name": "津",
+        "start": "2026-12-31T09:55:00+09:00"
+      },
+      {
         "jcd": "17",
         "name": "宮島",
         "start": "2026-12-31T09:40:00+09:00"
@@ -90,11 +101,6 @@
         "jcd": "21",
         "name": "芦屋",
         "start": "2026-12-31T08:18:00+09:00"
-      },
-      {
-        "jcd": "23",
-        "name": "唐津",
-        "start": "2026-12-31T08:06:00+09:00"
       }
     ]
   },
@@ -111,13 +117,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e2d184ef642940dc828086e5f21b0d14/98420086d6cf448c87ddd4124da4a382/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODg0ODAwMCwibWlkIjoiZTJkMTg0ZWY2NDI5NDBkYzgyODA4NmU1ZjIxYjBkMTQiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg2NzE2MDAsImlvcyI6MTgsImNwIjoiMjIwODY3MjAwXzIyMDkxMDM5OSIsInBwdyI6IjN1NyJ9.EgsuKGM89j7d-ZxdgLEi0Eyo502PlkybQhPgBRebjrQ",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2026-12-31T08:00:50.718137+09:00",
-      "checked_at": "2026-12-31T08:00:50.718137+09:00",
+      "checked_at": "2026-12-31T08:05:59.939822+09:00",
       "first_verified_at": "2026-12-31T08:00:50.718137+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9652314,
-        "last_segment": "/e2d184ef642940dc828086e5f21b0d14/98420086d6cf448c87ddd4124da4a382/manifest_1_9652322.ts",
+        "last_segment": "/e2d184ef642940dc828086e5f21b0d14/98420086d6cf448c87ddd4124da4a382/manifest_1_9652373.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -791,7 +797,8 @@
           "name": "ツッキー選抜戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-31T09:55:00+09:00",
+      "source": "公式BR配信開始待ち 09:55"
     },
     "boat.suminoe": {
       "jcd": "12",
@@ -1746,8 +1753,7 @@
           "name": "からっキー選抜"
         }
       ],
-      "provider_stream_start": "2026-12-31T08:06:00+09:00",
-      "source": "公式BR配信開始待ち 08:06"
+      "source": "automatic cloud SEED pending"
     },
     "boat.omura": {
       "jcd": "24",
