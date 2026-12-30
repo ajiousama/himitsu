@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T12:45:45.204312+09:00",
+  "generated_at": "2026-12-30T12:47:06.340949+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261230.json",
   "schedule_checked_at": "2026-12-30T12:41:09.322795+09:00",
@@ -57,10 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 13,
+    "requested": 14,
     "fetched": 12,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "19",
+        "name": "下関",
+        "start": "2026-12-30T14:45:00+09:00"
+      },
       {
         "jcd": "20",
         "name": "若松",
@@ -1253,14 +1258,14 @@
       "last_race": "16:25",
       "alert_from": "2026-12-30T10:13:00+09:00",
       "next_race": {
-        "race": 5,
-        "start": "12:47"
+        "race": 6,
+        "start": "13:23"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-30T17:13:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1427,7 +1432,8 @@
           "name": "お正月特選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2026-12-30T14:45:00+09:00",
+      "source": "公式BR配信開始待ち 14:45"
     },
     "boat.wakamatsu": {
       "jcd": "20",
