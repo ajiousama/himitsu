@@ -132,8 +132,8 @@ def check():
         host = "103.197.59.101" if 'group-title="地上波 5002直"' in tag else "203.156.125.132"
         if not url.startswith(f"http://{host}:5002/"):
             raise SystemExit(f"freewifi: unexpected 5002 source for {cid}")
-    # TOKYO MX1 135 backup removed at the user's request (2026-12-30).
-    backup_ids = ({f"hdgd{i:02d}" for i in range(1, 9)} - {"hdgd08"}) | {"cs11", "cs13", "cs18"}
+    # User removed TOKYO MX1 and BS/CS 135 backups (2026-12-30).
+    backup_ids = {f"hdgd{i:02d}" for i in range(1, 8)}
     backup_partitions = {}
     for label, rows in (("freewifi", free), ("tv", tv)):
         backups = []
