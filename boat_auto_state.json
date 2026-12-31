@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T07:00:11.685500+09:00",
+  "generated_at": "2027-01-01T07:01:11.786472+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T07:00:11.685500+09:00",
@@ -59,13 +59,7 @@
   "cloud_acquisition": {
     "requested": 5,
     "fetched": 0,
-    "failures": [
-      {
-        "jcd": "23",
-        "name": "唐津",
-        "error": "cloud and official acquisition unavailable: HTTPError"
-      }
-    ],
+    "failures": [],
     "deferred": [
       {
         "jcd": "10",
@@ -86,6 +80,11 @@
         "jcd": "21",
         "name": "芦屋",
         "start": "2027-01-01T08:10:00+09:00"
+      },
+      {
+        "jcd": "23",
+        "name": "唐津",
+        "start": "2027-01-01T08:20:00+09:00"
       }
     ]
   },
@@ -1431,7 +1430,8 @@
           "name": "からっキー選抜"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2027-01-01T08:20:00+09:00",
+      "source": "公式BR配信開始待ち 08:20"
     },
     "boat.omura": {
       "jcd": "24",
