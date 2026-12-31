@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T07:41:42.268516+09:00",
+  "generated_at": "2027-01-01T07:46:17.568634+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T07:41:42.268516+09:00",
@@ -57,10 +57,15 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 6,
+    "requested": 7,
     "fetched": 0,
     "failures": [],
     "deferred": [
+      {
+        "jcd": "08",
+        "name": "常滑",
+        "start": "2027-01-01T09:45:00+09:00"
+      },
       {
         "jcd": "10",
         "name": "三国",
@@ -386,7 +391,8 @@
           "name": "予選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2027-01-01T09:45:00+09:00",
+      "source": "公式BR配信開始待ち 09:45"
     },
     "boat.tsu": {
       "jcd": "09",
