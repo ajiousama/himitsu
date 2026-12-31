@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T10:08:46.530151+09:00",
+  "generated_at": "2026-12-31T10:09:56.361753+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261231.json",
   "schedule_checked_at": "2026-12-31T09:59:15.344908+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 18,
   "held_count": 18,
-  "visible_count": 12,
-  "stream_ready_count": 12,
+  "visible_count": 13,
+  "stream_ready_count": 13,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -41,7 +41,7 @@
     },
     "day": {
       "held": 9,
-      "acquired": 8,
+      "acquired": 9,
       "active": 5,
       "ended": 0,
       "seed_required": 0,
@@ -58,15 +58,9 @@
   },
   "cloud_acquisition": {
     "requested": 13,
-    "fetched": 12,
+    "fetched": 13,
     "failures": [],
-    "deferred": [
-      {
-        "jcd": "12",
-        "name": "住之江",
-        "start": "2026-12-31T10:10:00+09:00"
-      }
-    ]
+    "deferred": []
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 252,
@@ -168,6 +162,22 @@
         "ok": true,
         "sequence": 9653613,
         "last_segment": "/8ff38ce85a7946449304f59549f5df8f/46e041a7098a42be985347358f0e6418/manifest_4_9653734.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.suminoe": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b55458c11a1c403b807b283709688066/1a2238cec9e24fe9b14b909b592fa9d9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODg1NTIwMCwibWlkIjoiYjU1NDU4YzExYTFjNDAzYjgwN2IyODM3MDk2ODgwNjYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg2Nzk0MDAsImlvcyI6MTgsImNwIjoiMjIwODc1MDAwXzIyMDkxODE5OSIsInBwdyI6IjN1NyJ9.Km_EfLv6CqwdKNJBFwTOEbVIP6rQYl4GNw2shNlDMdI",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-31T10:10:50.938897+09:00",
+      "checked_at": "2026-12-31T10:10:50.938897+09:00",
+      "first_verified_at": "2026-12-31T10:10:50.938897+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9629526,
+        "last_segment": "/b55458c11a1c403b807b283709688066/1a2238cec9e24fe9b14b909b592fa9d9/manifest_4_9629534.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -952,8 +962,8 @@
       "jcd": "12",
       "name": "住之江",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-31T10:10:50.938897+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -972,12 +982,12 @@
       "guidance_switch_at": "2026-12-31T18:28:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-31T17:43:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-31T10:10:50.938897+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-31T09:31:00+09:00",
       "races": [
         {
@@ -1041,8 +1051,9 @@
           "name": "賞金女王決定戦"
         }
       ],
-      "provider_stream_start": "2026-12-31T10:10:00+09:00",
-      "source": "公式BR配信開始待ち 10:10"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b55458c11a1c403b807b283709688066/1a2238cec9e24fe9b14b909b592fa9d9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODg1NTIwMCwibWlkIjoiYjU1NDU4YzExYTFjNDAzYjgwN2IyODM3MDk2ODgwNjYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg2Nzk0MDAsImlvcyI6MTgsImNwIjoiMjIwODc1MDAwXzIyMDkxODE5OSIsInBwdyI6IjN1NyJ9.Km_EfLv6CqwdKNJBFwTOEbVIP6rQYl4GNw2shNlDMdI",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.naruto": {
       "jcd": "14",
