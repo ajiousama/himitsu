@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T13:42:22.189835+09:00",
+  "generated_at": "2026-12-31T13:44:20.712387+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2026/20261231.json",
   "schedule_checked_at": "2026-12-31T13:42:22.189835+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 18,
   "held_count": 18,
-  "visible_count": 13,
-  "stream_ready_count": 13,
+  "visible_count": 14,
+  "stream_ready_count": 14,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -49,7 +49,7 @@
     },
     "night": {
       "held": 5,
-      "acquired": 0,
+      "acquired": 1,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -58,18 +58,13 @@
   },
   "cloud_acquisition": {
     "requested": 17,
-    "fetched": 13,
+    "fetched": 14,
     "failures": [],
     "deferred": [
       {
         "jcd": "01",
         "name": "桐生",
         "start": "2026-12-31T14:45:00+09:00"
-      },
-      {
-        "jcd": "15",
-        "name": "丸亀",
-        "start": "2026-12-31T13:45:00+09:00"
       },
       {
         "jcd": "19",
@@ -215,6 +210,22 @@
         "ok": true,
         "sequence": 9652314,
         "last_segment": "/e2d184ef642940dc828086e5f21b0d14/98420086d6cf448c87ddd4124da4a382/manifest_1_9655753.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.marugame": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ab2818496bb748c096887729b4e9fd45/b0bec796bbb04a6498dfe216cb895cf9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODg2NjAwMCwibWlkIjoiYWIyODE4NDk2YmI3NDhjMDk2ODg3NzI5YjRlOWZkNDUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg2OTIzMDAsImlvcyI6MTgsImNwIjoiMjIwODg3OTAwXzIyMDkzMTA5OSIsInBwdyI6IjN1NyJ9.q4b8e2tWF4fploiKYO9yOGpWMK3_6cq1vmV02CXT3C0",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2026-12-31T13:45:42.326733+09:00",
+      "checked_at": "2026-12-31T13:45:42.326733+09:00",
+      "first_verified_at": "2026-12-31T13:45:42.326733+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9655803,
+        "last_segment": "/ab2818496bb748c096887729b4e9fd45/b0bec796bbb04a6498dfe216cb895cf9/manifest_4_9655810.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -608,14 +619,14 @@
       "last_race": "15:45",
       "alert_from": "2026-12-31T10:00:00+09:00",
       "next_race": {
-        "race": 8,
-        "start": "13:43"
+        "race": 9,
+        "start": "14:13"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-31T16:33:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -809,7 +820,7 @@
       "intermission": null,
       "guidance_switch_at": "2026-12-31T16:28:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1178,8 +1189,8 @@
       "jcd": "15",
       "name": "丸亀",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2026-12-31T13:45:42.326733+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -1198,12 +1209,12 @@
       "guidance_switch_at": "2026-12-31T21:24:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2026-12-31T20:39:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2026-12-31T13:45:42.326733+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2026-12-31T12:49:00+09:00",
       "races": [
         {
@@ -1267,8 +1278,9 @@
           "name": "ドリーム"
         }
       ],
-      "provider_stream_start": "2026-12-31T13:45:00+09:00",
-      "source": "公式BR配信開始待ち 13:45"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/ab2818496bb748c096887729b4e9fd45/b0bec796bbb04a6498dfe216cb895cf9/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODg2NjAwMCwibWlkIjoiYWIyODE4NDk2YmI3NDhjMDk2ODg3NzI5YjRlOWZkNDUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg2OTIzMDAsImlvcyI6MTgsImNwIjoiMjIwODg3OTAwXzIyMDkzMTA5OSIsInBwdyI6IjN1NyJ9.q4b8e2tWF4fploiKYO9yOGpWMK3_6cq1vmV02CXT3C0",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.kojima": {
       "jcd": "16",
@@ -1480,14 +1492,14 @@
       "last_race": "14:21",
       "alert_from": "2026-12-31T08:17:00+09:00",
       "next_race": {
-        "race": 11,
-        "start": "13:44"
+        "race": 12,
+        "start": "14:21"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2026-12-31T15:09:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
