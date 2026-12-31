@@ -4,6 +4,11 @@ import json
 import re
 import time
 from urllib.parse import quote
+from datetime import datetime, timezone
+try:
+    from .epg import upcoming_sports, upcoming_label, UPCOMING_PREFIX, UPCOMING_GROUP
+except ImportError:
+    from epg import upcoming_sports, upcoming_label, UPCOMING_PREFIX, UPCOMING_GROUP
 
 FREEWIFI = Path("freewifi")
 CONTRAST_DB = Path("logos/contrast_sources.json")
@@ -44,6 +49,7 @@ def payload():
     # next TVer worker runs. Enforce endAt here too, so expired rows cannot
     # reappear when another workflow refreshes FreeWiFi.
     allowed_ids = None
+    state = None
     status_path = Path("tver/live_status.json")
     if status_path.exists():
         state = json.loads(status_path.read_text(encoding="utf-8"))
@@ -75,6 +81,16 @@ def payload():
             visible.append(line)
     if suppressed:
         print(f"TVer expired/unlisted entries suppressed on sync: {suppressed}")
+    if state is not None:
+        pending = list(upcoming_sports(state, datetime.fromtimestamp(now, timezone.utc)))
+        for cid, live_id, title, start, stop, logo in pending:
+            name = upcoming_label(title, start).replace('"', '”')
+            attrs = [f'tvg-id="{cid}"', f'tvg-name="{name}"', f'group-title="{UPCOMING_GROUP}"']
+            if str(logo).startswith("https://"):
+                attrs.insert(2, f'tvg-logo="{str(logo).replace(chr(34), "")}"')
+            visible.extend(["", f'#EXTINF:-1 {" ".join(attrs)},{name}',
+                            f"https://tver.jp/live/special/{live_id}"])
+        print(f"TVer upcoming sports EPG rows: {len(pending)}")
     return "\n".join(visible).strip() + "\n\n"
 
 def prune_expired(now=None):
@@ -84,7 +100,9 @@ def prune_expired(now=None):
         return
     now = int(time.time()) if now is None else now
     expired = set()
-    for entry in json.loads(state_path.read_text(encoding="utf-8")).get("entries") or []:
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    pending_ids = {cid for cid, *_ in upcoming_sports(state, datetime.fromtimestamp(now, timezone.utc))}
+    for entry in state.get("entries") or []:
         cid = str(entry.get("tvg_id") or "")
         try:
             end = int(entry.get("end_at") or 0)
@@ -92,7 +110,7 @@ def prune_expired(now=None):
             continue
         if cid.startswith("tver.special.") and 0 < end <= now:
             expired.add(cid)
-    if not expired:
+    if not FREEWIFI.is_file():
         return
     text = FREEWIFI.read_text(encoding="utf-8-sig")
     start = text.find(START)
@@ -104,7 +122,7 @@ def prune_expired(now=None):
     entries = re.split(r"(?m)(?=^#EXTINF:)", body)
     retained = [block for block in entries if not (
         (m := re.search(r'tvg-id="([^"]+)"', block.splitlines()[0] if block else ""))
-        and m.group(1) in expired
+        and (m.group(1) in expired or (m.group(1).startswith(UPCOMING_PREFIX) and m.group(1) not in pending_ids))
     )]
     if len(retained) != len(entries):
         FREEWIFI.write_text(text[:start] + "".join(retained) + text[end:], encoding="utf-8")
