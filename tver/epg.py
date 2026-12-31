@@ -51,7 +51,9 @@ def clean_title(value: str, fallback: str) -> str:
 
 
 def upcoming_sports(data, at):
-    """Expose official scheduled sports without changing active playback rows."""
+    """Expose official scheduled sports through tomorrow (JST)."""
+    at = at.astimezone(JST)
+    cutoff = at.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=2)
     seen = set()
     for row in data.get("schedule") or []:
         if "sports" not in (row.get("genre_ids") or []):
@@ -60,7 +62,7 @@ def upcoming_sports(data, at):
         if not re.fullmatch(r"le[a-z0-9]+", live_id, re.I) or live_id in seen:
             continue
         start, stop = epoch_dt(row.get("start_at")), epoch_dt(row.get("end_at"))
-        if start is None or stop is None or not at < start < stop:
+        if start is None or stop is None or not (at < start < stop and start < cutoff):
             continue
         title = clean_title(row.get("title"), "")
         if not title:
