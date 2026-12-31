@@ -23,6 +23,7 @@ jobs:
           python -m playwright install chromium
           python - <<'PY'
           import re, os, tempfile, time as clock_time
+          from copy import deepcopy
           from datetime import datetime, timedelta, timezone, time
           from pathlib import Path
           import xml.etree.ElementTree as ET
@@ -33,6 +34,10 @@ jobs:
           heading=re.compile(r'^(\d+)月\s*(\d+)日\s*[（(][日月火水木金土][）)]$')
           relative={'昨日':-1,'今日':0,'明日':1}
           root=ET.Element('tv',{'generator-info-name':'TVer official public schedule'})
+          previous_path=Path('tver/official_schedule.xml')
+          try: previous=ET.parse(previous_path).getroot()
+          except (OSError, ET.ParseError): previous=ET.Element('tv')
+          fresh_count=0
           for cid,name in names.items():
               ch=ET.SubElement(root,'channel',id=cid)
               ET.SubElement(ch,'display-name',lang='ja').text=name
@@ -73,7 +78,7 @@ jobs:
                   if result and start<result[-1][1]:
                       raise ValueError(cid+' overlapping programme slots')
                   result.append((start,stop,title,sub))
-              if len(result)<10 or not any(stop>datetime.now(JST) for start,stop,title,sub in result):
+              if not result or not any(stop>datetime.now(JST) for start,stop,title,sub in result):
                   raise ValueError(cid+' insufficient current schedule')
               return result
           with sync_playwright() as p:
@@ -84,16 +89,24 @@ jobs:
                   else: r.continue_()
               page.route('**/*',route)
               for cid in names:
+                  rows=None
                   for attempt in range(3):
                       try:
                           resp=page.goto('https://tver.jp/live/'+cid,wait_until='domcontentloaded',timeout=35000)
                           if not resp or resp.status!=200: raise RuntimeError(cid+' HTTP failure')
                           today=datetime.now(JST).date()
                           deadline=clock_time.monotonic()+45
+                          stable=None
                           while True:
                               try:
-                                  rows=parse(page.locator('body').inner_text(),cid,today)
-                                  break
+                                  parsed=parse(page.locator('body').inner_text(),cid,today)
+                                  if parsed==stable:
+                                      rows=parsed
+                                      break
+                                  stable=parsed
+                                  if clock_time.monotonic()>=deadline:
+                                      raise ValueError(cid+' schedule not stable')
+                                  page.wait_for_timeout(1000)
                               except ValueError as exc:
                                   if clock_time.monotonic()>=deadline:
                                       raise ValueError(cid+' official schedule unavailable: '+str(exc))
@@ -101,8 +114,16 @@ jobs:
                           break
                       except Exception as exc:
                           print(cid, 'attempt', attempt+1, type(exc).__name__, str(exc)[:300], flush=True)
-                          if attempt==2: raise
-                          page.wait_for_timeout(2000)
+                          if attempt<2: page.wait_for_timeout(2000)
+                  ch=root.find(f"channel[@id='{cid}']")
+                  if rows is None:
+                      ch.set('schedule-status','stale')
+                      for row in previous.findall(f"programme[@channel='{cid}']"):
+                          root.append(deepcopy(row))
+                      print(f'::warning::TVer {cid}: refresh failed; retained previous data',flush=True)
+                      continue
+                  ch.set('schedule-status','fresh')
+                  fresh_count+=1
                   for start,stop,title,sub in rows:
                       fmt=lambda t:t.strftime('%Y%m%d%H%M%S %z')
                       node=ET.SubElement(root,'programme',start=fmt(start),stop=fmt(stop),channel=cid)
@@ -111,6 +132,7 @@ jobs:
                           ET.SubElement(node,'sub-title',lang='ja').text=sub
                   print(cid,len(rows))
               browser.close()
+          if not fresh_count: raise RuntimeError('No TVer channel successfully refreshed; retain existing schedule')
           ET.indent(root,space='  ')
           target=Path('tver/official_schedule.xml')
           tmp=target.with_suffix('.tmp')
