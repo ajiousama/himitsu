@@ -18,6 +18,8 @@ STATIC_TVER_IDS = {
     "tver.tbs_newsdig",
 }
 DYNAMIC_PREFIX = "tver.special."
+UPCOMING_PREFIX = "tver.upcoming."
+UPCOMING_GROUP = "TVerスポーツ配信予定"
 
 
 def parse_iso(value: str | None) -> datetime:
@@ -46,6 +48,32 @@ def xmltv(dt: datetime) -> str:
 def clean_title(value: str, fallback: str) -> str:
     title = re.sub(r"\s+", " ", str(value or "")).strip()
     return title or fallback
+
+
+def upcoming_sports(data, at):
+    """Expose official scheduled sports without changing active playback rows."""
+    seen = set()
+    for row in data.get("schedule") or []:
+        if "sports" not in (row.get("genre_ids") or []):
+            continue
+        live_id = str(row.get("id") or "")
+        if not re.fullmatch(r"le[a-z0-9]+", live_id, re.I) or live_id in seen:
+            continue
+        start, stop = epoch_dt(row.get("start_at")), epoch_dt(row.get("end_at"))
+        if start is None or stop is None or not at < start < stop:
+            continue
+        title = clean_title(row.get("title"), "")
+        if not title:
+            continue
+        series = clean_title(row.get("series_title"), "")
+        if series and series not in title:
+            title = f"{series}｜{title}"
+        seen.add(live_id)
+        yield (UPCOMING_PREFIX + live_id, live_id, title, start, stop, row.get("logo") or "")
+
+
+def upcoming_label(title, start):
+    return f"配信予定 {start.month}/{start.day} {start:%H:%M} {title}"
 
 
 def news_windows(start, stop, generated):
@@ -123,13 +151,32 @@ def build_overlay() -> None:
             ET.SubElement(p, "category", {"lang": "ja"}).text = "TVer LIVE"
         count += 1
 
+    # Stable schedule-only IDs allow IPTV clients to show future broadcasts.
+    # At start the existing tver.special.* live entry takes over; pending IDs disappear.
+    now = datetime.now(JST)
+    for cid, live_id, title, start, stop, logo in upcoming_sports(data, now):
+        ch = ET.SubElement(root, "channel", {"id": cid})
+        ET.SubElement(ch, "display-name", {"lang": "ja"}).text = upcoming_label(title, start)
+        if str(logo).startswith("https://"):
+            ET.SubElement(ch, "icon", {"src": str(logo)})
+        day = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        for a, b, label in [(day, start, upcoming_label(title, start)), (start, stop, title)]:
+            p = ET.SubElement(root, "programme", {"start": xmltv(a), "stop": xmltv(b), "channel": cid})
+            ET.SubElement(p, "title", {"lang": "ja"}).text = label
+            ET.SubElement(p, "desc", {"lang": "ja"}).text = (
+                f"TVer公式の配信予定。開始まで視聴できません。開始 {start:%m/%d %H:%M}。"
+                f" https://tver.jp/live/special/{live_id}"
+            )
+            ET.SubElement(p, "category", {"lang": "ja"}).text = UPCOMING_GROUP
+        count += 1
+
     ET.indent(root, space="  ")
     OVERLAY.write_bytes(ET.tostring(root, encoding="utf-8", xml_declaration=True))
     print(f"TVer EPG overlay built: channels={count}")
 
 
 def managed_id(cid: str) -> bool:
-    return cid in STATIC_TVER_IDS or cid.startswith(DYNAMIC_PREFIX)
+    return cid in STATIC_TVER_IDS or cid.startswith((DYNAMIC_PREFIX, UPCOMING_PREFIX))
 
 
 def merge_guides() -> None:
