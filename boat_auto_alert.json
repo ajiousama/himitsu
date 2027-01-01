@@ -1,13 +1,14 @@
 {
   "system": "boat-auto-v3",
   "date": "2027-01-01",
-  "checked_at": "2027-01-01T15:43:12.366602+09:00",
+  "checked_at": "2027-01-01T15:47:06.541139+09:00",
   "active": true,
   "kind": "system_error",
   "title": "BOAT自動更新エラー",
   "message": "開始時刻が近い開催場の当日中継を取得・再生確認できません",
   "seed_required_venues": [
-    "津"
+    "津",
+    "丸亀"
   ],
   "system_errors": [
     "開始時刻が近い開催場の当日中継を取得・再生確認できません"
@@ -16,6 +17,11 @@
     {
       "jcd": "09",
       "name": "津",
+      "error": "ValueError: ended VOD playlist is not a live stream"
+    },
+    {
+      "jcd": "15",
+      "name": "丸亀",
       "error": "ValueError: ended VOD playlist is not a live stream"
     }
   ],
