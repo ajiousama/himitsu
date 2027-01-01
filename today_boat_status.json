@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T19:21:29.625254+09:00",
-  "last_update_ok": false,
+  "generated_at": "2027-01-01T19:24:56.194794+09:00",
+  "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
-  "schedule_checked_at": "2027-01-01T19:09:54.431181+09:00",
+  "schedule_checked_at": "2027-01-01T19:24:56.194794+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -25,15 +25,11 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 5,
+  "active_count": 4,
   "ended_kept": [],
-  "seed_required": true,
-  "seed_required_venues": [
-    "丸亀"
-  ],
-  "system_errors": [
-    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
-  ],
+  "seed_required": false,
+  "seed_required_venues": [],
+  "system_errors": [],
   "phase_counts": {
     "morning": {
       "held": 5,
@@ -54,22 +50,16 @@
     "night": {
       "held": 5,
       "acquired": 4,
-      "active": 5,
+      "active": 4,
       "ended": 0,
-      "seed_required": 1,
+      "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 5,
+    "requested": 4,
     "fetched": 4,
-    "failures": [
-      {
-        "jcd": "15",
-        "name": "丸亀",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      }
-    ],
+    "failures": [],
     "deferred": []
   },
   "epg_programmes_written": {
@@ -77,8 +67,8 @@
     "guides.xml": 210
   },
   "alert": {
-    "active": true,
-    "kind": "system_error"
+    "active": false,
+    "kind": "healthy"
   },
   "streams": {
     "boat.gamagori": {
@@ -255,14 +245,14 @@
       "last_race": "20:31",
       "alert_from": "2027-01-01T14:47:00+09:00",
       "next_race": {
-        "race": 10,
-        "start": "19:24"
+        "race": 11,
+        "start": "20:00"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-01T21:19:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -712,7 +702,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -720,14 +710,19 @@
       "last_race": "20:41",
       "alert_from": "2027-01-01T12:00:00+09:00",
       "next_race": {
-        "race": 10,
-        "start": "19:42"
+        "race": 11,
+        "start": "20:13"
       },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
+      "stream_window": "intermission",
+      "intermission": {
+        "after_race": 10,
+        "next_race": 11,
+        "from": "2027-01-01T13:27:00+09:00",
+        "until": "2027-01-01T19:43:00+09:00"
+      },
       "guidance_switch_at": "2027-01-01T21:29:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
@@ -783,7 +778,7 @@
         },
         {
           "race": 10,
-          "start": "19:42",
+          "start": "13:24",
           "name": "予選選抜"
         },
         {
@@ -1092,7 +1087,7 @@
       "alert_from": "2027-01-01T14:51:00+09:00",
       "next_race": {
         "race": 10,
-        "start": "19:36"
+        "start": "19:39"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -1154,7 +1149,7 @@
         },
         {
           "race": 10,
-          "start": "19:36",
+          "start": "19:39",
           "name": "予選"
         },
         {
