@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T13:42:44.929293+09:00",
+  "generated_at": "2027-01-01T13:44:59.769095+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T13:35:18.064630+09:00",
@@ -71,6 +71,11 @@
         "jcd": "09",
         "name": "津",
         "error": "ValueError: ended VOD playlist is not a live stream"
+      },
+      {
+        "jcd": "15",
+        "name": "丸亀",
+        "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
     "deferred": [
@@ -78,11 +83,6 @@
         "jcd": "07",
         "name": "蒲郡",
         "start": "2027-01-01T14:10:00+09:00"
-      },
-      {
-        "jcd": "15",
-        "name": "丸亀",
-        "start": "2027-01-01T13:45:00+09:00"
       },
       {
         "jcd": "19",
@@ -274,7 +274,7 @@
       "intermission": null,
       "guidance_switch_at": "2027-01-01T16:52:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -926,8 +926,7 @@
           "name": "予選選抜"
         }
       ],
-      "provider_stream_start": "2027-01-01T13:45:00+09:00",
-      "source": "公式BR配信開始待ち 13:45"
+      "source": "automatic cloud SEED pending"
     },
     "boat.kojima": {
       "jcd": "16",
