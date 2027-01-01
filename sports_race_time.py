@@ -1,11 +1,39 @@
 """Race timestamps are independent of the XMLTV programme's lead-in start."""
 from datetime import datetime, timedelta, timezone, time
 import re
+import unicodedata
 
 JST = timezone(timedelta(hours=9))
 FIRST_RACE_LEAD_MINUTES = 30
 END_GRACE_MINUTES = 45
 NORMALIZE = str.maketrans('０１２３４５６７８９：Ｒ', '0123456789:R')
+
+
+BOAT_MODE_LABEL = {'morning': 'モーニング', 'day': 'デイ', 'night': 'ナイター', 'midnight': 'ミッドナイト'}
+
+def boat_mode(first, last, meeting_title=''):
+    """Use official meeting names first; late closing times are the fallback.
+
+    Midnight BOAT starts before 19:00, unlike midnight keirin. Normal night
+    races finish around 21:00; a complete late-night card through 22:00+
+    is classified separately even when cached race titles omit the event.
+    """
+    title = unicodedata.normalize('NFKC', str(meeting_title or '')).upper()
+    if re.search(r'ミッドナイト|(?<![A-Z])MN(?:BR|\s*ボートレース)', title):
+        return 'midnight'
+    def minutes(value):
+        if isinstance(value, datetime):
+            return value.hour * 60 + value.minute
+        m = re.fullmatch(r'(\d{1,2}):([0-5]\d)', str(value or ''))
+        return int(m[1])*60 + int(m[2]) if m else -1
+    a, b = minutes(first), minutes(last)
+    if a >= 16*60 and b >= 22*60:
+        return 'midnight'
+    if 0 <= a < 10*60:
+        return 'morning'
+    if b >= 20*60 or a >= 14*60:
+        return 'night'
+    return 'day'
 
 
 def keirin_emergency_cancelled(cid, day):

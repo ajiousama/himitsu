@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import boat_playback
-from sports_race_time import END_GRACE_MINUTES
+from sports_race_time import END_GRACE_MINUTES, BOAT_MODE_LABEL, boat_mode
 
 
 FREEWIFI = Path("freewifi")
@@ -89,9 +89,9 @@ VENUES = {
     "23": ("唐津", "boat.karatsu", "boat_karatsu.png"),
     "24": ("大村", "boat.omura", "boat_omura.png"),
 }
-MODE_LABEL = {"morning": "モーニング", "day": "デイ", "night": "ナイター"}
-MODE_ICON = {"morning": "🌅", "day": "☀️", "night": "🌙"}
-MODE_ORDER = {"morning": 0, "day": 1, "night": 2}
+MODE_LABEL = BOAT_MODE_LABEL
+MODE_ICON = {"morning": "🌅", "day": "☀️", "night": "🌙", "midnight": "⭐"}
+MODE_ORDER = {"morning": 0, "day": 1, "night": 2, "midnight": 3}
 
 
 def now_jst() -> datetime:
@@ -173,7 +173,7 @@ def cards_from_snapshot(data: dict, day: date) -> dict[str, list[dict]]:
             if start is None:
                 continue
             subtitle = str(race.get("subtitle") or race.get("title") or "ボートレース").strip()
-            races.append({"race": number, "start": start, "name": subtitle})
+            races.append({"race": number, "start": start, "name": subtitle, "meeting_title": str(race.get("title") or "")})
         races.sort(key=lambda item: item["race"])
         if [r['race'] for r in races] == list(range(1, 13)) and all(a['start'] < b['start'] for a, b in zip(races, races[1:])):
             cards[jcd] = races
@@ -214,7 +214,7 @@ def cached_cards(state: dict, day: date) -> dict:
         try:
             races = [{'race': int(r['race']),
                       'start': datetime.combine(day, time.fromisoformat(r['start']), tzinfo=JST),
-                      'name': r.get('name') or 'ボートレース'} for r in item['races']]
+                      'name': r.get('name') or 'ボートレース', 'meeting_title': r.get('meeting_title') or ''} for r in item['races']]
             if races and item['jcd'] in VENUES:
                 cards[item['jcd']] = races
         except (ValueError, KeyError, TypeError):
@@ -242,8 +242,9 @@ def official_cards(day: date) -> dict:
         source = read_card(f'{base}raceindex?hd={day:%Y%m%d}&jcd={code}', f'venue {code}')
         text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', source)))
         times = dict(re.findall(r'(?<!\d)(1[0-2]|[1-9])R\s+([0-2][0-9]:[0-5][0-9])', text))
+        meeting_title = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', h)) for h in re.findall(r'<h2\b[^>]*>(.*?)</h2>', source, re.I | re.S))
         races = [{'race': int(n), 'start': datetime.combine(day, time.fromisoformat(t), tzinfo=JST),
-                  'name': 'ボートレース（公式締切予定時刻）'} for n, t in times.items()]
+                  'name': 'ボートレース（公式締切予定時刻）', 'meeting_title': meeting_title} for n, t in times.items()]
         races.sort(key=lambda r: r['race'])
         if [r['race'] for r in races] != list(range(1, 13)) or not all(a['start'] < b['start'] for a, b in zip(races, races[1:])):
             raise ValueError(f'official incomplete or unordered race card: {code}')
@@ -537,13 +538,8 @@ def refresh_cloud_streams(cards: dict[str, list[dict]], streams: dict[str, dict]
 
 
 def mode_for(races: list[dict]) -> str:
-    first = races[0]["start"]
-    last = races[-1]["start"]
-    if first.hour < 10:
-        return "morning"
-    if last.hour >= 20 or first.hour >= 14:
-        return "night"
-    return "day"
+    title = ' '.join(str(r.get('meeting_title') or '') for r in races)
+    return boat_mode(races[0]["start"], races[-1]["start"], title)
 
 
 def next_race(races: list[dict], now: datetime) -> dict | None:
@@ -669,7 +665,8 @@ def build_venue_state(
             reverify_due = True
         seed_required = bool(active and not source_ready and reverify_due)
         race_rows = [
-            {"race": race["race"], "start": race["start"].strftime("%H:%M"), "name": race["name"]}
+            {"race": race["race"], "start": race["start"].strftime("%H:%M"), "name": race["name"],
+             **({"meeting_title": race["meeting_title"]} if race.get("meeting_title") else {})}
             for race in races
         ]
         item = {
@@ -911,7 +908,7 @@ def write_alert(now: datetime, system_errors: list[str], seed_required: list[str
     else:
         kind = "healthy"
         title = "BOAT自動更新 正常"
-        message = "朝・デイ・ナイターを自動取得中です。"
+        message = "モーニング・デイ・ナイター・ミッドナイトを自動取得中です。"
     value = {
         "system": "boat-auto-v3",
         "date": now.date().isoformat(),

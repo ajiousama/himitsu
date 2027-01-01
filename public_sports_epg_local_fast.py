@@ -119,7 +119,10 @@ def _add_boat_status_fallback(root, today, verified, venues):
             if number and re.fullmatch(r'[0-2]?[0-9]:[0-5][0-9]', start):
                 races.append({'race': int(number), 'time': start.zfill(5), 'name': race.get('name') or 'ボートレース'})
         mode = item.get('mode') or 'day'
-        label = {'morning': 'モーニング', 'day': 'デイ', 'night': 'ナイター'}.get(mode, 'デイ')
+        if mode != 'midnight' and item.get('first_race') and item.get('last_race'):
+            if b.boat_mode(item['first_race'], item['last_race'], ' '.join(str(r.get('meeting_title') or '') for r in item.get('races') or [])) == 'midnight':
+                mode = 'midnight'
+        label = b.BOAT_MODE_LABEL.get(mode, 'デイ')
         if len(races) >= 10:
             b.add_race_grid(root, cid, f'BOATRACE{venue}', today, races, '🚤', label, 'ボートレース', switch_after=3)
         else:
@@ -165,7 +168,7 @@ def build_boat_fast(root, target_days, verified):
             venue, cid = b.BOAT[code]
             races = results[(day, code)]
             b.ensure_channel(root, cid, f'BOATRACE{venue}')
-            mode, label = b.mode_from_times(races)
+            mode, label = b.mode_from_times(races, 'boat')
             b.add_race_grid(root, cid, f'BOATRACE{venue}', day, races, '🚤', label, 'ボートレース', switch_after=3)
             if day == today:
                 today_count += 1

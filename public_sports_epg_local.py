@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 from epg import keirin_epg_direct as keirin_direct
 from epg import autorace_epg_direct as auto_direct
-from sports_race_time import race_time
+from sports_race_time import race_time, BOAT_MODE_LABEL, boat_mode
 
 OUT = Path('public_sports_epg_local.xml')
 VERIFIED = Path('verified_daily_status.json')
@@ -238,6 +238,9 @@ def mode_from_times(races, category=''):
     vals = [str(x.get('time') or '') for x in races if x.get('time')]
     if not vals:
         return 'day', 'デイ'
+    if category == 'boat':
+        mode = boat_mode(vals[0], vals[-1], ' '.join(str(r.get('meeting_title') or '') for r in races))
+        return mode, BOAT_MODE_LABEL[mode]
     first = int(vals[0].split(':')[0])
     last_h, last_m = map(int, vals[-1].split(':'))
     if category == 'auto' and last_h * 60 + last_m + 30 > 23 * 60 + 40:
@@ -432,7 +435,8 @@ def boat_races(day, code):
     found = {}
     for m in re.finditer(r'(?<!\d)(1[0-2]|[1-9])R\s+([0-2][0-9]:[0-5][0-9])', text):
         found.setdefault(int(m.group(1)), m.group(2))
-    return [{'race': n, 'time': found[n], 'name': 'ボートレース'} for n in sorted(found)]
+    meeting_title = ' '.join(plain_text(h) for h in re.findall(r'<h2\b[^>]*>(.*?)</h2>', src, re.I | re.S))
+    return [{'race': n, 'time': found[n], 'name': 'ボートレース', 'meeting_title': meeting_title} for n in sorted(found)]
 
 
 def build_boat(root, target_days, verified):
@@ -444,7 +448,7 @@ def build_boat(root, target_days, verified):
             races = boat_races(day, code)
             ensure_channel(root, cid, f'BOATRACE{venue}')
             if races:
-                mode, label = mode_from_times(races)
+                mode, label = mode_from_times(races, 'boat')
                 add_race_grid(root, cid, f'BOATRACE{venue}', day, races, '🚤', label, 'ボートレース', switch_after=3)
             else:
                 mode, label = 'day', 'デイ'
