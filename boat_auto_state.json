@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T09:53:34.631930+09:00",
+  "generated_at": "2027-01-01T09:54:45.417642+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T09:42:00.354332+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 15,
   "held_count": 15,
-  "visible_count": 8,
-  "stream_ready_count": 8,
+  "visible_count": 9,
+  "stream_ready_count": 9,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -41,7 +41,7 @@
     },
     "day": {
       "held": 5,
-      "acquired": 3,
+      "acquired": 4,
       "active": 2,
       "ended": 0,
       "seed_required": 0,
@@ -58,20 +58,15 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 8,
-    "failures": [],
-    "deferred": [
-      {
-        "jcd": "06",
-        "name": "浜名湖",
-        "start": "2027-01-01T09:55:00+09:00"
-      },
+    "fetched": 9,
+    "failures": [
       {
         "jcd": "09",
         "name": "津",
-        "start": "2027-01-01T09:55:00+09:00"
+        "error": "ValueError: ended VOD playlist is not a live stream"
       }
-    ]
+    ],
+    "deferred": []
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 210,
@@ -82,6 +77,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.hamanako": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/9cbe92ca64f249a1b934cf138ec9834b/82c02bd4e8804ec181f86a041c493a44/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzODAwMCwibWlkIjoiOWNiZTkyY2E2NGYyNDlhMWI5MzRjZjEzOGVjOTgzNGIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NjQ5MDAsImlvcyI6MTgsImNwIjoiMjIwOTYwNTAwXzIyMTAwMzY5OSIsInBwdyI6IjN1NyJ9.INdsc3sz64wMC5wmvNGU4uVeNu5ZnI9l51-G1CxVhh0",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2027-01-01T09:55:39.985192+09:00",
+      "checked_at": "2027-01-01T09:55:39.985192+09:00",
+      "first_verified_at": "2027-01-01T09:55:39.985192+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9668309,
+        "last_segment": "/9cbe92ca64f249a1b934cf138ec9834b/82c02bd4e8804ec181f86a041c493a44/manifest_1_9668315.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.tokoname": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/4cc1b2caba6744b9a9cc45d8b634326f/1ed2b39902c24a3080a8b71a39c9e97e/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzODAwMCwibWlkIjoiNGNjMWIyY2FiYTY3NDRiOWE5Y2M0NWQ4YjYzNDMyNmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NjQzMDAsImlvcyI6MTgsImNwIjoiMjIwOTU5OTAwXzIyMTAwMzA5OSIsInBwdyI6IjN1NyJ9.t-pxo7SWzJJmru7JuEbZrHzA9DWT_u-8Q29x_qLY9Ik",
       "source": "automatic acquisition + audio/video decode",
@@ -216,8 +227,8 @@
       "jcd": "06",
       "name": "浜名湖",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2027-01-01T09:55:39.985192+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -236,12 +247,12 @@
       "guidance_switch_at": "2027-01-01T16:52:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2027-01-01T16:07:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2027-01-01T09:55:39.985192+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2027-01-01T07:58:00+09:00",
       "races": [
         {
@@ -305,8 +316,9 @@
           "name": "新春特選"
         }
       ],
-      "provider_stream_start": "2027-01-01T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/9cbe92ca64f249a1b934cf138ec9834b/82c02bd4e8804ec181f86a041c493a44/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzODAwMCwibWlkIjoiOWNiZTkyY2E2NGYyNDlhMWI5MzRjZjEzOGVjOTgzNGIiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NjQ5MDAsImlvcyI6MTgsImNwIjoiMjIwOTYwNTAwXzIyMTAwMzY5OSIsInBwdyI6IjN1NyJ9.INdsc3sz64wMC5wmvNGU4uVeNu5ZnI9l51-G1CxVhh0",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.gamagori": {
       "jcd": "07",
@@ -593,8 +605,7 @@
           "name": "ツッキー選抜戦"
         }
       ],
-      "provider_stream_start": "2027-01-01T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "source": "automatic cloud SEED pending"
     },
     "boat.mikuni": {
       "jcd": "10",
