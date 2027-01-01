@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T08:18:33.298375+09:00",
+  "generated_at": "2027-01-02T08:19:40.224774+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T08:14:41.716326+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 17,
   "held_count": 17,
-  "visible_count": 4,
-  "stream_ready_count": 4,
+  "visible_count": 5,
+  "stream_ready_count": 5,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 5,
-      "acquired": 4,
+      "acquired": 5,
       "active": 3,
       "ended": 0,
       "seed_required": 0,
@@ -66,7 +66,7 @@
   },
   "cloud_acquisition": {
     "requested": 11,
-    "fetched": 4,
+    "fetched": 5,
     "failures": [],
     "deferred": [
       {
@@ -98,11 +98,6 @@
         "jcd": "17",
         "name": "宮島",
         "start": "2027-01-02T09:40:00+09:00"
-      },
-      {
-        "jcd": "23",
-        "name": "唐津",
-        "start": "2027-01-02T08:20:00+09:00"
       }
     ]
   },
@@ -174,6 +169,22 @@
         "ok": true,
         "sequence": 9673902,
         "last_segment": "/ac99ef2277194337a1241b97579abdd3/5bacae3fabe04f12a43737a1ef140cc3/manifest_1_9673972.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.karatsu": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b38942ca6fc04ae487869bd2fb800371/d6dfe81286f34b4a86220fcd2117c106/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiYjM4OTQyY2E2ZmMwNGFlNDg3ODY5YmQyZmI4MDAzNzEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDU2MDAsImlvcyI6MTgsImNwIjoiMjIxMDQxMjAwXzIyMTA4NDM5OSIsInBwdyI6IjN1NyJ9.KgHkG9JmN2p7e7ZP6hryIES8PG78YNl9aWeZVQMap_0",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2027-01-02T08:20:34.574709+09:00",
+      "checked_at": "2027-01-02T08:20:34.574709+09:00",
+      "first_verified_at": "2027-01-02T08:20:34.574709+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9661561,
+        "last_segment": "/b38942ca6fc04ae487869bd2fb800371/d6dfe81286f34b4a86220fcd2117c106/manifest_4_9661566.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1804,8 +1815,8 @@
       "jcd": "23",
       "name": "唐津",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2027-01-02T08:20:34.574709+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -1824,12 +1835,12 @@
       "guidance_switch_at": "2027-01-02T15:18:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2027-01-02T14:33:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2027-01-02T08:20:34.574709+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2027-01-02T06:25:00+09:00",
       "races": [
         {
@@ -1905,8 +1916,9 @@
           "meeting_title": "第67回佐賀県選手権 唐津ぴ〜ぷる杯"
         }
       ],
-      "provider_stream_start": "2027-01-02T08:20:00+09:00",
-      "source": "公式BR配信開始待ち 08:20"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b38942ca6fc04ae487869bd2fb800371/d6dfe81286f34b4a86220fcd2117c106/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiYjM4OTQyY2E2ZmMwNGFlNDg3ODY5YmQyZmI4MDAzNzEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDU2MDAsImlvcyI6MTgsImNwIjoiMjIxMDQxMjAwXzIyMTA4NDM5OSIsInBwdyI6IjN1NyJ9.KgHkG9JmN2p7e7ZP6hryIES8PG78YNl9aWeZVQMap_0",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.omura": {
       "jcd": "24",
