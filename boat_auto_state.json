@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T14:05:58.984049+09:00",
+  "generated_at": "2027-01-01T14:08:26.542976+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T14:05:58.984049+09:00",
@@ -21,12 +21,12 @@
   "alert_lead_minutes": 30,
   "card_count": 15,
   "held_count": 15,
-  "visible_count": 8,
-  "stream_ready_count": 8,
+  "visible_count": 7,
+  "stream_ready_count": 7,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 9,
+  "active_count": 8,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
@@ -40,9 +40,9 @@
   "phase_counts": {
     "morning": {
       "held": 5,
-      "acquired": 4,
-      "active": 4,
-      "ended": 1,
+      "acquired": 3,
+      "active": 3,
+      "ended": 2,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -64,8 +64,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 13,
-    "fetched": 8,
+    "requested": 12,
+    "fetched": 7,
     "failures": [
       {
         "jcd": "09",
@@ -180,22 +180,6 @@
         "ok": true,
         "sequence": 9631633,
         "last_segment": "/a430f9b3c1de4fe58c9a66704f5bbff2/9c6c173d4aea4926ad3c5b3834865162/manifest_1_9634289.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
-    "boat.tokuyama": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b09002b6fcd34366a8393b55fdbc91cc/027149f56aec44f78ce1aa9198c88442/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzNDQwMCwibWlkIjoiYjA5MDAyYjZmY2QzNDM2NmE4MzkzYjU1ZmRiYzkxY2MiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NTgwMDAsImlvcyI6MTgsImNwIjoiMjIwOTUzNjAwXzIyMDk5Njc5OSIsInBwdyI6IjN1NyJ9.27HwNBcledC7amBKAeblIMV9Fbos86JxyvoIkFSrBqg",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2027-01-01T08:00:38.196672+09:00",
-      "checked_at": "2027-01-01T14:05:39.764779+09:00",
-      "first_verified_at": "2027-01-01T08:00:38.196672+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9644713,
-        "last_segment": "/b09002b6fcd34366a8393b55fdbc91cc/027149f56aec44f78ce1aa9198c88442/manifest_1_9648369.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -625,7 +609,7 @@
       "name": "三国",
       "held": true,
       "visible": false,
-      "playlist_publish_at": "2027-01-01T08:15:23.005412+09:00",
+      "playlist_publish_at": null,
       "retain_stream_cache": false,
       "ended": true,
       "active": false,
@@ -645,8 +629,8 @@
       "stream_ready": false,
       "waiting": false,
       "remove_at": "2027-01-01T11:55:00+09:00",
-      "first_verified_at": "2027-01-01T08:15:23.005412+09:00",
-      "ready_before_first_race": true,
+      "first_verified_at": null,
+      "ready_before_first_race": false,
       "acquire_from": "2027-01-01T06:20:00+09:00",
       "races": [
         {
@@ -1102,11 +1086,11 @@
       "jcd": "18",
       "name": "徳山",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2027-01-01T08:00:38.196672+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1114,13 +1098,13 @@
       "last_race": "14:05",
       "alert_from": "2027-01-01T08:05:00+09:00",
       "next_race": null,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2027-01-01T14:53:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2027-01-01T14:08:00+09:00",
       "first_verified_at": "2027-01-01T08:00:38.196672+09:00",
@@ -1188,9 +1172,7 @@
           "name": "ドリーム戦"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/b09002b6fcd34366a8393b55fdbc91cc/027149f56aec44f78ce1aa9198c88442/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzNDQwMCwibWlkIjoiYjA5MDAyYjZmY2QzNDM2NmE4MzkzYjU1ZmRiYzkxY2MiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NTgwMDAsImlvcyI6MTgsImNwIjoiMjIwOTUzNjAwXzIyMDk5Njc5OSIsInBwdyI6IjN1NyJ9.27HwNBcledC7amBKAeblIMV9Fbos86JxyvoIkFSrBqg",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.shimonoseki": {
       "jcd": "19",
