@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T13:15:31.718349+09:00",
+  "generated_at": "2027-01-01T13:16:47.672660+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T13:04:53.572774+09:00",
@@ -26,7 +26,7 @@
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 9,
+  "active_count": 10,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
@@ -41,7 +41,7 @@
     "morning": {
       "held": 5,
       "acquired": 4,
-      "active": 4,
+      "active": 5,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -64,12 +64,17 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 13,
+    "requested": 14,
     "fetched": 8,
     "failures": [
       {
         "jcd": "09",
         "name": "津",
+        "error": "ValueError: ended VOD playlist is not a live stream"
+      },
+      {
+        "jcd": "10",
+        "name": "三国",
         "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
@@ -141,7 +146,7 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/46c105e3d943478689a5a832ac04493c/ba330d64eb824ca38e5d3ec0094f43ab/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzNDQwMCwibWlkIjoiNDZjMTA1ZTNkOTQzNDc4Njg5YTVhODMyYWMwNDQ5M2MiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NTg5MDAsImlvcyI6MTgsImNwIjoiMjIwOTU0NTAwXzIyMDk5NzY5OSIsInBwdyI6IjN1NyJ9.r3AISz8K6umWKvTqWVZfyk_iRaqr53vKusVPmtTlCJA",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-01T08:15:23.005412+09:00",
-      "checked_at": "2027-01-01T12:49:34.848968+09:00",
+      "checked_at": "2027-01-01T13:17:42.149514+09:00",
       "first_verified_at": "2027-01-01T08:15:23.005412+09:00",
       "playback_verified": false,
       "probe": {
@@ -151,7 +156,7 @@
         "video_decoded": true,
         "audio_decoded": true
       },
-      "consecutive_failures": 58
+      "consecutive_failures": 59
     },
     "boat.naruto": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/77573d2ac33b473f99e0a54be8a01df6/9545a4b03a464476a32daee00479f98d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzNDQwMCwibWlkIjoiNzc1NzNkMmFjMzNiNDczZjk5ZTBhNTRiZThhMDFkZjYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NTgzMDAsImlvcyI6MTgsImNwIjoiMjIwOTUzOTAwXzIyMDk5NzA5OSIsInBwdyI6IjN1NyJ9.gRDUTTyvIDOMaV2AXY-WhtwH5oGuLLZ2FFwhoHBASr8",
@@ -644,7 +649,7 @@
       "playlist_publish_at": "2027-01-01T08:15:23.005412+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -655,13 +660,8 @@
         "race": 11,
         "start": "13:46"
       },
-      "stream_window": "intermission",
-      "intermission": {
-        "after_race": 10,
-        "next_race": 11,
-        "from": "2027-01-01T11:38:00+09:00",
-        "until": "2027-01-01T13:16:00+09:00"
-      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
       "guidance_switch_at": "2027-01-01T15:09:00+09:00",
       "seed_required": false,
       "reverify_due": false,
