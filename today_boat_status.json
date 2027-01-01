@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T06:15:54.603412+09:00",
+  "generated_at": "2027-01-02T06:20:54.603650+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T06:05:54.705915+09:00",
@@ -65,9 +65,14 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 3,
+    "requested": 4,
     "fetched": 0,
     "failures": [
+      {
+        "jcd": "10",
+        "name": "三国",
+        "error": "cloud and official acquisition unavailable: HTTPError"
+      },
       {
         "jcd": "14",
         "name": "鳴門",
