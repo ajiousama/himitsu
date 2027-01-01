@@ -2,13 +2,12 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T11:13:13.122922+09:00",
+  "generated_at": "2027-01-01T11:14:31.330308+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
-  "schedule_checked_at": "2027-01-01T10:58:23.720708+09:00",
+  "schedule_checked_at": "2027-01-01T11:14:31.330308+09:00",
   "schedule_warnings": [
-    "official_cards: RuntimeError (venue index: TimeoutError)",
-    "開催表から場が消失したため当日確認済みの開催表を保持"
+    "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
   "cancelled_jcd": [],
   "cancelled_venues": [],
@@ -30,11 +29,10 @@
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
-    "津"
+    "津",
+    "三国"
   ],
   "system_errors": [
-    "official_cards: RuntimeError (venue index: TimeoutError)",
-    "開催表から場が消失したため当日確認済みの開催表を保持",
     "開始時刻が近い開催場の当日中継を取得・再生確認できません"
   ],
   "phase_counts": {
@@ -43,7 +41,7 @@
       "acquired": 4,
       "active": 5,
       "ended": 0,
-      "seed_required": 0,
+      "seed_required": 1,
       "cancelled": 0
     },
     "day": {
@@ -125,7 +123,7 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/46c105e3d943478689a5a832ac04493c/ba330d64eb824ca38e5d3ec0094f43ab/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzNDQwMCwibWlkIjoiNDZjMTA1ZTNkOTQzNDc4Njg5YTVhODMyYWMwNDQ5M2MiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NTg5MDAsImlvcyI6MTgsImNwIjoiMjIwOTU0NTAwXzIyMDk5NzY5OSIsInBwdyI6IjN1NyJ9.r3AISz8K6umWKvTqWVZfyk_iRaqr53vKusVPmtTlCJA",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-01T08:15:23.005412+09:00",
-      "checked_at": "2027-01-01T11:14:07.651083+09:00",
+      "checked_at": "2027-01-01T11:15:42.751476+09:00",
       "first_verified_at": "2027-01-01T08:15:23.005412+09:00",
       "playback_verified": false,
       "probe": {
@@ -135,7 +133,7 @@
         "video_decoded": true,
         "audio_decoded": true
       },
-      "consecutive_failures": 16
+      "consecutive_failures": 17
     },
     "boat.naruto": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/77573d2ac33b473f99e0a54be8a01df6/9545a4b03a464476a32daee00479f98d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzNDQwMCwibWlkIjoiNzc1NzNkMmFjMzNiNDczZjk5ZTBhNTRiZThhMDFkZjYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NTgzMDAsImlvcyI6MTgsImNwIjoiMjIwOTUzOTAwXzIyMDk5NzA5OSIsInBwdyI6IjN1NyJ9.gRDUTTyvIDOMaV2AXY-WhtwH5oGuLLZ2FFwhoHBASr8",
@@ -252,7 +250,7 @@
       "alert_from": "2027-01-01T09:58:00+09:00",
       "next_race": {
         "race": 3,
-        "start": "11:18"
+        "start": "11:25"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -279,7 +277,7 @@
         },
         {
           "race": 3,
-          "start": "11:18",
+          "start": "11:25",
           "name": "予選"
         },
         {
@@ -635,14 +633,14 @@
       "last_race": "14:21",
       "alert_from": "2027-01-01T08:20:00+09:00",
       "next_race": {
-        "race": 7,
-        "start": "11:36"
+        "race": 6,
+        "start": "11:16"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-01T15:09:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
+      "seed_required": true,
+      "reverify_due": true,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": true,
@@ -673,17 +671,17 @@
         },
         {
           "race": 5,
-          "start": "10:50",
+          "start": "11:03",
           "name": "予選"
         },
         {
           "race": 6,
-          "start": "11:06",
+          "start": "11:16",
           "name": "予選"
         },
         {
           "race": 7,
-          "start": "11:36",
+          "start": "11:26",
           "name": "予選"
         },
         {
@@ -730,8 +728,8 @@
       "last_race": "14:10",
       "alert_from": "2027-01-01T08:10:00+09:00",
       "next_race": {
-        "race": 7,
-        "start": "11:26"
+        "race": 6,
+        "start": "11:25"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -763,22 +761,22 @@
         },
         {
           "race": 4,
-          "start": "10:16",
+          "start": "10:30",
           "name": "とにかくなると"
         },
         {
           "race": 5,
-          "start": "10:43",
-          "name": "一般"
-        },
-        {
-          "race": 6,
           "start": "10:55",
           "name": "一般"
         },
         {
+          "race": 6,
+          "start": "11:25",
+          "name": "一般"
+        },
+        {
           "race": 7,
-          "start": "11:26",
+          "start": "11:56",
           "name": "一般"
         },
         {
@@ -923,7 +921,7 @@
       "alert_from": "2027-01-01T10:18:00+09:00",
       "next_race": {
         "race": 2,
-        "start": "11:16"
+        "start": "11:24"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -945,7 +943,7 @@
         },
         {
           "race": 2,
-          "start": "11:16",
+          "start": "11:24",
           "name": "一般"
         },
         {
@@ -1117,13 +1115,13 @@
       "alert_from": "2027-01-01T08:05:00+09:00",
       "next_race": {
         "race": 7,
-        "start": "11:29"
+        "start": "11:26"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-01T14:53:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1164,7 +1162,7 @@
         },
         {
           "race": 7,
-          "start": "11:29",
+          "start": "11:26",
           "name": "予選"
         },
         {
