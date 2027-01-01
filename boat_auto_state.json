@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T16:14:03.111528+09:00",
+  "generated_at": "2027-01-01T16:15:32.367081+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T16:14:03.111528+09:00",
@@ -25,11 +25,12 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 5,
+  "active_count": 6,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
-    "津"
+    "津",
+    "丸亀"
   ],
   "system_errors": [
     "開始時刻が近い開催場の当日中継を取得・再生確認できません"
@@ -54,19 +55,24 @@
     "night": {
       "held": 5,
       "acquired": 3,
-      "active": 3,
+      "active": 4,
       "ended": 0,
-      "seed_required": 0,
+      "seed_required": 1,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 6,
+    "requested": 7,
     "fetched": 4,
     "failures": [
       {
         "jcd": "09",
         "name": "津",
+        "error": "ValueError: ended VOD playlist is not a live stream"
+      },
+      {
+        "jcd": "15",
+        "name": "丸亀",
         "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
@@ -718,7 +724,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -729,16 +735,11 @@
         "race": 4,
         "start": "16:45"
       },
-      "stream_window": "intermission",
-      "intermission": {
-        "after_race": 3,
-        "next_race": 4,
-        "from": "2027-01-01T12:45:00+09:00",
-        "until": "2027-01-01T16:15:00+09:00"
-      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
       "guidance_switch_at": "2027-01-01T21:29:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
+      "seed_required": true,
+      "reverify_due": true,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
