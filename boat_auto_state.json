@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T15:07:02.617022+09:00",
+  "generated_at": "2027-01-01T15:09:23.639672+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
-  "schedule_checked_at": "2027-01-01T14:53:49.638674+09:00",
+  "schedule_checked_at": "2027-01-01T15:09:23.639672+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "開催表から場が消失したため当日確認済みの開催表を保持"
@@ -26,12 +26,11 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 9,
+  "active_count": 8,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
-    "津",
-    "丸亀"
+    "津"
   ],
   "system_errors": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
@@ -58,24 +57,19 @@
     "night": {
       "held": 5,
       "acquired": 3,
-      "active": 4,
+      "active": 3,
       "ended": 0,
-      "seed_required": 1,
+      "seed_required": 0,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 9,
+    "requested": 8,
     "fetched": 7,
     "failures": [
       {
         "jcd": "09",
         "name": "津",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      },
-      {
-        "jcd": "15",
-        "name": "丸亀",
         "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
@@ -174,13 +168,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/d16e4da213c04b238ac55b87ae3f8a4a/af28c2c906a840b9a794305b92b2a44d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODk1NjAwMCwibWlkIjoiZDE2ZTRkYTIxM2MwNGIyMzhhYzU1Yjg3YWUzZjhhNGEiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3ODIzMDAsImlvcyI6MTgsImNwIjoiMjIwOTc3OTAwXzIyMTAxODM5OSIsInBwdyI6IjN1NyJ9.wjb-zVmUmgATbYM6yXCzH82sO8vKeKfKuR9yzHSiA7k",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-01T14:46:05.955615+09:00",
-      "checked_at": "2027-01-01T15:04:28.698079+09:00",
+      "checked_at": "2027-01-01T15:10:35.165215+09:00",
       "first_verified_at": "2027-01-01T14:46:05.955615+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9657721,
-        "last_segment": "/d16e4da213c04b238ac55b87ae3f8a4a/af28c2c906a840b9a794305b92b2a44d/manifest_4_9657915.ts",
+        "last_segment": "/d16e4da213c04b238ac55b87ae3f8a4a/af28c2c906a840b9a794305b92b2a44d/manifest_4_9657976.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -190,13 +184,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/db9fa52ba286451ca0a2b743c9bff616/fd3901c1d5e14c859225d68d9e94db83/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODk1NjAwMCwibWlkIjoiZGI5ZmE1MmJhMjg2NDUxY2EwYTJiNzQzYzliZmY2MTYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3ODIzMDAsImlvcyI6MTgsImNwIjoiMjIwOTc3OTAwXzIyMTAxODM5OSIsInBwdyI6IjN1NyJ9.mhw8F62cCFEnhjrcGAhBVVigwk3979pvyG8n2-mimPo",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-01T14:46:05.955910+09:00",
-      "checked_at": "2027-01-01T15:04:28.698088+09:00",
+      "checked_at": "2027-01-01T15:10:35.165491+09:00",
       "first_verified_at": "2027-01-01T14:46:05.955910+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9649773,
-        "last_segment": "/db9fa52ba286451ca0a2b743c9bff616/fd3901c1d5e14c859225d68d9e94db83/manifest_4_9649967.ts",
+        "last_segment": "/db9fa52ba286451ca0a2b743c9bff616/fd3901c1d5e14c859225d68d9e94db83/manifest_4_9650028.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -782,33 +776,38 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
-      "first_race": "15:23",
+      "first_race": "12:30",
       "last_race": "20:41",
-      "alert_from": "2027-01-01T14:53:00+09:00",
+      "alert_from": "2027-01-01T12:00:00+09:00",
       "next_race": {
-        "race": 1,
-        "start": "15:23"
+        "race": 2,
+        "start": "15:49"
       },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
+      "stream_window": "intermission",
+      "intermission": {
+        "after_race": 1,
+        "next_race": 2,
+        "from": "2027-01-01T12:33:00+09:00",
+        "until": "2027-01-01T15:19:00+09:00"
+      },
       "guidance_switch_at": "2027-01-01T21:29:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
       "remove_at": "2027-01-01T20:44:00+09:00",
       "first_verified_at": null,
       "ready_before_first_race": false,
-      "acquire_from": "2027-01-01T12:53:00+09:00",
+      "acquire_from": "2027-01-01T10:00:00+09:00",
       "races": [
         {
           "race": 1,
-          "start": "15:23",
+          "start": "12:30",
           "name": "予選"
         },
         {
