@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T08:00:17.910661+09:00",
+  "generated_at": "2027-01-02T08:04:58.208714+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T07:58:51.908709+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 17,
   "held_count": 17,
-  "visible_count": 1,
-  "stream_ready_count": 1,
+  "visible_count": 2,
+  "stream_ready_count": 2,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -33,7 +33,7 @@
   "phase_counts": {
     "morning": {
       "held": 5,
-      "acquired": 1,
+      "acquired": 2,
       "active": 0,
       "ended": 0,
       "seed_required": 0,
@@ -66,7 +66,7 @@
   },
   "cloud_acquisition": {
     "requested": 10,
-    "fetched": 1,
+    "fetched": 2,
     "failures": [],
     "deferred": [
       {
@@ -95,11 +95,6 @@
         "start": "2027-01-02T08:15:00+09:00"
       },
       {
-        "jcd": "14",
-        "name": "鳴門",
-        "start": "2027-01-02T08:05:00+09:00"
-      },
-      {
         "jcd": "17",
         "name": "宮島",
         "start": "2027-01-02T09:40:00+09:00"
@@ -125,6 +120,22 @@
     "kind": "healthy"
   },
   "streams": {
+    "boat.naruto": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/782e0337bf9d4207b2f04dba8c30676f/9b71b82df991463a998f978ed28799b5/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiNzgyZTAzMzdiZjlkNDIwN2IyZjA0ZGJhOGMzMDY3NmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDQ3MDAsImlvcyI6MTgsImNwIjoiMjIxMDQwMzAwXzIyMTA4MzQ5OSIsInBwdyI6IjN1NyJ9.gO_vrozcIk_JBcZcZ5mb7sqeVpp0v_qViOUHwBHEuXg",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2027-01-02T08:05:52.639047+09:00",
+      "checked_at": "2027-01-02T08:05:52.639047+09:00",
+      "first_verified_at": "2027-01-02T08:05:52.639047+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9681164,
+        "last_segment": "/782e0337bf9d4207b2f04dba8c30676f/9b71b82df991463a998f978ed28799b5/manifest_1_9681172.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.tokuyama": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/583031f2aec54345b436aa8085185660/edd6bd1c6a764fcba7822cea2668c676/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiNTgzMDMxZjJhZWM1NDM0NWI0MzZhYTgwODUxODU2NjAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDQ0MDAsImlvcyI6MTgsImNwIjoiMjIxMDQwMDAwXzIyMTA4MzE5OSIsInBwdyI6IjN1NyJ9.8T8yuOwE8y-HMNxq_tlqAHkcBaMAtdKbagMK1G6TNmU",
       "source": "automatic acquisition + audio/video decode",
@@ -1008,8 +1019,8 @@
       "jcd": "14",
       "name": "鳴門",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2027-01-02T08:05:52.639047+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -1028,12 +1039,12 @@
       "guidance_switch_at": "2027-01-02T14:58:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2027-01-02T14:13:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2027-01-02T08:05:52.639047+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2027-01-02T06:10:00+09:00",
       "races": [
         {
@@ -1109,8 +1120,9 @@
           "meeting_title": "第50回松竹杯競走"
         }
       ],
-      "provider_stream_start": "2027-01-02T08:05:00+09:00",
-      "source": "公式BR配信開始待ち 08:05"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/782e0337bf9d4207b2f04dba8c30676f/9b71b82df991463a998f978ed28799b5/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiNzgyZTAzMzdiZjlkNDIwN2IyZjA0ZGJhOGMzMDY3NmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDQ3MDAsImlvcyI6MTgsImNwIjoiMjIxMDQwMzAwXzIyMTA4MzQ5OSIsInBwdyI6IjN1NyJ9.gO_vrozcIk_JBcZcZ5mb7sqeVpp0v_qViOUHwBHEuXg",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.marugame": {
       "jcd": "15",
