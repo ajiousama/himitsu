@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T14:04:45.312586+09:00",
+  "generated_at": "2027-01-01T14:05:58.984049+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
-  "schedule_checked_at": "2027-01-01T13:50:46.989268+09:00",
+  "schedule_checked_at": "2027-01-01T14:05:58.984049+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "開催表から場が消失したため当日確認済みの開催表を保持"
@@ -21,12 +21,12 @@
   "alert_lead_minutes": 30,
   "card_count": 15,
   "held_count": 15,
-  "visible_count": 9,
+  "visible_count": 8,
   "stream_ready_count": 8,
-  "waiting_count": 1,
+  "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 10,
+  "active_count": 9,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
@@ -41,8 +41,8 @@
     "morning": {
       "held": 5,
       "acquired": 4,
-      "active": 5,
-      "ended": 0,
+      "active": 4,
+      "ended": 1,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -64,17 +64,12 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 14,
+    "requested": 13,
     "fetched": 8,
     "failures": [
       {
         "jcd": "09",
         "name": "津",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      },
-      {
-        "jcd": "10",
-        "name": "三国",
         "error": "ValueError: ended VOD playlist is not a live stream"
       },
       {
@@ -141,22 +136,6 @@
         "audio_decoded": true
       },
       "consecutive_failures": 0
-    },
-    "boat.mikuni": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/46c105e3d943478689a5a832ac04493c/ba330d64eb824ca38e5d3ec0094f43ab/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzNDQwMCwibWlkIjoiNDZjMTA1ZTNkOTQzNDc4Njg5YTVhODMyYWMwNDQ5M2MiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NTg5MDAsImlvcyI6MTgsImNwIjoiMjIwOTU0NTAwXzIyMDk5NzY5OSIsInBwdyI6IjN1NyJ9.r3AISz8K6umWKvTqWVZfyk_iRaqr53vKusVPmtTlCJA",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2027-01-01T08:15:23.005412+09:00",
-      "checked_at": "2027-01-01T14:05:39.763752+09:00",
-      "first_verified_at": "2027-01-01T08:15:23.005412+09:00",
-      "playback_verified": false,
-      "probe": {
-        "ok": true,
-        "sequence": 9639275,
-        "last_segment": "/46c105e3d943478689a5a832ac04493c/ba330d64eb824ca38e5d3ec0094f43ab/manifest_4_9640838.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 86
     },
     "boat.naruto": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/77573d2ac33b473f99e0a54be8a01df6/9545a4b03a464476a32daee00479f98d/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5ODkzNDQwMCwibWlkIjoiNzc1NzNkMmFjMzNiNDczZjk5ZTBhNTRiZThhMDFkZjYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg3NTgzMDAsImlvcyI6MTgsImNwIjoiMjIwOTUzOTAwXzIyMDk5NzA5OSIsInBwdyI6IjN1NyJ9.gRDUTTyvIDOMaV2AXY-WhtwH5oGuLLZ2FFwhoHBASr8",
@@ -645,30 +624,27 @@
       "jcd": "10",
       "name": "三国",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2027-01-01T08:15:23.005412+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
       "first_race": "08:50",
-      "last_race": "14:21",
+      "last_race": "11:52",
       "alert_from": "2027-01-01T08:20:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "14:21"
-      },
-      "stream_window": "live_or_prestart",
+      "next_race": null,
+      "stream_window": "ended_hidden",
       "intermission": null,
-      "guidance_switch_at": "2027-01-01T15:09:00+09:00",
+      "guidance_switch_at": "2027-01-01T12:40:00+09:00",
       "seed_required": false,
       "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": true,
-      "remove_at": "2027-01-01T14:24:00+09:00",
+      "waiting": false,
+      "remove_at": "2027-01-01T11:55:00+09:00",
       "first_verified_at": "2027-01-01T08:15:23.005412+09:00",
       "ready_before_first_race": true,
       "acquire_from": "2027-01-01T06:20:00+09:00",
@@ -730,11 +706,11 @@
         },
         {
           "race": 12,
-          "start": "14:21",
+          "start": "11:52",
           "name": "ドリーム戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "source": "本日の開催は終了しました"
     },
     "boat.naruto": {
       "jcd": "14",
@@ -945,7 +921,7 @@
       "alert_from": "2027-01-01T10:18:00+09:00",
       "next_race": {
         "race": 8,
-        "start": "14:16"
+        "start": "14:17"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -997,7 +973,7 @@
         },
         {
           "race": 8,
-          "start": "14:16",
+          "start": "14:17",
           "name": "一般"
         },
         {
@@ -1137,10 +1113,7 @@
       "first_race": "08:35",
       "last_race": "14:05",
       "alert_from": "2027-01-01T08:05:00+09:00",
-      "next_race": {
-        "race": 12,
-        "start": "14:05"
-      },
+      "next_race": null,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-01T14:53:00+09:00",
