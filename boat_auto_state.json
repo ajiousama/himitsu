@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T12:48:40.197931+09:00",
+  "generated_at": "2027-01-01T12:49:44.677072+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
-  "schedule_checked_at": "2027-01-01T12:33:52.125095+09:00",
+  "schedule_checked_at": "2027-01-01T12:49:44.677072+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "開催表から場が消失したため当日確認済みの開催表を保持"
@@ -26,7 +26,7 @@
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 10,
+  "active_count": 9,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
@@ -41,7 +41,7 @@
     "morning": {
       "held": 5,
       "acquired": 4,
-      "active": 5,
+      "active": 4,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -64,17 +64,12 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 11,
+    "requested": 10,
     "fetched": 8,
     "failures": [
       {
         "jcd": "09",
         "name": "津",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      },
-      {
-        "jcd": "10",
-        "name": "三国",
         "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
@@ -634,7 +629,7 @@
       "playlist_publish_at": "2027-01-01T08:15:23.005412+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -642,11 +637,16 @@
       "last_race": "14:21",
       "alert_from": "2027-01-01T08:20:00+09:00",
       "next_race": {
-        "race": 10,
-        "start": "13:11"
+        "race": 11,
+        "start": "13:46"
       },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
+      "stream_window": "intermission",
+      "intermission": {
+        "after_race": 10,
+        "next_race": 11,
+        "from": "2027-01-01T11:38:00+09:00",
+        "until": "2027-01-01T13:16:00+09:00"
+      },
       "guidance_switch_at": "2027-01-01T15:09:00+09:00",
       "seed_required": false,
       "reverify_due": false,
@@ -705,7 +705,7 @@
         },
         {
           "race": 10,
-          "start": "13:11",
+          "start": "11:35",
           "name": "予選特賞"
         },
         {
