@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T06:59:58.632394+09:00",
+  "generated_at": "2027-01-02T07:00:59.022881+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T06:59:58.632394+09:00",
@@ -67,23 +67,7 @@
   "cloud_acquisition": {
     "requested": 5,
     "fetched": 0,
-    "failures": [
-      {
-        "jcd": "18",
-        "name": "徳山",
-        "error": "cloud and official acquisition unavailable: HTTPError"
-      },
-      {
-        "jcd": "21",
-        "name": "芦屋",
-        "error": "cloud and official acquisition unavailable: HTTPError"
-      },
-      {
-        "jcd": "23",
-        "name": "唐津",
-        "error": "cloud and official acquisition unavailable: HTTPError"
-      }
-    ],
+    "failures": [],
     "deferred": [
       {
         "jcd": "10",
@@ -94,6 +78,21 @@
         "jcd": "14",
         "name": "鳴門",
         "start": "2027-01-02T08:05:00+09:00"
+      },
+      {
+        "jcd": "18",
+        "name": "徳山",
+        "start": "2027-01-02T08:00:00+09:00"
+      },
+      {
+        "jcd": "21",
+        "name": "芦屋",
+        "start": "2027-01-02T08:10:00+09:00"
+      },
+      {
+        "jcd": "23",
+        "name": "唐津",
+        "start": "2027-01-02T08:20:00+09:00"
       }
     ]
   },
@@ -1498,7 +1497,8 @@
           "meeting_title": "九州スポーツ杯争奪西京波者決定戦"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2027-01-02T08:00:00+09:00",
+      "source": "公式BR配信開始待ち 08:00"
     },
     "boat.shimonoseki": {
       "jcd": "19",
@@ -1712,7 +1712,8 @@
           "meeting_title": "日刊スポーツ杯争奪福岡県内選手権大会"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2027-01-02T08:10:00+09:00",
+      "source": "公式BR配信開始待ち 08:10"
     },
     "boat.karatsu": {
       "jcd": "23",
@@ -1819,7 +1820,8 @@
           "meeting_title": "第67回佐賀県選手権 唐津ぴ〜ぷる杯"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2027-01-02T08:20:00+09:00",
+      "source": "公式BR配信開始待ち 08:20"
     },
     "boat.omura": {
       "jcd": "24",
