@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T13:34:10.627924+09:00",
+  "generated_at": "2027-01-01T13:35:18.064630+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
-  "schedule_checked_at": "2027-01-01T13:20:11.648570+09:00",
+  "schedule_checked_at": "2027-01-01T13:35:18.064630+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "開催表から場が消失したため当日確認済みの開催表を保持"
@@ -26,12 +26,11 @@
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 10,
+  "active_count": 9,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
-    "津",
-    "三国"
+    "津"
   ],
   "system_errors": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
@@ -42,9 +41,9 @@
     "morning": {
       "held": 5,
       "acquired": 4,
-      "active": 5,
+      "active": 4,
       "ended": 0,
-      "seed_required": 1,
+      "seed_required": 0,
       "cancelled": 0
     },
     "day": {
@@ -65,17 +64,12 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 14,
+    "requested": 13,
     "fetched": 8,
     "failures": [
       {
         "jcd": "09",
         "name": "津",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      },
-      {
-        "jcd": "10",
-        "name": "三国",
         "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
@@ -650,7 +644,7 @@
       "playlist_publish_at": "2027-01-01T08:15:23.005412+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -658,14 +652,19 @@
       "last_race": "14:21",
       "alert_from": "2027-01-01T08:20:00+09:00",
       "next_race": {
-        "race": 11,
-        "start": "13:46"
+        "race": 12,
+        "start": "14:21"
       },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
+      "stream_window": "intermission",
+      "intermission": {
+        "after_race": 11,
+        "next_race": 12,
+        "from": "2027-01-01T11:44:00+09:00",
+        "until": "2027-01-01T13:51:00+09:00"
+      },
       "guidance_switch_at": "2027-01-01T15:09:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": true,
@@ -726,7 +725,7 @@
         },
         {
           "race": 11,
-          "start": "13:46",
+          "start": "11:41",
           "name": "記者特選"
         },
         {
@@ -754,7 +753,7 @@
       "alert_from": "2027-01-01T08:10:00+09:00",
       "next_race": {
         "race": 10,
-        "start": "13:43"
+        "start": "13:42"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -816,7 +815,7 @@
         },
         {
           "race": 10,
-          "start": "13:43",
+          "start": "13:42",
           "name": "準優勝戦"
         },
         {
@@ -947,7 +946,7 @@
       "alert_from": "2027-01-01T10:18:00+09:00",
       "next_race": {
         "race": 7,
-        "start": "13:44"
+        "start": "13:49"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -994,7 +993,7 @@
         },
         {
           "race": 7,
-          "start": "13:44",
+          "start": "13:49",
           "name": "一般"
         },
         {
