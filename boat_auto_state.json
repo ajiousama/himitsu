@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T15:10:52.588947+09:00",
+  "generated_at": "2027-01-01T15:11:59.396940+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T15:09:23.639672+09:00",
@@ -64,7 +64,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 8,
+    "requested": 9,
     "fetched": 7,
     "failures": [
       {
@@ -73,7 +73,13 @@
         "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
-    "deferred": []
+    "deferred": [
+      {
+        "jcd": "24",
+        "name": "大村",
+        "start": "2027-01-01T17:05:00+09:00"
+      }
+    ]
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 210,
@@ -1625,7 +1631,8 @@
           "name": "予選特選"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2027-01-01T17:05:00+09:00",
+      "source": "公式BR配信開始待ち 17:05"
     }
   }
 }
