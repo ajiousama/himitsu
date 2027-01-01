@@ -2,12 +2,13 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T10:25:02.241804+09:00",
+  "generated_at": "2027-01-01T10:27:21.704808+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
-  "schedule_checked_at": "2027-01-01T10:12:08.326142+09:00",
+  "schedule_checked_at": "2027-01-01T10:27:21.704808+09:00",
   "schedule_warnings": [
-    "official_cards: RuntimeError (venue index: TimeoutError)"
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "開催表から場が消失したため当日確認済みの開催表を保持"
   ],
   "cancelled_jcd": [],
   "cancelled_venues": [],
@@ -32,6 +33,8 @@
     "津"
   ],
   "system_errors": [
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "開催表から場が消失したため当日確認済みの開催表を保持",
     "開始時刻が近い開催場の当日中継を取得・再生確認できません"
   ],
   "phase_counts": {
@@ -442,7 +445,7 @@
       "intermission": null,
       "guidance_switch_at": "2027-01-01T16:28:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
