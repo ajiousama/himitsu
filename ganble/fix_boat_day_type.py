@@ -1,6 +1,9 @@
 from pathlib import Path
 import datetime
 import re
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sports_race_time import BOAT_MODE_LABEL, boat_mode
 import xml.etree.ElementTree as ET
 
 EPG = Path("epg.xml")
@@ -35,10 +38,9 @@ def classify(cid, times):
         return None
     first, last = min(times), max(times)
 
-    # ミッドナイトBOATは通常のナイターより開始が遅く、最終Rも遅い。
-    # 大村を含め、今後ほかの場で実施されても時刻から自動判定する。
-    if first >= 17 * 60 and last >= 21 * 60 + 30:
-        return "ミッドナイト"
+    def clock(m): return f"{m//60:02d}:{m%60:02d}"
+    if boat_mode(clock(first), clock(last)) == "midnight" or (first >= 17 * 60 and last >= 21 * 60 + 30):
+        return BOAT_MODE_LABEL["midnight"]
     if first >= 13 * 60 + 30:
         return "ナイター"
     if first < 10 * 60:
@@ -68,7 +70,8 @@ def main():
 
     changed = 0
     for (cid, day), info in groups.items():
-        day_type = classify(cid, info["times"])
+        explicit_midnight = any('ミッドナイト' in (p.findtext('desc') or '') for p in info["programmes"])
+        day_type = "ミッドナイト" if explicit_midnight else classify(cid, info["times"])
         if not day_type:
             continue
         marker = f"開催区分: {day_type}"

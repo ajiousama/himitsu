@@ -4,6 +4,7 @@ When run as a command by the continuous worker, also refresh the short-lived
 GameCenter CX2 KICK playback URL before publishing the BOAT-owned blocks.
 """
 import json
+from pathlib import Path
 import re
 import subprocess
 import xml.etree.ElementTree as ET
@@ -46,7 +47,9 @@ def overlay_state(epg_only=False):
     if not epg_only:
         boat.update_playlist(rows)
         use_canonical_boat_logos()
-    for path in (boat.LOCAL_EPG, boat.GUIDES):
+    # Keep the compatibility EPG current even when the morning ganble job is delayed.
+    # The overlay removes/recreates only today's BOAT programmes.
+    for path in (boat.LOCAL_EPG, boat.GUIDES, Path('ganble/epg.xml')):
         if path.exists():
             boat.overlay_epg_file(path, cards, now.date(), cancelled)
     validate(state, cards)
@@ -92,7 +95,9 @@ def validate(state=None, cards=None):
         raise RuntimeError('same live stream assigned to multiple venues')
     if 'stream_ready_count' in state and len(live) != state['stream_ready_count']:
         raise RuntimeError('BOAT live/status count mismatch')
-    for path in (boat.LOCAL_EPG, boat.GUIDES):
+    for path in (boat.LOCAL_EPG, boat.GUIDES, Path('ganble/epg.xml')):
+        if path == Path('ganble/epg.xml') and not path.exists():
+            continue
         root = ET.parse(path).getroot()
         cancelled = {str(jcd).zfill(2) for jcd in (state.get('cancelled_jcd') or [])}
         for jcd, races in cards.items():

@@ -7,6 +7,10 @@ import urllib.request
 import http.cookiejar
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from sports_race_time import BOAT_MODE_LABEL, boat_mode
 
 KEIRIN_MAP = {
     "函館": "keirin.hakodate", "青森": "keirin.aomori", "いわき平": "keirin.iwakitaira", "弥彦": "keirin.yahiko",
@@ -1239,16 +1243,15 @@ def extract_boat_race_times(race_html):
     return [(n, found[n]) for n in sorted(found)]
 
 
-def infer_boat_day_type(race_times):
+def infer_boat_day_type(race_times, title=""):
     if not race_times:
         return "開催", "🚤"
-
-    first = race_times[0][1]
+    if boat_mode(race_times[0][1], race_times[-1][1], title) == "midnight":
+        return BOAT_MODE_LABEL["midnight"], "⭐"
     try:
-        hour = int(first.split(":")[0])
+        hour = int(race_times[0][1].split(":")[0])
     except Exception:
         return "開催", "🚤"
-
     if hour < 10:
         return "モーニング", "🌅"
     if hour >= 14:
@@ -1317,14 +1320,13 @@ def fetch_boat_week_schedule(today_date, days):
             )
             race_html = fetch_text(race_url, f"BOAT {date_str} {code}")
             race_times = extract_boat_race_times(race_html)
-            day_type, emoji = infer_boat_day_type(race_times)
-
             # Race title = first H2-like heading from the race page when available.
             title = ""
             if race_html:
                 m = re.search(r"(?is)<h2[^>]*>(.*?)</h2>", race_html)
                 if m:
                     title = strip_html_tags(m.group(1))
+            day_type, emoji = infer_boat_day_type(race_times, title)
 
             venues[v_name] = {
                 "code": code,

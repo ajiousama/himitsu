@@ -9,7 +9,7 @@ import time
 
 STATE_FILES = ('boat_auto_state.json', 'today_boat_status.json', 'boat_auto_alert.json')
 OUTPUTS = (*STATE_FILES, 'freewifi', 'guides.xml', 'public_sports_epg_local.xml',
-           'today_event_counts.json', 'boat_worker_status.json', 'gccx2_live_state.json')
+           'today_event_counts.json', 'boat_worker_status.json', 'gccx2_live_state.json', 'ganble/epg.xml')
 
 
 def run(*args, timeout=180):
