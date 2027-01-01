@@ -2,8 +2,8 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T16:38:27.407490+09:00",
-  "last_update_ok": true,
+  "generated_at": "2027-01-01T16:41:53.903924+09:00",
+  "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
   "schedule_checked_at": "2027-01-01T16:29:12.161848+09:00",
   "schedule_warnings": [
@@ -25,11 +25,15 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 3,
+  "active_count": 4,
   "ended_kept": [],
-  "seed_required": false,
-  "seed_required_venues": [],
-  "system_errors": [],
+  "seed_required": true,
+  "seed_required_venues": [
+    "丸亀"
+  ],
+  "system_errors": [
+    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
+  ],
   "phase_counts": {
     "morning": {
       "held": 5,
@@ -50,16 +54,22 @@
     "night": {
       "held": 5,
       "acquired": 3,
-      "active": 3,
+      "active": 4,
       "ended": 0,
-      "seed_required": 0,
+      "seed_required": 1,
       "cancelled": 0
     }
   },
   "cloud_acquisition": {
-    "requested": 4,
+    "requested": 5,
     "fetched": 3,
-    "failures": [],
+    "failures": [
+      {
+        "jcd": "15",
+        "name": "丸亀",
+        "error": "ValueError: ended VOD playlist is not a live stream"
+      }
+    ],
     "deferred": [
       {
         "jcd": "24",
@@ -73,8 +83,8 @@
     "guides.xml": 210
   },
   "alert": {
-    "active": false,
-    "kind": "healthy"
+    "active": true,
+    "kind": "system_error"
   },
   "streams": {
     "boat.gamagori": {
@@ -692,7 +702,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -703,16 +713,11 @@
         "race": 5,
         "start": "17:11"
       },
-      "stream_window": "intermission",
-      "intermission": {
-        "after_race": 4,
-        "next_race": 5,
-        "from": "2027-01-01T12:51:00+09:00",
-        "until": "2027-01-01T16:41:00+09:00"
-      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
       "guidance_switch_at": "2027-01-01T21:29:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
+      "seed_required": true,
+      "reverify_due": true,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
