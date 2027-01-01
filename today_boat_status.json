@@ -2,12 +2,13 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T11:44:53.280546+09:00",
+  "generated_at": "2027-01-01T11:45:57.934730+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270101.json",
-  "schedule_checked_at": "2027-01-01T11:30:12.470577+09:00",
+  "schedule_checked_at": "2027-01-01T11:45:57.934730+09:00",
   "schedule_warnings": [
-    "official_cards: RuntimeError (venue index: TimeoutError)"
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "開催表から場が消失したため当日確認済みの開催表を保持"
   ],
   "cancelled_jcd": [],
   "cancelled_venues": [],
@@ -25,20 +26,22 @@
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 10,
+  "active_count": 9,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
     "津"
   ],
   "system_errors": [
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "開催表から場が消失したため当日確認済みの開催表を保持",
     "開始時刻が近い開催場の当日中継を取得・再生確認できません"
   ],
   "phase_counts": {
     "morning": {
       "held": 5,
       "acquired": 4,
-      "active": 5,
+      "active": 4,
       "ended": 0,
       "seed_required": 0,
       "cancelled": 0
@@ -61,17 +64,12 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 10,
+    "requested": 9,
     "fetched": 8,
     "failures": [
       {
         "jcd": "09",
         "name": "津",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      },
-      {
-        "jcd": "10",
-        "name": "三国",
         "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
@@ -441,7 +439,7 @@
       "alert_from": "2027-01-01T09:46:00+09:00",
       "next_race": {
         "race": 5,
-        "start": "12:01"
+        "start": "12:08"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -473,12 +471,12 @@
         },
         {
           "race": 4,
-          "start": "11:34",
+          "start": "11:41",
           "name": "予選"
         },
         {
           "race": 5,
-          "start": "12:01",
+          "start": "12:08",
           "name": "三A傑戦"
         },
         {
@@ -624,7 +622,7 @@
       "playlist_publish_at": "2027-01-01T08:15:23.005412+09:00",
       "retain_stream_cache": true,
       "ended": false,
-      "active": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -632,11 +630,16 @@
       "last_race": "14:21",
       "alert_from": "2027-01-01T08:20:00+09:00",
       "next_race": {
-        "race": 8,
-        "start": "12:06"
+        "race": 9,
+        "start": "12:39"
       },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
+      "stream_window": "intermission",
+      "intermission": {
+        "after_race": 8,
+        "next_race": 9,
+        "from": "2027-01-01T11:26:00+09:00",
+        "until": "2027-01-01T12:09:00+09:00"
+      },
       "guidance_switch_at": "2027-01-01T15:09:00+09:00",
       "seed_required": false,
       "reverify_due": false,
@@ -680,12 +683,12 @@
         },
         {
           "race": 7,
-          "start": "11:22",
+          "start": "11:17",
           "name": "予選"
         },
         {
           "race": 8,
-          "start": "12:06",
+          "start": "11:23",
           "name": "予選"
         },
         {
