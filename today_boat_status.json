@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T21:55:01.556011+09:00",
+  "generated_at": "2027-01-02T22:01:01.155468+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
-  "schedule_checked_at": "2027-01-02T21:55:01.556011+09:00",
+  "schedule_checked_at": "2027-01-02T22:01:01.155468+09:00",
   "official_race_results": {
     "08": {
       "1": "cancelled",
@@ -241,7 +241,7 @@
       "7": "confirmed",
       "8": "confirmed",
       "9": "confirmed",
-      "10": "pending",
+      "10": "confirmed",
       "11": "pending",
       "12": "pending"
     }
@@ -263,7 +263,7 @@
     "18": "2027-01-02T14:15:31.579223+09:00",
     "21": "2027-01-02T14:26:08.136678+09:00",
     "23": "2027-01-02T14:37:23.145207+09:00",
-    "24": "2027-01-02T21:55:01.556011+09:00"
+    "24": "2027-01-02T22:01:01.155468+09:00"
   },
   "official_schedule_interval_seconds": 300,
   "official_result_interval_seconds": 300,
@@ -349,13 +349,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/1ad4dde0c6754994860b65ad0a3d9baf/ad0c1211d59e4ba5a0deb90fc6716458/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTA1MzIwMCwibWlkIjoiMWFkNGRkZTBjNjc1NDk5NDg2MGI2NWFkMGEzZDliYWYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NzcxMDAsImlvcyI6MTgsImNwIjoiMjIxMDcyNzAwXzIyMTEwNDc5OSIsInBwdyI6IjN1NyJ9.JpuG21zLzMTDaprtG_PMfQGqZyeLfPbNKWHz1dM3ons",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-02T17:05:24.282591+09:00",
-      "checked_at": "2027-01-02T21:50:03.759851+09:00",
+      "checked_at": "2027-01-02T22:01:03.762144+09:00",
       "first_verified_at": "2027-01-02T17:05:24.282591+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9665328,
-        "last_segment": "/1ad4dde0c6754994860b65ad0a3d9baf/ad0c1211d59e4ba5a0deb90fc6716458/manifest_1_9668177.ts",
+        "last_segment": "/1ad4dde0c6754994860b65ad0a3d9baf/ad0c1211d59e4ba5a0deb90fc6716458/manifest_1_9668287.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -2300,7 +2300,7 @@
       "intermission": null,
       "guidance_switch_at": "2027-01-02T23:29:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -2376,7 +2376,8 @@
           "race": 10,
           "start": "21:54",
           "name": "ボートレース（公式締切予定時刻）",
-          "meeting_title": "ＭＮボートレースｉｎ大村　１１　新春特選レース"
+          "meeting_title": "ＭＮボートレースｉｎ大村　１１　新春特選レース",
+          "official_status": "confirmed"
         },
         {
           "race": 11,
