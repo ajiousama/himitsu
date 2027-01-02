@@ -2,11 +2,40 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T14:18:27.090233+09:00",
+  "generated_at": "2027-01-02T14:20:08.011177+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T14:15:31.579223+09:00",
-  "official_race_results": {},
+  "official_race_results": {
+    "08": {
+      "1": "cancelled",
+      "2": "cancelled",
+      "3": "cancelled",
+      "4": "cancelled",
+      "5": "cancelled",
+      "6": "cancelled",
+      "7": "cancelled",
+      "8": "cancelled",
+      "9": "cancelled",
+      "10": "cancelled",
+      "11": "cancelled",
+      "12": "cancelled"
+    },
+    "09": {
+      "1": "confirmed",
+      "2": "confirmed",
+      "3": "cancelled",
+      "4": "cancelled",
+      "5": "cancelled",
+      "6": "cancelled",
+      "7": "cancelled",
+      "8": "cancelled",
+      "9": "cancelled",
+      "10": "cancelled",
+      "11": "cancelled",
+      "12": "cancelled"
+    }
+  },
   "official_results_checked_at": {
     "07": "2027-01-02T14:15:31.579223+09:00",
     "03": "2027-01-02T14:15:31.579223+09:00",
@@ -46,8 +75,14 @@
     "公式結果確認保留: 下関 TimeoutError",
     "公式結果確認保留: 唐津 TimeoutError"
   ],
-  "cancelled_jcd": [],
-  "cancelled_venues": [],
+  "cancelled_jcd": [
+    "08",
+    "09"
+  ],
+  "cancelled_venues": [
+    "常滑",
+    "津"
+  ],
   "stream_source": "cloud + official Playback API; audio/video decoded before acceptance",
   "stream_acquisition_policy": "1R150分前から監視。公式BR配信開始前は待機扱い、開始後は毎分取得。再生確認済みURLは保持し5分ごとに異常のみ確認。失敗場だけ自動復旧。",
   "retention_policy": "当日の映像・音声の初回再生確認後に一覧へ追加。開始前は非表示、開始済みの一時不調は復旧待ち。最終R締切3分後（最終EPG枠終了）に一覧から非表示。前日URLは使用しない。",
@@ -57,18 +92,15 @@
   "alert_lead_minutes": 30,
   "card_count": 17,
   "held_count": 17,
-  "visible_count": 11,
+  "visible_count": 10,
   "stream_ready_count": 10,
-  "waiting_count": 1,
+  "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 10,
+  "active_count": 8,
   "ended_kept": [],
-  "seed_required": true,
-  "seed_required_venues": [
-    "常滑",
-    "津"
-  ],
+  "seed_required": false,
+  "seed_required_venues": [],
   "system_errors": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "公式結果確認保留: 桐生 TimeoutError",
@@ -86,25 +118,24 @@
     "公式結果確認保留: 芦屋 TimeoutError",
     "公式結果確認保留: 徳山 TimeoutError",
     "公式結果確認保留: 下関 TimeoutError",
-    "公式結果確認保留: 唐津 TimeoutError",
-    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
+    "公式結果確認保留: 唐津 TimeoutError"
   ],
   "phase_counts": {
     "morning": {
       "held": 6,
       "acquired": 3,
-      "active": 4,
+      "active": 3,
       "ended": 2,
-      "seed_required": 1,
-      "cancelled": 0
+      "seed_required": 0,
+      "cancelled": 1
     },
     "day": {
       "held": 6,
       "acquired": 5,
-      "active": 6,
+      "active": 5,
       "ended": 0,
-      "seed_required": 1,
-      "cancelled": 0
+      "seed_required": 0,
+      "cancelled": 1
     },
     "night": {
       "held": 4,
@@ -124,20 +155,9 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 14,
+    "requested": 12,
     "fetched": 10,
-    "failures": [
-      {
-        "jcd": "08",
-        "name": "常滑",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      },
-      {
-        "jcd": "09",
-        "name": "津",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      }
-    ],
+    "failures": [],
     "deferred": [
       {
         "jcd": "01",
@@ -152,8 +172,8 @@
     ]
   },
   "epg_programmes_written": {
-    "public_sports_epg_local.xml": 238,
-    "guides.xml": 238
+    "public_sports_epg_local.xml": 215,
+    "guides.xml": 215
   },
   "alert": {
     "active": true,
@@ -207,22 +227,6 @@
         "audio_decoded": true
       },
       "consecutive_failures": 0
-    },
-    "boat.tsu": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiM2RhNTRkNTYyN2E3NDI3ZWE3ODQ1NDRjYmVkZGEzOTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.p_I314ap-lHf77PQZ8pVrzJB_6oyoTksQYrEEWociD4",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2027-01-02T09:55:10.952794+09:00",
-      "checked_at": "2027-01-02T14:19:21.560286+09:00",
-      "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
-      "playback_verified": false,
-      "probe": {
-        "ok": true,
-        "sequence": 9682413,
-        "last_segment": "/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/manifest_4_9683914.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 75
     },
     "boat.mikuni": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/004c392dcd9642be97bb8bbbb56b036f/cbcb5c1c28e544ceba221557e9ce0691/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiMDA0YzM5MmRjZDk2NDJiZTk3YmI4YmJiYjU2YjAzNmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDUzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQwOTAwXzIyMTA4NDA5OSIsInBwdyI6IjN1NyJ9.ILXWkcWK08bEKAVviLYtAzVdY5nv8rjvqEa5z9tFlAI",
@@ -464,8 +468,8 @@
       "last_race": "16:00",
       "alert_from": "2027-01-02T10:00:00+09:00",
       "next_race": {
-        "race": 9,
-        "start": "14:20"
+        "race": 10,
+        "start": "14:51"
       },
       "cancelled_races": [],
       "official_results_closed": false,
@@ -473,7 +477,7 @@
       "intermission": null,
       "guidance_switch_at": "2027-01-02T16:48:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -787,26 +791,36 @@
       "held": true,
       "visible": false,
       "playlist_publish_at": null,
-      "retain_stream_cache": true,
+      "retain_stream_cache": false,
       "ended": false,
-      "active": true,
-      "cancelled": false,
+      "active": false,
+      "cancelled": true,
       "mode": "morning",
       "mode_label": "モーニング",
       "first_race": "09:00",
       "last_race": "15:40",
       "alert_from": "2027-01-02T08:30:00+09:00",
-      "next_race": {
-        "race": 10,
-        "start": "14:28"
-      },
-      "cancelled_races": [],
-      "official_results_closed": false,
-      "stream_window": "live_or_prestart",
+      "next_race": null,
+      "cancelled_races": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "official_results_closed": true,
+      "stream_window": "cancelled_hidden",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T16:28:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
@@ -819,106 +833,126 @@
           "race": 1,
           "start": "09:00",
           "name": "朝トコ小判R",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 2,
           "start": "09:06",
           "name": "予選",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 3,
           "start": "09:12",
           "name": "予選",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 4,
           "start": "09:18",
           "name": "予選",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 5,
           "start": "09:24",
           "name": "三A傑戦",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 6,
           "start": "09:30",
           "name": "昼トコ小判R",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 7,
           "start": "09:36",
           "name": "予選",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 8,
           "start": "09:42",
           "name": "予選",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 9,
           "start": "09:48",
           "name": "予選",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 10,
           "start": "14:28",
           "name": "予選",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 11,
           "start": "15:02",
           "name": "予選",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         },
         {
           "race": 12,
           "start": "15:40",
           "name": "予選トコタン賞",
-          "meeting_title": "常滑市長杯争奪2027新春特別競走"
+          "meeting_title": "常滑市長杯争奪2027新春特別競走",
+          "official_status": "cancelled"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "source": "official schedule change"
     },
     "boat.tsu": {
       "jcd": "09",
       "name": "津",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2027-01-02T09:55:10.952794+09:00",
-      "retain_stream_cache": true,
+      "retain_stream_cache": false,
       "ended": false,
-      "active": true,
-      "cancelled": false,
+      "active": false,
+      "cancelled": true,
       "mode": "day",
       "mode_label": "デイ",
       "first_race": "10:29",
       "last_race": "16:13",
       "alert_from": "2027-01-02T09:59:00+09:00",
-      "next_race": {
-        "race": 9,
-        "start": "14:23"
-      },
-      "cancelled_races": [],
-      "official_results_closed": false,
-      "stream_window": "live_or_prestart",
+      "next_race": null,
+      "cancelled_races": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "official_results_closed": true,
+      "stream_window": "cancelled_hidden",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T17:01:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
-      "waiting": true,
+      "waiting": false,
       "remove_at": "2027-01-02T16:16:00+09:00",
       "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
       "ready_before_first_race": true,
@@ -928,76 +962,88 @@
           "race": 1,
           "start": "10:29",
           "name": "ツッキーレース",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "confirmed"
         },
         {
           "race": 2,
           "start": "10:59",
           "name": "予選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "confirmed"
         },
         {
           "race": 3,
           "start": "11:28",
           "name": "予選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 4,
           "start": "12:40",
           "name": "予選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 5,
           "start": "12:42",
           "name": "5ールドレース",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 6,
           "start": "12:48",
           "name": "予選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 7,
           "start": "12:54",
           "name": "予選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 8,
           "start": "13:00",
           "name": "予選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 9,
           "start": "14:23",
           "name": "予選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 10,
           "start": "14:57",
           "name": "予選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 11,
           "start": "15:34",
           "name": "新春特選",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         },
         {
           "race": 12,
           "start": "16:13",
           "name": "ツッキー選抜戦",
-          "meeting_title": "伊勢新聞社新春レース"
+          "meeting_title": "伊勢新聞社新春レース",
+          "official_status": "cancelled"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "source": "official schedule change"
     },
     "boat.mikuni": {
       "jcd": "10",

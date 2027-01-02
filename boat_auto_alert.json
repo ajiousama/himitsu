@@ -1,15 +1,12 @@
 {
   "system": "boat-auto-v3",
   "date": "2027-01-02",
-  "checked_at": "2027-01-02T14:18:27.090233+09:00",
+  "checked_at": "2027-01-02T14:20:08.011177+09:00",
   "active": true,
   "kind": "system_error",
   "title": "BOAT自動更新エラー",
-  "message": "official_cards: RuntimeError (venue index: TimeoutError) / 公式結果確認保留: 桐生 TimeoutError / 公式結果確認保留: 常滑 TimeoutError / 公式結果確認保留: 蒲郡 TimeoutError / 公式結果確認保留: 浜名湖 TimeoutError / 公式結果確認保留: 津 TimeoutError / 公式結果確認保留: 江戸川 TimeoutError / 公式結果確認保留: 住之江 TimeoutError / 公式結果確認保留: 児島 TimeoutError / 公式結果確認保留: 宮島 TimeoutError / 公式結果確認保留: 丸亀 TimeoutError / 公式結果確認保留: 三国 TimeoutError / 公式結果確認保留: 鳴門 TimeoutError / 公式結果確認保留: 芦屋 TimeoutError / 公式結果確認保留: 徳山 TimeoutError / 公式結果確認保留: 下関 TimeoutError / 公式結果確認保留: 唐津 TimeoutError / 開始時刻が近い開催場の当日中継を取得・再生確認できません",
-  "seed_required_venues": [
-    "常滑",
-    "津"
-  ],
+  "message": "official_cards: RuntimeError (venue index: TimeoutError) / 公式結果確認保留: 桐生 TimeoutError / 公式結果確認保留: 常滑 TimeoutError / 公式結果確認保留: 蒲郡 TimeoutError / 公式結果確認保留: 浜名湖 TimeoutError / 公式結果確認保留: 津 TimeoutError / 公式結果確認保留: 江戸川 TimeoutError / 公式結果確認保留: 住之江 TimeoutError / 公式結果確認保留: 児島 TimeoutError / 公式結果確認保留: 宮島 TimeoutError / 公式結果確認保留: 丸亀 TimeoutError / 公式結果確認保留: 三国 TimeoutError / 公式結果確認保留: 鳴門 TimeoutError / 公式結果確認保留: 芦屋 TimeoutError / 公式結果確認保留: 徳山 TimeoutError / 公式結果確認保留: 下関 TimeoutError / 公式結果確認保留: 唐津 TimeoutError",
+  "seed_required_venues": [],
   "system_errors": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "公式結果確認保留: 桐生 TimeoutError",
@@ -27,20 +24,8 @@
     "公式結果確認保留: 芦屋 TimeoutError",
     "公式結果確認保留: 徳山 TimeoutError",
     "公式結果確認保留: 下関 TimeoutError",
-    "公式結果確認保留: 唐津 TimeoutError",
-    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
+    "公式結果確認保留: 唐津 TimeoutError"
   ],
-  "cloud_failures": [
-    {
-      "jcd": "08",
-      "name": "常滑",
-      "error": "ValueError: ended VOD playlist is not a live stream"
-    },
-    {
-      "jcd": "09",
-      "name": "津",
-      "error": "ValueError: ended VOD playlist is not a live stream"
-    }
-  ],
+  "cloud_failures": [],
   "recovery": "automatic retry; no manual SEED dependency"
 }
