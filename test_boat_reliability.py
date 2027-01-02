@@ -97,7 +97,7 @@ class ReliabilityTests(unittest.TestCase):
                     os.chdir(directory)
                     boat.FREEWIFI.write_text('#EXTM3U\n')
                     boat.GUIDES.write_text('<tv/>')
-                    with patch('sys.argv', ['boat_auto_system.py']), patch.object(boat, 'now_jst', return_value=now), patch.object(boat, 'load_schedule', return_value=({'10': card(self.day, 8)}, now.isoformat(), [])), patch.object(boat, 'refresh_cloud_streams', return_value={'requested': 1, 'fetched': 0, 'failures': [{'jcd':'10','error':'HTTPError: playback check failed'}]}):
+                    with patch('sys.argv', ['boat_auto_system.py']), patch.object(boat, 'now_jst', return_value=now), patch.object(boat, 'load_schedule', return_value=({'10': card(self.day, 8)}, now.isoformat(), [])), patch.object(boat, 'refresh_official_results', return_value=({}, {}, [])), patch.object(boat, 'detect_cancelled_venues', return_value=set()), patch.object(boat, 'refresh_cloud_streams', return_value={'requested': 1, 'fetched': 0, 'failures': [{'jcd':'10','error':'HTTPError: playback check failed'}]}):
                         boat.main()
                     status = json.loads(boat.STATUS.read_text())
                     self.assertEqual(status['alert']['active'], should_alert)
@@ -198,5 +198,79 @@ class ReliabilityTests(unittest.TestCase):
             self.assertEqual(titles, ['本日の開催予定に変更があります'])
 
 
+    def test_official_result_monitor_validates_range_and_date(self):
+        day = date(2027, 1, 2)
+        def fixture(cancel_from=3, wrong_day=False):
+            hd = '20270101' if wrong_day else '20270102'
+            rows = []
+            for n in range(1, 13):
+                result = 'レース中止' if n >= cancel_from else '2 - 1 - 5 ¥970'
+                rows.append(f'<tr><td><a href="/owpc/pc/race/raceresult?rno={n}&amp;jcd=09&amp;hd={hd}">{n}R</a></td><td>{result}</td></tr>')
+            return '<table><tr><th>組合わせ</th><th>払戻金</th></tr>' + ''.join(rows) + '</table>'
+        parsed = boat.parse_official_results(fixture(), day, '09')
+        self.assertEqual([n for n, s in parsed.items() if s == 'cancelled'], list(range(3, 13)))
+        self.assertEqual([n for n, s in parsed.items() if s == 'confirmed'], [1, 2])
+        with self.assertRaises(ValueError):
+            boat.parse_official_results(fixture(wrong_day=True), day, '09')
+        with self.assertRaises(ValueError):
+            boat.parse_official_results(fixture(), day, '08')
+
+    def test_result_monitor_interval_and_retention(self):
+        day = self.day
+        now = self.now.replace(hour=12)
+        cards = {'09': card(day, 10, 30)}
+        old = {'date': day.isoformat(), 'official_results_checked_at': {'09': (now-timedelta(minutes=4)).isoformat()},
+               'official_race_results': {'09': {'1': 'confirmed', '3': 'cancelled'}}}
+        with patch.object(playback, 'read_url') as read:
+            records, checks, warnings = boat.refresh_official_results(now, cards, old)
+            read.assert_not_called()
+        self.assertEqual(cards['09'][2]['official_status'], 'cancelled')
+        with patch.object(playback, 'read_url', side_effect=TimeoutError) as read:
+            records, checks, warnings = boat.refresh_official_results(now+timedelta(minutes=2), cards, old)
+            read.assert_called_once()
+        self.assertEqual(records['09']['3'], 'cancelled')
+        self.assertTrue(warnings)
+
+    def test_partial_official_cancellation_hides_verified_stream_and_preserves_history(self):
+        now = self.now.replace(hour=12)
+        races = card(self.day, 10, 30)
+        for r in races:
+            r['official_status'] = 'confirmed' if r['race'] < 3 else 'cancelled'
+        streams = {'boat.tsu': {'url': self.url, 'playback_verified': True, 'first_verified_at': self.now.isoformat()}}
+        venues, rows, _ = boat.build_venue_state({'09': races}, streams, now, {'09'})
+        item = venues['boat.tsu']
+        self.assertTrue(item['official_results_closed'])
+        self.assertFalse(item['visible'])
+        self.assertFalse(item['seed_required'])
+        self.assertEqual(item['cancelled_races'], list(range(3,13)))
+        self.assertEqual(rows, [])
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / 'epg.xml'
+            boat.overlay_epg_file(p, {'09': races}, self.day, {'09'})
+            root = ET.parse(p).getroot()
+            titles = [p.findtext('title','') for p in root.findall('programme')]
+            self.assertTrue(any('【１Ｒ】' in title for title in titles))
+            self.assertTrue(any('【２Ｒ】' in title for title in titles))
+            self.assertTrue(any('3R以降中止' in title for title in titles))
+            self.assertFalse(any('【３Ｒ】' in title for title in titles))
+            from normalize_race_epg_switch import normalize_root, validate_root
+            normalize_root(root)
+            validate_root(root, 'partial cancellation')
+
+    def test_all_cancelled_official_result_removes_stream(self):
+        races = card(self.day, 10, 30)
+        for r in races:
+            r['official_status'] = 'cancelled'
+        venues, rows, _ = boat.build_venue_state({'08': races}, {}, self.now, {'08'})
+        self.assertTrue(venues['boat.tokoname']['official_results_closed'])
+        self.assertFalse(rows)
+
+    def test_regular_single_cancel_does_not_close_venue(self):
+        races = card(self.day, 10, 30)
+        races[0]['official_status'] = 'confirmed'
+        races[1]['official_status'] = 'cancelled'
+        self.assertFalse(boat.terminal_cancellation(races))
+
 if __name__ == '__main__':
     unittest.main()
+

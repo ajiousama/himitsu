@@ -106,6 +106,20 @@ def validate(state=None, cards=None):
                                  if p.get('channel') == cid and p.get('start', '').startswith(day.strftime('%Y%m%d'))),
                                 key=lambda p: p.get('start'))
             titles = [p.findtext('title', '') for p in programmes]
+            if boat.terminal_cancellation(races):
+                confirmed = [r['race'] for r in races if r.get('official_status') == 'confirmed']
+                if not confirmed:
+                    if titles != ['本日の開催予定に変更があります']:
+                        raise RuntimeError(f'{path}: full cancellation EPG missing: {cid}')
+                    continue
+                expected = max(confirmed)
+                if sum(bool(re.search(r'【[０-９0-9]+Ｒ】', title)) for title in titles) != expected:
+                    raise RuntimeError(f'{path}: partial cancellation race history missing: {cid}')
+                if not any('中止' in title for title in titles):
+                    raise RuntimeError(f'{path}: partial cancellation announcement missing: {cid}')
+                if any(a.get('stop') > b.get('start') for a, b in zip(programmes, programmes[1:])):
+                    raise RuntimeError(f'{path}: overlapping cancellation EPG: {cid}')
+                continue
             if jcd in cancelled:
                 if titles != ['本日の開催予定に変更があります']:
                     raise RuntimeError(f'{path}: cancellation EPG missing: {cid}')
@@ -123,3 +137,4 @@ if __name__ == '__main__':
     import sys
     refresh_cx2()
     overlay_state(epg_only='--epg-only' in sys.argv)
+

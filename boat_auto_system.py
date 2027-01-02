@@ -42,6 +42,8 @@ JST = timezone(timedelta(hours=9))
 ACQUIRE_LEAD_MINUTES = 150
 ALERT_LEAD_MINUTES = 30
 CANCELLATION_LEAD_MINUTES = 180
+OFFICIAL_SCHEDULE_INTERVAL_SECONDS = 300
+OFFICIAL_RESULT_INTERVAL_SECONDS = 300
 RACE_SWITCH_MINUTES = 3
 PLAYLIST_RETENTION_POLICY = "当日の映像・音声の初回再生確認後に一覧へ追加。開始前は非表示、開始済みの一時不調は復旧待ち。最終R締切3分後（最終EPG枠終了）に一覧から非表示。前日URLは使用しない。"
 INTERMISSION_MIN_GAP_MINUTES = 60
@@ -214,7 +216,8 @@ def cached_cards(state: dict, day: date) -> dict:
         try:
             races = [{'race': int(r['race']),
                       'start': datetime.combine(day, time.fromisoformat(r['start']), tzinfo=JST),
-                      'name': r.get('name') or 'ボートレース', 'meeting_title': r.get('meeting_title') or ''} for r in item['races']]
+                      'name': r.get('name') or 'ボートレース', 'meeting_title': r.get('meeting_title') or '',
+                      **({'official_status': r['official_status']} if r.get('official_status') else {})} for r in item['races']]
             if races and item['jcd'] in VENUES:
                 cards[item['jcd']] = races
         except (ValueError, KeyError, TypeError):
@@ -249,15 +252,25 @@ def official_cards(day: date) -> dict:
         if [r['race'] for r in races] != list(range(1, 13)) or not all(a['start'] < b['start'] for a, b in zip(races, races[1:])):
             raise ValueError(f'official incomplete or unordered race card: {code}')
         return code, races
+    cards = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        return dict(pool.map(get, codes))
+        futures = {pool.submit(get, code): code for code in codes}
+        for future in as_completed(futures):
+            try:
+                code, races = future.result()
+                cards[code] = races
+            except Exception as exc:
+                print(f'BOAT AUTO official card check deferred: {futures[future]} {type(exc).__name__}')
+    if not cards:
+        raise ValueError('no complete official venue cards')
+    return cards
 
 
 def load_schedule(now: datetime, state: dict) -> tuple[dict, str, list]:
     cached = cached_cards(state, now.date())
     checked = str(state.get('schedule_checked_at') or '')
     try:
-        recent = (now - datetime.fromisoformat(checked)).total_seconds() < 900
+        recent = (now - datetime.fromisoformat(checked)).total_seconds() < OFFICIAL_SCHEDULE_INTERVAL_SECONDS
     except ValueError:
         recent = False
     if cached and recent:
@@ -271,7 +284,7 @@ def load_schedule(now: datetime, state: dict) -> tuple[dict, str, list]:
                 raise ValueError('empty schedule')
             if cached.keys() - cards.keys():
                 errors.append('開催表から場が消失したため当日確認済みの開催表を保持')
-            return {**cached, **cards}, now.isoformat(), errors
+            return ({**cards, **cached} if provider_name == "fetch_cards" and cached else {**cached, **cards}), now.isoformat(), errors
         except Exception as exc:
             suffix = ' HTTP Error 404' if schedule_not_published_error(exc) else ''
             detail = f' ({str(exc)[:120]})' if provider_name == 'official_cards' else ''
@@ -279,6 +292,96 @@ def load_schedule(now: datetime, state: dict) -> tuple[dict, str, list]:
     if cached:
         return cached, checked, errors
     raise RuntimeError(' / '.join(errors))
+
+
+def parse_official_results(source: str, day: date, jcd: str) -> dict[int, str]:
+    """Read only the official result list's first full payout table.
+    Verify all 12 race links match the requested venue and date; empty/pending
+    results stay unknown. No stream acquisition or inference from a clock gap.
+    """
+    for table in re.findall(r'<table\b[^>]*>(.*?)</table>', source, re.I | re.S):
+        if '払戻金' not in table or '組合わせ' not in table:
+            continue
+        rows = {}
+        for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', table, re.I | re.S):
+            cells = re.findall(r'<td\b[^>]*>(.*?)</td>', row, re.I | re.S)
+            if not cells:
+                continue
+            m = re.search(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>\s*(1[0-2]|[1-9])R\s*</a>', cells[0], re.I)
+            if not m:
+                continue
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(html.unescape(m[1])).query)
+            n = int(m[2])
+            if query.get('hd') != [day.strftime('%Y%m%d')] or query.get('jcd') != [jcd] or query.get('rno') != [str(n)] or n in rows:
+                raise ValueError('wrong day/venue or duplicate official result row')
+            text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', row)).split())
+            if re.search(r'レース\s*中止', text):
+                rows[n] = 'cancelled'
+            elif re.search(r'(?:¥|￥|円)\s*[0-9,]+|[0-9,]+\s*円|不成立', text):
+                rows[n] = 'confirmed'
+            else:
+                rows[n] = 'pending'
+        if set(rows) == set(range(1, 13)):
+            return rows
+    raise ValueError('official result list not yet complete')
+
+
+def refresh_official_results(now: datetime, cards: dict, previous_state: dict) -> tuple[dict, dict, list]:
+    """Poll active-day official result metadata in parallel every five minutes.
+    A failure cannot clear known same-day cancellations/results. Transactional
+    per-venue publication permits a single unavailable page without blocking all.
+    """
+    same_day = previous_state.get('date') == now.date().isoformat()
+    old = previous_state.get('official_race_results') if same_day else {}
+    checked = previous_state.get('official_results_checked_at') if same_day else {}
+    records = dict(old or {})
+    checks = dict(checked or {})
+    warnings = []
+    def due(jcd, races):
+        if not races or now < races[0]['start'] - timedelta(minutes=CANCELLATION_LEAD_MINUTES):
+            return False
+        prior = records.get(jcd) or {}
+        if len(prior) == 12 and all(v in ('confirmed', 'cancelled') for v in prior.values()):
+            return False
+        try:
+            return (now - datetime.fromisoformat(checks.get(jcd, ''))).total_seconds() >= OFFICIAL_RESULT_INTERVAL_SECONDS
+        except (ValueError, TypeError):
+            return True
+    candidates = [jcd for jcd, races in cards.items() if due(jcd, races)]
+    def fetch(jcd):
+        url = f'https://www.boatrace.jp/owpc/pc/race/resultlist?hd={now:%Y%m%d}&jcd={jcd}'
+        source = boat_playback.read_url(url).decode('utf-8', 'replace')
+        return parse_official_results(source, now.date(), jcd)
+    with ThreadPoolExecutor(max_workers=min(6, max(1, len(candidates)))) as pool:
+        futures = {pool.submit(fetch, jcd): jcd for jcd in candidates}
+        for future in as_completed(futures):
+            jcd = futures[future]
+            checks[jcd] = now.isoformat()
+            try:
+                fresh = future.result()
+                prior = dict(records.get(jcd) or {})
+                # A blank/regressed result page must never erase a confirmed result.
+                for n, value in fresh.items():
+                    key = str(n)
+                    if value != 'pending':
+                        prior[key] = value
+                    else:
+                        prior.setdefault(key, 'pending')
+                records[jcd] = prior
+            except Exception as exc:
+                warnings.append(f'公式結果確認保留: {VENUES[jcd][0]} {type(exc).__name__}')
+    for jcd, races in cards.items():
+        for race in races:
+            status = (records.get(jcd) or {}).get(str(race['race']))
+            if status in ('confirmed', 'cancelled'):
+                race['official_status'] = status
+    return records, checks, warnings
+
+
+def terminal_cancellation(races: list[dict]) -> bool:
+    """Entire meeting or all remaining races cancelled after completed races."""
+    return bool(len(races) == 12 and any(r.get('official_status') == 'cancelled' for r in races)
+                and all(r.get('official_status') in ('confirmed', 'cancelled') for r in races))
 
 
 def jwt_payload(url: str) -> dict:
@@ -366,7 +469,7 @@ def detect_cancelled_venues(day: date, cards: dict[str, list[dict]]) -> set[str]
         text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', source)))
         # Official notices may say "中止・打ち切り" without repeating today's date.
         # Only match an explicit cancellation notice, not a bare race-result label.
-        notice = r'(?:開催(?:は|を|が)?|レース(?:は|を|が)?|第[０-９0-9]+[ＲR](?:以降)?(?:は|を|が)?)[^。\n]{0,80}?(?:中止|打ち切り|打切り|順延|延期)'
+        notice = r'(?:開催(?:は|を|が)?|全(?:１２|12)?(?:レース|[ＲR])(?:は|を|が)?)[^。\n]{0,80}?(?:中止|打ち切り|打切り|順延|延期)'
         dated = re.search(re.escape(day_label) + r'[^。\n]{0,160}?' + notice, text)
         undated = re.search(notice, text)
         dated_postponement = re.search(re.escape(day_label) + r'\s*(?:は|の開催は|開催は)?\s*(?:順延|延期|中止|打ち切り|打切り)', text)
@@ -638,7 +741,8 @@ def build_venue_state(
         alert_from = first - timedelta(minutes=ALERT_LEAD_MINUTES)
         finish = last + timedelta(minutes=RACE_SWITCH_MINUTES)
         guidance_switch = finish + timedelta(minutes=END_GRACE_MINUTES)
-        is_cancelled = jcd in cancelled
+        result_closed = terminal_cancellation(races)
+        is_cancelled = jcd in cancelled or result_closed
         intermission = intermission_window(races, now) if not is_cancelled else None
         ended = now >= finish and not is_cancelled
         active = alert_from <= now < finish and not is_cancelled and not intermission
@@ -650,7 +754,7 @@ def build_venue_state(
         # A venue is first published only after today's audio/video verification.
         # Preserve already-started venues during recovery without advertising
         # a pre-broadcast placeholder. Never use yesterday's stream.
-        eligible = bool(now < finish and (not is_cancelled or current_url))
+        eligible = bool(now < finish and not result_closed and (not is_cancelled or current_url))
         ever_verified = bool(current_url and stream.get('first_verified_at'))
         visible = bool(eligible and (source_ready or ever_verified))
         playable = bool(visible and not ended and source_ready)
@@ -666,7 +770,8 @@ def build_venue_state(
         seed_required = bool(active and not source_ready and reverify_due)
         race_rows = [
             {"race": race["race"], "start": race["start"].strftime("%H:%M"), "name": race["name"],
-             **({"meeting_title": race["meeting_title"]} if race.get("meeting_title") else {})}
+             **({"meeting_title": race["meeting_title"]} if race.get("meeting_title") else {}),
+             **({"official_status": race["official_status"]} if race.get("official_status") else {})}
             for race in races
         ]
         item = {
@@ -684,8 +789,10 @@ def build_venue_state(
             "first_race": first.strftime("%H:%M"),
             "last_race": last.strftime("%H:%M"),
             "alert_from": alert_from.isoformat(),
-            "next_race": next_race(races, now),
-            "stream_window": "ended_hidden" if ended else ("intermission" if intermission else ("live_or_prestart" if active else "scheduled")),
+            "next_race": None if result_closed else next_race([r for r in races if r.get("official_status") != "cancelled"], now),
+            "cancelled_races": [r["race"] for r in races if r.get("official_status") == "cancelled"],
+            "official_results_closed": result_closed,
+            "stream_window": "cancelled_hidden" if result_closed else ("ended_hidden" if ended else ("intermission" if intermission else ("live_or_prestart" if active else "scheduled"))),
             "intermission": intermission,
             "guidance_switch_at": guidance_switch.isoformat(),
             "seed_required": seed_required,
@@ -815,12 +922,14 @@ def overlay_epg_file(path: Path, cards: dict[str, list[dict]], day: date, cancel
         name, cid, _logo = VENUES[jcd]
         mode = mode_for(races)
         ensure_channel(root, cid, f"BOATRACE{name}")
-        if jcd in cancelled:
+        result_closed = terminal_cancellation(races)
+        cancelled_nums = [r["race"] for r in races if r.get("official_status") == "cancelled"]
+        if (jcd in cancelled and not result_closed) or (result_closed and len(cancelled_nums) == len(races)):
             start = datetime.combine(day, time(0, 0), tzinfo=JST)
             add_programme(
                 root, cid, start, end_of_day,
                 "本日の開催予定に変更があります",
-                f"BOATRACE{name}は公式発表で中止・順延・延期等の案内があります。最新情報は主催者発表をご確認ください。",
+                (f"BOATRACE{name}は公式結果で全12R中止を確認。" if result_closed else f"BOATRACE{name}は公式発表で中止・順延・延期等の案内があります。最新情報は主催者発表をご確認ください。"),
             )
             count += 1
             continue
@@ -837,19 +946,35 @@ def overlay_epg_file(path: Path, cards: dict[str, list[dict]], day: date, cancel
                 f"BOATRACE{name}\n本日開催\n開催区分: {MODE_LABEL[mode]}\n1R締切予定: {races[0]['start'].strftime('%H:%M')}",
             )
             count += 1
-        for index, race in enumerate(races):
+        if result_closed:
+            last_confirmed = max(r["race"] for r in races if r.get("official_status") == "confirmed")
+            race_grid = [r for r in races if r["race"] <= last_confirmed]
+        else:
+            race_grid = races
+        for index, race in enumerate(race_grid):
             start = prestart_end if index == 0 else races[index - 1]["start"] + timedelta(minutes=RACE_SWITCH_MINUTES)
             stop = race["start"] + timedelta(minutes=RACE_SWITCH_MINUTES)
             number = str(race["race"]).translate(FULLWIDTH)
-            title = f"【{number}Ｒ】 {race['start'].strftime('%H:%M')}締切  🚤【BOATRACE{name} 🚤】"
+            title = (f"【{number}Ｒ】 {race['start'].strftime('%H:%M')}締切（中止）  🚤【BOATRACE{name} 🚤】" if race.get("official_status") == "cancelled" else f"【{number}Ｒ】 {race['start'].strftime('%H:%M')}締切  🚤【BOATRACE{name} 🚤】")
             description = (
                 f"ボートレース BOATRACE{name}\n"
                 f"開催区分: {MODE_LABEL[mode]}\n"
                 f"締切予定: {race['start'].strftime('%H:%M')}\n"
                 f"{race['name']}"
             )
+            if race.get("official_status") == "cancelled":
+                description = f"BOATRACE{name} 第{race['race']}Rは公式結果で中止確認。"
             add_programme(root, cid, start, stop, title, description)
             count += 1
+        if result_closed:
+            stopped_at = race_grid[-1]["start"] + timedelta(minutes=RACE_SWITCH_MINUTES)
+            if last_confirmed < 12:
+                notice = f"{last_confirmed + 1}R以降中止"
+            else:
+                notice = "本日の開催は終了しました（一部中止）"
+            add_programme(root, cid, stopped_at, end_of_day, notice, f"公式結果で中止確認：{'、'.join(map(str, cancelled_nums))}R")
+            count += 1
+            continue
         ended_at = races[-1]["start"] + timedelta(minutes=RACE_SWITCH_MINUTES)
         guidance_at = ended_at + timedelta(minutes=END_GRACE_MINUTES)
         future_days = []
@@ -1020,9 +1145,10 @@ def main() -> int:
 
     previous_cancelled = {
         str(jcd).zfill(2) for jcd in (previous_state.get("cancelled_jcd") or [])
+        if previous_state.get("date") == day.isoformat()
         if str(jcd).zfill(2) in cards
     }
-    cancellation_warnings = []
+    official_results, official_checks, cancellation_warnings = refresh_official_results(now, cards, previous_state)
     streams = load_current_streams(day)
     # Probe official cancellation status before stream acquisition/readiness.
     # Typhoon and rough-water postponements are often announced hours before 1R.
@@ -1036,8 +1162,9 @@ def main() -> int:
     }
     try:
         cancelled_jcd = previous_cancelled | detect_cancelled_venues(day, cancellation_candidates)
+        cancelled_jcd.update(jcd for jcd, races in cards.items() if terminal_cancellation(races))
     except Exception as exc:
-        cancelled_jcd = previous_cancelled
+        cancelled_jcd = previous_cancelled | {jcd for jcd, races in cards.items() if terminal_cancellation(races)}
         cancellation_warnings.append(f"中止情報確認失敗: {type(exc).__name__}")
     if cancelled_jcd:
         names = "、".join(VENUES[jcd][0] for jcd in sorted(cancelled_jcd))
@@ -1097,6 +1224,10 @@ def main() -> int:
         "last_update_ok": not system_errors,
         "schedule_source": SCHEDULE_API.format(year=day.strftime("%Y"), ymd=day.strftime("%Y%m%d")),
         "schedule_checked_at": schedule_checked_at,
+        "official_race_results": official_results,
+        "official_results_checked_at": official_checks,
+        "official_schedule_interval_seconds": OFFICIAL_SCHEDULE_INTERVAL_SECONDS,
+        "official_result_interval_seconds": OFFICIAL_RESULT_INTERVAL_SECONDS,
         "schedule_warnings": schedule_warnings + cancellation_warnings,
         "cancelled_jcd": sorted(cancelled_jcd),
         "cancelled_venues": [VENUES[jcd][0] for jcd in sorted(cancelled_jcd)],
@@ -1147,3 +1278,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

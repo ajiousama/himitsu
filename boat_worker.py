@@ -131,7 +131,7 @@ def main():
             status = {'checked_at': datetime.now(timezone.utc).isoformat(),
                       'run_id': os.environ.get('GITHUB_RUN_ID'),
                       'cycles': cycles + 1, 'successor_queued': successor,
-                      'strategy': 'continuous worker, 60-second retry; 5-minute verified-stream probes; CX2 token refresh'}
+                      'strategy': 'continuous worker, 60-second retry; 5-minute official race card/result metadata checks and verified-stream probes; CX2 token refresh'}
             snapshot = {name: Path(name).read_bytes() for name in STATE_FILES}
             snapshot['boat_worker_status.json'] = (json.dumps(status, indent=2) + '\n').encode()
             publish(snapshot)
@@ -167,3 +167,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
