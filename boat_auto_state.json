@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T12:55:58.548781+09:00",
+  "generated_at": "2027-01-02T12:57:06.306952+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T12:52:11.927236+09:00",
@@ -26,21 +26,24 @@
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 11,
+  "active_count": 12,
   "ended_kept": [],
-  "seed_required": false,
-  "seed_required_venues": [],
+  "seed_required": true,
+  "seed_required_venues": [
+    "常滑"
+  ],
   "system_errors": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
-    "開催表から場が消失したため当日確認済みの開催表を保持"
+    "開催表から場が消失したため当日確認済みの開催表を保持",
+    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
   ],
   "phase_counts": {
     "morning": {
       "held": 6,
       "acquired": 5,
-      "active": 5,
+      "active": 6,
       "ended": 0,
-      "seed_required": 0,
+      "seed_required": 1,
       "cancelled": 0
     },
     "day": {
@@ -69,9 +72,14 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 14,
+    "requested": 16,
     "fetched": 10,
     "failures": [
+      {
+        "jcd": "08",
+        "name": "常滑",
+        "error": "ValueError: ended VOD playlist is not a live stream"
+      },
       {
         "jcd": "09",
         "name": "津",
@@ -79,6 +87,11 @@
       }
     ],
     "deferred": [
+      {
+        "jcd": "01",
+        "name": "桐生",
+        "start": "2027-01-02T14:45:00+09:00"
+      },
       {
         "jcd": "07",
         "name": "蒲郡",
@@ -141,7 +154,7 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiM2RhNTRkNTYyN2E3NDI3ZWE3ODQ1NDRjYmVkZGEzOTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.p_I314ap-lHf77PQZ8pVrzJB_6oyoTksQYrEEWociD4",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-02T09:55:10.952794+09:00",
-      "checked_at": "2027-01-02T12:56:52.907288+09:00",
+      "checked_at": "2027-01-02T12:58:00.737611+09:00",
       "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
       "playback_verified": false,
       "probe": {
@@ -151,7 +164,7 @@
         "video_decoded": true,
         "audio_decoded": true
       },
-      "consecutive_failures": 23
+      "consecutive_failures": 24
     },
     "boat.mikuni": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/004c392dcd9642be97bb8bbbb56b036f/cbcb5c1c28e544ceba221557e9ce0691/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiMDA0YzM5MmRjZDk2NDJiZTk3YmI4YmJiYjU2YjAzNmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDUzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQwOTAwXzIyMTA4NDA5OSIsInBwdyI6IjN1NyJ9.ILXWkcWK08bEKAVviLYtAzVdY5nv8rjvqEa5z9tFlAI",
@@ -388,7 +401,8 @@
           "meeting_title": "第60回スポーツニッポン杯 第55回群馬ダービー"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2027-01-02T14:45:00+09:00",
+      "source": "公式BR配信開始待ち 14:45"
     },
     "boat.edogawa": {
       "jcd": "03",
@@ -724,7 +738,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -735,16 +749,11 @@
         "race": 8,
         "start": "13:27"
       },
-      "stream_window": "intermission",
-      "intermission": {
-        "after_race": 7,
-        "next_race": 8,
-        "from": "2027-01-02T09:39:00+09:00",
-        "until": "2027-01-02T12:57:00+09:00"
-      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
       "guidance_switch_at": "2027-01-02T16:28:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
+      "seed_required": true,
+      "reverify_due": true,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
@@ -958,7 +967,7 @@
       "intermission": null,
       "guidance_switch_at": "2027-01-02T15:11:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1604,14 +1613,14 @@
       "last_race": "14:05",
       "alert_from": "2027-01-02T08:05:00+09:00",
       "next_race": {
-        "race": 10,
-        "start": "12:56"
+        "race": 11,
+        "start": "13:29"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T14:53:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
