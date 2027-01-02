@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T12:48:56.785912+09:00",
+  "generated_at": "2027-01-02T12:50:02.582458+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T12:37:07.411749+09:00",
@@ -72,7 +72,7 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 12,
+    "requested": 13,
     "fetched": 10,
     "failures": [
       {
@@ -86,6 +86,11 @@
         "jcd": "07",
         "name": "蒲郡",
         "start": "2027-01-02T14:10:00+09:00"
+      },
+      {
+        "jcd": "15",
+        "name": "丸亀",
+        "start": "2027-01-02T13:45:00+09:00"
       }
     ]
   },
@@ -134,7 +139,7 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiM2RhNTRkNTYyN2E3NDI3ZWE3ODQ1NDRjYmVkZGEzOTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.p_I314ap-lHf77PQZ8pVrzJB_6oyoTksQYrEEWociD4",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-02T09:55:10.952794+09:00",
-      "checked_at": "2027-01-02T12:49:51.071259+09:00",
+      "checked_at": "2027-01-02T12:50:56.820749+09:00",
       "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
       "playback_verified": false,
       "probe": {
@@ -144,7 +149,7 @@
         "video_decoded": true,
         "audio_decoded": true
       },
-      "consecutive_failures": 17
+      "consecutive_failures": 18
     },
     "boat.mikuni": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/004c392dcd9642be97bb8bbbb56b036f/cbcb5c1c28e544ceba221557e9ce0691/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiMDA0YzM5MmRjZDk2NDJiZTk3YmI4YmJiYjU2YjAzNmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDUzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQwOTAwXzIyMTA4NDA5OSIsInBwdyI6IjN1NyJ9.ILXWkcWK08bEKAVviLYtAzVdY5nv8rjvqEa5z9tFlAI",
@@ -399,14 +404,14 @@
       "last_race": "16:00",
       "alert_from": "2027-01-02T10:00:00+09:00",
       "next_race": {
-        "race": 6,
-        "start": "12:49"
+        "race": 7,
+        "start": "13:19"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T16:48:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1360,7 +1365,8 @@
           "meeting_title": "市長杯争奪 BOATRACEまるがめ大賞"
         }
       ],
-      "source": "automatic cloud SEED pending"
+      "provider_stream_start": "2027-01-02T13:45:00+09:00",
+      "source": "公式BR配信開始待ち 13:45"
     },
     "boat.kojima": {
       "jcd": "16",
