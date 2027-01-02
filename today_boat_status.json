@@ -2,12 +2,49 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T13:56:51.519965+09:00",
-  "last_update_ok": true,
+  "generated_at": "2027-01-02T13:59:24.837640+09:00",
+  "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
-  "schedule_checked_at": "2027-01-02T13:53:15.841419+09:00",
+  "schedule_checked_at": "2027-01-02T13:59:24.837640+09:00",
+  "official_race_results": {},
+  "official_results_checked_at": {
+    "07": "2027-01-02T13:59:24.837640+09:00",
+    "03": "2027-01-02T13:59:24.837640+09:00",
+    "01": "2027-01-02T13:59:24.837640+09:00",
+    "06": "2027-01-02T13:59:24.837640+09:00",
+    "09": "2027-01-02T13:59:24.837640+09:00",
+    "08": "2027-01-02T13:59:24.837640+09:00",
+    "14": "2027-01-02T13:59:24.837640+09:00",
+    "16": "2027-01-02T13:59:24.837640+09:00",
+    "15": "2027-01-02T13:59:24.837640+09:00",
+    "10": "2027-01-02T13:59:24.837640+09:00",
+    "17": "2027-01-02T13:59:24.837640+09:00",
+    "12": "2027-01-02T13:59:24.837640+09:00",
+    "19": "2027-01-02T13:59:24.837640+09:00",
+    "18": "2027-01-02T13:59:24.837640+09:00",
+    "21": "2027-01-02T13:59:24.837640+09:00",
+    "23": "2027-01-02T13:59:24.837640+09:00"
+  },
+  "official_schedule_interval_seconds": 300,
+  "official_result_interval_seconds": 300,
   "schedule_warnings": [
-    "official_cards: RuntimeError (venue index: TimeoutError)"
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "公式結果確認保留: 蒲郡 TimeoutError",
+    "公式結果確認保留: 江戸川 TimeoutError",
+    "公式結果確認保留: 桐生 TimeoutError",
+    "公式結果確認保留: 浜名湖 TimeoutError",
+    "公式結果確認保留: 津 TimeoutError",
+    "公式結果確認保留: 常滑 TimeoutError",
+    "公式結果確認保留: 鳴門 TimeoutError",
+    "公式結果確認保留: 児島 TimeoutError",
+    "公式結果確認保留: 丸亀 TimeoutError",
+    "公式結果確認保留: 三国 TimeoutError",
+    "公式結果確認保留: 宮島 TimeoutError",
+    "公式結果確認保留: 住之江 TimeoutError",
+    "公式結果確認保留: 下関 TimeoutError",
+    "公式結果確認保留: 徳山 TimeoutError",
+    "公式結果確認保留: 芦屋 TimeoutError",
+    "公式結果確認保留: 唐津 TimeoutError"
   ],
   "cancelled_jcd": [],
   "cancelled_venues": [],
@@ -25,18 +62,22 @@
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 11,
+  "active_count": 12,
   "ended_kept": [],
-  "seed_required": false,
-  "seed_required_venues": [],
-  "system_errors": [],
+  "seed_required": true,
+  "seed_required_venues": [
+    "常滑"
+  ],
+  "system_errors": [
+    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
+  ],
   "phase_counts": {
     "morning": {
       "held": 6,
       "acquired": 5,
-      "active": 5,
+      "active": 6,
       "ended": 0,
-      "seed_required": 0,
+      "seed_required": 1,
       "cancelled": 0
     },
     "day": {
@@ -65,9 +106,14 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 15,
+    "requested": 16,
     "fetched": 11,
     "failures": [
+      {
+        "jcd": "08",
+        "name": "常滑",
+        "error": "ValueError: ended VOD playlist is not a live stream"
+      },
       {
         "jcd": "09",
         "name": "津",
@@ -97,8 +143,8 @@
     "guides.xml": 238
   },
   "alert": {
-    "active": false,
-    "kind": "healthy"
+    "active": true,
+    "kind": "system_error"
   },
   "streams": {
     "boat.edogawa": {
@@ -137,7 +183,7 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiM2RhNTRkNTYyN2E3NDI3ZWE3ODQ1NDRjYmVkZGEzOTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.p_I314ap-lHf77PQZ8pVrzJB_6oyoTksQYrEEWociD4",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-02T09:55:10.952794+09:00",
-      "checked_at": "2027-01-02T13:57:46.071438+09:00",
+      "checked_at": "2027-01-02T14:01:00.845424+09:00",
       "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
       "playback_verified": false,
       "probe": {
@@ -147,7 +193,7 @@
         "video_decoded": true,
         "audio_decoded": true
       },
-      "consecutive_failures": 62
+      "consecutive_failures": 63
     },
     "boat.mikuni": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/004c392dcd9642be97bb8bbbb56b036f/cbcb5c1c28e544ceba221557e9ce0691/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiMDA0YzM5MmRjZDk2NDJiZTk3YmI4YmJiYjU2YjAzNmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDUzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQwOTAwXzIyMTA4NDA5OSIsInBwdyI6IjN1NyJ9.ILXWkcWK08bEKAVviLYtAzVdY5nv8rjvqEa5z9tFlAI",
@@ -314,6 +360,8 @@
         "race": 1,
         "start": "15:26"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "scheduled",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T21:33:00+09:00",
@@ -422,6 +470,8 @@
         "race": 9,
         "start": "14:20"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T16:48:00+09:00",
@@ -528,14 +578,16 @@
       "last_race": "16:04",
       "alert_from": "2027-01-02T09:58:00+09:00",
       "next_race": {
-        "race": 8,
-        "start": "13:58"
+        "race": 9,
+        "start": "14:38"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T16:52:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -640,6 +692,8 @@
         "race": 1,
         "start": "15:17"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "scheduled",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T21:19:00+09:00",
@@ -737,7 +791,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -748,16 +802,13 @@
         "race": 10,
         "start": "14:28"
       },
-      "stream_window": "intermission",
-      "intermission": {
-        "after_race": 9,
-        "next_race": 10,
-        "from": "2027-01-02T09:51:00+09:00",
-        "until": "2027-01-02T13:58:00+09:00"
-      },
+      "cancelled_races": [],
+      "official_results_closed": false,
+      "stream_window": "live_or_prestart",
+      "intermission": null,
       "guidance_switch_at": "2027-01-02T16:28:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
+      "seed_required": true,
+      "reverify_due": true,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
@@ -860,6 +911,8 @@
         "race": 9,
         "start": "14:23"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T17:01:00+09:00",
@@ -967,6 +1020,8 @@
         "race": 12,
         "start": "14:23"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T15:11:00+09:00",
@@ -1076,6 +1131,8 @@
         "race": 7,
         "start": "14:08"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T17:33:00+09:00",
@@ -1185,6 +1242,8 @@
         "race": 12,
         "start": "14:10"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T14:58:00+09:00",
@@ -1294,6 +1353,8 @@
         "race": 1,
         "start": "15:19"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "scheduled",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T21:29:00+09:00",
@@ -1403,11 +1464,13 @@
         "race": 8,
         "start": "14:14"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T17:15:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
@@ -1512,6 +1575,8 @@
         "race": 9,
         "start": "14:03"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T16:18:00+09:00",
@@ -1621,6 +1686,8 @@
         "race": 12,
         "start": "14:05"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T14:53:00+09:00",
@@ -1730,6 +1797,8 @@
         "race": 1,
         "start": "15:21"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "scheduled",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T21:24:00+09:00",
@@ -1838,6 +1907,8 @@
         "race": 12,
         "start": "14:18"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T15:06:00+09:00",
@@ -1947,6 +2018,8 @@
         "race": 12,
         "start": "14:30"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "live_or_prestart",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T15:18:00+09:00",
@@ -2056,6 +2129,8 @@
         "race": 1,
         "start": "17:41"
       },
+      "cancelled_races": [],
+      "official_results_closed": false,
       "stream_window": "scheduled",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T23:29:00+09:00",
