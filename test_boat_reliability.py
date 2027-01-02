@@ -319,6 +319,29 @@ class ReliabilityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             boat.read_official_text('https://www.boatrace.jp/not-a-results-page')
 
+    def test_partial_result_table_is_normal(self):
+        day = date(2027, 1, 2)
+        fragment = '<table><tr><th>組合わせ</th><th>払戻金</th></tr>'
+        for n in range(1, 9):
+            fragment += f'<tr><td><a href="/owpc/pc/race/raceresult?rno={n}&amp;jcd=06&amp;hd=20270102">{n}R</a></td><td>1-2-3 ¥970</td></tr>'
+        fragment += '</table>'
+        parsed = boat.parse_official_results(fragment, day, '06')
+        self.assertEqual([n for n,v in parsed.items() if v == 'confirmed'], list(range(1,9)))
+        self.assertEqual([n for n,v in parsed.items() if v == 'pending'], list(range(9,13)))
+        blank = '<title>結果一覧｜BOAT RACE オフィシャルウェブサイト</title><a href="/owpc/pc/race/raceindex?jcd=07&amp;hd=20270102">レース一覧</a>'
+        self.assertTrue(all(v == 'pending' for v in boat.parse_official_results(blank,day,'07').values()))
+        with self.assertRaises(ValueError):
+            boat.parse_official_results(blank,day,'08')
+
+    def test_result_warnings_do_not_pollute_schedule_status(self):
+        now=self.now
+        state={'date':now.date().isoformat(),'schedule_checked_at':now.isoformat(),
+               'schedule_warnings':['公式結果確認保留: 浜名湖 ValueError','公式結果確認保留: 蒲郡 ValueError'],
+               'venues':{'boat.mikuni':{'jcd':'10','races':[{'race':r['race'],'start':r['start'].strftime('%H:%M')} for r in card(now.date(),8)]}}}
+        cards,checked,warnings=boat.load_schedule(now,state)
+        self.assertEqual(warnings,[])
+        self.assertEqual(len(cards['10']),12)
+
 if __name__ == '__main__':
     unittest.main()
 

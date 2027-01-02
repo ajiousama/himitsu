@@ -389,7 +389,7 @@ def load_schedule(now: datetime, state: dict) -> tuple[dict, str, list]:
     except ValueError:
         recent = False
     if cached and recent:
-        return cached, checked, state.get('schedule_warnings') or []
+        return cached, checked, [w for w in (state.get('schedule_warnings') or []) if w.startswith(('official_cards:', 'fetch_cards:')) or '場が消失' in w]
     errors = []
     # Official race cards are authoritative; the JSON mirror provides redundancy.
     for provider_name, provider in (('official_cards', official_cards), ('fetch_cards', fetch_cards)):
@@ -411,8 +411,8 @@ def load_schedule(now: datetime, state: dict) -> tuple[dict, str, list]:
 
 def parse_official_results(source: str, day: date, jcd: str) -> dict[int, str]:
     """Read only the official result list's first full payout table.
-    Verify all 12 race links match the requested venue and date; empty/pending
-    results stay unknown. No stream acquisition or inference from a clock gap.
+    Verify every returned race link matches the requested venue and date;
+    absent races are pending, not errors. No stream acquisition or inference from a clock gap.
     """
     for table in re.findall(r'<table\b[^>]*>(.*?)</table>', source, re.I | re.S):
         if '払戻金' not in table or '組合わせ' not in table:
@@ -436,9 +436,19 @@ def parse_official_results(source: str, day: date, jcd: str) -> dict[int, str]:
                 rows[n] = 'confirmed'
             else:
                 rows[n] = 'pending'
-        if set(rows) == set(range(1, 13)):
-            return rows
-    raise ValueError('official result list not yet complete')
+        if rows:
+            return {n: rows.get(n, 'pending') for n in range(1, 13)}
+    # Before 1R there is a valid venue/date page without a result table. Those
+    # are pending results, not a failed network request. Confirm real title and
+    # same-date/venue race links; a generic error page never qualifies.
+    heading = re.search(r'<title[^>]*>(.*?)</title>', source, re.I | re.S)
+    if heading and '結果一覧' in heading[1] and 'オフィシャルウェブサイト' in heading[1]:
+        for link in re.findall(r'href=["\']([^"\']+)["\']', source, re.I):
+            parsed = urllib.parse.urlsplit(html.unescape(link))
+            qs = urllib.parse.parse_qs(parsed.query)
+            if '/owpc/pc/race/' in parsed.path and qs.get('hd') == [day.strftime('%Y%m%d')] and qs.get('jcd') == [jcd]:
+                return {n: 'pending' for n in range(1, 13)}
+    raise ValueError('official result page not recognized')
 
 
 def refresh_official_results(now: datetime, cards: dict, previous_state: dict) -> tuple[dict, dict, list]:
@@ -1371,7 +1381,8 @@ def main() -> int:
         "official_results_checked_at": official_checks,
         "official_schedule_interval_seconds": OFFICIAL_SCHEDULE_INTERVAL_SECONDS,
         "official_result_interval_seconds": OFFICIAL_RESULT_INTERVAL_SECONDS,
-        "schedule_warnings": schedule_warnings + cancellation_warnings,
+        "schedule_warnings": schedule_warnings,
+        "official_result_warnings": cancellation_warnings,
         "cancelled_jcd": sorted(cancelled_jcd),
         "cancelled_venues": [VENUES[jcd][0] for jcd in sorted(cancelled_jcd)],
         "stream_source": "cloud + official Playback API; audio/video decoded before acceptance",
