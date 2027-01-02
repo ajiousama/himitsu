@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T14:10:14.240322+09:00",
+  "generated_at": "2027-01-02T14:13:09.705705+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T14:10:14.240322+09:00",
@@ -57,12 +57,12 @@
   "alert_lead_minutes": 30,
   "card_count": 17,
   "held_count": 17,
-  "visible_count": 12,
-  "stream_ready_count": 11,
+  "visible_count": 11,
+  "stream_ready_count": 10,
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 11,
+  "active_count": 10,
   "ended_kept": [],
   "seed_required": true,
   "seed_required_venues": [
@@ -70,14 +70,31 @@
     "津"
   ],
   "system_errors": [
+    "official_cards: RuntimeError (venue index: TimeoutError)",
+    "公式結果確認保留: 江戸川 TimeoutError",
+    "公式結果確認保留: 蒲郡 TimeoutError",
+    "公式結果確認保留: 浜名湖 TimeoutError",
+    "公式結果確認保留: 桐生 TimeoutError",
+    "公式結果確認保留: 津 TimeoutError",
+    "公式結果確認保留: 常滑 TimeoutError",
+    "公式結果確認保留: 鳴門 TimeoutError",
+    "公式結果確認保留: 児島 TimeoutError",
+    "公式結果確認保留: 三国 TimeoutError",
+    "公式結果確認保留: 住之江 TimeoutError",
+    "公式結果確認保留: 丸亀 TimeoutError",
+    "公式結果確認保留: 宮島 TimeoutError",
+    "公式結果確認保留: 唐津 TimeoutError",
+    "公式結果確認保留: 下関 TimeoutError",
+    "公式結果確認保留: 徳山 TimeoutError",
+    "公式結果確認保留: 芦屋 TimeoutError",
     "開始時刻が近い開催場の当日中継を取得・再生確認できません"
   ],
   "phase_counts": {
     "morning": {
       "held": 6,
-      "acquired": 4,
-      "active": 5,
-      "ended": 1,
+      "acquired": 3,
+      "active": 4,
+      "ended": 2,
       "seed_required": 1,
       "cancelled": 0
     },
@@ -107,8 +124,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 15,
-    "fetched": 11,
+    "requested": 14,
+    "fetched": 10,
     "failures": [
       {
         "jcd": "08",
@@ -195,7 +212,7 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiM2RhNTRkNTYyN2E3NDI3ZWE3ODQ1NDRjYmVkZGEzOTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.p_I314ap-lHf77PQZ8pVrzJB_6oyoTksQYrEEWociD4",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-02T09:55:10.952794+09:00",
-      "checked_at": "2027-01-02T14:11:49.823451+09:00",
+      "checked_at": "2027-01-02T14:14:04.139372+09:00",
       "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
       "playback_verified": false,
       "probe": {
@@ -205,7 +222,7 @@
         "video_decoded": true,
         "audio_decoded": true
       },
-      "consecutive_failures": 70
+      "consecutive_failures": 71
     },
     "boat.mikuni": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/004c392dcd9642be97bb8bbbb56b036f/cbcb5c1c28e544ceba221557e9ce0691/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiMDA0YzM5MmRjZDk2NDJiZTk3YmI4YmJiYjU2YjAzNmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDUzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQwOTAwXzIyMTA4NDA5OSIsInBwdyI6IjN1NyJ9.ILXWkcWK08bEKAVviLYtAzVdY5nv8rjvqEa5z9tFlAI",
@@ -234,22 +251,6 @@
         "ok": true,
         "sequence": 9658026,
         "last_segment": "/62005a92a74949538235f5b8a6c888ce/16453a9236d6404b85b4cfbd06530c11/manifest_4_9660723.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
-    "boat.naruto": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/782e0337bf9d4207b2f04dba8c30676f/9b71b82df991463a998f978ed28799b5/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiNzgyZTAzMzdiZjlkNDIwN2IyZjA0ZGJhOGMzMDY3NmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDQ3MDAsImlvcyI6MTgsImNwIjoiMjIxMDQwMzAwXzIyMTA4MzQ5OSIsInBwdyI6IjN1NyJ9.gO_vrozcIk_JBcZcZ5mb7sqeVpp0v_qViOUHwBHEuXg",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2027-01-02T08:05:52.639047+09:00",
-      "checked_at": "2027-01-02T14:09:48.091135+09:00",
-      "first_verified_at": "2027-01-02T08:05:52.639047+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9681164,
-        "last_segment": "/782e0337bf9d4207b2f04dba8c30676f/9b71b82df991463a998f978ed28799b5/manifest_1_9684811.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1224,11 +1225,11 @@
       "jcd": "14",
       "name": "鳴門",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2027-01-02T08:05:52.639047+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -1238,13 +1239,13 @@
       "next_race": null,
       "cancelled_races": [],
       "official_results_closed": false,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T14:58:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2027-01-02T14:13:00+09:00",
       "first_verified_at": "2027-01-02T08:05:52.639047+09:00",
@@ -1324,9 +1325,7 @@
           "meeting_title": "第50回松竹杯競走"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/782e0337bf9d4207b2f04dba8c30676f/9b71b82df991463a998f978ed28799b5/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiNzgyZTAzMzdiZjlkNDIwN2IyZjA0ZGJhOGMzMDY3NmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDQ3MDAsImlvcyI6MTgsImNwIjoiMjIxMDQwMzAwXzIyMTA4MzQ5OSIsInBwdyI6IjN1NyJ9.gO_vrozcIk_JBcZcZ5mb7sqeVpp0v_qViOUHwBHEuXg",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.marugame": {
       "jcd": "15",
@@ -1575,7 +1574,7 @@
       "intermission": null,
       "guidance_switch_at": "2027-01-02T16:18:00+09:00",
       "seed_required": false,
-      "reverify_due": false,
+      "reverify_due": true,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
