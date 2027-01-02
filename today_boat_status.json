@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T11:20:16.423808+09:00",
-  "last_update_ok": false,
+  "generated_at": "2027-01-02T11:21:23.560737+09:00",
+  "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
-  "schedule_checked_at": "2027-01-02T11:06:09.016542+09:00",
+  "schedule_checked_at": "2027-01-02T11:21:23.560737+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)"
   ],
@@ -25,22 +25,18 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 12,
+  "active_count": 11,
   "ended_kept": [],
-  "seed_required": true,
-  "seed_required_venues": [
-    "常滑"
-  ],
-  "system_errors": [
-    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
-  ],
+  "seed_required": false,
+  "seed_required_venues": [],
+  "system_errors": [],
   "phase_counts": {
     "morning": {
       "held": 6,
       "acquired": 5,
-      "active": 6,
+      "active": 5,
       "ended": 0,
-      "seed_required": 1,
+      "seed_required": 0,
       "cancelled": 0
     },
     "day": {
@@ -69,15 +65,9 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 12,
+    "requested": 11,
     "fetched": 11,
-    "failures": [
-      {
-        "jcd": "08",
-        "name": "常滑",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      }
-    ],
+    "failures": [],
     "deferred": []
   },
   "epg_programmes_written": {
@@ -85,8 +75,8 @@
     "guides.xml": 238
   },
   "alert": {
-    "active": true,
-    "kind": "system_error"
+    "active": false,
+    "kind": "healthy"
   },
   "streams": {
     "boat.edogawa": {
@@ -707,7 +697,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -715,14 +705,19 @@
       "last_race": "15:40",
       "alert_from": "2027-01-02T08:30:00+09:00",
       "next_race": {
-        "race": 4,
-        "start": "11:34"
+        "race": 5,
+        "start": "12:01"
       },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
+      "stream_window": "intermission",
+      "intermission": {
+        "after_race": 4,
+        "next_race": 5,
+        "from": "2027-01-02T09:21:00+09:00",
+        "until": "2027-01-02T11:31:00+09:00"
+      },
       "guidance_switch_at": "2027-01-02T16:28:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
@@ -751,7 +746,7 @@
         },
         {
           "race": 4,
-          "start": "11:34",
+          "start": "09:18",
           "name": "予選",
           "meeting_title": "常滑市長杯争奪2027新春特別競走"
         },
@@ -1909,7 +1904,7 @@
       "alert_from": "2027-01-02T08:25:00+09:00",
       "next_race": {
         "race": 7,
-        "start": "11:42"
+        "start": "11:44"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -1962,7 +1957,7 @@
         },
         {
           "race": 7,
-          "start": "11:42",
+          "start": "11:44",
           "name": "一般",
           "meeting_title": "第67回佐賀県選手権 唐津ぴ〜ぷる杯"
         },
