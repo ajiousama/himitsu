@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T09:53:03.681007+09:00",
+  "generated_at": "2027-01-02T09:54:16.583680+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T09:48:14.448702+09:00",
@@ -20,8 +20,8 @@
   "alert_lead_minutes": 30,
   "card_count": 17,
   "held_count": 17,
-  "visible_count": 8,
-  "stream_ready_count": 8,
+  "visible_count": 11,
+  "stream_ready_count": 11,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
@@ -45,7 +45,7 @@
     },
     "day": {
       "held": 7,
-      "acquired": 3,
+      "acquired": 6,
       "active": 2,
       "ended": 0,
       "seed_required": 1,
@@ -70,7 +70,7 @@
   },
   "cloud_acquisition": {
     "requested": 12,
-    "fetched": 8,
+    "fetched": 11,
     "failures": [
       {
         "jcd": "08",
@@ -78,23 +78,7 @@
         "error": "ValueError: ended VOD playlist is not a live stream"
       }
     ],
-    "deferred": [
-      {
-        "jcd": "03",
-        "name": "江戸川",
-        "start": "2027-01-02T09:55:00+09:00"
-      },
-      {
-        "jcd": "06",
-        "name": "浜名湖",
-        "start": "2027-01-02T09:55:00+09:00"
-      },
-      {
-        "jcd": "09",
-        "name": "津",
-        "start": "2027-01-02T09:55:00+09:00"
-      }
-    ]
+    "deferred": []
   },
   "epg_programmes_written": {
     "public_sports_epg_local.xml": 238,
@@ -105,6 +89,54 @@
     "kind": "system_error"
   },
   "streams": {
+    "boat.edogawa": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e4a44867f2a74d9ab46f243693b78f1e/6cc10a3769ce44ee9402937db352a8e8/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiZTRhNDQ4NjdmMmE3NGQ5YWI0NmYyNDM2OTNiNzhmMWUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.288c30AboY3uYxNg3LsqVXu7I04RWVdqXowlqkmN0Ic",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2027-01-02T09:55:10.952077+09:00",
+      "checked_at": "2027-01-02T09:55:10.952077+09:00",
+      "first_verified_at": "2027-01-02T09:55:10.952077+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9659951,
+        "last_segment": "/e4a44867f2a74d9ab46f243693b78f1e/6cc10a3769ce44ee9402937db352a8e8/manifest_1_9659953.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.hamanako": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/eb14c7e063e14845a06700d98331c628/bfa174adc0c04f90bcdafe1296c1aaa6/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiZWIxNGM3ZTA2M2UxNDg0NWEwNjcwMGQ5ODMzMWM2MjgiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.fwj8Nz-Fgzew2jL0kfmzMf2XdH1xvD09JMb1OhquNhE",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2027-01-02T09:55:10.952390+09:00",
+      "checked_at": "2027-01-02T09:55:10.952390+09:00",
+      "first_verified_at": "2027-01-02T09:55:10.952390+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9682709,
+        "last_segment": "/eb14c7e063e14845a06700d98331c628/bfa174adc0c04f90bcdafe1296c1aaa6/manifest_1_9682710.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
+    "boat.tsu": {
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiM2RhNTRkNTYyN2E3NDI3ZWE3ODQ1NDRjYmVkZGEzOTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.p_I314ap-lHf77PQZ8pVrzJB_6oyoTksQYrEEWociD4",
+      "source": "automatic acquisition + audio/video decode",
+      "acquired_at": "2027-01-02T09:55:10.952794+09:00",
+      "checked_at": "2027-01-02T09:55:10.952794+09:00",
+      "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
+      "playback_verified": true,
+      "probe": {
+        "ok": true,
+        "sequence": 9682413,
+        "last_segment": "/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/manifest_4_9682414.ts",
+        "video_decoded": true,
+        "audio_decoded": true
+      },
+      "consecutive_failures": 0
+    },
     "boat.mikuni": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/004c392dcd9642be97bb8bbbb56b036f/cbcb5c1c28e544ceba221557e9ce0691/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiMDA0YzM5MmRjZDk2NDJiZTk3YmI4YmJiYjU2YjAzNmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDUzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQwOTAwXzIyMTA4NDA5OSIsInBwdyI6IjN1NyJ9.ILXWkcWK08bEKAVviLYtAzVdY5nv8rjvqEa5z9tFlAI",
       "source": "automatic acquisition + audio/video decode",
@@ -346,8 +378,8 @@
       "jcd": "03",
       "name": "江戸川",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2027-01-02T09:55:10.952077+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -366,12 +398,12 @@
       "guidance_switch_at": "2027-01-02T16:48:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2027-01-02T16:03:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2027-01-02T09:55:10.952077+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2027-01-02T08:00:00+09:00",
       "races": [
         {
@@ -447,15 +479,16 @@
           "meeting_title": "第45回新春金盃だるま家カップスタ展10時10分!"
         }
       ],
-      "provider_stream_start": "2027-01-02T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/e4a44867f2a74d9ab46f243693b78f1e/6cc10a3769ce44ee9402937db352a8e8/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiZTRhNDQ4NjdmMmE3NGQ5YWI0NmYyNDM2OTNiNzhmMWUiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.288c30AboY3uYxNg3LsqVXu7I04RWVdqXowlqkmN0Ic",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.hamanako": {
       "jcd": "06",
       "name": "浜名湖",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2027-01-02T09:55:10.952390+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -474,12 +507,12 @@
       "guidance_switch_at": "2027-01-02T16:52:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2027-01-02T16:07:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2027-01-02T09:55:10.952390+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2027-01-02T07:58:00+09:00",
       "races": [
         {
@@ -555,8 +588,9 @@
           "meeting_title": "静岡新聞社・静岡放送New Year’s Cup"
         }
       ],
-      "provider_stream_start": "2027-01-02T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/eb14c7e063e14845a06700d98331c628/bfa174adc0c04f90bcdafe1296c1aaa6/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiZWIxNGM3ZTA2M2UxNDg0NWEwNjcwMGQ5ODMzMWM2MjgiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.fwj8Nz-Fgzew2jL0kfmzMf2XdH1xvD09JMb1OhquNhE",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.gamagori": {
       "jcd": "07",
@@ -776,8 +810,8 @@
       "jcd": "09",
       "name": "津",
       "held": true,
-      "visible": false,
-      "playlist_publish_at": null,
+      "visible": true,
+      "playlist_publish_at": "2027-01-02T09:55:10.952794+09:00",
       "retain_stream_cache": true,
       "ended": false,
       "active": false,
@@ -796,12 +830,12 @@
       "guidance_switch_at": "2027-01-02T17:01:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": false,
-      "stream_ready": false,
+      "playback_verified": true,
+      "stream_ready": true,
       "waiting": false,
       "remove_at": "2027-01-02T16:16:00+09:00",
-      "first_verified_at": null,
-      "ready_before_first_race": false,
+      "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
+      "ready_before_first_race": true,
       "acquire_from": "2027-01-02T07:59:00+09:00",
       "races": [
         {
@@ -877,8 +911,9 @@
           "meeting_title": "伊勢新聞社新春レース"
         }
       ],
-      "provider_stream_start": "2027-01-02T09:55:00+09:00",
-      "source": "公式BR配信開始待ち 09:55"
+      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiM2RhNTRkNTYyN2E3NDI3ZWE3ODQ1NDRjYmVkZGEzOTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.p_I314ap-lHf77PQZ8pVrzJB_6oyoTksQYrEEWociD4",
+      "source": "automatic acquisition + audio/video decode",
+      "token_expired": false
     },
     "boat.mikuni": {
       "jcd": "10",
