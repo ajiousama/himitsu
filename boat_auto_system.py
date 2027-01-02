@@ -44,6 +44,11 @@ ALERT_LEAD_MINUTES = 30
 CANCELLATION_LEAD_MINUTES = 180
 OFFICIAL_SCHEDULE_INTERVAL_SECONDS = 300
 OFFICIAL_RESULT_INTERVAL_SECONDS = 300
+OFFICIAL_METADATA_TIMEOUT = 24
+OFFICIAL_RESULT_BACKUP = "https://race-guide-api-production.up.railway.app/data.json"
+OFFICIAL_NOTICE_SNAPSHOT = Path("boat_official_notice.json")
+_OFFICIAL_METADATA_CACHE = {}
+_OFFICIAL_METADATA_FAILURES = set()
 RACE_SWITCH_MINUTES = 3
 PLAYLIST_RETENTION_POLICY = "当日の映像・音声の初回再生確認後に一覧へ追加。開始前は非表示、開始済みの一時不調は復旧待ち。最終R締切3分後（最終EPG枠終了）に一覧から非表示。前日URLは使用しない。"
 INTERMISSION_MIN_GAP_MINUTES = 60
@@ -225,19 +230,129 @@ def cached_cards(state: dict, day: date) -> dict:
     return cards
 
 
+def read_official_text(url: str) -> str:
+    """Public race-date metadata only; use a separate timeout from video probes."""
+    if url in _OFFICIAL_METADATA_CACHE:
+        return _OFFICIAL_METADATA_CACHE[url]
+    if url in _OFFICIAL_METADATA_FAILURES:
+        raise RuntimeError('official metadata unavailable this cycle')
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != 'https' or parsed.hostname not in ('www.boatrace.jp', 'boatrace.jp'):
+        raise ValueError('not the official race metadata host')
+    if parsed.path not in ('/owpc/pc/race/index', '/owpc/pc/race/raceindex', '/owpc/pc/race/resultlist'):
+        raise ValueError('not a permitted metadata page')
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'text/html', 'Cache-Control': 'no-cache'})
+    try:
+        with urllib.request.urlopen(req, timeout=OFFICIAL_METADATA_TIMEOUT) as response:
+            body = response.read(2_000_001)
+    except Exception:
+        _OFFICIAL_METADATA_FAILURES.add(url)
+        raise
+    if len(body) > 2_000_000:
+        raise ValueError('oversized race metadata')
+    source = body.decode('utf-8', 'replace')
+    if 'システムエラー' in source[:5000]:
+        raise ValueError('official metadata temporarily unavailable')
+    _OFFICIAL_METADATA_CACHE[url] = source
+    return source
+
+
+def read_official_index(day: date) -> str:
+    # Both hostnames serve the ordinary public BOAT RACE index.
+    ymd = day.strftime('%Y%m%d')
+    try:
+        return read_official_text(f'https://www.boatrace.jp/owpc/pc/race/index?hd={ymd}')
+    except (OSError, ValueError, RuntimeError):
+        return read_official_text(f'https://boatrace.jp/owpc/pc/race/index?hd={ymd}')
+
+
+def parse_official_index_cancellations(source: str, day: date) -> dict:
+    """The official index explicitly labels whole cards or 3R-and-later
+    cancellations in the status cell. Do not infer cancellations from changes
+    in the timetable or unverified text, or from another date's notice.
+    """
+    found = {}
+    valid = set()
+    for block in re.findall(r'<tbody\b[^>]*>(.*?)</tbody>', source, re.I | re.S):
+        links = re.findall(r'href=["\']([^"\']*?/race/raceindex\?[^"\']+)["\']', block, re.I)
+        if not links:
+            continue
+        qs = urllib.parse.parse_qs(urllib.parse.urlsplit(html.unescape(links[0])).query)
+        jcd = (qs.get('jcd') or [''])[0]
+        if qs.get('hd') != [day.strftime('%Y%m%d')] or jcd not in VENUES or jcd in valid:
+            continue
+        valid.add(jcd)
+        cells = re.findall(r'<td\b([^>]*)>(.*?)</td>', block, re.I | re.S)
+        status = next((''.join(html.unescape(re.sub('<[^>]+>', ' ', v)).split()) for attrs, v in cells if re.search(r'colspan=["\']3["\']', attrs)), '')
+        normalized = __import__('unicodedata').normalize('NFKC', status)
+        m = re.fullmatch(r'(?:(1[0-2]|[1-9])R以降)?中止(?:順延|打ち切り|打切り)?', normalized)
+        if m:
+            start = int(m[1] or 1)
+            found[jcd] = {str(n): 'closed_prior' if n < start else 'cancelled' for n in range(1, 13)}
+    if not valid:
+        raise ValueError('official race index date/venue information unavailable')
+    return found
+
+
+def parse_result_backup(data: dict, now: datetime) -> dict:
+    """Existing race-guide API is a metadata fallback, not a stream source.
+    Only fresh, same-date, explicitly decided rows can supplement the direct
+    official source; unknown/old values never turn into cancellations.
+    """
+    if data.get('date') != now.date().isoformat():
+        raise ValueError('race-guide backup wrong date')
+    stamp = datetime.fromisoformat(str(data.get('updated_at_iso') or ''))
+    if stamp.tzinfo is None or not timedelta(0) <= now-stamp <= timedelta(minutes=12):
+        raise ValueError('race-guide racing data stale')
+    if not (data.get('source_status') or {}).get('gamble', {}).get('ok'):
+        raise ValueError('race-guide racing source unavailable')
+    result = {}
+    for venue in data.get('boats') or []:
+        code = str(venue.get('code') or '').zfill(2)
+        if code not in VENUES or venue.get('name') != VENUES[code][0]:
+            continue
+        rows = venue.get('races') or []
+        try:
+            numbers = [int(row['race']) for row in rows]
+        except (KeyError, ValueError, TypeError):
+            continue
+        if sorted(numbers) != list(range(1, 13)):
+            continue
+        result[code] = {str(n): ('cancelled' if r.get('status') == '中止' else 'confirmed')
+                        for n, r in zip(numbers, rows) if r.get('status') in ('中止', '確定')}
+    return result
+
+
+def verified_notice_snapshot(day: date) -> dict:
+    """Date-scoped, manually verified official facts while the network is
+    unavailable. This file cannot apply to another date or infer new outcomes.
+    """
+    data = json_read(OFFICIAL_NOTICE_SNAPSHOT)
+    if data.get('date') != day.isoformat():
+        return {}
+    result = {}
+    for jcd, item in (data.get('venues') or {}).items():
+        if jcd not in VENUES:
+            continue
+        expected = f'https://www.boatrace.jp/owpc/pc/race/resultlist?hd={day:%Y%m%d}&jcd={jcd}'
+        if item.get('source') != expected:
+            continue
+        statuses = item.get('races') or {}
+        if set(statuses) == {str(n) for n in range(1, 13)} and all(x in ('confirmed', 'cancelled') for x in statuses.values()):
+            result[jcd] = statuses
+    return result
+
+
 def official_cards(day: date) -> dict:
     base = 'https://www.boatrace.jp/owpc/pc/race/'
     def read_card(url, stage):
-        # Retry only the failed official request. Keep the playback probe's
-        # timeout unchanged; never mix a partial official card with cached times.
-        for attempt in range(2):
-            try:
-                return boat_playback.read_url(url).decode('utf-8')
-            except Exception as exc:
-                if attempt == 1:
-                    raise RuntimeError(f'{stage}: {type(exc).__name__}') from exc
-                time_module.sleep(0.7)
-    source = read_card(f'{base}index?hd={day:%Y%m%d}', 'venue index')
+        try:
+            return read_official_text(url)
+        except Exception as exc:
+            raise RuntimeError(f'{stage}: {type(exc).__name__}') from exc
+    source = read_official_index(day)
+    if f"https://boatrace.jp/owpc/pc/race/index?hd={day:%Y%m%d}" in _OFFICIAL_METADATA_CACHE:
+        base = "https://boatrace.jp/owpc/pc/race/"
     codes = sorted(set(re.findall(r'(?:[?&]|&amp;)jcd=(\d{2})', source)) & set(VENUES))
     if not codes:
         raise ValueError('official venue index empty')
@@ -253,7 +368,7 @@ def official_cards(day: date) -> dict:
             raise ValueError(f'official incomplete or unordered race card: {code}')
         return code, races
     cards = {}
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         futures = {pool.submit(get, code): code for code in codes}
         for future in as_completed(futures):
             try:
@@ -348,9 +463,43 @@ def refresh_official_results(now: datetime, cards: dict, previous_state: dict) -
         except (ValueError, TypeError):
             return True
     candidates = [jcd for jcd, races in cards.items() if due(jcd, races)]
+    def merge(updates, authoritative=True):
+        for jcd, values in updates.items():
+            if jcd not in cards:
+                continue
+            prior = dict(records.get(jcd) or {})
+            for n, value in values.items():
+                key = str(n)
+                if value == 'closed_prior':
+                    if prior.get(key) not in ('confirmed', 'cancelled'):
+                        prior[key] = value
+                elif value in ('confirmed', 'cancelled'):
+                    # Explicit cancellation takes precedence over a stale result.
+                    if authoritative or prior.get(key) in (None, 'pending', 'closed_prior'):
+                        prior[key] = value
+                else:
+                    prior.setdefault(key, 'pending')
+            records[jcd] = prior
+    # Known official cancellations are independent of any current network failure.
+    merge(verified_notice_snapshot(now.date()))
+    if candidates:
+        # A single central official page is enough to identify all cancellation
+        # announcements. Backup reads use the existing API, never new services.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            index_future = pool.submit(lambda: parse_official_index_cancellations(read_official_index(now.date()), now.date()))
+            backup_future = pool.submit(lambda: parse_result_backup(request_json(OFFICIAL_RESULT_BACKUP, timeout=12, attempts=1), datetime.now(JST)))
+            for label, future in [('既存公式結果集約API', backup_future), ('公式開催一覧', index_future)]:
+                try:
+                    merge(future.result(), authoritative=(label == '公式開催一覧'))
+                except Exception as exc:
+                    warnings.append(f'{label}確認保留: {type(exc).__name__}')
+        # The official index may have established that the whole remaining card
+        # was cancelled. No individual page or live probe is needed in that case.
+        candidates = [jcd for jcd in candidates if due(jcd, cards[jcd])]
     def fetch(jcd):
-        url = f'https://www.boatrace.jp/owpc/pc/race/resultlist?hd={now:%Y%m%d}&jcd={jcd}'
-        source = boat_playback.read_url(url).decode('utf-8', 'replace')
+        host = 'boatrace.jp' if f'https://boatrace.jp/owpc/pc/race/index?hd={now:%Y%m%d}' in _OFFICIAL_METADATA_CACHE else 'www.boatrace.jp'
+        url = f'https://{host}/owpc/pc/race/resultlist?hd={now:%Y%m%d}&jcd={jcd}'
+        source = read_official_text(url)
         return parse_official_results(source, now.date(), jcd)
     with ThreadPoolExecutor(max_workers=min(6, max(1, len(candidates)))) as pool:
         futures = {pool.submit(fetch, jcd): jcd for jcd in candidates}
@@ -359,21 +508,13 @@ def refresh_official_results(now: datetime, cards: dict, previous_state: dict) -
             checks[jcd] = now.isoformat()
             try:
                 fresh = future.result()
-                prior = dict(records.get(jcd) or {})
-                # A blank/regressed result page must never erase a confirmed result.
-                for n, value in fresh.items():
-                    key = str(n)
-                    if value != 'pending':
-                        prior[key] = value
-                    else:
-                        prior.setdefault(key, 'pending')
-                records[jcd] = prior
+                merge({jcd: fresh})
             except Exception as exc:
                 warnings.append(f'公式結果確認保留: {VENUES[jcd][0]} {type(exc).__name__}')
     for jcd, races in cards.items():
         for race in races:
             status = (records.get(jcd) or {}).get(str(race['race']))
-            if status in ('confirmed', 'cancelled'):
+            if status in ('confirmed', 'cancelled', 'closed_prior'):
                 race['official_status'] = status
     return records, checks, warnings
 
@@ -381,7 +522,7 @@ def refresh_official_results(now: datetime, cards: dict, previous_state: dict) -
 def terminal_cancellation(races: list[dict]) -> bool:
     """Entire meeting or all remaining races cancelled after completed races."""
     return bool(len(races) == 12 and any(r.get('official_status') == 'cancelled' for r in races)
-                and all(r.get('official_status') in ('confirmed', 'cancelled') for r in races))
+                and all(r.get('official_status') in ('confirmed', 'cancelled', 'closed_prior') for r in races))
 
 
 def jwt_payload(url: str) -> dict:
@@ -454,9 +595,9 @@ def detect_cancelled_venues(day: date, cards: dict[str, list[dict]]) -> set[str]
 
     def check(jcd: str) -> tuple[str, bool, str]:
         url = f'https://www.boatrace.jp/owpc/pc/race/raceindex?hd={day:%Y%m%d}&jcd={jcd}'
-        source = None
+        source = _OFFICIAL_METADATA_CACHE.get(url)
         last_error = None
-        for attempt in range(3):
+        for attempt in range(3) if source is None else ():
             try:
                 source = boat_playback.read_url(url).decode('utf-8', 'replace')
                 break
@@ -928,7 +1069,7 @@ def overlay_epg_file(path: Path, cards: dict[str, list[dict]], day: date, cancel
             start = datetime.combine(day, time(0, 0), tzinfo=JST)
             add_programme(
                 root, cid, start, end_of_day,
-                "本日の開催予定に変更があります",
+                ("本日の開催は全12R中止" if result_closed else "本日の開催予定に変更があります"),
                 (f"BOATRACE{name}は公式結果で全12R中止を確認。" if result_closed else f"BOATRACE{name}は公式発表で中止・順延・延期等の案内があります。最新情報は主催者発表をご確認ください。"),
             )
             count += 1
@@ -947,7 +1088,7 @@ def overlay_epg_file(path: Path, cards: dict[str, list[dict]], day: date, cancel
             )
             count += 1
         if result_closed:
-            last_confirmed = max(r["race"] for r in races if r.get("official_status") == "confirmed")
+            last_confirmed = max(r["race"] for r in races if r.get("official_status") in ("confirmed", "closed_prior"))
             race_grid = [r for r in races if r["race"] <= last_confirmed]
         else:
             race_grid = races
@@ -1156,6 +1297,8 @@ def main() -> int:
     cancellation_candidates = {
         jcd: races for jcd, races in cards.items()
         if jcd not in previous_cancelled
+        and not terminal_cancellation(races)
+        and f"https://www.boatrace.jp/owpc/pc/race/raceindex?hd={day:%Y%m%d}&jcd={jcd}" in _OFFICIAL_METADATA_CACHE
         and races
         and now >= races[0]["start"] - timedelta(minutes=CANCELLATION_LEAD_MINUTES)
         # Continue checking after playback succeeds: races can be cancelled mid-card.
@@ -1278,4 +1421,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 

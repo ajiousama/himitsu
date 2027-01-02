@@ -107,9 +107,9 @@ def validate(state=None, cards=None):
                                 key=lambda p: p.get('start'))
             titles = [p.findtext('title', '') for p in programmes]
             if boat.terminal_cancellation(races):
-                confirmed = [r['race'] for r in races if r.get('official_status') == 'confirmed']
+                confirmed = [r['race'] for r in races if r.get('official_status') in ('confirmed', 'closed_prior')]
                 if not confirmed:
-                    if titles != ['本日の開催予定に変更があります']:
+                    if titles != ['本日の開催は全12R中止']:
                         raise RuntimeError(f'{path}: full cancellation EPG missing: {cid}')
                     continue
                 expected = max(confirmed)
@@ -137,4 +137,5 @@ if __name__ == '__main__':
     import sys
     refresh_cx2()
     overlay_state(epg_only='--epg-only' in sys.argv)
+
 

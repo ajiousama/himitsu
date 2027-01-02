@@ -221,11 +221,11 @@ class ReliabilityTests(unittest.TestCase):
         cards = {'09': card(day, 10, 30)}
         old = {'date': day.isoformat(), 'official_results_checked_at': {'09': (now-timedelta(minutes=4)).isoformat()},
                'official_race_results': {'09': {'1': 'confirmed', '3': 'cancelled'}}}
-        with patch.object(playback, 'read_url') as read:
+        with patch.object(boat, 'read_official_text') as read:
             records, checks, warnings = boat.refresh_official_results(now, cards, old)
             read.assert_not_called()
         self.assertEqual(cards['09'][2]['official_status'], 'cancelled')
-        with patch.object(playback, 'read_url', side_effect=TimeoutError) as read:
+        with patch.object(boat, 'read_official_text', side_effect=TimeoutError) as read, patch.object(boat, 'read_official_index', side_effect=TimeoutError), patch.object(boat, 'request_json', side_effect=TimeoutError):
             records, checks, warnings = boat.refresh_official_results(now+timedelta(minutes=2), cards, old)
             read.assert_called_once()
         self.assertEqual(records['09']['3'], 'cancelled')
@@ -271,6 +271,55 @@ class ReliabilityTests(unittest.TestCase):
         races[1]['official_status'] = 'cancelled'
         self.assertFalse(boat.terminal_cancellation(races))
 
+    def test_official_index_cancel_date_and_partial_closure(self):
+        day = date(2027, 1, 2)
+        def row(code, status, hd='20270102'):
+            return f'<tbody><tr><td><img alt="venue"></td><td colspan="3">{status}</td><td><a href="/owpc/pc/race/raceindex?jcd={code}&amp;hd={hd}">race</a></td></tr></tbody>'
+        text = row('08','中止順延') + row('09','3R以降中止順延') + row('10','発売中') + row('11','中止順延','20270101')
+        records = boat.parse_official_index_cancellations(text, day)
+        self.assertEqual(set(records), {'08','09'})
+        self.assertEqual(records['09']['1'], 'closed_prior')
+        self.assertEqual(records['09']['3'], 'cancelled')
+        with self.assertRaises(ValueError):
+            boat.parse_official_index_cancellations(text, day+timedelta(days=1))
+        races = card(day, 10, 30)
+        for r in races:
+            r['official_status'] = records['09'][str(r['race'])]
+        self.assertTrue(boat.terminal_cancellation(races))
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / 'epg.xml'
+            boat.overlay_epg_file(p, {'09': races}, day, {'09'})
+            titles = [x.findtext('title','') for x in ET.parse(p).getroot().findall('programme')]
+            self.assertTrue(any('3R以降中止' in title for title in titles))
+            self.assertTrue(any('【２Ｒ】' in title for title in titles))
+
+    def test_backup_requires_fresh_same_date_and_explicit_status(self):
+        now = self.now
+        data = {'date': now.date().isoformat(), 'updated_at_iso': (now-timedelta(minutes=2)).isoformat(),
+                'source_status': {'gamble': {'ok': True}}, 'boats': [{'name':'津','code':'09','races':[{'race':n,'status':'中止' if n>=3 else '発走前'} for n in range(1,13)]}]}
+        val = boat.parse_result_backup(data, now)
+        self.assertNotIn('1', val['09'])
+        self.assertEqual(val['09']['3'],'cancelled')
+        with self.assertRaises(ValueError):
+            boat.parse_result_backup(data, now+timedelta(minutes=20))
+        with self.assertRaises(ValueError):
+            boat.parse_result_backup(data, now+timedelta(days=1))
+
+    def test_verified_notice_snapshot_is_date_scoped_and_official(self):
+        day=date(2027,1,2)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'notice.json'
+            path.write_text(json.dumps({'date':day.isoformat(),'venues':{'08':{'source':'https://www.boatrace.jp/owpc/pc/race/resultlist?hd=20270102&jcd=08','races':{str(n):'cancelled' for n in range(1,13)}}}}))
+            with patch.object(boat,'OFFICIAL_NOTICE_SNAPSHOT',path):
+                self.assertEqual(len(boat.verified_notice_snapshot(day)['08']),12)
+                self.assertEqual(boat.verified_notice_snapshot(day+timedelta(days=1)),{})
+
+    def test_metadata_timeout_is_separate_and_longer_than_playback(self):
+        self.assertGreaterEqual(boat.OFFICIAL_METADATA_TIMEOUT, 20)
+        with self.assertRaises(ValueError):
+            boat.read_official_text('https://www.boatrace.jp/not-a-results-page')
+
 if __name__ == '__main__':
     unittest.main()
+
 
