@@ -2,8 +2,8 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T13:24:09.475761+09:00",
-  "last_update_ok": true,
+  "generated_at": "2027-01-02T13:25:15.171581+09:00",
+  "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T13:22:45.478260+09:00",
   "schedule_warnings": [
@@ -25,18 +25,22 @@
   "waiting_count": 1,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 11,
+  "active_count": 12,
   "ended_kept": [],
-  "seed_required": false,
-  "seed_required_venues": [],
-  "system_errors": [],
+  "seed_required": true,
+  "seed_required_venues": [
+    "常滑"
+  ],
+  "system_errors": [
+    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
+  ],
   "phase_counts": {
     "morning": {
       "held": 6,
       "acquired": 5,
-      "active": 5,
+      "active": 6,
       "ended": 0,
-      "seed_required": 0,
+      "seed_required": 1,
       "cancelled": 0
     },
     "day": {
@@ -65,9 +69,14 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 15,
+    "requested": 16,
     "fetched": 10,
     "failures": [
+      {
+        "jcd": "08",
+        "name": "常滑",
+        "error": "ValueError: ended VOD playlist is not a live stream"
+      },
       {
         "jcd": "09",
         "name": "津",
@@ -102,8 +111,8 @@
     "guides.xml": 238
   },
   "alert": {
-    "active": false,
-    "kind": "healthy"
+    "active": true,
+    "kind": "system_error"
   },
   "streams": {
     "boat.edogawa": {
@@ -142,7 +151,7 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/3da54d5627a7427ea784544cbedda397/1b362b005d814c9eae5a7a5317ee28d2/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyNDQwMCwibWlkIjoiM2RhNTRkNTYyN2E3NDI3ZWE3ODQ1NDRjYmVkZGEzOTciLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NTEzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQ2OTAwXzIyMTA5MDA5OSIsInBwdyI6IjN1NyJ9.p_I314ap-lHf77PQZ8pVrzJB_6oyoTksQYrEEWociD4",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-02T09:55:10.952794+09:00",
-      "checked_at": "2027-01-02T13:25:03.714739+09:00",
+      "checked_at": "2027-01-02T13:26:09.452108+09:00",
       "first_verified_at": "2027-01-02T09:55:10.952794+09:00",
       "playback_verified": false,
       "probe": {
@@ -152,7 +161,7 @@
         "video_decoded": true,
         "audio_decoded": true
       },
-      "consecutive_failures": 47
+      "consecutive_failures": 48
     },
     "boat.mikuni": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/004c392dcd9642be97bb8bbbb56b036f/cbcb5c1c28e544ceba221557e9ce0691/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTAyMDgwMCwibWlkIjoiMDA0YzM5MmRjZDk2NDJiZTk3YmI4YmJiYjU2YjAzNmYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NDUzMDAsImlvcyI6MTgsImNwIjoiMjIxMDQwOTAwXzIyMTA4NDA5OSIsInBwdyI6IjN1NyJ9.ILXWkcWK08bEKAVviLYtAzVdY5nv8rjvqEa5z9tFlAI",
@@ -726,7 +735,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": false,
+      "active": true,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -737,16 +746,11 @@
         "race": 9,
         "start": "13:55"
       },
-      "stream_window": "intermission",
-      "intermission": {
-        "after_race": 8,
-        "next_race": 9,
-        "from": "2027-01-02T09:45:00+09:00",
-        "until": "2027-01-02T13:25:00+09:00"
-      },
+      "stream_window": "live_or_prestart",
+      "intermission": null,
       "guidance_switch_at": "2027-01-02T16:28:00+09:00",
-      "seed_required": false,
-      "reverify_due": false,
+      "seed_required": true,
+      "reverify_due": true,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
