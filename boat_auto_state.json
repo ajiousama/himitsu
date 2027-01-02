@@ -2,8 +2,8 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T14:26:08.136678+09:00",
-  "last_update_ok": true,
+  "generated_at": "2027-01-02T14:27:08.088444+09:00",
+  "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T14:26:08.136678+09:00",
   "official_race_results": {
@@ -218,7 +218,19 @@
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
-  "system_errors": [],
+  "system_errors": [
+    "公式結果確認保留: 蒲郡 ValueError",
+    "公式結果確認保留: 三国 ValueError",
+    "公式結果確認保留: 桐生 ValueError",
+    "公式結果確認保留: 浜名湖 ValueError",
+    "公式結果確認保留: 江戸川 ValueError",
+    "公式結果確認保留: 住之江 ValueError",
+    "公式結果確認保留: 宮島 ValueError",
+    "公式結果確認保留: 下関 ValueError",
+    "公式結果確認保留: 児島 ValueError",
+    "公式結果確認保留: 丸亀 ValueError",
+    "公式結果確認保留: 唐津 ValueError"
+  ],
   "phase_counts": {
     "morning": {
       "held": 6,
@@ -275,8 +287,8 @@
     "guides.xml": 215
   },
   "alert": {
-    "active": false,
-    "kind": "healthy"
+    "active": true,
+    "kind": "system_error"
   },
   "streams": {
     "boat.edogawa": {
@@ -315,13 +327,13 @@
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/17ef0381baad4bc58f876024838cd7f0/494d2edee65148638a51ac2a67b277a8/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTA0MjQwMCwibWlkIjoiMTdlZjAzODFiYWFkNGJjNThmODc2MDI0ODM4Y2Q3ZjAiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NjY2MDAsImlvcyI6MTgsImNwIjoiMjIxMDYyMjAwXzIyMTEwNDc5OSIsInBwdyI6IjN1NyJ9.sZgZBn-gLmzy9Mi1v5yfW64h-CozADa5lOUQuDwlJvY",
       "source": "automatic acquisition + audio/video decode",
       "acquired_at": "2027-01-02T14:11:49.823206+09:00",
-      "checked_at": "2027-01-02T14:22:07.834712+09:00",
+      "checked_at": "2027-01-02T14:27:08.093056+09:00",
       "first_verified_at": "2027-01-02T14:11:49.823206+09:00",
       "playback_verified": true,
       "probe": {
         "ok": true,
         "sequence": 9661106,
-        "last_segment": "/17ef0381baad4bc58f876024838cd7f0/494d2edee65148638a51ac2a67b277a8/manifest_4_9661226.ts",
+        "last_segment": "/17ef0381baad4bc58f876024838cd7f0/494d2edee65148638a51ac2a67b277a8/manifest_4_9661276.ts",
         "video_decoded": true,
         "audio_decoded": true
       },
@@ -1133,7 +1145,7 @@
       "name": "三国",
       "held": true,
       "visible": false,
-      "playlist_publish_at": "2027-01-02T08:15:53.466374+09:00",
+      "playlist_publish_at": null,
       "retain_stream_cache": false,
       "ended": true,
       "active": false,
@@ -1151,12 +1163,12 @@
       "guidance_switch_at": "2027-01-02T15:11:00+09:00",
       "seed_required": false,
       "reverify_due": false,
-      "playback_verified": true,
+      "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
       "remove_at": "2027-01-02T14:26:00+09:00",
-      "first_verified_at": "2027-01-02T08:15:53.466374+09:00",
-      "ready_before_first_race": true,
+      "first_verified_at": null,
+      "ready_before_first_race": false,
       "acquire_from": "2027-01-02T06:20:00+09:00",
       "races": [
         {
@@ -1727,8 +1739,8 @@
       "last_race": "15:31",
       "alert_from": "2027-01-02T09:41:00+09:00",
       "next_race": {
-        "race": 10,
-        "start": "14:27"
+        "race": 11,
+        "start": "15:01"
       },
       "cancelled_races": [],
       "official_results_closed": false,
@@ -1736,7 +1748,7 @@
       "intermission": null,
       "guidance_switch_at": "2027-01-02T16:19:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
       "stream_ready": true,
       "waiting": false,
