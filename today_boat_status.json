@@ -2,10 +2,10 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T12:20:45.986458+09:00",
+  "generated_at": "2027-01-02T12:21:51.797646+09:00",
   "last_update_ok": false,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
-  "schedule_checked_at": "2027-01-02T12:06:36.516805+09:00",
+  "schedule_checked_at": "2027-01-02T12:21:51.797646+09:00",
   "schedule_warnings": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
     "開催表から場が消失したため当日確認済みの開催表を保持"
@@ -26,24 +26,21 @@
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 12,
+  "active_count": 11,
   "ended_kept": [],
-  "seed_required": true,
-  "seed_required_venues": [
-    "常滑"
-  ],
+  "seed_required": false,
+  "seed_required_venues": [],
   "system_errors": [
     "official_cards: RuntimeError (venue index: TimeoutError)",
-    "開催表から場が消失したため当日確認済みの開催表を保持",
-    "開始時刻が近い開催場の当日中継を取得・再生確認できません"
+    "開催表から場が消失したため当日確認済みの開催表を保持"
   ],
   "phase_counts": {
     "morning": {
       "held": 6,
       "acquired": 5,
-      "active": 6,
+      "active": 5,
       "ended": 0,
-      "seed_required": 1,
+      "seed_required": 0,
       "cancelled": 0
     },
     "day": {
@@ -72,15 +69,9 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 12,
+    "requested": 11,
     "fetched": 11,
-    "failures": [
-      {
-        "jcd": "08",
-        "name": "常滑",
-        "error": "ValueError: ended VOD playlist is not a live stream"
-      }
-    ],
+    "failures": [],
     "deferred": []
   },
   "epg_programmes_written": {
@@ -710,7 +701,7 @@
       "playlist_publish_at": null,
       "retain_stream_cache": true,
       "ended": false,
-      "active": true,
+      "active": false,
       "cancelled": false,
       "mode": "morning",
       "mode_label": "モーニング",
@@ -718,14 +709,19 @@
       "last_race": "15:40",
       "alert_from": "2027-01-02T08:30:00+09:00",
       "next_race": {
-        "race": 6,
-        "start": "12:32"
+        "race": 7,
+        "start": "13:00"
       },
-      "stream_window": "live_or_prestart",
-      "intermission": null,
+      "stream_window": "intermission",
+      "intermission": {
+        "after_race": 6,
+        "next_race": 7,
+        "from": "2027-01-02T09:33:00+09:00",
+        "until": "2027-01-02T12:30:00+09:00"
+      },
       "guidance_switch_at": "2027-01-02T16:28:00+09:00",
-      "seed_required": true,
-      "reverify_due": true,
+      "seed_required": false,
+      "reverify_due": false,
       "playback_verified": false,
       "stream_ready": false,
       "waiting": false,
@@ -766,7 +762,7 @@
         },
         {
           "race": 6,
-          "start": "12:32",
+          "start": "09:30",
           "name": "昼トコ小判R",
           "meeting_title": "常滑市長杯争奪2027新春特別競走"
         },
@@ -1478,7 +1474,7 @@
       "alert_from": "2027-01-02T09:41:00+09:00",
       "next_race": {
         "race": 6,
-        "start": "12:37"
+        "start": "12:38"
       },
       "stream_window": "live_or_prestart",
       "intermission": null,
@@ -1525,7 +1521,7 @@
         },
         {
           "race": 6,
-          "start": "12:37",
+          "start": "12:38",
           "name": "ランチタイム",
           "meeting_title": "第53回日刊スポーツ栄光楯新春広島ダービー"
         },
