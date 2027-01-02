@@ -2,7 +2,7 @@
   "system": "boat-auto-v3",
   "architecture_version": 4,
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T20:45:01.198071+09:00",
+  "generated_at": "2027-01-02T20:48:01.248253+09:00",
   "last_update_ok": true,
   "schedule_source": "https://boatraceopenapi.github.io/api/v1/2027/20270102.json",
   "schedule_checked_at": "2027-01-02T20:43:01.496482+09:00",
@@ -286,12 +286,12 @@
   "alert_lead_minutes": 30,
   "card_count": 17,
   "held_count": 17,
-  "visible_count": 2,
-  "stream_ready_count": 2,
+  "visible_count": 1,
+  "stream_ready_count": 1,
   "waiting_count": 0,
   "finished_guidance_count": 0,
   "epg_end_guidance_minutes": 45,
-  "active_count": 2,
+  "active_count": 1,
   "ended_kept": [],
   "seed_required": false,
   "seed_required_venues": [],
@@ -315,9 +315,9 @@
     },
     "night": {
       "held": 4,
-      "acquired": 1,
-      "active": 1,
-      "ended": 3,
+      "acquired": 0,
+      "active": 0,
+      "ended": 4,
       "seed_required": 0,
       "cancelled": 0
     },
@@ -331,8 +331,8 @@
     }
   },
   "cloud_acquisition": {
-    "requested": 2,
-    "fetched": 2,
+    "requested": 1,
+    "fetched": 1,
     "failures": [],
     "deferred": []
   },
@@ -345,22 +345,6 @@
     "kind": "healthy"
   },
   "streams": {
-    "boat.kiryu": {
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0a2a75e1c5d24da28fcbd34a9b5ab293/dfa484f67c4d41fb87f3458c87eb32b6/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTA0MjQwMCwibWlkIjoiMGEyYTc1ZTFjNWQyNGRhMjhmY2JkMzRhOWI1YWIyOTMiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4Njg3MDAsImlvcyI6MTgsImNwIjoiMjIxMDY0MzAwXzIyMTEwNDc5OSIsInBwdyI6IjN1NyJ9.oPH_H8wAfoDVyLeKY4hb1Kzu2MnL0if3UitKDib2vGw",
-      "source": "automatic acquisition + audio/video decode",
-      "acquired_at": "2027-01-02T14:45:22.898665+09:00",
-      "checked_at": "2027-01-02T20:43:03.606012+09:00",
-      "first_verified_at": "2027-01-02T14:45:22.898665+09:00",
-      "playback_verified": true,
-      "probe": {
-        "ok": true,
-        "sequence": 9680344,
-        "last_segment": "/0a2a75e1c5d24da28fcbd34a9b5ab293/dfa484f67c4d41fb87f3458c87eb32b6/manifest_1_9683923.ts",
-        "video_decoded": true,
-        "audio_decoded": true
-      },
-      "consecutive_failures": 0
-    },
     "boat.omura": {
       "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/1ad4dde0c6754994860b65ad0a3d9baf/ad0c1211d59e4ba5a0deb90fc6716458/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTA1MzIwMCwibWlkIjoiMWFkNGRkZTBjNjc1NDk5NDg2MGI2NWFkMGEzZDliYWYiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4NzcxMDAsImlvcyI6MTgsImNwIjoiMjIxMDcyNzAwXzIyMTEwNDc5OSIsInBwdyI6IjN1NyJ9.JpuG21zLzMTDaprtG_PMfQGqZyeLfPbNKWHz1dM3ons",
       "source": "automatic acquisition + audio/video decode",
@@ -383,11 +367,11 @@
       "jcd": "01",
       "name": "桐生",
       "held": true,
-      "visible": true,
+      "visible": false,
       "playlist_publish_at": "2027-01-02T14:45:22.898665+09:00",
-      "retain_stream_cache": true,
-      "ended": false,
-      "active": true,
+      "retain_stream_cache": false,
+      "ended": true,
+      "active": false,
       "cancelled": false,
       "mode": "night",
       "mode_label": "ナイター",
@@ -397,13 +381,13 @@
       "next_race": null,
       "cancelled_races": [],
       "official_results_closed": false,
-      "stream_window": "live_or_prestart",
+      "stream_window": "ended_hidden",
       "intermission": null,
       "guidance_switch_at": "2027-01-02T21:33:00+09:00",
       "seed_required": false,
-      "reverify_due": true,
+      "reverify_due": false,
       "playback_verified": true,
-      "stream_ready": true,
+      "stream_ready": false,
       "waiting": false,
       "remove_at": "2027-01-02T20:48:00+09:00",
       "first_verified_at": "2027-01-02T14:45:22.898665+09:00",
@@ -494,9 +478,7 @@
           "meeting_title": "第６０回スポーツニッポン杯　第５５回群馬ダービー"
         }
       ],
-      "url": "https://manifest.streaks.jp/v4/cp-boatrace-prod/0a2a75e1c5d24da28fcbd34a9b5ab293/dfa484f67c4d41fb87f3458c87eb32b6/hls/v3/manifest.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYyI6IjgwNTEyMDg0YTFiODRjMWRhZDJiZTExZjc5NWI2ZGYxIiwiZWRnZSI6IjAxZjc5MTcwZWM1YTQwYzdhNThlNjg3OWY1ZmIyOWM3IiwiY29kZWNzIjoiYXV0byIsImV4cCI6MTc5OTA0MjQwMCwibWlkIjoiMGEyYTc1ZTFjNWQyNGRhMjhmY2JkMzRhOWI1YWIyOTMiLCJwcmoiOiJjcC1ib2F0cmFjZS1wcm9kIiwic3RhcnQiOjE3OTg4Njg3MDAsImlvcyI6MTgsImNwIjoiMjIxMDY0MzAwXzIyMTEwNDc5OSIsInBwdyI6IjN1NyJ9.oPH_H8wAfoDVyLeKY4hb1Kzu2MnL0if3UitKDib2vGw",
-      "source": "automatic acquisition + audio/video decode",
-      "token_expired": false
+      "source": "本日の開催は終了しました"
     },
     "boat.edogawa": {
       "jcd": "03",
